@@ -44,9 +44,9 @@ export class Visor {
     const menor = Math.min(fondo.r, fondo.g, fondo.b);
     const extra = Math.sqrt(menor / 6.25) - menor;
     this.escena.background = fondo.addScalar(extra);
-    const entorno = new THREE.PMREMGenerator(this.renderizador);
-    this.escena.environment = entorno.fromScene(new RoomEnvironment()).texture;
-    entorno.dispose();
+    this.crearEntorno();
+    // La luz de entorno es una textura dibujada en la GPU: se pierde con el contexto y hay que rehacerla.
+    this.renderizador.domElement.addEventListener('webglcontextrestored', () => this.crearEntorno());
 
     this.camara.position.set(0, 0, 4);
     this.controles = new OrbitControls(this.camara, this.renderizador.domElement);
@@ -81,6 +81,13 @@ export class Visor {
     new ResizeObserver(() => this.ajustar()).observe(contenedor);
     this.ajustar();
     this.ponerCalidad('alta', false);
+  }
+
+  private crearEntorno() {
+    const entorno = new THREE.PMREMGenerator(this.renderizador);
+    this.escena.environment = entorno.fromScene(new RoomEnvironment()).texture;
+    if (this.comparada) this.comparada.environment = this.escena.environment;
+    entorno.dispose();
   }
 
   /** Con la vista comparada cada lado ocupa media pantalla, con la misma cámara. */

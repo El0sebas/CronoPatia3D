@@ -5,9 +5,10 @@ import type { Capa } from '../datos/tipos';
 const ORDEN: Capa[] = ['piel', 'musculos', 'esqueleto', 'organos', 'vasos'];
 export const OPACIDAD_TAPA = 0.3;
 
-/** La opacidad final combina la de la capa y la del efecto `opacidad` (T-36). */
+/** La opacidad final combina la de la capa, la del efecto `opacidad` (T-36) y el fundido entre niveles (T-35). */
 export function actualizarOpacidad(material: THREE.Material) {
-  material.opacity = (material.userData.opacidadCapa ?? 1) * (material.userData.opacidadEfecto ?? 1);
+  const u = material.userData;
+  material.opacity = (u.opacidadCapa ?? 1) * (u.opacidadEfecto ?? 1) * (u.opacidadNivel ?? 1);
   material.transparent = material.opacity < 1;
   material.depthWrite = !material.transparent;
 }

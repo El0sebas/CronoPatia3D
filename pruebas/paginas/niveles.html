@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba de niveles (T-35)</title></head>
+<body style="margin:0"><div id="c" style="width:100vw;height:100vh"></div>
+<div style="position:fixed;top:12px;left:12px;display:flex;gap:8px"><button id="cuerpo">Cuerpo</button><button id="tejido">Tejido</button><button id="volver" hidden>Volver</button></div>
+<!-- Solo en desarrollo: viaja entre los niveles del ejemplo. -->
+<script type="module">
+import { Visor } from '/src/escena/visor.ts';
+import { cargarModelos } from '/src/escena/modelos.ts';
+import { Camarografo } from '/src/escena/camara.ts';
+const base = '/pruebas/ejemplo/';
+const enf = await (await fetch(base + 'enfermedades/ejemplo.json')).json();
+const catalogo = (await (await fetch(base + 'estructuras.json')).json()).estructuras;
+const visor = new Visor(document.getElementById('c'));
+const { niveles } = await cargarModelos(enf, base, catalogo);
+niveles.get('tejido').position.x = 1; // se nota el fundido entre los dos modelos
+for (const g of niveles.values()) visor.escena.add(g);
+const cam = new Camarografo(visor.camara, visor.controles, niveles, new Map(enf.niveles.map((n) => [n.id, n.camara])));
+visor.camara.position.set(0, 0, 6);
+const volver = document.getElementById('volver');
+for (const id of ['cuerpo', 'tejido']) document.getElementById(id).onclick = () => cam.ir(id);
+volver.onclick = () => cam.volver();
+let anterior = performance.now();
+visor.renderizador.setAnimationLoop((ahora) => {
+  cam.actualizar(Math.min((ahora - anterior) / 1000, 0.1)); anterior = ahora;
+  volver.hidden = cam.nivel === 'cuerpo';
+  visor.dibujar();
+});
+</script></body></html>

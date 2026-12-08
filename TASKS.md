@@ -1957,7 +1957,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-04 Decodificador Draco | IA (asistente) | Bloqueada | decodificador copiado y servido (commit T-04); falta un GLB con Draco para probar la carga sin internet, llega con T-08 |
 | T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
 | T-06 Créditos iniciales | IA (asistente) | Completada | commit T-06: cinco recursos en public/datos/creditos.json |
-| T-07 Prueba de Piper | IA (asistente) | Pendiente | — |
+| T-07 Prueba de Piper | IA (asistente) | Completada | commit T-07; evidencias/T-07/prueba-voz.mp3 |
 | T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Pendiente | — |
 | T-09 Plantilla de enfermedad | IA (asistente) | Pendiente | — |
 | T-10 Tipos de las entidades | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 4 de 101
+- **Tareas completadas:** 5 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** T-01, T-02, T-03 y T-06 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08). Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** T-01, T-02, T-03, T-06 y T-07 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08). Sitio: https://crono-patia3-d.vercel.app

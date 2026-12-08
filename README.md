@@ -32,6 +32,26 @@ Abre `http://localhost:5173`. Solo se ve en tu computador, no se publica, y es l
 | `npm run build` | Revisa los tipos y construye la versión de presentación en `dist/` |
 | `npm run preview` | Abre la versión de presentación; funciona sin internet, como respaldo en clase |
 
+## Herramientas de producción (no van dentro de la app)
+
+### Voces (`herramientas/voces/`)
+
+Necesitas **Python 3.11 o superior** y **ffmpeg**. El modelo de la voz pesa unos 60 MB y no se guarda en el repositorio.
+
+```bash
+cd herramientas/voces
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+mkdir -p modelos && cd modelos
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx.json
+cd ..
+echo "Prueba de la voz del narrador." | python3 -m piper -m modelos/es_MX-claude-high.onnx -f prueba.wav
+ffmpeg -i prueba.wav -codec:a libmp3lame -q:a 4 prueba.mp3
+```
+
+El script que genera todas las narraciones llega en T-62.
+
 ## Documentos del proyecto (SDD)
 
 | Documento | Qué contiene |

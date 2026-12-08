@@ -17,9 +17,11 @@ import { resaltar } from './escena/resaltado';
 import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
 import { el } from './interfaz/dom';
+import { dibujarMedidor } from './interfaz/medidor';
 import { controlesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
 import { construirLinea, deCursor } from './linea-tiempo/fases';
+import { datosMedidor } from './linea-tiempo/medidor';
 import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
 import { ListaPendientes, type ElementoPendiente } from './narrador/pendientes';
@@ -118,6 +120,7 @@ export class Simulador {
       cambiarVelocidad: (v) => this.reloj.cambiarVelocidad(v),
       volverAlMenu: alVolverAlMenu,
     });
+    dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
     this.elemento = el('div', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.

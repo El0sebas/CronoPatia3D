@@ -1977,7 +1977,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-24 Datos del medidor | IA (asistente) | Completada | commit T-24: la prueba del medidor pasa (tramos por etapa, condicional marcada, diagnóstico como rango) |
 | T-25 Lista de pendientes | IA (asistente) | Completada | commit T-25: 7 pruebas integradas con el reloj pasan (CA-04, CP-05, CP-06, CP-10, CP-18) |
 | T-26 Eventos sonoros | IA (asistente) | Completada | commit T-26: la prueba pasa (de varios eventos en un fotograma, el más fuerte); la activación sin detener el reloj ya la prueba T-25 |
-| T-27 Reproductor de narración | IA (asistente) | Pendiente | — |
+| T-27 Reproductor de narración | IA (asistente) | Completada | commit T-27: 4 pruebas con audio simulado pasan (fin, CP-14 corte a duración + 5 s, bloqueo o error, detener y pausa) |
 | T-28 Subtítulos | IA (asistente) | Pendiente | — |
 | T-29 Lógica de preguntas | IA (asistente) | Pendiente | — |
 | T-30 Arranque y bucle mínimo | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 26 de 101
+- **Tareas completadas:** 27 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-26. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-27. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

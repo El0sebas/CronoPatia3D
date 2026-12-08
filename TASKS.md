@@ -1964,7 +1964,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-11 Enfermedad de ejemplo ficticia | IA (asistente) | Completada | commit T-11: pruebas/ejemplo/ (datos ficticios y GLB); el GLB carga en Chrome con sus 6 nodos, el morph crecer y la animación latir |
 | T-12 Cargador | IA (asistente) | Completada | commit T-12: 3 pruebas del cargador pasan (carga, archivo que falta, JSON mal escrito) |
 | T-13 Validador: campos obligatorios | IA (asistente) | Completada | commit T-13: 3 pruebas de campos obligatorios pasan (ejemplo sano, faltantes en etapa, cita y estructura) |
-| T-14 Validador: reglas de tiempo | IA (asistente) | Pendiente | — |
+| T-14 Validador: reglas de tiempo | IA (asistente) | Completada | commit T-14: 5 pruebas de reglas de tiempo pasan (huecos, solapes, fuera de fase, velocidades, unidades, orden) |
 | T-15 Validador: citas y versiones | IA (asistente) | Pendiente | — |
 | T-16 Validador: referencias y rangos | IA (asistente) | Pendiente | — |
 | T-17 Validador: límites de contenido | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 12 de 101
+- **Tareas completadas:** 13 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-04 y T-06 a T-13; T-05 espera la medición del responsable (la escena está lista). Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-04 y T-06 a T-14; T-05 espera la medición del responsable (la escena está lista). Sitio: https://crono-patia3-d.vercel.app

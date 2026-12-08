@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { EnfermedadCargada } from '../src/datos/cargador';
-import { revisarCampos } from '../src/datos/validar';
+import { revisarCampos, revisarTiempos } from '../src/datos/validar';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -29,5 +29,48 @@ describe('validador: campos obligatorios (T-13)', () => {
     const datos = ejemplo();
     delete (datos.enfermedad as Partial<typeof datos.enfermedad>).fases;
     expect(revisarCampos(datos)).toContainEqual({ elemento: 'Enfermedad ejemplo', regla: 'campo obligatorio', detalle: 'falta el campo fases' });
+  });
+});
+
+describe('validador: reglas de tiempo (T-14)', () => {
+  const detalles = (datos: EnfermedadCargada) => revisarTiempos(datos).map((p) => `${p.elemento}: ${p.detalle}`);
+
+  test('el ejemplo no tiene problemas de tiempo', () => {
+    expect(revisarTiempos(ejemplo())).toEqual([]);
+  });
+
+  test('detecta hueco y solape entre etapas', () => {
+    const conHueco = ejemplo();
+    conHueco.enfermedad.etapas[1].inicio = 25;
+    expect(detalles(conHueco)).toContain('Etapa e2: hueco: empieza en 25 y la anterior termina en 20');
+    const conSolape = ejemplo();
+    conSolape.enfermedad.etapas[1].inicio = 15;
+    expect(detalles(conSolape)).toContain('Etapa e2: solape: empieza en 15 y la anterior termina en 20');
+  });
+
+  test('detecta etapas y momentos fuera de su fase, y huecos al final', () => {
+    const datos = ejemplo();
+    datos.enfermedad.etapas[1].fin = 50;
+    datos.enfermedad.narraciones[0].momento = 99;
+    expect(detalles(datos)).toEqual(expect.arrayContaining([
+      'Etapa e2: termina en 50, fuera de su fase (dura 40)',
+      'Narración n1: el momento 99 está fuera de su fase (0 a 40)',
+    ]));
+    const corta = ejemplo();
+    corta.enfermedad.etapas[1].fin = 30;
+    expect(detalles(corta)).toContain('Fase cronica: hueco al final: las etapas terminan en 30 y la fase dura 40');
+  });
+
+  test('detecta fases sin velocidades y unidades inválidas', () => {
+    const datos = ejemplo();
+    datos.enfermedad.fases[0].velocidades = [];
+    (datos.enfermedad.fases[1] as { unidad: string }).unidad = 'años';
+    expect(detalles(datos)).toEqual(expect.arrayContaining(['Fase cronica: no tiene velocidades', 'Fase aguda: unidad inválida: años']));
+  });
+
+  test('detecta etapas fuera del orden de las fases', () => {
+    const datos = ejemplo();
+    datos.enfermedad.etapas = [datos.enfermedad.etapas[2], datos.enfermedad.etapas[0], datos.enfermedad.etapas[1]];
+    expect(detalles(datos)).toContain('Etapa e1: está fuera del orden de las fases');
   });
 });

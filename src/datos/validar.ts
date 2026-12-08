@@ -58,3 +58,53 @@ export function revisarCampos({ enfermedad, estructuras, glosario }: EnfermedadC
   for (const o of [...lista(estructuras?.fuentes), ...lista(glosario?.fuentes)]) revisar('fuente', `Fuente ${o.id ?? '(sin id)'}`, o);
   return problemas;
 }
+
+const UNIDADES = ['segundo', 'minuto', 'hora', 'dia', 'semana', 'mes', 'anio'];
+
+/** T-14: reglas de tiempo (RN-01, RN-03, spec §8). */
+export function revisarTiempos({ enfermedad }: EnfermedadCargada): ProblemaDatos[] {
+  const problemas: ProblemaDatos[] = [];
+  const mal = (elemento: string, detalle: string) => problemas.push({ elemento, regla: 'tiempo', detalle });
+  const fases = new Map(enfermedad.fases.map((f, i) => [f.id, { fase: f, orden: i }]));
+
+  for (const f of enfermedad.fases) {
+    if (!UNIDADES.includes(f.unidad)) mal(`Fase ${f.id}`, `unidad inválida: ${f.unidad}`);
+    if (!f.velocidades.length) mal(`Fase ${f.id}`, 'no tiene velocidades');
+    for (const v of [...f.velocidades, f.velocidadInicial]) {
+      if (!UNIDADES.includes(v.unidad)) mal(`Fase ${f.id}`, `unidad de velocidad inválida: ${v.unidad}`);
+    }
+  }
+
+  // Las etapas van en el orden de las fases y cada fase se cubre de 0 a su duración, sin huecos ni solapes.
+  const finDeFase = new Map<string, number>();
+  let ordenAnterior = -1;
+  for (const e of enfermedad.etapas) {
+    const f = fases.get(e.fase);
+    if (!f) continue; // la referencia rota la informa T-16
+    if (f.orden < ordenAnterior) mal(`Etapa ${e.id}`, 'está fuera del orden de las fases');
+    ordenAnterior = f.orden;
+    const esperado = finDeFase.get(e.fase) ?? 0;
+    if (e.inicio > esperado) mal(`Etapa ${e.id}`, `hueco: empieza en ${e.inicio} y la anterior termina en ${esperado}`);
+    if (e.inicio < esperado) mal(`Etapa ${e.id}`, `solape: empieza en ${e.inicio} y la anterior termina en ${esperado}`);
+    if (e.fin <= e.inicio) mal(`Etapa ${e.id}`, 'termina antes de empezar');
+    if (e.fin > f.fase.duracion) mal(`Etapa ${e.id}`, `termina en ${e.fin}, fuera de su fase (dura ${f.fase.duracion})`);
+    finDeFase.set(e.fase, e.fin);
+  }
+  for (const [id, fin] of finDeFase) {
+    const duracion = fases.get(id)!.fase.duracion;
+    if (fin < duracion) mal(`Fase ${id}`, `hueco al final: las etapas terminan en ${fin} y la fase dura ${duracion}`);
+  }
+
+  const momentos: [string, string, number][] = [
+    ...enfermedad.narraciones.map((n): [string, string, number] => [`Narración ${n.id}`, n.fase, n.momento]),
+    ...enfermedad.eventosSonoros.map((ev, i): [string, string, number] => [`Evento sonoro ${i + 1}`, ev.fase, ev.momento]),
+    ['Diagnóstico', enfermedad.diagnostico.fase, enfermedad.diagnostico.desde],
+    ['Diagnóstico', enfermedad.diagnostico.fase, enfermedad.diagnostico.hasta],
+  ];
+  for (const [elemento, fase, momento] of momentos) {
+    const f = fases.get(fase);
+    if (f && (momento < 0 || momento > f.fase.duracion)) mal(elemento, `el momento ${momento} está fuera de su fase (0 a ${f.fase.duracion})`);
+  }
+  if (enfermedad.diagnostico.hasta < enfermedad.diagnostico.desde) mal('Diagnóstico', 'el rango termina antes de empezar');
+  return problemas;
+}

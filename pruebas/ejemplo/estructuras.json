@@ -1,0 +1,46 @@
+{
+  "fuentes": [
+    {
+      "id": "fuente-ejemplo",
+      "tipo": "libro",
+      "cita": "[EJEMPLO — no es contenido médico] Fuente inventada para pruebas",
+      "anio": 2025,
+      "url": "https://example.org/ejemplo",
+      "consultada": "2026-12-08"
+    }
+  ],
+  "estructuras": [
+    {
+      "id": "estructura_a",
+      "nombreOriginal": "nodo_a",
+      "nombre": "Estructura A [EJEMPLO — no es contenido médico]",
+      "capa": "organos",
+      "descripcion": "[EJEMPLO — no es contenido médico] Estructura inventada.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "estructura_b",
+      "nombreOriginal": "nodo_b",
+      "nombre": "Estructura B [EJEMPLO — no es contenido médico]",
+      "capa": "organos",
+      "descripcion": "[EJEMPLO — no es contenido médico] Estructura inventada.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+T-11 — GLB de ejemplo en Chrome sin pantalla (Playwright), 2026-12-08
+RESULTADO OK {"nodos":["camino_00","camino_01","camino_02","camino_03","nodo_a","nodo_b"],"morph":{"crecer":0},"animaciones":["latir"]}
+12 peticiones, todas a localhost o blob: de la página.

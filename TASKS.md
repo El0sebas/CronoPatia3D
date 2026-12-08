@@ -1961,7 +1961,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Completada | evidencias/T-08/corazon-prueba.glb: 7 estructuras, 252 KB con Draco (2,3 MB sin comprimir) |
 | T-09 Plantilla de enfermedad | IA (asistente) | Completada | commit T-09: plantilla con los mismos campos que src/datos/tipos.ts (comprobado por script) |
 | T-10 Tipos de las entidades | IA (asistente) | Completada | commit T-10: npm run build compila los tipos sin errores |
-| T-11 Enfermedad de ejemplo ficticia | IA (asistente) | Pendiente | — |
+| T-11 Enfermedad de ejemplo ficticia | IA (asistente) | Completada | commit T-11: pruebas/ejemplo/ (datos ficticios y GLB); el GLB carga en Chrome con sus 6 nodos, el morph crecer y la animación latir |
 | T-12 Cargador | IA (asistente) | Pendiente | — |
 | T-13 Validador: campos obligatorios | IA (asistente) | Pendiente | — |
 | T-14 Validador: reglas de tiempo | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 9 de 101
+- **Tareas completadas:** 10 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-04 y T-06 a T-10; T-05 espera la medición del responsable (la escena está lista). Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-04 y T-06 a T-11; T-05 espera la medición del responsable (la escena está lista). Sitio: https://crono-patia3-d.vercel.app

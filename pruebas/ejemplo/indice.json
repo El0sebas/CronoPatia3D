@@ -1,0 +1,9 @@
+[
+  {
+    "id": "ejemplo",
+    "nombre": "Enfermedad de ejemplo [EJEMPLO — no es contenido médico]",
+    "resumen": "[EJEMPLO — no es contenido médico] Enfermedad inventada para probar la app.",
+    "imagen": "tarjeta-ejemplo.png",
+    "archivo": "enfermedades/ejemplo.json"
+  }
+]

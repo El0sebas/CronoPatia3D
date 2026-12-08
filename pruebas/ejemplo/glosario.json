@@ -1,0 +1,31 @@
+{
+  "fuentes": [
+    {
+      "id": "fuente-ejemplo",
+      "tipo": "libro",
+      "cita": "[EJEMPLO — no es contenido médico] Fuente inventada para pruebas",
+      "anio": 2025,
+      "url": "https://example.org/ejemplo",
+      "consultada": "2026-12-08"
+    }
+  ],
+  "terminos": [
+    {
+      "id": "lesion",
+      "termino": "lesión",
+      "variantes": [
+        "lesiones"
+      ],
+      "definicion": "[EJEMPLO — no es contenido médico] Definición inventada.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    }
+  ]
+}

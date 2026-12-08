@@ -1971,7 +1971,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-18 Prueba de datos reales | IA (asistente) | Completada | commit T-18: npm test -- datos-reales pasa (índice vacío por ahora; el validador completo acepta el ejemplo y rechaza una copia rota) |
 | T-19 Estado central | IA (asistente) | Completada | commit T-19: 2 pruebas del estado central (aviso a suscritos, estado inmutable por fuera) |
 | T-20 Fases, unidades y cursor | IA (asistente) | Completada | commit T-20: 4 pruebas de fases y cursor (segundos simulados, tramos iguales, ida y vuelta, unidad de fase) |
-| T-21 Reloj: estados y acciones | IA (asistente) | Pendiente | — |
+| T-21 Reloj: estados y acciones | IA (asistente) | Completada | commit T-21: 11 pruebas, una por evento de spec §9 más el límite de 100 ms |
 | T-22 Velocidades y cambio de fase | IA (asistente) | Pendiente | — |
 | T-23 Etapa actual e interpolación | IA (asistente) | Pendiente | — |
 | T-24 Datos del medidor | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 20 de 101
+- **Tareas completadas:** 21 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-20. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-21. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

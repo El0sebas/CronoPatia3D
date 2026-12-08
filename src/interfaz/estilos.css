@@ -60,3 +60,26 @@ button:disabled { opacity: 0.45; cursor: default; }
 .pantalla-error h1 { color: var(--ambar); }
 .pantalla-error ul { max-height: 50vh; overflow: auto; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 12px 12px 32px; }
 .pantalla-error li { margin: 4px 0; }
+
+/* Simulador: lateral a la izquierda, 3D al centro, panel a la derecha y tiempo abajo (PLAN §9). */
+.simulador {
+  display: grid; height: 100vh; padding-bottom: 36px;
+  grid-template: 'lateral vista panel' 1fr 'tiempo tiempo tiempo' auto / 220px 1fr 340px;
+}
+.lateral { grid-area: lateral; padding: 12px; overflow: auto; background: #0e2040; border-right: 1px solid var(--borde); }
+.vista { grid-area: vista; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.panel { grid-area: panel; padding: 16px; overflow: auto; background: #0e2040; border-left: 1px solid var(--borde); font-size: 18px; }
+.tiempo { grid-area: tiempo; padding: 8px 16px; background: #0e2040; border-top: 1px solid var(--borde); }
+.tiempo .botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.reloj-texto { font-weight: 600; min-width: 220px; }
+.curso-tipico { margin-left: auto; color: var(--tenue); font-size: 16px; }
+.cursor { position: relative; margin-top: 6px; }
+.cursor input[type='range'] { width: 100%; accent-color: var(--acento); margin: 0; }
+.tramos { display: flex; font-size: 14px; color: var(--tenue); }
+.tramos span { flex: 1; border-left: 2px solid var(--borde); padding-left: 6px; }
+.aviso-escala, .final { margin: 6px 0 0; padding: 6px 12px; border-radius: 8px; background: #3a2c06; border: 1px solid var(--ambar); }
+.final button { margin-left: 8px; }
+.niveles { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+.niveles button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
+.menu { position: absolute; top: 12px; left: 12px; z-index: 5; }
+select { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 4px 8px; }

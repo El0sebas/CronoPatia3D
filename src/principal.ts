@@ -6,6 +6,7 @@ import './interfaz/estilos.css';
 import { el } from './interfaz/dom';
 import { pantallaCarga, pantallaError } from './interfaz/carga';
 import { pantallaInicio, type Opcion } from './interfaz/inicio';
+import { Simulador } from './simulador';
 import { activarConGesto, crearMezclador } from './sonido/mezclador';
 
 const estado = crearEstado();
@@ -18,7 +19,11 @@ const FUENTES = [{ datos: '/datos/', raiz: '/' }, ...(import.meta.env.DEV ? [{ d
 const app = el('div', { id: 'app' });
 document.body.append(app, el('p', { className: 'aviso-educativo', role: 'note' }, 'Material educativo. No reemplaza la consulta médica.'));
 
+let simulador: Simulador | null = null;
+
 async function mostrarInicio() {
+  simulador?.destruir();
+  simulador = null;
   const listas = await Promise.all(
     FUENTES.map((f) => cargarIndice(f.datos).then((lista) => lista.map((entrada): Opcion => ({ entrada, ...f })), () => [])),
   );
@@ -37,6 +42,8 @@ async function mostrarInicio() {
 let eleccion = 0;
 
 async function elegir(opcion: Opcion) {
+  simulador?.destruir();
+  simulador = null;
   const mia = ++eleccion;
   const cancelada = () => mia !== eleccion;
   const carga = pantallaCarga(opcion.entrada.nombre, () => {
@@ -57,9 +64,9 @@ async function elegir(opcion: Opcion) {
   }
 }
 
-// shortcut: muestra solo el nombre; el simulador completo llega con la integración (T-61).
 function mostrarSimulador(cargado: Cargado) {
-  app.replaceChildren(el('main', { className: 'pantalla-carga' }, el('h1', {}, cargado.datos.enfermedad.nombre), el('p', {}, 'Cargada.')));
+  simulador = new Simulador(cargado, estado, mezclador, () => void mostrarInicio());
+  app.replaceChildren(simulador.elemento);
 }
 
 void mostrarInicio();

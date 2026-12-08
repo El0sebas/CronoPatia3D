@@ -3,8 +3,8 @@ import type { Estructura } from '../datos/tipos';
 import { materiales } from './capas';
 
 const visible = (o: THREE.Object3D | null): boolean => !o || (o.visible && visible(o.parent));
-/** Una capa que tapa algo resaltado no atrapa el clic: se ve a través de ella. */
-const tapa = (o: THREE.Object3D) => materiales(o).some((m) => (m.userData.opacidadCapa ?? 1) < 1);
+/** Una capa que tapa algo resaltado, o una parte oculta por un efecto, no atrapa el clic. */
+const tapa = (o: THREE.Object3D) => materiales(o).some((m) => (m.userData.opacidadCapa ?? 1) < 1 || m.opacity === 0);
 
 /** Estructura del catálogo bajo el punto (coordenadas de -1 a 1), o null (RF-03). */
 export function estructuraEn(camara: THREE.Camera, raiz: THREE.Object3D, punto: THREE.Vector2, catalogo: Map<string, Estructura>) {

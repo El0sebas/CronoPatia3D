@@ -223,3 +223,39 @@ export function revisarReferencias({ enfermedad: e, estructuras }: EnfermedadCar
   if (!fases.has(e.diagnostico.fase)) mal('Diagnóstico', `la fase ${e.diagnostico.fase} no existe`);
   return problemas;
 }
+
+const palabras = (texto: string) => texto.trim().split(/\s+/).filter(Boolean).length;
+
+/** T-17: límites de contenido (RF-03, RF-08, RF-14, RF-15, RN-10, RN-13, RN-14). */
+export function revisarLimites({ enfermedad: e, estructuras, glosario }: EnfermedadCargada): ProblemaDatos[] {
+  const problemas: ProblemaDatos[] = [];
+  const mal = (elemento: string, detalle: string) => problemas.push({ elemento, regla: 'límite de contenido', detalle });
+  const maxPalabras = (elemento: string, nombre: string, texto: string, max: number) => {
+    const n = palabras(texto);
+    if (n > max) mal(elemento, `${nombre} tiene ${n} palabras (máximo ${max})`);
+  };
+
+  for (const et of e.etapas) maxPalabras(`Etapa ${et.id}`, 'la descripción', et.descripcion, 65);
+  for (const s of estructuras.estructuras) maxPalabras(`Estructura ${s.id}`, 'la descripción', s.descripcion, 30);
+  for (const t of glosario.terminos) maxPalabras(`Término ${t.id}`, 'la definición', t.definicion, 25);
+
+  const preguntasPorEtapa = new Map<string, number>();
+  for (const p of e.preguntas) {
+    maxPalabras(`Pregunta ${p.id}`, 'la explicación', p.explicacion, 30);
+    if (p.opciones.length < 2 || p.opciones.length > 3) mal(`Pregunta ${p.id}`, `tiene ${p.opciones.length} opciones (deben ser 2 o 3)`);
+    if (p.etapa === e.etapas[0]?.id) mal(`Pregunta ${p.id}`, 'la primera etapa no puede tener pregunta');
+    preguntasPorEtapa.set(p.etapa, (preguntasPorEtapa.get(p.etapa) ?? 0) + 1);
+  }
+  for (const [etapa, n] of preguntasPorEtapa) if (n > 1) mal(`Etapa ${etapa}`, `tiene ${n} preguntas (máximo una)`);
+
+  for (const n of e.narraciones) {
+    let anterior = 0;
+    for (const [i, s] of n.subtitulos.entries()) {
+      if (s.desde < anterior || s.hasta <= s.desde) mal(`Narración ${n.id}`, `el subtítulo ${i + 1} está fuera de orden o se solapa`);
+      anterior = s.hasta;
+    }
+    if (anterior > 30) mal(`Narración ${n.id}`, `dura ${anterior} s (máximo 30)`);
+  }
+  if (e.diagnostico.hasta <= e.diagnostico.desde) mal('Diagnóstico', 'debe ser un rango, no un momento exacto (RN-14)');
+  return problemas;
+}

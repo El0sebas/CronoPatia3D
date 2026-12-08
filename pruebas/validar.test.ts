@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { EnfermedadCargada } from '../src/datos/cargador';
-import { revisarCampos, revisarCitas, revisarReferencias, revisarTiempos } from '../src/datos/validar';
+import { revisarCampos, revisarCitas, revisarLimites, revisarReferencias, revisarTiempos } from '../src/datos/validar';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -146,5 +146,44 @@ describe('validador: referencias y rangos (T-16)', () => {
     const d = ejemplo();
     d.enfermedad.narraciones[0].camara = { nivel: 'tejido', posicion: [0, 0, 3], objetivo: [0, 0, 0] };
     expect(detalles(d)).toContain('Narración n1: su encuadre usa el nivel tejido, que no está disponible en la etapa e1');
+  });
+});
+
+describe('validador: límites de contenido (T-17)', () => {
+  const detalles = (datos: EnfermedadCargada) => revisarLimites(datos).map((p) => `${p.elemento}: ${p.detalle}`);
+  const texto = (n: number) => Array.from({ length: n }, () => 'palabra').join(' ');
+
+  test('el ejemplo respeta los límites', () => {
+    expect(revisarLimites(ejemplo())).toEqual([]);
+  });
+
+  test('detecta textos demasiado largos', () => {
+    const d = ejemplo();
+    d.enfermedad.etapas[0].descripcion = texto(66);
+    d.enfermedad.preguntas[0].explicacion = texto(31);
+    d.glosario.terminos[0].definicion = texto(26);
+    d.estructuras.estructuras[0].descripcion = texto(31);
+    expect(detalles(d)).toEqual([
+      'Etapa e1: la descripción tiene 66 palabras (máximo 65)',
+      'Estructura estructura_a: la descripción tiene 31 palabras (máximo 30)',
+      'Término lesion: la definición tiene 26 palabras (máximo 25)',
+      'Pregunta p1: la explicación tiene 31 palabras (máximo 30)',
+    ]);
+  });
+
+  test('detecta reglas de preguntas, narraciones y diagnóstico', () => {
+    const d = ejemplo();
+    d.enfermedad.preguntas.push({ ...d.enfermedad.preguntas[0], id: 'p2', opciones: ['solo una'], correcta: 0 });
+    d.enfermedad.preguntas.push({ ...d.enfermedad.preguntas[0], id: 'p3', etapa: 'e1' });
+    d.enfermedad.narraciones[0].subtitulos[1] = { desde: 2, hasta: 31, texto: 'larga' };
+    d.enfermedad.diagnostico.hasta = d.enfermedad.diagnostico.desde;
+    expect(detalles(d)).toEqual(expect.arrayContaining([
+      'Pregunta p2: tiene 1 opciones (deben ser 2 o 3)',
+      'Pregunta p3: la primera etapa no puede tener pregunta',
+      'Etapa e2: tiene 2 preguntas (máximo una)',
+      'Narración n1: el subtítulo 2 está fuera de orden o se solapa',
+      'Narración n1: dura 31 s (máximo 30)',
+      'Diagnóstico: debe ser un rango, no un momento exacto (RN-14)',
+    ]));
   });
 });

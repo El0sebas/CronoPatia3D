@@ -1,0 +1,54 @@
+/* Estilo común (RNF-03, RNF-06): fondo azul oscuro, texto claro con contraste AA, acento cian. */
+:root {
+  --fondo: #0b1a33;
+  --superficie: #12274a;
+  --borde: #2b4a7a;
+  --texto: #f2f6fc;
+  --tenue: #b8c7de;
+  --acento: #4dd0e1;
+  --ambar: #f5b942;
+  font: 18px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+a { color: var(--acento); }
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 14px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--acento); }
+button:disabled { opacity: 0.45; cursor: default; }
+/* Foco siempre visible (RNF-03). */
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Inicio */
+.inicio { max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px; }
+.inicio h1 { font-size: 40px; }
+.inicio h1 span { color: var(--acento); }
+.inicio .lema { color: var(--tenue); margin-bottom: 24px; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin: 24px 0; padding: 0; list-style: none; }
+.tarjeta {
+  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; overflow: hidden;
+  background: var(--superficie); border: 2px solid var(--borde); border-radius: 14px; transition: transform 0.15s, border-color 0.15s;
+}
+.tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-3px); border-color: var(--acento); }
+.tarjeta img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #08142a; }
+.tarjeta strong { display: block; padding: 12px 14px 4px; font-size: 20px; }
+.tarjeta span { display: block; padding: 0 14px 14px; color: var(--tenue); font-size: 16px; }
+.inicio .opciones { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.inicio .vacio { color: var(--tenue); }
+
+/* Avisos permanentes (RN-05) */
+.aviso-educativo {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 6px 16px; text-align: center; font-size: 16px;
+  background: #08142aee; border-top: 1px solid var(--borde);
+}
+.franja-desarrollo {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 2px 12px; text-align: center; font: 600 14px system-ui;
+  background: repeating-linear-gradient(45deg, #f5b942, #f5b942 12px, #e0a530 12px, #e0a530 24px); color: #1a1200;
+}

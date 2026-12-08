@@ -1,0 +1,10 @@
+T-04 — Carga de un GLB con Draco usando solo el decodificador local
+Fecha: 2026-12-08 · Navegador: Google Chrome sin pantalla (Playwright) · Servidor: vite (localhost)
+
+Modelo: evidencias/T-08/corazon-prueba.glb (252 KB, KHR_draco_mesh_compression)
+Cargador: GLTFLoader + DRACOLoader con setDecoderPath('/decodificadores/')
+
+Resultado en la consola: RESULTADO OK mallas=7
+Archivos del decodificador pedidos: draco_wasm_wrapper.js, draco_decoder.wasm (desde /decodificadores/)
+Peticiones: 14, todas a http://localhost:5174 o blob: de la misma página (workers del decodificador).
+Ninguna petición a internet: el modelo comprimido carga sin conexión.

@@ -1,0 +1,457 @@
+# PLAN.md — CronoPatía 3D
+
+> **Etapa SDD:** 4. Planificación  
+> **Propósito:** explicar cómo se implementarán los requisitos aprobados.
+
+| Campo | Valor |
+|---|---|
+| Proyecto | CronoPatía 3D |
+| Versión | 1.0 |
+| Responsable | Sebastian Madrigal Torres |
+| Fecha | 2026-12-06 |
+| Estado | Aprobado |
+
+## 1. Objetivo del plan
+
+Construir una aplicación web de una sola página, sin servidor, que muestra cómo avanza una enfermedad en un cuerpo 3D animado, con sonido, narrador, medidor de síntomas, vista sano vs. enfermo, preguntas de predicción y glosario, tal como define `PROJECT_SPEC.md`.
+
+La estrategia técnica es **sencilla y apta para principiantes**: tres capas (datos, lógica y presentación) que se comunican a través de un estado central, sin framework de interfaz, con toda la lógica de tiempo y narración probada con Vitest antes de dibujar nada. El contenido médico vive en archivos JSON, así que el mismo motor sirve para las cuatro enfermedades y para las que se agreguen después.
+
+Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
+
+## 2. Documentos de referencia
+
+- `CONSTITUTION.md` — versión 1.4
+- `PROJECT_SPEC.md` — versión 1.1
+- Decisiones aprobadas en la clarificación:
+  - La IA escribe el contenido médico con una cita por dato; solo el responsable lo verifica (RN-12).
+  - Voz sintética con Piper (`es_MX-claude-high`) y modelo anatómico Z-Anatomy.
+  - Proyecto académico: la app no se publica como sitio web, el repositorio es público y la app funciona sin internet.
+  - Node.js, npm, Python y git son herramientas permitidas (constitución 1.2), y `@types/three` es una dependencia de desarrollo permitida (constitución 1.3).
+  - No se usan texturas KTX2, porque crearlas exige una herramienta no autorizada.
+  - Las reglas de proceso (como RN-12) se comprueban con una revisión documentada, no con Vitest.
+
+## 3. Tecnologías y dependencias
+
+| Tecnología | Uso | Versión acordada |
+|---|---|---|
+| TypeScript (`strict: true`) | Lenguaje de desarrollo | 7.0.x |
+| Three.js (`three`) | 3D, cargadores, controles de cámara, posprocesado y decodificador Draco | 0.187.x |
+| Vite | Servidor de desarrollo, compilación (`vite build`) y versión de presentación (`vite preview`) | 8.4.x |
+| Vitest | Pruebas de la lógica y de los datos | 5.1.x |
+| Web Audio API, `<audio>`, Fullscreen API, `aria-live` | Sonido, narración, pantalla completa y accesibilidad | Las del navegador (Chrome, Edge y Firefox recientes) |
+| Node.js y npm | Ejecutar Vite y Vitest | Node.js 22 LTS (≥ 22.12, que exige Vitest) |
+| Python | Scripts de `herramientas/` | 3.11 o superior |
+| Blender | Preparar, animar y exportar modelos | 5.2 LTS |
+| Piper TTS | Generar las voces con `es_MX-claude-high` | 1.9.x |
+| ffmpeg | Convertir las voces a MP3 | 6 o superior |
+| Lighthouse | Revisar la accesibilidad | El incluido en Chrome |
+| git | Control de versiones | Cualquiera reciente |
+
+- **Dependencias adicionales:** `@types/three` (los tipos de TypeScript de Three.js), versión 0.187.x, aprobada en la constitución 1.3.
+- **Justificación:** Three.js no trae sus propios tipos. Sin ellos, TypeScript en modo `strict` no puede comprobar el código que usa Three.js, y se perdería la ventaja que justifica usar TypeScript (constitución §3). No va dentro de la app: solo se usa al programar.
+
+Las versiones exactas quedan fijadas en `package.json` en T-01 y no se actualizan sin seguir la gestión de cambios.
+
+## 4. Arquitectura técnica
+
+- **Arquitectura:** por capas, con un estado central.
+
+```text
+┌───────────────────────────────────────────────────────────────┐
+│ PRESENTACIÓN   escena/ (3D)   sonido/ (audio)   interfaz/ (HTML)  │  ← muestra el estado
+├───────────────────────────────────────────────────────────────┤
+│ LÓGICA         linea-tiempo/          narrador/                    │  ← decide qué pasa
+├───────────────────────────────────────────────────────────────┤
+│ DATOS          datos/  (lee y valida los JSON de public/)          │  ← qué contiene cada enfermedad
+└───────────────────────────────────────────────────────────────┘
+        estado.ts: el "tablón" que todos leen
+        principal.ts: arranca la app y corre el bucle de cada fotograma
+```
+
+- **Justificación:** es la forma más fácil de entender y de probar.
+  - **Datos** solo lee archivos y comprueba que estén bien; no dibuja ni suena.
+  - **Lógica** solo hace cuentas: qué tiempo es, en qué etapa estamos, qué narración toca. No sabe que existe Three.js (constitución §4), así que se prueba sin navegador 3D.
+  - **Presentación** solo muestra lo que dice el estado; no decide nada importante.
+- **Componentes:** datos, línea de tiempo, narrador, escena 3D, sonido, interfaz, estado central y arranque (detalle en §6), más las herramientas de producción, que no van dentro de la app.
+- **Comunicación entre componentes:**
+  - Un único objeto de estado guarda todo lo que cambia: enfermedad, tiempo, etapa, nivel, capas, modos, volumen y calidad.
+  - Los módulos lo leen y lo cambian con funciones de nombre claro (`reproducir`, `cambiarNivel`). Cuando cambia, avisa a quien se suscribió.
+  - Nadie habla directamente con nadie, salvo dos casos: `principal.ts` llama a cada módulo en el bucle, y la escena pide el ritmo compartido al sonido.
+  - Un módulo de lógica o de datos nunca importa uno de presentación.
+
+## 5. Estructura de carpetas
+
+```text
+cronopatia-3d/
+├── CONSTITUTION.md, PROJECT_SPEC.md, PLAN.md, TASKS.md, README.md
+├── index.html                    # la única página
+├── package.json                  # dependencias con versiones fijas
+├── tsconfig.json                 # TypeScript con strict: true
+├── public/
+│   ├── datos/                    # indice.json, estructuras.json, glosario.json, creditos.json
+│   │   └── enfermedades/         # <id>.json, uno por enfermedad
+│   ├── modelos/<id>/             # cuerpo-<capa>.glb, organo.glb, tejido.glb
+│   ├── audio/<id>/               # <id-narracion>.mp3
+│   └── decodificadores/          # decodificador Draco, copiado del paquete de Three.js
+├── herramientas/
+│   ├── voces/                    # script de Python con Piper y ffmpeg
+│   ├── blender/                  # scripts de Blender
+│   └── plantilla-enfermedad.json # punto de partida para una enfermedad nueva
+├── src/
+│   ├── principal.ts              # arranque y bucle por fotograma
+│   ├── estado.ts                 # estado central y suscripciones
+│   ├── datos/  linea-tiempo/  narrador/  escena/  sonido/  interfaz/
+└── pruebas/                      # pruebas de Vitest y la enfermedad de ejemplo ficticia
+```
+
+**Cambios respecto a `PROJECT_SPEC.md` §6:** se agregan `index.html`, `package.json` y `tsconfig.json` (los exigen Vite y TypeScript), `estado.ts` y `principal.ts` (estado central y arranque), las subcarpetas de `public/` y `herramientas/`, y `pruebas/`. No se usa `docs/`: la documentación vive en el README y en los cuatro documentos SDD.
+
+## 6. Módulos y responsabilidades
+
+### Módulo 1 — Datos (`src/datos/`)
+
+- **Responsabilidad:** leer y validar los archivos de datos. Es el único que sabe cómo están escritos.
+- **Entradas:** `indice.json`; el JSON de la enfermedad elegida; `estructuras.json`; `glosario.json`; `creditos.json`; la versión de la app (desarrollo o presentación).
+- **Procesamiento:**
+  - Define los tipos de todas las entidades.
+  - Carga los archivos e informa el progreso.
+  - Valida con un validador escrito a mano, sin librerías: campos obligatorios, reglas de tiempo, citas, referencias, rangos y límites de contenido (§8 de este plan).
+  - En la versión de presentación rechaza citas sin verificar.
+- **Salidas:** la enfermedad lista para usar, o una lista de errores que dice el elemento y la regla incumplida.
+- **Requisitos relacionados:** RF-01, RF-09, RF-11, RN-01, RN-02, RN-10, RN-14, spec §13.
+
+### Módulo 2 — Línea de tiempo (`src/linea-tiempo/`)
+
+- **Responsabilidad:** el tiempo y la etapa actual. Es el **único** módulo que cambia el tiempo.
+- **Entradas:** fases y etapas de la enfermedad; acciones del usuario (reproducir, pausar, reiniciar, ir a, etapa anterior o siguiente, velocidad); paso real de cada fotograma; peticiones del narrador (esperar o seguir).
+- **Procesamiento:**
+  - Convierte cada unidad a segundos simulados (mes = 30,44 días; año = 365,25 días).
+  - Limita el paso a 100 ms por fotograma.
+  - Aplica los siete estados y los eventos de §9 del spec.
+  - Usa la velocidad inicial al entrar en una fase y se detiene en el límite de la fase al reproducir.
+  - Convierte entre tiempo y cursor, con tramos del mismo ancho por fase.
+  - Encuentra la etapa y la fracción que ya pasó, e interpola el estado visual y sonoro desde los valores `inicial`.
+  - Prepara los tramos del medidor de síntomas.
+- **Salidas:** tiempo, estado del reloj, etapa actual, fracción de la etapa, estado visual y sonoro del momento, posición del cursor y datos del medidor.
+- **Requisitos relacionados:** RF-04, RF-05, RF-12, RN-03, RN-04, RN-11, RN-14, spec §8 y §9.
+
+### Módulo 3 — Narrador (`src/narrador/`)
+
+- **Responsabilidad:** decidir qué narración, pregunta o evento sonoro toca y cuándo debe esperar el reloj.
+- **Entradas:** narraciones, preguntas y eventos sonoros de la enfermedad; tiempo del reloj; modo preguntas; narrador activado o desactivado; acciones saltar, repetir, responder y omitir.
+- **Procesamiento:**
+  - Mantiene la lista de pendientes en orden: fase → pregunta → narración. Si varios eventos sonoros coinciden, entrega solo el de mayor intensidad.
+  - Recalcula lo pendiente al saltar o reiniciar.
+  - Reproduce cada narración con un `<audio>` precargado y la corta si no termina 5 s después de su duración.
+  - Muestra los subtítulos según el tiempo del audio, o con un temporizador si el narrador está apagado.
+  - Abre la pregunta, registra la respuesta y avisa al reloj para continuar.
+- **Salidas:** peticiones al reloj (esperar o seguir), subtítulo actual, pregunta abierta y su resultado, eventos sonoros a disparar y encuadre de cámara pedido.
+- **Requisitos relacionados:** RF-07, RF-14, RN-06 a RN-10, RN-13, RN-14, CA-04, CA-05, CA-23.
+
+### Módulo 4 — Escena 3D (`src/escena/`)
+
+- **Responsabilidad:** todo lo que se ve en 3D.
+- **Entradas:** modelos GLB; nivel y capas; estructuras afectadas; estado visual del momento; encuadres; ritmo compartido del sonido; calidad; vista comparada.
+- **Procesamiento:**
+  - Crea el renderizador, la luz de entorno común y la cámara con `OrbitControls`.
+  - Carga los GLB con `GLTFLoader` y Draco, y libera geometrías y texturas al cambiar de enfermedad.
+  - Viaja entre encuadres en ≤ 1,5 s con fundido entre modelos, y sin animación si el sistema pide reducir movimiento.
+  - Muestra u oculta capas, y vuelve semitransparente la que tapa algo resaltado.
+  - Resalta con color emisivo y contorno.
+  - Aplica los efectos: deformaciones (morph targets), opacidad, color, escala, `AnimationMixer` y partículas con `InstancedMesh` sobre la cadena de puntos vacíos.
+  - Calidad alta: `EffectComposer` con contorno, bloom suave, oclusión ambiental y profundidad de campo en el nivel tejido. Calidad básica: solo contorno. Baja sola a básica tras 3 s por debajo de 30 fps.
+  - En la vista comparada dibuja dos veces por fotograma, cada vez en una mitad de la pantalla.
+- **Salidas:** la imagen en pantalla, la estructura seleccionada al hacer clic y los fps medidos.
+- **Requisitos relacionados:** RF-02, RF-03, RF-06, RF-07 (encuadres), RF-13, RNF-01, RNF-06, spec §8 y §13.
+
+### Módulo 5 — Sonido (`src/sonido/`)
+
+- **Responsabilidad:** el ambiente, los efectos y la mezcla. La narración no es suya: es del narrador.
+- **Entradas:** nivel actual, estado sonoro del momento, eventos sonoros, narración sonando o no, volumen y silencio del ambiente, pausa del usuario.
+- **Procesamiento:**
+  - Arma el grafo de Web Audio: volumen general → ambiente y efectos.
+  - Sintetiza los cinco tipos de sonido sin archivos: latido, flujo, respiración, impacto y zumbido.
+  - Baja el ambiente 12 dB durante la narración. Mantiene los efectos ≥ 6 dB por debajo del máximo y con una entrada de ≥ 50 ms.
+  - Se activa con el primer gesto del usuario y se detiene solo en la pausa del usuario.
+- **Salidas:** el sonido y el ritmo compartido para la escena (latido y flujo).
+- **Requisitos relacionados:** RF-10, RNF-06, spec §8 y §13, CA-18.
+
+### Módulo 6 — Interfaz (`src/interfaz/`)
+
+- **Responsabilidad:** botones, textos, teclado y avisos.
+- **Entradas:** el estado completo y lo que el usuario hace con el ratón y el teclado.
+- **Procesamiento:**
+  - Dibuja las pantallas (inicio, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
+  - Muestra el panel con el glosario: la primera aparición de cada término y sus variantes. Mientras hay una pregunta abierta, muestra la etapa anterior.
+  - Muestra la ventana de pregunta, que retiene el foco.
+  - Aplica el mapa de teclas de §10 del spec.
+  - Muestra los avisos permanentes, la franja de desarrollo y los errores.
+  - Gestiona la región `aria-live`, el `aria-label` del lienzo y la pantalla completa.
+- **Salidas:** la página HTML y las llamadas a funciones del estado.
+- **Requisitos relacionados:** RF-01, RF-03 a RF-05, RF-07 a RF-15, RN-05, RN-11, RNF-03, RNF-05.
+
+### Módulo 7 — Estado y arranque (`src/estado.ts`, `src/principal.ts`)
+
+- **Responsabilidad:** guardar el estado, avisar los cambios, arrancar la app y correr el bucle.
+- **Entradas:** las funciones que llaman los demás módulos; el reloj del navegador; la visibilidad de la pestaña.
+- **Procesamiento:** el bucle por fotograma de §7.3; ocultar la pestaña llama a `pausar`.
+- **Salidas:** estado actualizado y módulos llamados en orden en cada fotograma.
+- **Requisitos relacionados:** spec §9, CP-16.
+
+### Módulo 8 — Herramientas de producción (`herramientas/`, fuera de la app)
+
+- **Responsabilidad:** producir voces, modelos e imágenes.
+- **Entradas:** textos y formas de pronunciación de las narraciones; Z-Anatomy; lista de estructuras de cada enfermedad.
+- **Procesamiento:**
+  - **Voces:** Piper genera un segmento a la vez y lo une con 0,25 s de silencio; se calculan `desde` y `hasta`, se convierte a MP3 con ffmpeg y la voz se registra en `creditos.json`.
+  - **Blender:** recorta Z-Anatomy, renombra los nodos al español (guarda `nombreOriginal`), divide el cuerpo por capas, crea los modelos y animaciones del nivel tejido, exporta con Draco y renderiza la imagen de cada tarjeta.
+  - **Plantilla:** `plantilla-enfermedad.json` es el punto de partida de una enfermedad nueva.
+- **Salidas:** MP3, subtítulos con tiempos, GLB e imágenes de tarjetas.
+- **Requisitos relacionados:** RN-13, RNF-05, RNF-06, spec §5 y §16.
+
+## 7. Flujo técnico
+
+1. **Recepción de entrada:** el usuario elige una enfermedad (clic o Enter).
+2. **Validación:** se cargan su JSON y los catálogos y se validan; si hay errores, se muestran (spec §13) y se vuelve al inicio.
+3. **Procesamiento:** se cargan los modelos y se precargan los audios con barra de progreso; se arman las fases, el cursor y la lista de pendientes.
+4. **Integración:** en cada fotograma, el reloj avanza, el narrador activa lo pendiente y se calcula el estado del momento.
+5. **Presentación:** la escena dibuja, el sonido suena y la interfaz se actualiza. No se guarda nada.
+
+**Ejemplo CronoPatía:** elegir aterosclerosis → validar → cargar modelos y audios → reproducir → el reloj llega a una narración y espera → suena la voz con subtítulos mientras el corazón sigue latiendo → continúa → cambio de fase con aviso de escala → infarto con efecto sonoro y latido acelerado.
+
+### 7.1 Arranque
+1. `principal.ts` crea el estado, la escena, el sonido y la interfaz.
+2. `datos/` lee `indice.json` y la interfaz muestra el inicio.
+3. El sonido se activa con el primer clic o Enter, porque el navegador no deja sonar antes.
+
+### 7.2 Elegir una enfermedad (RF-01)
+1. Si había otra cargada: se detienen el audio y el sonido, se cierra la pregunta y se liberan geometrías, texturas y audios.
+2. Se carga y valida (§8).
+3. Se cargan los modelos y los audios con barra de progreso; a los 10 s aparece "La carga está tardando" con Cancelar.
+4. Todo queda en t = 0, en estado detenido.
+
+### 7.3 Cada fotograma (bucle de `principal.ts`)
+1. **Paso real:** el tiempo desde el fotograma anterior, limitado a 100 ms.
+2. **Reloj:** si está reproduciendo, avanza `paso × velocidad`, sin pasar el siguiente pendiente. Si llega a uno, se fija en su momento y se activa en orden: cambio de fase → pregunta → narración. Los eventos sonoros suenan sin detener el reloj.
+3. **Etapa e interpolación:** se calculan la etapa, su fracción y el estado visual y sonoro.
+4. **Escena:** aplica el estado, avanza los ciclos con el ritmo compartido, mueve partículas y cámara, y dibuja una o dos vistas.
+5. **Sonido:** ajusta el ambiente y la mezcla.
+6. **Interfaz:** actualiza el cursor, el tiempo, el medidor, los subtítulos y, si cambió la etapa, el panel.
+7. **Calidad:** registra los fps y, si toca, baja a básica.
+
+En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido; en las demás pausas los ciclos y el ambiente siguen.
+
+### 7.4 Flujo del contenido (antes de la app)
+1. La IA lee las fuentes y escribe el JSON con citas (ubicación, fragmento, traducción y fecha), sin marcar `verificada`.
+2. Se valida con `vitest run` y se revisa en la versión de desarrollo, con la franja de aviso.
+3. Se generan las voces y se preparan los modelos con `herramientas/`.
+4. El responsable verifica cada cita, escucha cada audio y marca `verificada` en un commit propio.
+5. Se añade la enfermedad al índice; desde ahí carga también en la versión de presentación.
+
+## 8. Diseño de datos
+
+| Dato | Tipo | Origen | Destino |
+|---|---|---|---|
+| Índice de enfermedades | JSON (`indice.json`) | `public/datos/` | Datos → pantalla de inicio |
+| Enfermedad | JSON (`enfermedades/<id>.json`) | `public/datos/` | Datos → línea de tiempo, narrador, escena, sonido, interfaz |
+| Catálogo de estructuras | JSON (`estructuras.json`, con su lista `fuentes`) | `public/datos/` | Datos → escena (etiquetas) e interfaz |
+| Glosario | JSON (`glosario.json`, con su lista `fuentes`) | `public/datos/` | Datos → interfaz (panel) |
+| Créditos | JSON (`creditos.json`) | `public/datos/` | Datos → pantalla de créditos |
+| Modelos | GLB con Draco; texturas PNG o JPEG ≤ 2048 px | `public/modelos/<id>/` | Escena |
+| Narraciones | MP3 | `public/audio/<id>/` | Narrador |
+| Estado de la app | Objeto en memoria | `estado.ts` | Todos los módulos |
+| Respuestas a preguntas | En memoria, solo mientras la pregunta está abierta | Interfaz | Narrador (se descartan) |
+
+**Campos técnicos** (además de los del spec §7):
+
+| Elemento | Campos |
+|---|---|
+| Efecto | `clave`, `nodo`, `tipo` (`morph`, `opacidad`, `color`, `escala`, `animacion`, `particulas`), `inicial` (0 por defecto; 1 para flujo y latido), `ciclico`, `frecuencia` (Hz, o un parámetro de sonido como `"latido.ritmo"`), `parametros` |
+| Etapa | `estadoVisual`: valores 0–1 por `clave`; `estadoSonoro`: valores por `"<sonido>.<parametro>"` |
+| Sonido | `latido` (ritmo 40–180 lpm), `flujo` (intensidad 0–1), `respiracion` (ritmo 8–40 rpm), `impacto` (intensidad 0–1), `zumbido` (tono 40–200 Hz); todos con volumen 0–1 |
+| Cita | `campo` con los nombres de RN-02 (`descripcion`, `tiempos`, `rango`, `sintomas`, `nivelSintomas`, `condicional`, `definicion`, `correcta`, `explicacion`, `diagnostico`) y `verificada` (true/false) |
+| Estructura | `id` = nombre del nodo en el GLB, ya renombrado al español; `nombreOriginal` = el de Z-Anatomy |
+| Partículas | Trayecto = cadena de puntos vacíos del GLB (`<camino>_00`, `<camino>_01`…), porque glTF no exporta curvas |
+| Tiempo | Interno en segundos simulados; mes = 30,44 días; año = 365,25 días |
+
+- **Persistencia:** no aplica. Nada se guarda (spec §10, RNF-02).
+- **Validaciones:**
+  - Campos obligatorios.
+  - Etapas contiguas, sin solapes y dentro de su fase; momentos dentro de su fase; fases con velocidades (RN-01, RN-03).
+  - Una cita para cada dato médico; en la versión de presentación, todas verificadas (RN-02).
+  - Referencias existentes: estructuras, efectos, sonidos, etapas, opciones, niveles, nodos, clips y trayectos; encuadres en niveles disponibles.
+  - Rangos: 0–1 y los rangos de los sonidos.
+  - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración ≤ 30 s, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
+
+## 9. Diseño de interfaz
+
+- **Tipo:** web, en Chrome, Edge o Firefox, desde 1280×720 (proyector).
+- **Pantallas:**
+  - **Inicio:** aviso educativo, tarjetas, casilla "Modo preguntas" y botón "Créditos".
+  - **Carga:** barra de progreso; a los 10 s, "La carga está tardando" con Cancelar.
+  - **Simulador:**
+    - Al centro, el 3D (dividido si la vista comparada está activa).
+    - Abajo, el cursor con el medidor de síntomas, y el narrador con subtítulos de ≥ 28 px.
+    - A la derecha, el panel con el glosario (≥ 18 px).
+    - A la izquierda, capas, vista comparada, modo preguntas, volumen del ambiente, calidad y resaltado.
+  - **Créditos:** cada recurso con autor, licencia y enlace.
+  - **Ventana de pregunta:** sobre el 3D.
+- **Controles principales:**
+  - Reproducir, pausar, reiniciar, etapa anterior y siguiente, cursor y velocidad.
+  - Botones de nivel y "Volver".
+  - Narrador: activar, saltar, repetir y volumen.
+  - Teclado completo según §10 del spec.
+- **Interacciones:**
+  - Cada clic o tecla llama a una función del estado; la escena y la interfaz se actualizan en el siguiente fotograma.
+  - Avisos siempre visibles: "Material educativo…", "Curso típico" y, en desarrollo, la franja "Contenido sin verificar".
+  - Accesibilidad: foco siempre visible, región `aria-live` para la etapa, los subtítulos y las preguntas, y respeto por la reducción de movimiento.
+
+## 10. Fases de implementación
+
+### Fase 1 — Preparación
+
+- **Objetivo:** dejar el proyecto y las herramientas listos y conocer el equipo de referencia.
+- **Actividades:** proyecto base, README inicial, decodificador Draco, medición del portátil, `creditos.json`, prueba de Piper, prueba técnica de Z-Anatomy y plantilla de enfermedad.
+- **Entregable:** proyecto que arranca, fps del portátil medidos y herramientas probadas (TASKS T-01 a T-08).
+
+### Fase 2 — Núcleo funcional
+
+- **Objetivo:** toda la lógica sin 3D, probada.
+- **Actividades:** tipos, enfermedad de ejemplo ficticia, cargador y validador, estado central, fases, reloj, interpolación, medidor, pendientes, reproductor, subtítulos y preguntas.
+- **Entregable:** `vitest run` cubre cada regla de negocio que es lógica de la app (T-09 a T-28).
+
+### Fase 3 — Interfaz e integración
+
+- **Objetivo:** que se vea, se oiga y se controle todo, con la enfermedad de ejemplo.
+- **Actividades:** escena 3D, efectos, calidad, vista comparada, sonido, interfaz, teclado, accesibilidad e integración del bucle.
+- **Entregable:** la app completa funciona de principio a fin con la enfermedad de ejemplo (T-29 a T-60).
+
+### Fase 4 — Contenido y enfermedades
+
+- **Objetivo:** producir el contenido real, empezando por la prueba vertical.
+- **Actividades:** scripts de voces y Blender; aterosclerosis completa y aprobada; control del mínimo aceptable; cáncer de pulmón, diabetes tipo 2 y tuberculosis.
+- **Entregable:** las cuatro enfermedades verificadas, o el mínimo aceptable del spec §2 (T-61 a T-85).
+- **Por qué se agrega esta fase a la plantilla:** el contenido médico, las voces y los modelos son tanto trabajo como el código, y la prueba vertical debe aprobarse antes de seguir (CA-19).
+
+### Fase 5 — Validación y entrega
+
+- **Objetivo:** comprobar todos los criterios y entregar.
+- **Actividades:** pruebas automáticas, rendimiento, modo sin internet, navegadores, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, ensayo con proyector, README y créditos.
+- **Entregable:** CA-01 a CA-24 verificados, CP-01 a CP-27 documentados y el proyecto listo para presentar (T-86 a T-99).
+
+## 11. Estrategia de pruebas
+
+- **Unitarias (Vitest):**
+  - Validador: campos, tiempo, citas, referencias, rangos y límites.
+  - Reloj: estados, eventos, paso de 100 ms, velocidades y cambio de fase.
+  - Conversión entre tiempo y cursor, interpolación, medidor.
+  - Pendientes: orden, saltos, repetir y eventos coincidentes.
+  - Subtítulos, preguntas y búsqueda de términos del glosario.
+- **Integración:**
+  - Una prueba de Vitest valida todos los JSON reales de `public/datos/`; también es el comando de validación de la ruta de nuevas enfermedades.
+  - La enfermedad de ejemplo se recorre de principio a fin en el navegador (T-60).
+- **Funcionales:** los casos de prueba CP-01 a CP-27 del spec, a mano, en el navegador. Los fps se miden con el medidor que trae Chrome.
+- **Errores:**
+  - Copias rotas de la enfermedad de ejemplo: campo faltante, cita faltante, solapes, referencias inexistentes y valores fuera de rango.
+  - Archivos ausentes, audio cortado (red limitada en las herramientas del navegador), sin Web Audio y sin WebGL.
+
+**Reglas de negocio:** cada RN que es lógica de la app tiene su prueba de Vitest (constitución §4). RN-12 es una regla de proceso: se comprueba revisando el historial de git (T-92).
+
+| Requisito | Prueba | Evidencia |
+|---|---|---|
+| RF-01 | Unitaria del cargador y del validador; CP-01, CP-15 | Salida de `vitest run`; captura |
+| RF-02 | CP-02 y CA-08 en el navegador | Captura o video corto |
+| RF-03 | CP-11 y CA-09 | Captura |
+| RF-04 | Unitarias del reloj y de las fases; CP-03, CP-16 | `vitest run`; captura |
+| RF-05 | Unitaria de velocidades y cambio de fase; CP-09, CA-02 | `vitest run` |
+| RF-06 | CA-09 en el navegador | Captura |
+| RF-07 | Unitarias de pendientes y subtítulos; CP-04, CP-05, CP-10, CA-04, CA-05 | `vitest run`; video corto |
+| RF-08 | CA-06 y CA-11 | Captura |
+| RF-09 | CA-13 (créditos) | Captura |
+| RF-10 | CP-18, CP-19 y CA-18 con audio | Video corto con sonido |
+| RF-11 | Unitaria del validador por versión; CP-08 | `vitest run`; captura |
+| RF-12 | Unitaria del medidor; CP-24, CA-21 | `vitest run`; captura |
+| RF-13 | CP-25 y CA-22 | Captura |
+| RF-14 | Unitaria de preguntas; CP-26, CA-23 | `vitest run`; captura |
+| RF-15 | Unitaria de búsqueda de términos; CP-27, CA-24 | `vitest run`; captura |
+| RNF-01 | CP-20 y CA-14 con el medidor de Chrome | fps anotados en el README |
+| RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado | Captura de la pestaña de red |
+| RNF-03 | CA-07, CA-16 (Lighthouse) y CA-20 | Informe de Lighthouse; captura |
+| RNF-04 | Prueba de datos reales; CP-17 | `vitest run`; captura del menú |
+| RNF-06 | CA-19 (lista de inmersión) | Aprobación del responsable en el PR |
+
+## 12. Seguridad y errores
+
+- **Riesgos:**
+  - Mostrar contenido médico sin verificar.
+  - Un JSON mal escrito o incoherente.
+  - Un modelo o audio que no carga.
+  - El navegador bloquea el sonido.
+  - Falta WebGL o se pierde el contexto gráfico.
+  - Fugas de memoria al cambiar de enfermedad.
+  - Peticiones de red no deseadas.
+- **Validaciones:**
+  - Las de §8, al cargar cada enfermedad.
+  - En la versión de presentación, ninguna cita sin verificar.
+  - Sin cookies, sin almacenamiento y sin servicios externos (RNF-02).
+- **Respuesta ante fallos:** la de spec §13, módulo por módulo:
+  - **Datos:** mensaje con el elemento y la regla; no se carga.
+  - **Escena:** "Vista no disponible" en ese nivel, mensaje de navegador no compatible, o botón "Recargar vista".
+  - **Narrador:** subtítulos y reloj siguen si el audio falla o se corta (con un margen de 5 s).
+  - **Sonido:** sin ambiente ni efectos, y todo lo demás sigue.
+  - **Al cambiar de enfermedad:** se cancela todo y se liberan los recursos.
+
+## 13. Riesgos técnicos
+
+| Riesgo | Impacto | Mitigación |
+|---|---|---|
+| Z-Anatomy es muy grande para procesarlo en la nube | Alto | Prueba técnica en T-07; si no se puede, la IA entrega el script de Blender para el computador del responsable |
+| El portátil no llega a 30 fps en calidad alta | Alto | Medirlo en T-04; ajustar efectos y presupuestos de tamaño antes de producir modelos |
+| La voz pronuncia mal términos médicos | Medio | Forma de pronunciación por segmento y escucha de cada audio (RN-13) |
+| El tiempo no alcanza | Alto | Control del mínimo aceptable en T-76 (spec §2) |
+| Los tipos de `@types/three` no coinciden con la versión de Three.js | Bajo | Fijar ambos en la misma versión (0.187.x) en T-01 |
+| TypeScript 7 es una versión mayor reciente | Bajo | Fijar la versión en T-01; si algo falla, se propone otra por gestión de cambios |
+| Fuentes de pago que no se pueden leer completas | Medio | Usar solo el texto leído (constitución §9.7) y preferir guías y OMS/OPS de acceso libre |
+
+## 14. Control de versiones
+
+- **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
+- **Rama principal:** `main` (estable).
+- **Estrategia de integración:** una rama por tarea, `tarea/T-XX-descripcion`, que se une a `main` cuando la tarea cumple su criterio de finalización.
+- **Reglas para commits y revisiones:**
+  - Commits `T-XX: descripción breve en español`, marcando el trabajo hecho por IA.
+  - La unión a `main` requiere la aprobación del responsable y `vitest run` pasando, con su evidencia en el PR.
+  - Solo el responsable cambia `verificada`, en commits propios.
+  - Cada GLB o MP3 ocupa ≤ 10 MB (constitución §10).
+
+## 15. Criterios para iniciar la implementación
+
+- [x] Constitución aprobada.
+- [x] Especificación revisada.
+- [x] Preguntas críticas de clarificación resueltas.
+- [x] Arquitectura y dependencias aprobadas.
+- [x] Responsabilidades de módulos definidas.
+- [x] Estrategia de pruebas definida.
+
+## 16. Decisiones técnicas
+
+| Fecha | Decisión | Justificación | Responsable |
+|---|---|---|---|
+| 2026-12-06 | Arquitectura por capas con estado central y sin framework de interfaz | Sencilla para principiantes y fácil de probar | Sebastian Madrigal Torres |
+| 2026-12-06 | Tiempo interno en segundos simulados y paso máximo de 100 ms por fotograma | Una sola unidad para todas las fases; sin saltos tras pausas del navegador | Sebastian Madrigal Torres |
+| 2026-12-06 | Validador escrito a mano | La constitución no permite librerías extra | Sebastian Madrigal Torres |
+| 2026-12-06 | Partículas sobre cadenas de puntos vacíos | glTF no exporta curvas | Sebastian Madrigal Torres |
+| 2026-12-06 | Solo Draco; texturas PNG o JPEG | KTX2 exige una herramienta no autorizada | Sebastian Madrigal Torres |
+| 2026-12-06 | Sonidos sintetizados con Web Audio | Sin archivos de terceros ni licencias | Sebastian Madrigal Torres |
+| 2026-12-06 | Voces por segmentos con Piper | Tiempos de subtítulos exactos | Sebastian Madrigal Torres |
+| 2026-12-06 | fps medidos con el medidor de Chrome | No agregar a la app funciones que el spec no pide | Sebastian Madrigal Torres |
+| 2026-12-06 | Versiones de §3 fijadas en `package.json` | Que el proyecto no cambie solo | Sebastian Madrigal Torres |
+| 2026-12-06 | `@types/three` como dependencia de desarrollo | Three.js no trae sus tipos y TypeScript `strict` los necesita | Sebastian Madrigal Torres |
+
+## 17. Resultado esperado
+
+Al terminar:
+- **Estructura:** un repositorio con la estructura de §5. La lógica de datos, tiempo y narración está probada con Vitest y separada del 3D; la escena, el sonido y la interfaz solo muestran el estado. Las cuatro enfermedades (o el mínimo aceptable) son archivos JSON verificados, con sus modelos y voces.
+- **Ejecución:** la versión de presentación, compilada con `vite build` y abierta con `vite preview`, corre sin internet en el portátil de la presentación a ≥ 30 fps. Muestra, con animación, sonido y narración, cómo avanza cada enfermedad, cuánto tiempo pasa sin síntomas y en qué se diferencia de un cuerpo sano.
+- **Ampliación:** agregar una enfermedad nueva es seguir la ruta del spec §16 desde la plantilla, sin tocar el motor.

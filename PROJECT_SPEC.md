@@ -54,7 +54,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 - **RNF-02 (Seguridad y privacidad):** sitio estático sin servidor, sin datos personales, cookies ni analítica (tampoco la de Vercel); las respuestas a las preguntas no se guardan.
 - **RNF-03 (Usabilidad):** español; todos los controles con teclado y foco visible (§10); contraste WCAG AA; subtítulos siempre disponibles (≥ 28 px a 1280×720) y panel ≥ 18 px; un lector de pantalla anuncia la etapa, los subtítulos y las preguntas; se respeta la preferencia del sistema de reducir movimiento.
 - **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el código del motor (en el sitio publicado basta con volver a construirlo, y Vercel lo hace solo al unir a `main`), siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
-- **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa con la tecla F. Se publica en Vercel: cada PR tiene una vista previa y cada unión a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
+- **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa con la tecla F. Se publica en Vercel: cada subida a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
 - **RNF-06 (Estilo visual y sonoro):** semiilustrado y no gráfico. Fondo azul oscuro; tejido sano en rosados y rojos suaves; lesiones en ámbar y amarillo; resaltado con contorno cian. Iluminación común a todas las enfermedades y materiales que parecen tejido húmedo. Los efectos de sonido no sobresaltan: suenan por debajo del volumen máximo y sin entrar de golpe.
 
 ## 5. Tecnologías, recursos y arquitectura
@@ -255,7 +255,7 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 2. **Registrarla:** se agrega a la tabla de §8 siguiendo la gestión de cambios de la constitución (§11), que sube la versión de este documento.
 3. **Contenido:** fases, etapas, síntomas, diagnóstico típico, narraciones, preguntas y términos nuevos del glosario, todo con citas (RN-02, RN-12). Si faltan partes del cuerpo en el catálogo de estructuras, se agregan con su cita.
 4. **Modelos, animaciones y voces:** dentro de los límites de RNF-05, con el estilo de RNF-06 y las voces de RN-13.
-5. **Publicarla:** se añade al índice y aparece en el menú sin cambiar el motor; al unirse a `main`, Vercel la publica en el sitio.
+5. **Publicarla:** se añade al índice y aparece en el menú sin cambiar el motor; al subirse a `main`, Vercel la publica en el sitio.
 6. **Aprobarla:** el responsable verifica las citas, escucha los audios, la aprueba con la lista de CA-19, y la enfermedad cumple CA-03 a CA-06, CA-10 a CA-12, CA-14, CA-17, CA-18, CA-21 y CA-23, además de cargar sin errores en ≤ 10 s.
 
 ## 17. Instrucciones para la IA, orden y terminado

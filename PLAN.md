@@ -41,7 +41,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 | Vitest | Pruebas de la lógica y de los datos | 5.1.x |
 | Web Audio API, `<audio>`, Fullscreen API, `aria-live` | Sonido, narración, pantalla completa y accesibilidad | Las del navegador (Chrome, Edge y Firefox recientes) |
 | Node.js y npm | Ejecutar Vite y Vitest, en local y en Vercel | Node.js 22 LTS (≥ 22.12, que exige Vitest), fijado en `package.json` (`engines`) |
-| Vercel | Publicar el sitio: una vista previa por cada PR y producción en cada unión a `main` | Plan Hobby (gratis, solo uso no comercial) |
+| Vercel | Publicar el sitio en cada subida a `main` | Plan Hobby (gratis, solo uso no comercial) |
 | Python | Scripts de `herramientas/` | 3.11 o superior |
 | Blender | Preparar, animar y exportar modelos | 5.2 LTS |
 | Piper TTS | Generar las voces con `es_MX-claude-high` | 1.9.x |
@@ -99,6 +99,7 @@ cronopatia-3d/
 │   ├── voces/                    # script de Python con Piper y ffmpeg
 │   ├── blender/                  # scripts de Blender
 │   └── plantilla-enfermedad.json # punto de partida para una enfermedad nueva
+├── evidencias/                   # T-XX/: capturas, videos e informes de cada tarea
 ├── src/
 │   ├── principal.ts              # arranque y bucle por fotograma
 │   ├── estado.ts                 # estado central y suscripciones
@@ -251,9 +252,9 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 5. Se añade la enfermedad al índice; desde ahí carga también en la versión de presentación.
 
 ### 7.5 Publicación en Vercel
-1. Cada tarea se sube en su rama y abre un PR; Vercel construye una **vista previa** con su propio enlace, que sirve de evidencia para las pruebas manuales.
+1. Cada tarea se sube directo a `main` cuando sus pruebas y `npm run build` pasan.
 2. Vercel ejecuta `npm install` y `npm run build` con Node.js 22 y publica `dist/`. Siempre es la versión de presentación: el contenido con citas sin verificar no carga ahí y se revisa en la versión de desarrollo local.
-3. Cuando el responsable aprueba y se une a `main`, Vercel publica el sitio de producción.
+3. Con cada subida, Vercel publica el sitio; el responsable revisa el avance ahí o en local y pide los cambios necesarios.
 4. Si Vercel o el wifi del salón fallan el día de la presentación, se usa la copia local (`vite build` + `vite preview`), que funciona sin internet.
 5. **Ver el avance solo nosotros:** con `npm install` y `npm run dev` en el computador del responsable, la app se abre en `http://localhost:5173`. No se publica, solo se ve en esa máquina y es la única versión que muestra el contenido sin verificar, con su franja de aviso.
 
@@ -359,7 +360,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 - **Integración:**
   - Una prueba de Vitest valida todos los JSON reales de `public/datos/`; también es el comando de validación de la ruta de nuevas enfermedades.
   - La enfermedad de ejemplo se recorre de principio a fin en el navegador (T-61).
-- **Funcionales:** los casos de prueba CP-01 a CP-28 del spec, a mano, en el navegador, usando la vista previa de Vercel de cada PR cuando sirve. Los fps se miden con el medidor que trae Chrome.
+- **Funcionales:** los casos de prueba CP-01 a CP-28 del spec, a mano, en el navegador (en local o en el sitio publicado). Los fps se miden con el medidor que trae Chrome.
 - **Errores:**
   - Copias rotas de la enfermedad de ejemplo: campo faltante, cita faltante, solapes, referencias inexistentes y valores fuera de rango.
   - Archivos ausentes, audio cortado (red limitada en las herramientas del navegador), sin Web Audio y sin WebGL.
@@ -387,7 +388,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado; CP-28 y CA-25 en el sitio publicado | Captura de la pestaña de red y enlace del sitio |
 | RNF-03 | CA-07, CA-16 (Lighthouse) y CA-20 | Informe de Lighthouse; captura |
 | RNF-04 | Prueba de datos reales; CP-17 | `vitest run`; captura del menú |
-| RNF-06 | CA-19 (lista de inmersión) | Aprobación del responsable en el PR |
+| RNF-06 | CA-19 (lista de inmersión) | Aprobación del responsable en el resumen de avance de `TASKS.md` |
 
 ## 12. Seguridad y errores
 
@@ -430,10 +431,10 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 
 - **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
 - **Rama principal:** `main` (estable).
-- **Estrategia de integración:** una rama por tarea, `tarea/T-XX-descripcion`, con su vista previa en Vercel; se une a `main` cuando la tarea cumple su criterio de finalización, y Vercel publica el sitio.
+- **Estrategia de integración:** sin ramas por tarea ni PR, porque es una sola persona: cada tarea se sube directo a `main` cuando cumple su criterio de finalización, y Vercel publica el sitio.
 - **Reglas para commits y revisiones:**
   - Commits `T-XX: descripción breve en español`, marcando el trabajo hecho por IA.
-  - La unión a `main` requiere la aprobación del responsable y `vitest run` pasando, con su evidencia en el PR.
+  - Solo se sube con `vitest run` y `npm run build` pasando. La salida de las pruebas va en el mensaje del commit; capturas, videos e informes, en `evidencias/T-XX/`; y el estado de la tarea, en el resumen de avance de `TASKS.md`.
   - Solo el responsable cambia `verificada`, en commits propios.
   - Cada GLB o MP3 ocupa ≤ 10 MB (constitución §10).
 
@@ -460,7 +461,8 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-06 | fps medidos con el medidor de Chrome | No agregar a la app funciones que el spec no pide | Sebastian Madrigal Torres |
 | 2026-12-06 | Versiones de §3 fijadas en `package.json` | Que el proyecto no cambie solo | Sebastian Madrigal Torres |
 | 2026-12-06 | `@types/three` como dependencia de desarrollo | Three.js no trae sus tipos y TypeScript `strict` los necesita | Sebastian Madrigal Torres |
-| 2026-12-08 | Publicar el sitio en Vercel (plan Hobby) | Despliegue automático desde GitHub y una vista previa por PR, sin configuración extra para Vite | Sebastian Madrigal Torres |
+| 2026-12-08 | Publicar el sitio en Vercel (plan Hobby) | Despliegue automático desde GitHub, sin configuración extra para Vite | Sebastian Madrigal Torres |
+| 2026-12-08 | Subir directo a `main`, sin ramas por tarea ni PR | Es una sola persona; la evidencia va en el commit, en `evidencias/` y en `TASKS.md` | Sebastian Madrigal Torres |
 
 ## 17. Resultado esperado
 

@@ -26,7 +26,7 @@ Reglas para construir una aplicación web educativa e inmersiva que muestra en u
 | Responsable | Sebastian Madrigal Torres | Aprueba cambios (§11), revisa el código, verifica el contenido médico y aprueba la calidad visual y sonora |
 | Agente de IA | Asistente de IA | Escribe código, contenido médico con fuentes, guiones, voces, animaciones y scripts de Blender |
 
-La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisión queda registrada en el PR.
+La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisión queda registrada en el commit.
 
 ## 3. Tecnologías obligatorias
 
@@ -47,7 +47,7 @@ La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisi
 | Principio | Regla | Cómo se comprueba |
 |---|---|---|
 | Modularidad | Cada módulo de `src/` tiene una sola responsabilidad | La lógica del tiempo, del narrador y de los datos no importa `three` |
-| Datos separados | Todo contenido médico vive en JSON, nunca en el código | No hay textos ni tiempos médicos en `src/` (revisión del PR) |
+| Datos separados | Todo contenido médico vive en JSON, nunca en el código | No hay textos ni tiempos médicos en `src/` (revisión del responsable) |
 | Rigor científico | Cada dato médico (descripción, tiempo, rango, síntoma, nivel de síntomas, diagnóstico típico, etapa condicional, estructura, término del glosario, pregunta y su explicación) tiene su propia cita a una fuente fiable: guía de práctica clínica, OMS/OPS, CDC, NIH/NCI, texto universitario o artículo revisado por pares, preferiblemente de los últimos 10 años | La validación del JSON rechaza datos sin cita |
 | Respaldo | Cada cita guarda la ubicación (página o sección) y el fragmento de la fuente (≤ 50 palabras, en su idioma original y con una traducción marcada si no está en español) que respalda el dato | El responsable compara el dato con el fragmento y marca la cita como verificada |
 | Citación | La fuente se muestra en el panel (cita y enlace). La narración no lee citas, salvo una atribución breve cuando ayuda ("Según la OMS, en esta etapa…") | Revisión del responsable |
@@ -55,8 +55,8 @@ La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisi
 | Manejo de errores | La app nunca queda en blanco: el mensaje dice qué falló, en qué archivo y qué puede hacer el usuario | Casos de prueba de error del spec |
 | Accesibilidad | Uso con teclado, subtítulos siempre disponibles, contraste WCAG AA | Criterios de accesibilidad del spec |
 | Representación | Imágenes no gráficas (sin sangre ni imágenes crudas); lenguaje que no culpa ni estigmatiza | Aprobación del responsable |
-| Pruebas | Cada regla de negocio (RN) del spec que sea lógica de la app tiene una prueba en Vitest; las reglas de proceso (p. ej., quién verifica las citas) se comprueban con una revisión documentada; el 3D y el audio tienen pruebas manuales documentadas | Lista de pruebas en el PR |
-| Documentación | Cada módulo y cada script de `herramientas/` tiene una descripción breve en el README | Revisión del PR |
+| Pruebas | Cada regla de negocio (RN) del spec que sea lógica de la app tiene una prueba en Vitest; las reglas de proceso (p. ej., quién verifica las citas) se comprueban con una revisión documentada; el 3D y el audio tienen pruebas manuales documentadas | Lista de pruebas en el commit |
+| Documentación | Cada módulo y cada script de `herramientas/` tiene una descripción breve en el README | Revisión del responsable |
 
 ## 5. Convenciones de programación
 
@@ -94,16 +94,16 @@ El proyecto **NO** debe:
 2. Respetar las tecnologías y restricciones aprobadas; no agregar funcionalidades por iniciativa propia.
 3. Pedir aclaraciones ante contradicciones o ante decisiones sobre licencias, dependencias, esquemas JSON o esta constitución.
 4. Trabajar en una tarea verificable a la vez y explicar los archivos creados o modificados.
-5. No declarar pruebas exitosas sin evidencia: la salida de `vitest run` en el PR, o una captura con fecha para las pruebas manuales.
+5. No declarar pruebas exitosas sin evidencia: la salida de `vitest run` en el mensaje del commit, o una captura con fecha en `evidencias/` para las pruebas manuales.
 6. Informar riesgos, limitaciones y decisiones técnicas.
 7. **Contenido médico:** la IA lo escribe solo a partir de texto de fuentes fiables (§4) que haya leído de verdad; un resumen cuenta solo para lo que dice el resumen. Guarda en cada cita la ubicación, el fragmento y la fecha de consulta. Nunca inventa un dato, una cita ni un fragmento; si no encuentra respaldo, no escribe el dato y lo informa. Nunca marca una cita como verificada.
-8. Marcar el trabajo hecho por IA en el commit o el PR.
+8. Marcar el trabajo hecho por IA en el commit.
 
 ## 10. Control de versiones
 
 - **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
-- **Ramas y commits:** `main` (estable) y una rama por tarea `tarea/T-XX-descripcion`; commits `T-XX: descripción breve en español`.
-- **Unión a `main`:** requiere la aprobación del responsable y `vitest run` pasando con su evidencia. Cada PR tiene una vista previa en Vercel y cada unión a `main` publica el sitio.
+- **Ramas y commits:** todo se sube directo a `main`, sin ramas por tarea ni PR (es una sola persona); commits `T-XX: descripción breve en español`.
+- **Subir a `main`:** solo con `vitest run` y `npm run build` pasando y la evidencia de la tarea. Cada subida publica el sitio en Vercel; el responsable revisa el avance en local o en el sitio y pide los cambios necesarios.
 - **Binarios:** máximo 10 MB por archivo GLB o MP3; un archivo mayor se optimiza antes de subirlo.
 
 ## 11. Gestión de cambios

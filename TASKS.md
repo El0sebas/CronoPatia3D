@@ -14,16 +14,16 @@
 
 Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye y prueba toda la lógica sin 3D; luego lo que se ve y se oye, con una enfermedad de ejemplo ficticia; después el contenido real, empezando por la prueba vertical de aterosclerosis; y al final la verificación y la entrega.
 
-**Referencias:** RF, RNF, RN, CA y CP = `PROJECT_SPEC.md`; P§ = `PLAN.md`; C§ = `CONSTITUTION.md`. Los identificadores usan el formato `T-XX` de la constitución §10 (ramas `tarea/T-XX-descripcion`, commits `T-XX: …`).
+**Referencias:** RF, RNF, RN, CA y CP = `PROJECT_SPEC.md`; P§ = `PLAN.md`; C§ = `CONSTITUTION.md`. Los identificadores usan el formato `T-XX` de la constitución §10 (commits `T-XX: …`).
 
 ## 2. Reglas de ejecución
 
 1. Leer `CONSTITUTION.md`, `PROJECT_SPEC.md` y `PLAN.md`.
 2. Seguir el orden y las dependencias entre tareas.
-3. Implementar una tarea verificable a la vez, en su propia rama.
+3. Implementar una tarea verificable a la vez y subirla directo a `main` (sin ramas ni PR).
 4. No agregar funcionalidades no especificadas.
 5. Ejecutar y registrar las pruebas disponibles: las tareas de lógica incluyen sus pruebas de Vitest.
-6. Marcar una tarea completa solo con evidencia en el PR y con `vitest run` pasando. Las capturas pueden acompañarse del enlace a la vista previa de Vercel del PR.
+6. Marcar una tarea completa solo con evidencia y con `vitest run` y `npm run build` pasando. La salida de las pruebas va en el mensaje del commit; las capturas, videos e informes, en `evidencias/T-XX/`. Al completarla, se actualiza el resumen de avance.
 7. La IA nunca marca citas como verificadas (RN-12); esas tareas son del responsable.
 
 ## 3. Estados
@@ -55,7 +55,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** `npm run dev` abre una página vacía sin errores y `vitest run` pasa.
 
-**Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
+**Evidencia:** Salida de `vitest run` en el commit y captura con fecha en `evidencias/`.
 
 ### T-02 — Conectar el repositorio a Vercel
 
@@ -73,9 +73,9 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] No activar Vercel Analytics ni Speed Insights.
 - [ ] Pasar la dirección del sitio a la IA para el README.
 
-**Criterio de finalización:** Al unir T-01 a `main`, la dirección de Vercel muestra la página vacía, y un PR de prueba tiene su vista previa.
+**Criterio de finalización:** La dirección de Vercel muestra la página vacía de T-01, y una subida nueva a `main` se publica sola.
 
-**Evidencia:** Dirección del sitio y captura de la vista previa.
+**Evidencia:** Dirección del sitio y captura en `evidencias/`.
 
 ### T-03 — README inicial
 
@@ -113,7 +113,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El GLB de prueba carga con el wifi apagado.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-05 — Medir el equipo de referencia
 
@@ -227,7 +227,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El proyecto compila sin errores con los tipos.
 
-**Evidencia:** Salida de la compilación en el PR.
+**Evidencia:** Salida de la compilación.
 
 ### T-11 — Enfermedad de ejemplo ficticia
 
@@ -266,7 +266,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Carga la enfermedad de ejemplo; ante un archivo roto devuelve "No se pudo cargar la enfermedad" con el detalle.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-13 — Validador: campos obligatorios
 
@@ -284,7 +284,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Un dato faltante produce un error con el elemento y el campo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-14 — Validador: reglas de tiempo
 
@@ -302,7 +302,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada caso inválido se rechaza con la regla incumplida.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-15 — Validador: citas y versiones
 
@@ -321,7 +321,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Un síntoma sin cita se rechaza; una cita sin verificar se acepta en desarrollo y se rechaza en presentación.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-16 — Validador: referencias y rangos
 
@@ -340,7 +340,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada referencia rota o valor fuera de rango se rechaza con el elemento.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-17 — Validador: límites de contenido
 
@@ -359,7 +359,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada exceso se rechaza con el elemento y el límite.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-18 — Prueba de datos reales
 
@@ -377,7 +377,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La prueba pasa con datos válidos y falla con uno roto.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 **Estado y línea de tiempo**
 
@@ -398,7 +398,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Un cambio avisa a los suscritos y nada más lo cambia por fuera.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-20 — Fases, unidades y cursor
 
@@ -416,7 +416,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Las conversiones de ida y vuelta dan el mismo valor.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-21 — Reloj: estados y acciones
 
@@ -435,7 +435,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada evento de §9 del spec tiene una prueba que pasa.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-22 — Velocidades y cambio de fase
 
@@ -453,7 +453,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** A 1 año/s, una fase de 55 años dura 55 s ± 2 %.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-23 — Etapa actual e interpolación
 
@@ -471,7 +471,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** A mitad de etapa, cada valor es el promedio entre el anterior y el suyo (± 1 %).
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-24 — Datos del medidor
 
@@ -489,7 +489,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Con la enfermedad de ejemplo, los tramos y el rango salen correctos.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 **Narrador y preguntas**
 
@@ -510,7 +510,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** A la velocidad máxima, cada narración se activa una sola vez, en orden y en su momento exacto.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-26 — Eventos sonoros
 
@@ -528,7 +528,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Dos eventos en el mismo fotograma entregan solo el más fuerte.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-27 — Reproductor de narración
 
@@ -548,7 +548,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Con un audio cortado, el reloj sigue a los 5 s.
 
-**Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
+**Evidencia:** Salida de `vitest run` en el commit y captura con fecha en `evidencias/`.
 
 ### T-28 — Subtítulos
 
@@ -566,7 +566,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Los subtítulos cambian en sus tiempos (± 250 ms) con y sin narrador.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-29 — Lógica de preguntas
 
@@ -586,7 +586,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Con el modo apagado no aparece ninguna pregunta; con el modo activo, cada una aparece una vez.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ## 6. Fase 3 — Interfaz e integración
 
@@ -608,7 +608,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El cubo gira sin errores en la consola.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-31 — Visor
 
@@ -626,7 +626,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El GLB de prueba se ve iluminado y se rota, acerca y desplaza con ratón y panel táctil.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-32 — Carga de modelos
 
@@ -645,7 +645,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Tras cambiar 5 veces de enfermedad, la memoria se mantiene estable.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-33 — Capas
 
@@ -663,7 +663,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-11 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-34 — Selección de estructuras
 
@@ -681,7 +681,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El clic en una estructura muestra su etiqueta.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-35 — Cámara entre niveles
 
@@ -700,7 +700,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-02 y CA-08 se cumplen.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-36 — Efectos simples
 
@@ -718,7 +718,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada efecto sigue al estado al mover el cursor.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-37 — Efecto de animación
 
@@ -736,7 +736,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Ambos tipos de clip funcionan con el ejemplo.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-38 — Partículas
 
@@ -755,7 +755,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Las partículas siguen su trayecto y cambian de densidad con la etapa.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-39 — Resaltado
 
@@ -773,7 +773,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Las estructuras de la etapa se ven resaltadas y se pueden quitar.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-40 — Niveles de calidad
 
@@ -792,7 +792,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-20 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-41 — Vista comparada
 
@@ -811,7 +811,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-25 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-42 — Encuadres de narración
 
@@ -830,7 +830,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El encuadre se aplica y el usuario puede retomar el control.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-43 — Errores de la escena
 
@@ -848,7 +848,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-13 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 **Sonido**
 
@@ -869,7 +869,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El mezclador funciona y su ausencia no rompe la app.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-45 — Sintetizadores
 
@@ -887,7 +887,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada sonido suena y responde a sus parámetros.
 
-**Evidencia:** Grabación corta en el PR.
+**Evidencia:** Grabación corta.
 
 ### T-46 — Ambiente por nivel y etapa
 
@@ -907,7 +907,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-19 y CA-18 se cumplen.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 ### T-47 — Ritmo compartido
 
@@ -925,7 +925,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El latido visual y el sonoro coinciden en ± 100 ms.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 **Interfaz**
 
@@ -945,7 +945,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La pantalla de inicio muestra todo lo anterior con la enfermedad de ejemplo.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-49 — Carga y errores en pantalla
 
@@ -964,7 +964,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada situación de §13 muestra su mensaje.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-50 — Controles de tiempo
 
@@ -983,7 +983,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Al soltar el cursor, el 3D, el panel y el medidor se actualizan en < 200 ms.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-51 — Medidor en pantalla
 
@@ -1002,7 +1002,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-24 se cumple con la enfermedad de ejemplo.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-52 — Panel de información
 
@@ -1020,7 +1020,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El panel cambia con la etapa y no adelanta respuestas.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-53 — Glosario
 
@@ -1039,7 +1039,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-27 se cumple.
 
-**Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
+**Evidencia:** Salida de `vitest run` en el commit y captura con fecha en `evidencias/`.
 
 ### T-54 — Controles del narrador
 
@@ -1057,7 +1057,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-04 y CP-05 se cumplen.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-55 — Ventana de pregunta
 
@@ -1076,7 +1076,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-26 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-56 — Controles laterales
 
@@ -1095,7 +1095,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Cada control cambia lo que corresponde.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-57 — Teclado y pantalla completa
 
@@ -1133,7 +1133,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Lighthouse no muestra errores críticos con la enfermedad de ejemplo.
 
-**Evidencia:** Informe de Lighthouse en el PR.
+**Evidencia:** Informe de Lighthouse.
 
 ### T-59 — Avisos permanentes
 
@@ -1151,7 +1151,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** CP-08 se cumple.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-60 — Pantalla de créditos
 
@@ -1168,7 +1168,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Todos los recursos aparecen.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-61 — Integración completa
 
@@ -1210,7 +1210,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Con la narración de ejemplo, los tiempos del JSON coinciden con el MP3.
 
-**Evidencia:** MP3 y JSON generados en el PR.
+**Evidencia:** MP3 y JSON generados.
 
 ### T-63 — Script de Blender: recorte y renombrado
 
@@ -1229,7 +1229,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El GLB de prueba tiene los nodos renombrados.
 
-**Evidencia:** Lista de nodos en el PR.
+**Evidencia:** Lista de nodos.
 
 ### T-64 — Script de Blender: capas y exportación
 
@@ -1248,7 +1248,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Los GLB respetan los presupuestos de P§8.
 
-**Evidencia:** Lista de tamaños en el PR.
+**Evidencia:** Lista de tamaños.
 
 ### T-65 — Script de Blender: imágenes de tarjetas
 
@@ -1265,7 +1265,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Existe una imagen de prueba con el estilo acordado.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 **Prueba vertical: aterosclerosis**
 
@@ -1285,7 +1285,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El catálogo tiene las estructuras con sus citas y pasa el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-67 — Contenido médico de aterosclerosis
 
@@ -1304,7 +1304,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-68 — Guion de aterosclerosis
 
@@ -1323,7 +1323,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El guion pasa el validador y cumple RN-10 y RN-11.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-69 — Preguntas y glosario de aterosclerosis
 
@@ -1341,7 +1341,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Pasan el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-70 — Modelos de cuerpo y órgano
 
@@ -1359,7 +1359,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Los modelos cargan y respetan los presupuestos.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-71 — Modelo de tejido y animaciones
 
@@ -1378,7 +1378,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El modelo de tejido carga con sus clips y su trayecto.
 
-**Evidencia:** Video corto en el PR.
+**Evidencia:** Video corto.
 
 ### T-72 — Efectos y sonidos de aterosclerosis
 
@@ -1397,7 +1397,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 ### T-73 — Voces de aterosclerosis
 
@@ -1414,7 +1414,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Existen todos los MP3 y los tiempos de los subtítulos.
 
-**Evidencia:** MP3 en el PR.
+**Evidencia:** MP3.
 
 ### T-74 — Escuchar los audios de aterosclerosis
 
@@ -1432,7 +1432,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Todos los audios se entienden y pronuncian bien.
 
-**Evidencia:** Lista de audios revisados en el PR.
+**Evidencia:** Lista de audios revisados.
 
 ### T-75 — Verificar las citas de aterosclerosis
 
@@ -1468,7 +1468,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La prueba vertical queda aprobada, o con cambios pedidos.
 
-**Evidencia:** Aprobación con capturas en el PR.
+**Evidencia:** Aprobación anotada en el resumen de avance, con capturas en `evidencias/`.
 
 **Las otras tres enfermedades**
 
@@ -1507,7 +1507,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-79 — Cáncer de pulmón: modelos, efectos y voces
 
@@ -1526,7 +1526,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 ### T-80 — Cáncer de pulmón: escuchar, verificar y aprobar
 
@@ -1545,7 +1545,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
 
-**Evidencia:** Commits del responsable y aprobación en el PR.
+**Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
 ### T-81 — Diabetes tipo 2: contenido
 
@@ -1564,7 +1564,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-82 — Diabetes tipo 2: modelos, efectos y voces
 
@@ -1583,7 +1583,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 ### T-83 — Diabetes tipo 2: escuchar, verificar y aprobar
 
@@ -1602,7 +1602,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
 
-**Evidencia:** Commits del responsable y aprobación en el PR.
+**Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
 ### T-84 — Tuberculosis: contenido
 
@@ -1621,7 +1621,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-85 — Tuberculosis: modelos, efectos y voces
 
@@ -1640,7 +1640,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
 
-**Evidencia:** Video corto con sonido en el PR.
+**Evidencia:** Video corto con sonido.
 
 ### T-86 — Tuberculosis: escuchar, verificar y aprobar
 
@@ -1659,7 +1659,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
 
-**Evidencia:** Commits del responsable y aprobación en el PR.
+**Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
 ## 8. Fase 5 — Pruebas
 
@@ -1679,7 +1679,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Todas las pruebas pasan y todas las citas están verificadas.
 
-**Evidencia:** Salida de `vitest run` en el PR.
+**Evidencia:** Salida de `vitest run` en el commit.
 
 ### T-88 — Rendimiento por enfermedad
 
@@ -1733,7 +1733,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Las cuatro cargan en ≤ 10 s en los tres navegadores y pesan ≤ 30 MB.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-91 — Sitio publicado en Vercel
 
@@ -1788,7 +1788,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** Los 28 casos tienen resultado y evidencia.
 
-**Evidencia:** Matriz de pruebas en el PR.
+**Evidencia:** Matriz de pruebas.
 
 ### T-94 — Revisión del historial de verificación
 
@@ -1804,9 +1804,9 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Revisar el historial de git de los JSON.
 - [ ] Confirmar que solo commits del responsable cambian `verificada`.
 
-**Criterio de finalización:** La revisión queda registrada en el PR.
+**Criterio de finalización:** La revisión queda registrada en el resumen de avance.
 
-**Evidencia:** Nota de revisión en el PR.
+**Evidencia:** Nota de revisión en el resumen de avance.
 
 ### T-95 — Enlaces de fuentes
 
@@ -1841,9 +1841,9 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Validarla y añadirla al índice.
 - [ ] Retirarla al terminar.
 
-**Criterio de finalización:** Pasa el validador y aparece en el menú sin cambiar el código; en la vista previa de Vercel también aparece.
+**Criterio de finalización:** Pasa el validador y aparece en el menú sin cambiar el código, comprobado en local con `vite build` y `vite preview` (no se sube a `main`).
 
-**Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
+**Evidencia:** Salida de `vitest run` en el commit y captura con fecha en `evidencias/`.
 
 ### T-97 — Ensayo de la presentación
 
@@ -1900,7 +1900,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Criterio de finalización:** La pantalla de créditos muestra todos los recursos.
 
-**Evidencia:** Captura con fecha en el PR.
+**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-100 — Limitaciones conocidas
 
@@ -1950,7 +1950,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 | Tarea | Responsable | Estado | Evidencia |
 |---|---|---|---|
-| T-01 Proyecto base | IA (asistente) | Pendiente | — |
+| T-01 Proyecto base | IA (asistente) | Completada | commit T-01 (salida de pruebas en el mensaje) |
 | T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Pendiente | — |
 | T-03 README inicial | IA (asistente) | Pendiente | — |
 | T-04 Decodificador Draco | IA (asistente) | Pendiente | — |
@@ -2065,8 +2065,8 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 ## 13. Cierre
 
-- **Estado del proyecto:** Pendiente
-- **Tareas completadas:** 0 de 101
+- **Estado del proyecto:** En progreso
+- **Tareas completadas:** 1 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
 - **Observaciones:** antes de T-01 falta aprobar `@types/three` (PLAN §3) y firmar la constitución.

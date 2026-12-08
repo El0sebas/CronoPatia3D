@@ -89,6 +89,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 **Actividades:**
 
 - [ ] Describir el proyecto y anotar la dirección del sitio en Vercel.
+- [ ] Explicar cómo ver el avance en local: `npm install` y `npm run dev` (P§7.5).
 - [ ] Agregar una sección por módulo (vacía por ahora).
 - [ ] Dejar espacio para la fecha de presentación y el equipo de referencia.
 

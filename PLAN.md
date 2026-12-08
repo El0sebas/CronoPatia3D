@@ -255,6 +255,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 2. Vercel ejecuta `npm install` y `npm run build` con Node.js 22 y publica `dist/`. Siempre es la versión de presentación: el contenido con citas sin verificar no carga ahí y se revisa en la versión de desarrollo local.
 3. Cuando el responsable aprueba y se une a `main`, Vercel publica el sitio de producción.
 4. Si Vercel o el wifi del salón fallan el día de la presentación, se usa la copia local (`vite build` + `vite preview`), que funciona sin internet.
+5. **Ver el avance solo nosotros:** con `npm install` y `npm run dev` en el computador del responsable, la app se abre en `http://localhost:5173`. No se publica, solo se ve en esa máquina y es la única versión que muestra el contenido sin verificar, con su franja de aviso.
 
 ## 8. Diseño de datos
 

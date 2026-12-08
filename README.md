@@ -52,6 +52,18 @@ ffmpeg -i prueba.wav -codec:a libmp3lame -q:a 4 prueba.mp3
 
 El script que genera todas las narraciones llega en T-62.
 
+### Modelos (`herramientas/blender/`)
+
+Necesitas la **aplicación completa de Blender 5.2 LTS**: el módulo `bpy` que se instala con pip no trae la compresión Draco. Z-Anatomy (unos 300 MB) no se guarda en el repositorio.
+
+```bash
+git clone --depth 1 https://github.com/Z-Anatomy/Models-of-human-anatomy.git z-anatomy
+unzip z-anatomy/Z-Anatomy.zip Z-Anatomy/Startup.blend
+blender -b -P herramientas/blender/prueba-z-anatomy.py -- Z-Anatomy/Startup.blend corazon-prueba.glb
+```
+
+La prueba exporta el corazón y las arterias coronarias (2,3 MB sin comprimir, 252 KB con Draco).
+
 ## Documentos del proyecto (SDD)
 
 | Documento | Qué contiene |

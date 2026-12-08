@@ -1954,11 +1954,11 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-01 Proyecto base | IA (asistente) | Completada | commit T-01 (salida de pruebas en el mensaje) |
 | T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Completada | https://crono-patia3-d.vercel.app publica la página vacía; Vercel marcó el último commit de main como publicado |
 | T-03 README inicial | IA (asistente) | Completada | commits T-03 y T-06 (dirección del sitio anotada) |
-| T-04 Decodificador Draco | IA (asistente) | Bloqueada | decodificador copiado y servido (commit T-04); falta un GLB con Draco para probar la carga sin internet, llega con T-08 |
+| T-04 Decodificador Draco | IA (asistente) | Completada | evidencias/T-04/carga-draco-sin-internet.txt: 7 mallas con el decodificador local, sin peticiones a internet |
 | T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
 | T-06 Créditos iniciales | IA (asistente) | Completada | commit T-06: cinco recursos en public/datos/creditos.json |
 | T-07 Prueba de Piper | IA (asistente) | Completada | commit T-07; evidencias/T-07/prueba-voz.mp3 |
-| T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Pendiente | — |
+| T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Completada | evidencias/T-08/corazon-prueba.glb: 7 estructuras, 252 KB con Draco (2,3 MB sin comprimir) |
 | T-09 Plantilla de enfermedad | IA (asistente) | Pendiente | — |
 | T-10 Tipos de las entidades | IA (asistente) | Pendiente | — |
 | T-11 Enfermedad de ejemplo ficticia | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 5 de 101
+- **Tareas completadas:** 7 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** T-01, T-02, T-03, T-06 y T-07 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08). Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-04 y T-06 a T-08; T-05 (medir el portátil) es del responsable. Sitio: https://crono-patia3-d.vercel.app

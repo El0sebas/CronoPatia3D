@@ -26,7 +26,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 - Decisiones aprobadas en la clarificación:
   - La IA escribe el contenido médico con una cita por dato; solo el responsable lo verifica (RN-12).
   - Voz sintética con Piper (`es_MX-claude-high`) y modelo anatómico Z-Anatomy.
-  - Proyecto académico: la app no se publica como sitio web, el repositorio es público y la app funciona sin internet.
+  - Proyecto académico sin uso comercial: el sitio se publica en Vercel (plan Hobby), el repositorio es público y la app también funciona sin internet.
   - Node.js, npm, Python y git son herramientas permitidas (constitución 1.2), y `@types/three` es una dependencia de desarrollo permitida (constitución 1.3).
   - No se usan texturas KTX2, porque crearlas exige una herramienta no autorizada.
   - Las reglas de proceso (como RN-12) se comprueban con una revisión documentada, no con Vitest.
@@ -40,7 +40,8 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 | Vite | Servidor de desarrollo, compilación (`vite build`) y versión de presentación (`vite preview`) | 8.4.x |
 | Vitest | Pruebas de la lógica y de los datos | 5.1.x |
 | Web Audio API, `<audio>`, Fullscreen API, `aria-live` | Sonido, narración, pantalla completa y accesibilidad | Las del navegador (Chrome, Edge y Firefox recientes) |
-| Node.js y npm | Ejecutar Vite y Vitest | Node.js 22 LTS (≥ 22.12, que exige Vitest) |
+| Node.js y npm | Ejecutar Vite y Vitest, en local y en Vercel | Node.js 22 LTS (≥ 22.12, que exige Vitest), fijado en `package.json` (`engines`) |
+| Vercel | Publicar el sitio: una vista previa por cada PR y producción en cada unión a `main` | Plan Hobby (gratis, solo uso no comercial) |
 | Python | Scripts de `herramientas/` | 3.11 o superior |
 | Blender | Preparar, animar y exportar modelos | 5.2 LTS |
 | Piper TTS | Generar las voces con `es_MX-claude-high` | 1.9.x |
@@ -86,7 +87,7 @@ Las versiones exactas quedan fijadas en `package.json` en T-01 y no se actualiza
 cronopatia-3d/
 ├── CONSTITUTION.md, PROJECT_SPEC.md, PLAN.md, TASKS.md, README.md
 ├── index.html                    # la única página
-├── package.json                  # dependencias con versiones fijas
+├── package.json                  # dependencias con versiones fijas y versión de Node (engines)
 ├── tsconfig.json                 # TypeScript con strict: true
 ├── public/
 │   ├── datos/                    # indice.json, estructuras.json, glosario.json, creditos.json
@@ -105,7 +106,7 @@ cronopatia-3d/
 └── pruebas/                      # pruebas de Vitest y la enfermedad de ejemplo ficticia
 ```
 
-**Cambios respecto a `PROJECT_SPEC.md` §6:** se agregan `index.html`, `package.json` y `tsconfig.json` (los exigen Vite y TypeScript), `estado.ts` y `principal.ts` (estado central y arranque), las subcarpetas de `public/` y `herramientas/`, y `pruebas/`. No se usa `docs/`: la documentación vive en el README y en los cuatro documentos SDD.
+**Cambios respecto a `PROJECT_SPEC.md` §6:** se agregan `index.html`, `package.json` y `tsconfig.json` (los exigen Vite y TypeScript), `estado.ts` y `principal.ts` (estado central y arranque), las subcarpetas de `public/` y `herramientas/`, y `pruebas/`. No se usa `docs/`: la documentación vive en el README y en los cuatro documentos SDD. Tampoco hace falta `vercel.json`: Vercel reconoce Vite, ejecuta `npm run build` y publica la carpeta `dist/`.
 
 ## 6. Módulos y responsabilidades
 
@@ -249,6 +250,12 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 4. El responsable verifica cada cita, escucha cada audio y marca `verificada` en un commit propio.
 5. Se añade la enfermedad al índice; desde ahí carga también en la versión de presentación.
 
+### 7.5 Publicación en Vercel
+1. Cada tarea se sube en su rama y abre un PR; Vercel construye una **vista previa** con su propio enlace, que sirve de evidencia para las pruebas manuales.
+2. Vercel ejecuta `npm install` y `npm run build` con Node.js 22 y publica `dist/`. Siempre es la versión de presentación: el contenido con citas sin verificar no carga ahí y se revisa en la versión de desarrollo local.
+3. Cuando el responsable aprueba y se une a `main`, Vercel publica el sitio de producción.
+4. Si Vercel o el wifi del salón fallan el día de la presentación, se usa la copia local (`vite build` + `vite preview`), que funciona sin internet.
+
 ## 8. Diseño de datos
 
 | Dato | Tipo | Origen | Destino |
@@ -312,33 +319,33 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 ### Fase 1 — Preparación
 
 - **Objetivo:** dejar el proyecto y las herramientas listos y conocer el equipo de referencia.
-- **Actividades:** proyecto base, README inicial, decodificador Draco, medición del portátil, `creditos.json`, prueba de Piper, prueba técnica de Z-Anatomy y plantilla de enfermedad.
-- **Entregable:** proyecto que arranca, fps del portátil medidos y herramientas probadas (TASKS T-01 a T-08).
+- **Actividades:** proyecto base, conexión con Vercel, README inicial, decodificador Draco, medición del portátil, `creditos.json`, prueba de Piper, prueba técnica de Z-Anatomy y plantilla de enfermedad.
+- **Entregable:** proyecto que arranca y ya publicado en Vercel, fps del portátil medidos y herramientas probadas (TASKS T-01 a T-09).
 
 ### Fase 2 — Núcleo funcional
 
 - **Objetivo:** toda la lógica sin 3D, probada.
 - **Actividades:** tipos, enfermedad de ejemplo ficticia, cargador y validador, estado central, fases, reloj, interpolación, medidor, pendientes, reproductor, subtítulos y preguntas.
-- **Entregable:** `vitest run` cubre cada regla de negocio que es lógica de la app (T-09 a T-28).
+- **Entregable:** `vitest run` cubre cada regla de negocio que es lógica de la app (T-10 a T-29).
 
 ### Fase 3 — Interfaz e integración
 
 - **Objetivo:** que se vea, se oiga y se controle todo, con la enfermedad de ejemplo.
 - **Actividades:** escena 3D, efectos, calidad, vista comparada, sonido, interfaz, teclado, accesibilidad e integración del bucle.
-- **Entregable:** la app completa funciona de principio a fin con la enfermedad de ejemplo (T-29 a T-60).
+- **Entregable:** la app completa funciona de principio a fin con la enfermedad de ejemplo (T-30 a T-61).
 
 ### Fase 4 — Contenido y enfermedades
 
 - **Objetivo:** producir el contenido real, empezando por la prueba vertical.
 - **Actividades:** scripts de voces y Blender; aterosclerosis completa y aprobada; control del mínimo aceptable; cáncer de pulmón, diabetes tipo 2 y tuberculosis.
-- **Entregable:** las cuatro enfermedades verificadas, o el mínimo aceptable del spec §2 (T-61 a T-85).
+- **Entregable:** las cuatro enfermedades verificadas, o el mínimo aceptable del spec §2 (T-62 a T-86).
 - **Por qué se agrega esta fase a la plantilla:** el contenido médico, las voces y los modelos son tanto trabajo como el código, y la prueba vertical debe aprobarse antes de seguir (CA-19).
 
 ### Fase 5 — Validación y entrega
 
 - **Objetivo:** comprobar todos los criterios y entregar.
-- **Actividades:** pruebas automáticas, rendimiento, modo sin internet, navegadores, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, ensayo con proyector, README y créditos.
-- **Entregable:** CA-01 a CA-24 verificados, CP-01 a CP-27 documentados y el proyecto listo para presentar (T-86 a T-99).
+- **Actividades:** pruebas automáticas, rendimiento, modo sin internet, navegadores, sitio publicado en Vercel, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, ensayo con proyector, README y créditos.
+- **Entregable:** CA-01 a CA-25 verificados, CP-01 a CP-28 documentados y el proyecto listo para presentar (T-87 a T-101).
 
 ## 11. Estrategia de pruebas
 
@@ -350,13 +357,13 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Subtítulos, preguntas y búsqueda de términos del glosario.
 - **Integración:**
   - Una prueba de Vitest valida todos los JSON reales de `public/datos/`; también es el comando de validación de la ruta de nuevas enfermedades.
-  - La enfermedad de ejemplo se recorre de principio a fin en el navegador (T-60).
-- **Funcionales:** los casos de prueba CP-01 a CP-27 del spec, a mano, en el navegador. Los fps se miden con el medidor que trae Chrome.
+  - La enfermedad de ejemplo se recorre de principio a fin en el navegador (T-61).
+- **Funcionales:** los casos de prueba CP-01 a CP-28 del spec, a mano, en el navegador, usando la vista previa de Vercel de cada PR cuando sirve. Los fps se miden con el medidor que trae Chrome.
 - **Errores:**
   - Copias rotas de la enfermedad de ejemplo: campo faltante, cita faltante, solapes, referencias inexistentes y valores fuera de rango.
   - Archivos ausentes, audio cortado (red limitada en las herramientas del navegador), sin Web Audio y sin WebGL.
 
-**Reglas de negocio:** cada RN que es lógica de la app tiene su prueba de Vitest (constitución §4). RN-12 es una regla de proceso: se comprueba revisando el historial de git (T-92).
+**Reglas de negocio:** cada RN que es lógica de la app tiene su prueba de Vitest (constitución §4). RN-12 es una regla de proceso: se comprueba revisando el historial de git (T-94).
 
 | Requisito | Prueba | Evidencia |
 |---|---|---|
@@ -376,7 +383,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | RF-14 | Unitaria de preguntas; CP-26, CA-23 | `vitest run`; captura |
 | RF-15 | Unitaria de búsqueda de términos; CP-27, CA-24 | `vitest run`; captura |
 | RNF-01 | CP-20 y CA-14 con el medidor de Chrome | fps anotados en el README |
-| RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado | Captura de la pestaña de red |
+| RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado; CP-28 y CA-25 en el sitio publicado | Captura de la pestaña de red y enlace del sitio |
 | RNF-03 | CA-07, CA-16 (Lighthouse) y CA-20 | Informe de Lighthouse; captura |
 | RNF-04 | Prueba de datos reales; CP-17 | `vitest run`; captura del menú |
 | RNF-06 | CA-19 (lista de inmersión) | Aprobación del responsable en el PR |
@@ -391,10 +398,12 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Falta WebGL o se pierde el contexto gráfico.
   - Fugas de memoria al cambiar de enfermedad.
   - Peticiones de red no deseadas.
+  - El sitio publicado es visible para cualquiera con el enlace.
 - **Validaciones:**
   - Las de §8, al cargar cada enfermedad.
   - En la versión de presentación, ninguna cita sin verificar.
-  - Sin cookies, sin almacenamiento y sin servicios externos (RNF-02).
+  - Sin cookies, sin almacenamiento y sin servicios externos (RNF-02); en Vercel no se activan Analytics ni Speed Insights.
+  - El sitio publicado es la versión de presentación, así que solo muestra contenido verificado, siempre con el aviso educativo (RN-05).
 - **Respuesta ante fallos:** la de spec §13, módulo por módulo:
   - **Datos:** mensaje con el elemento y la regla; no se carga.
   - **Escena:** "Vista no disponible" en ese nivel, mensaje de navegador no compatible, o botón "Recargar vista".
@@ -406,19 +415,21 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| Z-Anatomy es muy grande para procesarlo en la nube | Alto | Prueba técnica en T-07; si no se puede, la IA entrega el script de Blender para el computador del responsable |
-| El portátil no llega a 30 fps en calidad alta | Alto | Medirlo en T-04; ajustar efectos y presupuestos de tamaño antes de producir modelos |
+| Z-Anatomy es muy grande para procesarlo en la nube | Alto | Prueba técnica en T-08; si no se puede, la IA entrega el script de Blender para el computador del responsable |
+| El portátil no llega a 30 fps en calidad alta | Alto | Medirlo en T-05; ajustar efectos y presupuestos de tamaño antes de producir modelos |
 | La voz pronuncia mal términos médicos | Medio | Forma de pronunciación por segmento y escucha de cada audio (RN-13) |
-| El tiempo no alcanza | Alto | Control del mínimo aceptable en T-76 (spec §2) |
+| El tiempo no alcanza | Alto | Control del mínimo aceptable en T-77 (spec §2) |
 | Los tipos de `@types/three` no coinciden con la versión de Three.js | Bajo | Fijar ambos en la misma versión (0.187.x) en T-01 |
 | TypeScript 7 es una versión mayor reciente | Bajo | Fijar la versión en T-01; si algo falla, se propone otra por gestión de cambios |
+| Vercel o el wifi del salón fallan el día de la presentación | Medio | Copia local con `vite preview`, que funciona sin internet (P§7.5) |
+| El proyecto deja de ser no comercial | Bajo | El plan Hobby solo permite uso no comercial; si eso cambia, se revisa por gestión de cambios |
 | Fuentes de pago que no se pueden leer completas | Medio | Usar solo el texto leído (constitución §9.7) y preferir guías y OMS/OPS de acceso libre |
 
 ## 14. Control de versiones
 
 - **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
 - **Rama principal:** `main` (estable).
-- **Estrategia de integración:** una rama por tarea, `tarea/T-XX-descripcion`, que se une a `main` cuando la tarea cumple su criterio de finalización.
+- **Estrategia de integración:** una rama por tarea, `tarea/T-XX-descripcion`, con su vista previa en Vercel; se une a `main` cuando la tarea cumple su criterio de finalización, y Vercel publica el sitio.
 - **Reglas para commits y revisiones:**
   - Commits `T-XX: descripción breve en español`, marcando el trabajo hecho por IA.
   - La unión a `main` requiere la aprobación del responsable y `vitest run` pasando, con su evidencia en el PR.
@@ -448,10 +459,11 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-06 | fps medidos con el medidor de Chrome | No agregar a la app funciones que el spec no pide | Sebastian Madrigal Torres |
 | 2026-12-06 | Versiones de §3 fijadas en `package.json` | Que el proyecto no cambie solo | Sebastian Madrigal Torres |
 | 2026-12-06 | `@types/three` como dependencia de desarrollo | Three.js no trae sus tipos y TypeScript `strict` los necesita | Sebastian Madrigal Torres |
+| 2026-12-08 | Publicar el sitio en Vercel (plan Hobby) | Despliegue automático desde GitHub y una vista previa por PR, sin configuración extra para Vite | Sebastian Madrigal Torres |
 
 ## 17. Resultado esperado
 
 Al terminar:
 - **Estructura:** un repositorio con la estructura de §5. La lógica de datos, tiempo y narración está probada con Vitest y separada del 3D; la escena, el sonido y la interfaz solo muestran el estado. Las cuatro enfermedades (o el mínimo aceptable) son archivos JSON verificados, con sus modelos y voces.
-- **Ejecución:** la versión de presentación, compilada con `vite build` y abierta con `vite preview`, corre sin internet en el portátil de la presentación a ≥ 30 fps. Muestra, con animación, sonido y narración, cómo avanza cada enfermedad, cuánto tiempo pasa sin síntomas y en qué se diferencia de un cuerpo sano.
+- **Ejecución:** el sitio está publicado en Vercel, y la misma versión de presentación, compilada con `vite build` y abierta con `vite preview`, corre sin internet en el portátil de la presentación a ≥ 30 fps. Muestra, con animación, sonido y narración, cómo avanza cada enfermedad, cuánto tiempo pasa sin síntomas y en qué se diferencia de un cuerpo sano.
 - **Ampliación:** agregar una enfermedad nueva es seguir la ruta del spec §16 desde la plantilla, sin tocar el motor.

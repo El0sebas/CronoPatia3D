@@ -12,7 +12,7 @@
 
 ## 1. Objetivo
 
-Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye y prueba toda la lógica sin 3D; luego lo que se ve y se oye, con una enfermedad de ejemplo ficticia; después el contenido real, empezando por la prueba vertical de aterosclerosis; y al final la verificación y la entrega.
+Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye y prueba toda la lógica sin 3D; luego lo que se ve y se oye, con una enfermedad de ejemplo ficticia; después el contenido real, empezando por la prueba vertical de aterosclerosis; y al final la verificación y la entrega.
 
 **Referencias:** RF, RNF, RN, CA y CP = `PROJECT_SPEC.md`; P§ = `PLAN.md`; C§ = `CONSTITUTION.md`. Los identificadores usan el formato `T-XX` de la constitución §10 (ramas `tarea/T-XX-descripcion`, commits `T-XX: …`).
 
@@ -23,7 +23,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 3. Implementar una tarea verificable a la vez, en su propia rama.
 4. No agregar funcionalidades no especificadas.
 5. Ejecutar y registrar las pruebas disponibles: las tareas de lógica incluyen sus pruebas de Vitest.
-6. Marcar una tarea completa solo con evidencia en el PR y con `vitest run` pasando.
+6. Marcar una tarea completa solo con evidencia en el PR y con `vitest run` pasando. Las capturas pueden acompañarse del enlace a la vista previa de Vercel del PR.
 7. La IA nunca marca citas como verificadas (RN-12); esas tareas son del responsable.
 
 ## 3. Estados
@@ -41,13 +41,14 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 - **Objetivo:** Crear el proyecto con Vite, TypeScript (`strict: true`), Three.js y Vitest, con la estructura de carpetas del plan.
 - **Requisitos relacionados:** C§3, C§5, P§3, P§5
 - **Archivos afectados:** `package.json`, `index.html`, `tsconfig.json`, `src/`, `public/`, `herramientas/`, `pruebas/`
-- **Dependencias:** Constitución firmada (C§12)
+- **Dependencias:** Aprobación de `@types/three` (P§3)
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
 - [ ] Instalar las versiones de P§3, incluido `@types/three`, y fijarlas en `package.json`.
+- [ ] Fijar Node.js 22 en `engines` (lo usa Vercel).
 - [ ] Activar `strict: true`.
 - [ ] Crear las carpetas de P§5.
 - [ ] Agregar una prueba de ejemplo.
@@ -56,7 +57,27 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
 
-### T-02 — README inicial
+### T-02 — Conectar el repositorio a Vercel
+
+- **Objetivo:** Publicar el sitio automáticamente desde GitHub.
+- **Requisitos relacionados:** RNF-05, C§3, C§10, P§7.5
+- **Archivos afectados:** Proyecto en Vercel (fuera del repositorio)
+- **Dependencias:** T-01
+- **Responsable:** Sebastian Madrigal Torres
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Entrar a Vercel con la cuenta de GitHub, en el plan Hobby.
+- [ ] Importar `El0sebas/CronoPatia3D` con el preset de Vite (`npm run build`, salida `dist/`).
+- [ ] No activar Vercel Analytics ni Speed Insights.
+- [ ] Pasar la dirección del sitio a la IA para el README.
+
+**Criterio de finalización:** Al unir T-01 a `main`, la dirección de Vercel muestra la página vacía, y un PR de prueba tiene su vista previa.
+
+**Evidencia:** Dirección del sitio y captura de la vista previa.
+
+### T-03 — README inicial
 
 - **Objetivo:** Escribir el README de partida.
 - **Requisitos relacionados:** C§4, spec §2
@@ -67,7 +88,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Actividades:**
 
-- [ ] Describir el proyecto.
+- [ ] Describir el proyecto y anotar la dirección del sitio en Vercel.
 - [ ] Agregar una sección por módulo (vacía por ahora).
 - [ ] Dejar espacio para la fecha de presentación y el equipo de referencia.
 
@@ -75,7 +96,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commit con el README.
 
-### T-03 — Decodificador Draco
+### T-04 — Decodificador Draco
 
 - **Objetivo:** Servir el decodificador Draco sin internet.
 - **Requisitos relacionados:** RNF-05, P§5
@@ -93,12 +114,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-04 — Medir el equipo de referencia
+### T-05 — Medir el equipo de referencia
 
 - **Objetivo:** Conocer los fps del portátil de la presentación.
 - **Requisitos relacionados:** RNF-01, P§13
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-03
+- **Dependencias:** T-04
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -112,7 +133,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura del medidor de fps y commit del README.
 
-### T-05 — Créditos iniciales
+### T-06 — Créditos iniciales
 
 - **Objetivo:** Registrar los recursos de terceros elegidos.
 - **Requisitos relacionados:** RF-09, C§7, spec §5
@@ -129,7 +150,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commit con `creditos.json`.
 
-### T-06 — Prueba de Piper
+### T-07 — Prueba de Piper
 
 - **Objetivo:** Dejar listas las herramientas de voz.
 - **Requisitos relacionados:** RN-13, P§6 (módulo 8)
@@ -148,7 +169,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** MP3 de prueba y commit.
 
-### T-07 — Prueba técnica de Z-Anatomy
+### T-08 — Prueba técnica de Z-Anatomy
 
 - **Objetivo:** Comprobar que se puede procesar Z-Anatomy con Blender por script.
 - **Requisitos relacionados:** Spec §5, P§13
@@ -167,7 +188,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura del GLB en el visor o el script entregado.
 
-### T-08 — Plantilla de enfermedad
+### T-09 — Plantilla de enfermedad
 
 - **Objetivo:** Crear el punto de partida de la ruta de nuevas enfermedades.
 - **Requisitos relacionados:** Spec §16, P§6 (módulo 8)
@@ -189,7 +210,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Datos**
 
-### T-09 — Tipos de las entidades
+### T-10 — Tipos de las entidades
 
 - **Objetivo:** Definir en TypeScript todas las entidades.
 - **Requisitos relacionados:** Spec §7, P§8
@@ -207,12 +228,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de la compilación en el PR.
 
-### T-10 — Enfermedad de ejemplo ficticia
+### T-11 — Enfermedad de ejemplo ficticia
 
 - **Objetivo:** Tener datos y un modelo de prueba que usen todo.
 - **Requisitos relacionados:** C§9.7, P§11
 - **Archivos afectados:** `pruebas/ejemplo/`, `herramientas/blender/`
-- **Dependencias:** T-07, T-09
+- **Dependencias:** T-08, T-10
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -226,12 +247,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commit y captura del GLB.
 
-### T-11 — Cargador
+### T-12 — Cargador
 
 - **Objetivo:** Leer el índice, la enfermedad y los catálogos.
 - **Requisitos relacionados:** RF-01, spec §13
 - **Archivos afectados:** `src/datos/`
-- **Dependencias:** T-09, T-10
+- **Dependencias:** T-10, T-11
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -246,12 +267,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-12 — Validador: campos obligatorios
+### T-13 — Validador: campos obligatorios
 
 - **Objetivo:** Detectar datos faltantes.
 - **Requisitos relacionados:** Spec §13
 - **Archivos afectados:** `src/datos/`, `pruebas/`
-- **Dependencias:** T-11
+- **Dependencias:** T-12
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -264,12 +285,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-13 — Validador: reglas de tiempo
+### T-14 — Validador: reglas de tiempo
 
 - **Objetivo:** Detectar tiempos incoherentes.
 - **Requisitos relacionados:** RN-01, RN-03, spec §8, CP-12
 - **Archivos afectados:** `src/datos/`, `pruebas/`
-- **Dependencias:** T-12
+- **Dependencias:** T-13
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -282,12 +303,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-14 — Validador: citas y versiones
+### T-15 — Validador: citas y versiones
 
 - **Objetivo:** Exigir citas y su verificación según la versión.
 - **Requisitos relacionados:** RN-02, RF-11, CP-07
 - **Archivos afectados:** `src/datos/`, `pruebas/`
-- **Dependencias:** T-12
+- **Dependencias:** T-13
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -301,12 +322,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-15 — Validador: referencias y rangos
+### T-16 — Validador: referencias y rangos
 
 - **Objetivo:** Detectar referencias rotas y valores fuera de rango.
 - **Requisitos relacionados:** Spec §13, P§8
 - **Archivos afectados:** `src/datos/`, `pruebas/`
-- **Dependencias:** T-12
+- **Dependencias:** T-13
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -320,12 +341,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-16 — Validador: límites de contenido
+### T-17 — Validador: límites de contenido
 
 - **Objetivo:** Hacer cumplir los límites de texto y de preguntas.
 - **Requisitos relacionados:** RF-08, RF-14, RF-15, RN-10, RN-14
 - **Archivos afectados:** `src/datos/`, `pruebas/`
-- **Dependencias:** T-12
+- **Dependencias:** T-13
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -339,12 +360,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-17 — Prueba de datos reales
+### T-18 — Prueba de datos reales
 
 - **Objetivo:** Validar todos los JSON de la app con una sola prueba.
 - **Requisitos relacionados:** P§11, spec §16
 - **Archivos afectados:** `pruebas/`
-- **Dependencias:** T-13, T-14, T-15, T-16
+- **Dependencias:** T-14, T-15, T-16, T-17
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -359,12 +380,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Estado y línea de tiempo**
 
-### T-18 — Estado central
+### T-19 — Estado central
 
 - **Objetivo:** Crear el tablón que todos leen.
 - **Requisitos relacionados:** P§4, P§6 (módulo 7)
 - **Archivos afectados:** `src/estado.ts`, `pruebas/`
-- **Dependencias:** T-09
+- **Dependencias:** T-10
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -378,12 +399,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-19 — Fases, unidades y cursor
+### T-20 — Fases, unidades y cursor
 
 - **Objetivo:** Convertir tiempos y posiciones del cursor.
 - **Requisitos relacionados:** Spec §8, RF-04
 - **Archivos afectados:** `src/linea-tiempo/`, `pruebas/`
-- **Dependencias:** T-18
+- **Dependencias:** T-19
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -396,12 +417,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-20 — Reloj: estados y acciones
+### T-21 — Reloj: estados y acciones
 
 - **Objetivo:** Implementar el comportamiento del reloj.
 - **Requisitos relacionados:** Spec §9, RF-04, CP-16
 - **Archivos afectados:** `src/linea-tiempo/`, `pruebas/`
-- **Dependencias:** T-19
+- **Dependencias:** T-20
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -415,12 +436,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-21 — Velocidades y cambio de fase
+### T-22 — Velocidades y cambio de fase
 
 - **Objetivo:** Aplicar las velocidades y detener el reloj en los límites de fase.
 - **Requisitos relacionados:** RF-05, RN-03, RN-04, CA-02, CP-03, CP-09
 - **Archivos afectados:** `src/linea-tiempo/`, `pruebas/`
-- **Dependencias:** T-20
+- **Dependencias:** T-21
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -433,12 +454,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-22 — Etapa actual e interpolación
+### T-23 — Etapa actual e interpolación
 
 - **Objetivo:** Calcular el estado visual y sonoro del momento.
 - **Requisitos relacionados:** Spec §8, CA-10
 - **Archivos afectados:** `src/linea-tiempo/`, `pruebas/`
-- **Dependencias:** T-20
+- **Dependencias:** T-21
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -451,12 +472,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-23 — Datos del medidor
+### T-24 — Datos del medidor
 
 - **Objetivo:** Preparar los tramos del medidor de síntomas.
 - **Requisitos relacionados:** RF-12, RN-11, RN-14
 - **Archivos afectados:** `src/linea-tiempo/`, `pruebas/`
-- **Dependencias:** T-22
+- **Dependencias:** T-23
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -471,12 +492,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Narrador y preguntas**
 
-### T-24 — Lista de pendientes
+### T-25 — Lista de pendientes
 
 - **Objetivo:** Decidir qué se activa y cuándo.
 - **Requisitos relacionados:** RN-06, RN-07, RN-08, CA-04, CP-10
 - **Archivos afectados:** `src/narrador/`, `pruebas/`
-- **Dependencias:** T-20
+- **Dependencias:** T-21
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -490,12 +511,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-25 — Eventos sonoros
+### T-26 — Eventos sonoros
 
 - **Objetivo:** Activar efectos sin detener el reloj.
 - **Requisitos relacionados:** RF-10
 - **Archivos afectados:** `src/narrador/`, `pruebas/`
-- **Dependencias:** T-24
+- **Dependencias:** T-25
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -508,12 +529,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-26 — Reproductor de narración
+### T-27 — Reproductor de narración
 
 - **Objetivo:** Reproducir las narraciones de forma segura.
 - **Requisitos relacionados:** RF-07, spec §13, CP-14
 - **Archivos afectados:** `src/narrador/`
-- **Dependencias:** T-24
+- **Dependencias:** T-25
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -528,12 +549,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
 
-### T-27 — Subtítulos
+### T-28 — Subtítulos
 
 - **Objetivo:** Mostrar el texto sincronizado con la voz.
 - **Requisitos relacionados:** RN-09, CA-05, CP-06
 - **Archivos afectados:** `src/narrador/`, `pruebas/`
-- **Dependencias:** T-26
+- **Dependencias:** T-27
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -546,12 +567,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-28 — Lógica de preguntas
+### T-29 — Lógica de preguntas
 
 - **Objetivo:** Implementar el modo preguntas de predicción.
 - **Requisitos relacionados:** RF-14, CA-23
 - **Archivos afectados:** `src/narrador/`, `pruebas/`
-- **Dependencias:** T-24
+- **Dependencias:** T-25
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -570,12 +591,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Escena 3D**
 
-### T-29 — Arranque y bucle mínimo
+### T-30 — Arranque y bucle mínimo
 
 - **Objetivo:** Ver algo en pantalla con el bucle por fotograma.
 - **Requisitos relacionados:** P§7.1, P§7.3
 - **Archivos afectados:** `src/principal.ts`
-- **Dependencias:** T-18
+- **Dependencias:** T-19
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -588,12 +609,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-30 — Visor
+### T-31 — Visor
 
 - **Objetivo:** Preparar renderizador, luz y cámara.
 - **Requisitos relacionados:** RF-02, RNF-06
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-29
+- **Dependencias:** T-30
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -606,12 +627,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-31 — Carga de modelos
+### T-32 — Carga de modelos
 
 - **Objetivo:** Cargar y liberar modelos por nivel y capa.
 - **Requisitos relacionados:** RF-01, RF-02, CP-15
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-30, T-03
+- **Dependencias:** T-31, T-04
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -625,12 +646,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-32 — Capas
+### T-33 — Capas
 
 - **Objetivo:** Mostrar u ocultar capas.
 - **Requisitos relacionados:** RF-03, CA-09, CP-11
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-31
+- **Dependencias:** T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -643,12 +664,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-33 — Selección de estructuras
+### T-34 — Selección de estructuras
 
 - **Objetivo:** Identificar partes del cuerpo con un clic.
 - **Requisitos relacionados:** RF-03, CA-09
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-31
+- **Dependencias:** T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -661,12 +682,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-34 — Cámara entre niveles
+### T-35 — Cámara entre niveles
 
 - **Objetivo:** Viajar entre cuerpo, órgano y tejido.
 - **Requisitos relacionados:** RF-02, CA-08, CP-02
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-31
+- **Dependencias:** T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -680,12 +701,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-35 — Efectos simples
+### T-36 — Efectos simples
 
 - **Objetivo:** Aplicar deformaciones, opacidad, color y escala.
 - **Requisitos relacionados:** Spec §8, CA-10
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-22, T-31
+- **Dependencias:** T-23, T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -698,12 +719,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-36 — Efecto de animación
+### T-37 — Efecto de animación
 
 - **Objetivo:** Reproducir clips de Blender.
 - **Requisitos relacionados:** Spec §8, CA-10
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-35
+- **Dependencias:** T-36
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -716,12 +737,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-37 — Partículas
+### T-38 — Partículas
 
 - **Objetivo:** Mover partículas por un trayecto.
 - **Requisitos relacionados:** Spec §8, CA-10
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-35
+- **Dependencias:** T-36
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -735,12 +756,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-38 — Resaltado
+### T-39 — Resaltado
 
 - **Objetivo:** Marcar las estructuras afectadas.
 - **Requisitos relacionados:** RF-06, CA-09
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-31
+- **Dependencias:** T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -753,12 +774,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-39 — Niveles de calidad
+### T-40 — Niveles de calidad
 
 - **Objetivo:** Implementar calidad alta, básica y la bajada automática.
 - **Requisitos relacionados:** RNF-01, CP-20
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-38
+- **Dependencias:** T-39
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -772,12 +793,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-40 — Vista comparada
+### T-41 — Vista comparada
 
 - **Objetivo:** Mostrar sano y enfermo lado a lado.
 - **Requisitos relacionados:** RF-13, CA-22, CP-25
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-39
+- **Dependencias:** T-40
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -791,12 +812,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-41 — Encuadres de narración
+### T-42 — Encuadres de narración
 
 - **Objetivo:** Mover la cámara según la narración.
 - **Requisitos relacionados:** RF-07, CA-05
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-34, T-24
+- **Dependencias:** T-35, T-25
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -810,12 +831,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-42 — Errores de la escena
+### T-43 — Errores de la escena
 
 - **Objetivo:** Responder a modelos que fallan y a problemas de WebGL.
 - **Requisitos relacionados:** Spec §13, CP-13
 - **Archivos afectados:** `src/escena/`
-- **Dependencias:** T-31
+- **Dependencias:** T-32
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -830,12 +851,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Sonido**
 
-### T-43 — Mezclador
+### T-44 — Mezclador
 
 - **Objetivo:** Crear el grafo de Web Audio.
 - **Requisitos relacionados:** RF-10, spec §13
 - **Archivos afectados:** `src/sonido/`
-- **Dependencias:** T-29
+- **Dependencias:** T-30
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -849,12 +870,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-44 — Sintetizadores
+### T-45 — Sintetizadores
 
 - **Objetivo:** Generar los cinco sonidos.
 - **Requisitos relacionados:** RF-10, RNF-06
 - **Archivos afectados:** `src/sonido/`
-- **Dependencias:** T-43
+- **Dependencias:** T-44
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -867,12 +888,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Grabación corta en el PR.
 
-### T-45 — Ambiente por nivel y etapa
+### T-46 — Ambiente por nivel y etapa
 
 - **Objetivo:** Hacer que el ambiente siga a la historia.
 - **Requisitos relacionados:** RF-10, spec §9, CA-18, CP-19
 - **Archivos afectados:** `src/sonido/`
-- **Dependencias:** T-44, T-22
+- **Dependencias:** T-45, T-23
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -887,12 +908,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto con sonido en el PR.
 
-### T-46 — Ritmo compartido
+### T-47 — Ritmo compartido
 
 - **Objetivo:** Sincronizar el latido visual y el sonoro.
 - **Requisitos relacionados:** Spec §8, CA-10, CP-18
 - **Archivos afectados:** `src/sonido/`, `src/escena/`
-- **Dependencias:** T-45, T-36
+- **Dependencias:** T-46, T-37
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -907,12 +928,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Interfaz**
 
-### T-47 — Pantalla de inicio
+### T-48 — Pantalla de inicio
 
 - **Objetivo:** Mostrar el menú de enfermedades.
 - **Requisitos relacionados:** RF-01, RN-05, spec §10
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-11
+- **Dependencias:** T-12
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -925,12 +946,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-48 — Carga y errores en pantalla
+### T-49 — Carga y errores en pantalla
 
 - **Objetivo:** Mostrar el progreso y los errores.
 - **Requisitos relacionados:** RF-01, spec §13
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-47
+- **Dependencias:** T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -944,12 +965,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-49 — Controles de tiempo
+### T-50 — Controles de tiempo
 
 - **Objetivo:** Controlar la reproducción.
 - **Requisitos relacionados:** RF-04, RF-05, RN-04, CA-03, CA-12
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-21, T-47
+- **Dependencias:** T-22, T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -963,12 +984,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-50 — Medidor en pantalla
+### T-51 — Medidor en pantalla
 
 - **Objetivo:** Mostrar los síntomas a lo largo del tiempo.
 - **Requisitos relacionados:** RF-12, RN-11, CA-21, CP-24
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-23, T-49
+- **Dependencias:** T-24, T-50
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -982,12 +1003,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-51 — Panel de información
+### T-52 — Panel de información
 
 - **Objetivo:** Explicar la etapa actual.
 - **Requisitos relacionados:** RF-08, RN-11, CA-06
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-47
+- **Dependencias:** T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1000,12 +1021,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-52 — Glosario
+### T-53 — Glosario
 
 - **Objetivo:** Explicar los términos difíciles.
 - **Requisitos relacionados:** RF-15, CA-24, CP-27
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-51
+- **Dependencias:** T-52
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1019,12 +1040,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
 
-### T-53 — Controles del narrador
+### T-54 — Controles del narrador
 
 - **Objetivo:** Controlar la narración y ver los subtítulos.
 - **Requisitos relacionados:** RF-07, RNF-03, CP-04, CP-05
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-27, T-47
+- **Dependencias:** T-28, T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1037,12 +1058,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-54 — Ventana de pregunta
+### T-55 — Ventana de pregunta
 
 - **Objetivo:** Responder preguntas con ratón o teclado.
 - **Requisitos relacionados:** RF-14, CA-23, CP-26
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-28, T-47
+- **Dependencias:** T-29, T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1056,12 +1077,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-55 — Controles laterales
+### T-56 — Controles laterales
 
 - **Objetivo:** Reunir las opciones de la vista.
 - **Requisitos relacionados:** RF-03, RF-06, RF-10, RF-13, RF-14, RNF-01
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-47
+- **Dependencias:** T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1075,12 +1096,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-56 — Teclado y pantalla completa
+### T-57 — Teclado y pantalla completa
 
 - **Objetivo:** Usar toda la app sin ratón.
 - **Requisitos relacionados:** RNF-03, RNF-05, CA-07
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-49, T-53, T-54, T-55
+- **Dependencias:** T-50, T-54, T-55, T-56
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1094,12 +1115,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto usando solo el teclado.
 
-### T-57 — Accesibilidad
+### T-58 — Accesibilidad
 
 - **Objetivo:** Cumplir RNF-03.
 - **Requisitos relacionados:** RNF-03, CA-16
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-56
+- **Dependencias:** T-57
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1113,12 +1134,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Informe de Lighthouse en el PR.
 
-### T-58 — Avisos permanentes
+### T-59 — Avisos permanentes
 
 - **Objetivo:** Mostrar siempre los avisos obligatorios.
 - **Requisitos relacionados:** RN-05, RF-11, CA-13, CP-08
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-47, T-14
+- **Dependencias:** T-48, T-15
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1131,12 +1152,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-59 — Pantalla de créditos
+### T-60 — Pantalla de créditos
 
 - **Objetivo:** Mostrar los recursos y sus licencias.
 - **Requisitos relacionados:** RF-09, CA-13
 - **Archivos afectados:** `src/interfaz/`
-- **Dependencias:** T-05, T-47
+- **Dependencias:** T-06, T-48
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1148,12 +1169,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-60 — Integración completa
+### T-61 — Integración completa
 
 - **Objetivo:** Conectar todos los módulos en el bucle.
 - **Requisitos relacionados:** P§7, spec §9, CP-15, CP-16
 - **Archivos afectados:** `src/principal.ts`
-- **Dependencias:** T-29 a T-59
+- **Dependencias:** T-30 a T-60
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1171,12 +1192,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Herramientas de producción**
 
-### T-61 — Script de voces
+### T-62 — Script de voces
 
 - **Objetivo:** Generar narraciones con subtítulos exactos.
 - **Requisitos relacionados:** RN-13, P§6 (módulo 8)
 - **Archivos afectados:** `herramientas/voces/`
-- **Dependencias:** T-06
+- **Dependencias:** T-07
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1190,12 +1211,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** MP3 y JSON generados en el PR.
 
-### T-62 — Script de Blender: recorte y renombrado
+### T-63 — Script de Blender: recorte y renombrado
 
 - **Objetivo:** Preparar los nodos de Z-Anatomy.
 - **Requisitos relacionados:** C§5, P§6 (módulo 8)
 - **Archivos afectados:** `herramientas/blender/`
-- **Dependencias:** T-07
+- **Dependencias:** T-08
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1209,12 +1230,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Lista de nodos en el PR.
 
-### T-63 — Script de Blender: capas y exportación
+### T-64 — Script de Blender: capas y exportación
 
 - **Objetivo:** Exportar los modelos dentro de los límites.
 - **Requisitos relacionados:** RNF-05, C§10, P§8
 - **Archivos afectados:** `herramientas/blender/`
-- **Dependencias:** T-62
+- **Dependencias:** T-63
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1228,12 +1249,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Lista de tamaños en el PR.
 
-### T-64 — Script de Blender: imágenes de tarjetas
+### T-65 — Script de Blender: imágenes de tarjetas
 
 - **Objetivo:** Crear la imagen del menú de cada enfermedad.
 - **Requisitos relacionados:** RF-01, RNF-06
 - **Archivos afectados:** `herramientas/blender/`
-- **Dependencias:** T-63
+- **Dependencias:** T-64
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1247,12 +1268,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Prueba vertical: aterosclerosis**
 
-### T-65 — Estructuras de aterosclerosis
+### T-66 — Estructuras de aterosclerosis
 
 - **Objetivo:** Definir qué partes del cuerpo se necesitan.
 - **Requisitos relacionados:** RN-02, spec §7
 - **Archivos afectados:** `public/datos/estructuras.json`
-- **Dependencias:** T-62
+- **Dependencias:** T-63
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1265,12 +1286,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-66 — Contenido médico de aterosclerosis
+### T-67 — Contenido médico de aterosclerosis
 
 - **Objetivo:** Escribir fases, etapas, síntomas y diagnóstico.
 - **Requisitos relacionados:** RN-02, RN-12, RN-14
 - **Archivos afectados:** `public/datos/enfermedades/aterosclerosis-iam.json`
-- **Dependencias:** T-65, T-17
+- **Dependencias:** T-66, T-18
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1284,12 +1305,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-67 — Guion de aterosclerosis
+### T-68 — Guion de aterosclerosis
 
 - **Objetivo:** Escribir las narraciones.
 - **Requisitos relacionados:** RN-10, RN-11, RN-13
 - **Archivos afectados:** El JSON de aterosclerosis
-- **Dependencias:** T-66
+- **Dependencias:** T-67
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1303,12 +1324,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-68 — Preguntas y glosario de aterosclerosis
+### T-69 — Preguntas y glosario de aterosclerosis
 
 - **Objetivo:** Escribir las preguntas y los términos.
 - **Requisitos relacionados:** RF-14, RF-15, RN-14
 - **Archivos afectados:** El JSON de aterosclerosis, `public/datos/glosario.json`
-- **Dependencias:** T-66
+- **Dependencias:** T-67
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1321,12 +1342,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-69 — Modelos de cuerpo y órgano
+### T-70 — Modelos de cuerpo y órgano
 
 - **Objetivo:** Preparar el cuerpo por capas y el corazón.
 - **Requisitos relacionados:** RF-02, RNF-05
 - **Archivos afectados:** `public/modelos/aterosclerosis-iam/`
-- **Dependencias:** T-63, T-65
+- **Dependencias:** T-64, T-66
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1339,12 +1360,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-70 — Modelo de tejido y animaciones
+### T-71 — Modelo de tejido y animaciones
 
 - **Objetivo:** Crear la arteria y su historia.
 - **Requisitos relacionados:** Spec §8, RNF-06
 - **Archivos afectados:** `herramientas/blender/`, `public/modelos/aterosclerosis-iam/`
-- **Dependencias:** T-69
+- **Dependencias:** T-70
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1358,12 +1379,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto en el PR.
 
-### T-71 — Efectos y sonidos de aterosclerosis
+### T-72 — Efectos y sonidos de aterosclerosis
 
 - **Objetivo:** Conectar el contenido con lo visual y lo sonoro.
 - **Requisitos relacionados:** RF-10, spec §8
 - **Archivos afectados:** El JSON de aterosclerosis
-- **Dependencias:** T-70
+- **Dependencias:** T-71
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1377,12 +1398,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Video corto con sonido en el PR.
 
-### T-72 — Voces de aterosclerosis
+### T-73 — Voces de aterosclerosis
 
 - **Objetivo:** Generar todos los audios.
 - **Requisitos relacionados:** RN-13
 - **Archivos afectados:** `public/audio/aterosclerosis-iam/`
-- **Dependencias:** T-61, T-67
+- **Dependencias:** T-62, T-68
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1394,30 +1415,30 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** MP3 en el PR.
 
-### T-73 — Escuchar los audios de aterosclerosis
+### T-74 — Escuchar los audios de aterosclerosis
 
 - **Objetivo:** Comprobar que la voz se entiende.
 - **Requisitos relacionados:** RN-13, CP-22
 - **Archivos afectados:** —
-- **Dependencias:** T-72
+- **Dependencias:** T-73
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
 **Actividades:**
 
 - [ ] Escuchar cada audio con su subtítulo.
-- [ ] Anotar los errores de pronunciación y devolverlos a T-67.
+- [ ] Anotar los errores de pronunciación y devolverlos a T-68.
 
 **Criterio de finalización:** Todos los audios se entienden y pronuncian bien.
 
 **Evidencia:** Lista de audios revisados en el PR.
 
-### T-74 — Verificar las citas de aterosclerosis
+### T-75 — Verificar las citas de aterosclerosis
 
 - **Objetivo:** Confirmar cada dato con su fuente.
 - **Requisitos relacionados:** RN-12, CA-11
 - **Archivos afectados:** El JSON de aterosclerosis, `estructuras.json`, `glosario.json`
-- **Dependencias:** T-71, T-73
+- **Dependencias:** T-72, T-74
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -1430,12 +1451,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commits del responsable.
 
-### T-75 — Aprobar la prueba vertical
+### T-76 — Aprobar la prueba vertical
 
 - **Objetivo:** Decidir si la calidad es la buscada.
 - **Requisitos relacionados:** CA-19
 - **Archivos afectados:** —
-- **Dependencias:** T-74
+- **Dependencias:** T-75
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -1450,12 +1471,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Las otras tres enfermedades**
 
-### T-76 — Control del mínimo aceptable
+### T-77 — Control del mínimo aceptable
 
 - **Objetivo:** Decidir si se sigue completo o se aplica el mínimo.
 - **Requisitos relacionados:** Spec §2
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-75
+- **Dependencias:** T-76
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -1468,172 +1489,172 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commit del README.
 
-### T-77 — Cáncer de pulmón: contenido
+### T-78 — Cáncer de pulmón: contenido
 
 - **Objetivo:** Escribir todo el contenido de cáncer de pulmón.
 - **Requisitos relacionados:** RN-02, RN-10, RN-12, RN-14
 - **Archivos afectados:** `public/datos/enfermedades/cancer-pulmon.json`, `estructuras.json`, `glosario.json`
-- **Dependencias:** T-76
-- **Responsable:** IA (asistente)
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Estructuras y catálogo (como T-65).
-- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-66).
-- [ ] Guion, preguntas y glosario (como T-67 y T-68).
-
-**Criterio de finalización:** El JSON pasa el validador en desarrollo.
-
-**Evidencia:** Salida de `vitest run` en el PR.
-
-### T-78 — Cáncer de pulmón: modelos, efectos y voces
-
-- **Objetivo:** Producir lo visual y lo sonoro de cáncer de pulmón.
-- **Requisitos relacionados:** RNF-05, spec §8, RN-13
-- **Archivos afectados:** `public/modelos/cancer-pulmon/`, `public/audio/cancer-pulmon/`
 - **Dependencias:** T-77
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
-- [ ] Modelos de cuerpo y órgano (como T-69).
-- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-70).
-- [ ] Efectos, sonidos y voces (como T-71 y T-72).
-
-**Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
-
-**Evidencia:** Video corto con sonido en el PR.
-
-### T-79 — Cáncer de pulmón: escuchar, verificar y aprobar
-
-- **Objetivo:** Validar cáncer de pulmón como la prueba vertical.
-- **Requisitos relacionados:** RN-12, RN-13, CA-19
-- **Archivos afectados:** —
-- **Dependencias:** T-78
-- **Responsable:** Sebastian Madrigal Torres
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Escuchar los audios (como T-73).
-- [ ] Verificar las citas (como T-74).
-- [ ] Aprobar con la lista de CA-19 (como T-75).
-
-**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
-
-**Evidencia:** Commits del responsable y aprobación en el PR.
-
-### T-80 — Diabetes tipo 2: contenido
-
-- **Objetivo:** Escribir todo el contenido de diabetes tipo 2.
-- **Requisitos relacionados:** RN-02, RN-10, RN-12, RN-14
-- **Archivos afectados:** `public/datos/enfermedades/diabetes-2.json`, `estructuras.json`, `glosario.json`
-- **Dependencias:** T-79
-- **Responsable:** IA (asistente)
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Estructuras y catálogo (como T-65).
-- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-66).
-- [ ] Guion, preguntas y glosario (como T-67 y T-68).
+- [ ] Estructuras y catálogo (como T-66).
+- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-67).
+- [ ] Guion, preguntas y glosario (como T-68 y T-69).
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-81 — Diabetes tipo 2: modelos, efectos y voces
+### T-79 — Cáncer de pulmón: modelos, efectos y voces
 
-- **Objetivo:** Producir lo visual y lo sonoro de diabetes tipo 2.
+- **Objetivo:** Producir lo visual y lo sonoro de cáncer de pulmón.
 - **Requisitos relacionados:** RNF-05, spec §8, RN-13
-- **Archivos afectados:** `public/modelos/diabetes-2/`, `public/audio/diabetes-2/`
+- **Archivos afectados:** `public/modelos/cancer-pulmon/`, `public/audio/cancer-pulmon/`
+- **Dependencias:** T-78
+- **Responsable:** IA (asistente)
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Modelos de cuerpo y órgano (como T-70).
+- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-71).
+- [ ] Efectos, sonidos y voces (como T-72 y T-73).
+
+**Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
+
+**Evidencia:** Video corto con sonido en el PR.
+
+### T-80 — Cáncer de pulmón: escuchar, verificar y aprobar
+
+- **Objetivo:** Validar cáncer de pulmón como la prueba vertical.
+- **Requisitos relacionados:** RN-12, RN-13, CA-19
+- **Archivos afectados:** —
+- **Dependencias:** T-79
+- **Responsable:** Sebastian Madrigal Torres
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Escuchar los audios (como T-74).
+- [ ] Verificar las citas (como T-75).
+- [ ] Aprobar con la lista de CA-19 (como T-76).
+
+**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
+
+**Evidencia:** Commits del responsable y aprobación en el PR.
+
+### T-81 — Diabetes tipo 2: contenido
+
+- **Objetivo:** Escribir todo el contenido de diabetes tipo 2.
+- **Requisitos relacionados:** RN-02, RN-10, RN-12, RN-14
+- **Archivos afectados:** `public/datos/enfermedades/diabetes-2.json`, `estructuras.json`, `glosario.json`
 - **Dependencias:** T-80
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
-- [ ] Modelos de cuerpo y órgano (como T-69).
-- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-70).
-- [ ] Efectos, sonidos y voces (como T-71 y T-72).
-
-**Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
-
-**Evidencia:** Video corto con sonido en el PR.
-
-### T-82 — Diabetes tipo 2: escuchar, verificar y aprobar
-
-- **Objetivo:** Validar diabetes tipo 2 como la prueba vertical.
-- **Requisitos relacionados:** RN-12, RN-13, CA-19
-- **Archivos afectados:** —
-- **Dependencias:** T-81
-- **Responsable:** Sebastian Madrigal Torres
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Escuchar los audios (como T-73).
-- [ ] Verificar las citas (como T-74).
-- [ ] Aprobar con la lista de CA-19 (como T-75).
-
-**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
-
-**Evidencia:** Commits del responsable y aprobación en el PR.
-
-### T-83 — Tuberculosis: contenido
-
-- **Objetivo:** Escribir todo el contenido de tuberculosis.
-- **Requisitos relacionados:** RN-02, RN-10, RN-12, RN-14
-- **Archivos afectados:** `public/datos/enfermedades/tuberculosis.json`, `estructuras.json`, `glosario.json`
-- **Dependencias:** T-82
-- **Responsable:** IA (asistente)
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Estructuras y catálogo (como T-65).
-- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-66).
-- [ ] Guion, preguntas y glosario (como T-67 y T-68).
+- [ ] Estructuras y catálogo (como T-66).
+- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-67).
+- [ ] Guion, preguntas y glosario (como T-68 y T-69).
 
 **Criterio de finalización:** El JSON pasa el validador en desarrollo.
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-84 — Tuberculosis: modelos, efectos y voces
+### T-82 — Diabetes tipo 2: modelos, efectos y voces
 
-- **Objetivo:** Producir lo visual y lo sonoro de tuberculosis.
+- **Objetivo:** Producir lo visual y lo sonoro de diabetes tipo 2.
 - **Requisitos relacionados:** RNF-05, spec §8, RN-13
-- **Archivos afectados:** `public/modelos/tuberculosis/`, `public/audio/tuberculosis/`
+- **Archivos afectados:** `public/modelos/diabetes-2/`, `public/audio/diabetes-2/`
+- **Dependencias:** T-81
+- **Responsable:** IA (asistente)
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Modelos de cuerpo y órgano (como T-70).
+- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-71).
+- [ ] Efectos, sonidos y voces (como T-72 y T-73).
+
+**Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
+
+**Evidencia:** Video corto con sonido en el PR.
+
+### T-83 — Diabetes tipo 2: escuchar, verificar y aprobar
+
+- **Objetivo:** Validar diabetes tipo 2 como la prueba vertical.
+- **Requisitos relacionados:** RN-12, RN-13, CA-19
+- **Archivos afectados:** —
+- **Dependencias:** T-82
+- **Responsable:** Sebastian Madrigal Torres
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Escuchar los audios (como T-74).
+- [ ] Verificar las citas (como T-75).
+- [ ] Aprobar con la lista de CA-19 (como T-76).
+
+**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
+
+**Evidencia:** Commits del responsable y aprobación en el PR.
+
+### T-84 — Tuberculosis: contenido
+
+- **Objetivo:** Escribir todo el contenido de tuberculosis.
+- **Requisitos relacionados:** RN-02, RN-10, RN-12, RN-14
+- **Archivos afectados:** `public/datos/enfermedades/tuberculosis.json`, `estructuras.json`, `glosario.json`
 - **Dependencias:** T-83
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
-- [ ] Modelos de cuerpo y órgano (como T-69).
-- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-70).
-- [ ] Efectos, sonidos y voces (como T-71 y T-72).
+- [ ] Estructuras y catálogo (como T-66).
+- [ ] Fases, etapas, síntomas y diagnóstico con citas (como T-67).
+- [ ] Guion, preguntas y glosario (como T-68 y T-69).
+
+**Criterio de finalización:** El JSON pasa el validador en desarrollo.
+
+**Evidencia:** Salida de `vitest run` en el PR.
+
+### T-85 — Tuberculosis: modelos, efectos y voces
+
+- **Objetivo:** Producir lo visual y lo sonoro de tuberculosis.
+- **Requisitos relacionados:** RNF-05, spec §8, RN-13
+- **Archivos afectados:** `public/modelos/tuberculosis/`, `public/audio/tuberculosis/`
+- **Dependencias:** T-84
+- **Responsable:** IA (asistente)
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Modelos de cuerpo y órgano (como T-70).
+- [ ] Tejido y animaciones, solo si no se aplicó el mínimo aceptable (como T-71).
+- [ ] Efectos, sonidos y voces (como T-72 y T-73).
 
 **Criterio de finalización:** La enfermedad se recorre completa en la versión de desarrollo.
 
 **Evidencia:** Video corto con sonido en el PR.
 
-### T-85 — Tuberculosis: escuchar, verificar y aprobar
+### T-86 — Tuberculosis: escuchar, verificar y aprobar
 
 - **Objetivo:** Validar tuberculosis como la prueba vertical.
 - **Requisitos relacionados:** RN-12, RN-13, CA-19
 - **Archivos afectados:** —
-- **Dependencias:** T-84
+- **Dependencias:** T-85
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
 **Actividades:**
 
-- [ ] Escuchar los audios (como T-73).
-- [ ] Verificar las citas (como T-74).
-- [ ] Aprobar con la lista de CA-19 (como T-75).
+- [ ] Escuchar los audios (como T-74).
+- [ ] Verificar las citas (como T-75).
+- [ ] Aprobar con la lista de CA-19 (como T-76).
 
 **Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
 
@@ -1641,12 +1662,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 ## 8. Fase 5 — Pruebas
 
-### T-86 — Pruebas automáticas
+### T-87 — Pruebas automáticas
 
 - **Objetivo:** Comprobar toda la lógica y los datos.
 - **Requisitos relacionados:** P§11, RN-02
 - **Archivos afectados:** `pruebas/`
-- **Dependencias:** T-85
+- **Dependencias:** T-86
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1659,12 +1680,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Salida de `vitest run` en el PR.
 
-### T-87 — Rendimiento por enfermedad
+### T-88 — Rendimiento por enfermedad
 
 - **Objetivo:** Comprobar los fps.
 - **Requisitos relacionados:** RNF-01, CA-14
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1677,12 +1698,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Capturas del medidor de fps.
 
-### T-88 — Sin internet y privacidad
+### T-89 — Sin internet y privacidad
 
 - **Objetivo:** Comprobar que la app no usa la red.
 - **Requisitos relacionados:** RNF-02, RNF-05, CA-15, CP-21
 - **Archivos afectados:** —
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1695,12 +1716,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura de la pestaña de red.
 
-### T-89 — Navegadores y tamaños
+### T-90 — Navegadores y tamaños
 
 - **Objetivo:** Comprobar compatibilidad y límites.
 - **Requisitos relacionados:** CA-01, CA-17
 - **Archivos afectados:** —
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1713,12 +1734,31 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-90 — Lighthouse
+### T-91 — Sitio publicado en Vercel
+
+- **Objetivo:** Comprobar el sitio de producción.
+- **Requisitos relacionados:** RNF-02, RNF-05, CA-25, CP-28
+- **Archivos afectados:** —
+- **Dependencias:** T-87
+- **Responsable:** IA (asistente)
+- **Estado:** Pendiente
+
+**Actividades:**
+
+- [ ] Abrir el sitio en una ventana privada con la red limitada a 20 Mb/s en las herramientas del navegador.
+- [ ] Cargar las cuatro enfermedades.
+- [ ] Comprobar que no hay cookies ni analítica y que solo aparece contenido verificado.
+
+**Criterio de finalización:** CA-25 y CP-28 se cumplen.
+
+**Evidencia:** Dirección del sitio y capturas.
+
+### T-92 — Lighthouse
 
 - **Objetivo:** Revisar la accesibilidad final.
 - **Requisitos relacionados:** CA-16
 - **Archivos afectados:** —
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1730,31 +1770,31 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Informe de Lighthouse.
 
-### T-91 — Casos de prueba manuales
+### T-93 — Casos de prueba manuales
 
 - **Objetivo:** Ejecutar todos los casos del spec.
 - **Requisitos relacionados:** Spec §15
 - **Archivos afectados:** —
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
-- [ ] Ejecutar CP-01 a CP-27.
+- [ ] Ejecutar CP-01 a CP-28.
 - [ ] Registrar el resultado y la evidencia de cada uno.
 - [ ] Registrar los defectos en la sección de errores.
 
-**Criterio de finalización:** Los 27 casos tienen resultado y evidencia.
+**Criterio de finalización:** Los 28 casos tienen resultado y evidencia.
 
 **Evidencia:** Matriz de pruebas en el PR.
 
-### T-92 — Revisión del historial de verificación
+### T-94 — Revisión del historial de verificación
 
 - **Objetivo:** Comprobar quién marcó las citas.
 - **Requisitos relacionados:** RN-12, C§4
 - **Archivos afectados:** —
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -1767,12 +1807,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Nota de revisión en el PR.
 
-### T-93 — Enlaces de fuentes
+### T-95 — Enlaces de fuentes
 
 - **Objetivo:** Comprobar que las fuentes se pueden abrir.
 - **Requisitos relacionados:** Spec §13
 - **Archivos afectados:** Los JSON de `public/datos/`
-- **Dependencias:** T-86
+- **Dependencias:** T-87
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1785,12 +1825,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Lista de enlaces revisados.
 
-### T-94 — Ruta de nuevas enfermedades
+### T-96 — Ruta de nuevas enfermedades
 
 - **Objetivo:** Probar que se puede agregar una enfermedad sin tocar el motor.
 - **Requisitos relacionados:** Spec §16, RNF-04, CP-17
 - **Archivos afectados:** `public/datos/`
-- **Dependencias:** T-86, T-08
+- **Dependencias:** T-87, T-09
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1800,23 +1840,24 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 - [ ] Validarla y añadirla al índice.
 - [ ] Retirarla al terminar.
 
-**Criterio de finalización:** Pasa el validador y aparece en el menú sin recompilar.
+**Criterio de finalización:** Pasa el validador y aparece en el menú sin cambiar el código; en la vista previa de Vercel también aparece.
 
 **Evidencia:** Salida de `vitest run` y captura con fecha en el PR.
 
-### T-95 — Ensayo de la presentación
+### T-97 — Ensayo de la presentación
 
 - **Objetivo:** Probar en las condiciones reales de la clase.
 - **Requisitos relacionados:** CA-20, CP-23
 - **Archivos afectados:** —
-- **Dependencias:** T-87 a T-94
+- **Dependencias:** T-88 a T-96
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
 **Actividades:**
 
 - [ ] Conectar el proyector a 1280×720 y los parlantes del salón.
-- [ ] Recorrer la presentación en pantalla completa.
+- [ ] Recorrer la presentación en pantalla completa en el sitio publicado.
+- [ ] Probar la copia local sin internet, por si falla el wifi del salón.
 
 **Criterio de finalización:** Se lee desde el fondo, se oye bien y mantiene ≥ 30 fps.
 
@@ -1824,31 +1865,31 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 ## 9. Fase 6 — Documentación y entrega
 
-### T-96 — README final
+### T-98 — README final
 
 - **Objetivo:** Completar la documentación.
 - **Requisitos relacionados:** C§4, spec §17
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-95
+- **Dependencias:** T-97
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
 - [ ] Describir cada módulo y cada script.
-- [ ] Documentar la instalación y cómo ejecutar las versiones de desarrollo y presentación.
-- [ ] Incluir el equipo de referencia, los fps y la fecha de presentación.
+- [ ] Documentar la instalación, cómo ejecutar las versiones de desarrollo y presentación y cómo se publica en Vercel.
+- [ ] Incluir la dirección del sitio, el equipo de referencia, los fps y la fecha de presentación.
 
 **Criterio de finalización:** El README permite instalar y ejecutar el proyecto desde cero.
 
 **Evidencia:** Commit del README.
 
-### T-97 — Créditos y licencias completos
+### T-99 — Créditos y licencias completos
 
 - **Objetivo:** Dar crédito a todos los recursos.
 - **Requisitos relacionados:** RF-09, C§7
 - **Archivos afectados:** `public/datos/creditos.json`
-- **Dependencias:** T-95
+- **Dependencias:** T-97
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1860,12 +1901,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Captura con fecha en el PR.
 
-### T-98 — Limitaciones conocidas
+### T-100 — Limitaciones conocidas
 
 - **Objetivo:** Registrar lo que queda pendiente.
 - **Requisitos relacionados:** Spec §17
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-95
+- **Dependencias:** T-97
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1877,12 +1918,12 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 
 **Evidencia:** Commit del README.
 
-### T-99 — Entrega final
+### T-101 — Entrega final
 
 - **Objetivo:** Cerrar el proyecto.
 - **Requisitos relacionados:** Spec §17
 - **Archivos afectados:** Repositorio
-- **Dependencias:** T-96, T-97, T-98
+- **Dependencias:** T-98, T-99, T-100
 - **Responsable:** Sebastian Madrigal Torres
 - **Estado:** Pendiente
 
@@ -1909,111 +1950,114 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 | Tarea | Responsable | Estado | Evidencia |
 |---|---|---|---|
 | T-01 Proyecto base | IA (asistente) | Pendiente | — |
-| T-02 README inicial | IA (asistente) | Pendiente | — |
-| T-03 Decodificador Draco | IA (asistente) | Pendiente | — |
-| T-04 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
-| T-05 Créditos iniciales | IA (asistente) | Pendiente | — |
-| T-06 Prueba de Piper | IA (asistente) | Pendiente | — |
-| T-07 Prueba técnica de Z-Anatomy | IA (asistente) | Pendiente | — |
-| T-08 Plantilla de enfermedad | IA (asistente) | Pendiente | — |
-| T-09 Tipos de las entidades | IA (asistente) | Pendiente | — |
-| T-10 Enfermedad de ejemplo ficticia | IA (asistente) | Pendiente | — |
-| T-11 Cargador | IA (asistente) | Pendiente | — |
-| T-12 Validador: campos obligatorios | IA (asistente) | Pendiente | — |
-| T-13 Validador: reglas de tiempo | IA (asistente) | Pendiente | — |
-| T-14 Validador: citas y versiones | IA (asistente) | Pendiente | — |
-| T-15 Validador: referencias y rangos | IA (asistente) | Pendiente | — |
-| T-16 Validador: límites de contenido | IA (asistente) | Pendiente | — |
-| T-17 Prueba de datos reales | IA (asistente) | Pendiente | — |
-| T-18 Estado central | IA (asistente) | Pendiente | — |
-| T-19 Fases, unidades y cursor | IA (asistente) | Pendiente | — |
-| T-20 Reloj: estados y acciones | IA (asistente) | Pendiente | — |
-| T-21 Velocidades y cambio de fase | IA (asistente) | Pendiente | — |
-| T-22 Etapa actual e interpolación | IA (asistente) | Pendiente | — |
-| T-23 Datos del medidor | IA (asistente) | Pendiente | — |
-| T-24 Lista de pendientes | IA (asistente) | Pendiente | — |
-| T-25 Eventos sonoros | IA (asistente) | Pendiente | — |
-| T-26 Reproductor de narración | IA (asistente) | Pendiente | — |
-| T-27 Subtítulos | IA (asistente) | Pendiente | — |
-| T-28 Lógica de preguntas | IA (asistente) | Pendiente | — |
-| T-29 Arranque y bucle mínimo | IA (asistente) | Pendiente | — |
-| T-30 Visor | IA (asistente) | Pendiente | — |
-| T-31 Carga de modelos | IA (asistente) | Pendiente | — |
-| T-32 Capas | IA (asistente) | Pendiente | — |
-| T-33 Selección de estructuras | IA (asistente) | Pendiente | — |
-| T-34 Cámara entre niveles | IA (asistente) | Pendiente | — |
-| T-35 Efectos simples | IA (asistente) | Pendiente | — |
-| T-36 Efecto de animación | IA (asistente) | Pendiente | — |
-| T-37 Partículas | IA (asistente) | Pendiente | — |
-| T-38 Resaltado | IA (asistente) | Pendiente | — |
-| T-39 Niveles de calidad | IA (asistente) | Pendiente | — |
-| T-40 Vista comparada | IA (asistente) | Pendiente | — |
-| T-41 Encuadres de narración | IA (asistente) | Pendiente | — |
-| T-42 Errores de la escena | IA (asistente) | Pendiente | — |
-| T-43 Mezclador | IA (asistente) | Pendiente | — |
-| T-44 Sintetizadores | IA (asistente) | Pendiente | — |
-| T-45 Ambiente por nivel y etapa | IA (asistente) | Pendiente | — |
-| T-46 Ritmo compartido | IA (asistente) | Pendiente | — |
-| T-47 Pantalla de inicio | IA (asistente) | Pendiente | — |
-| T-48 Carga y errores en pantalla | IA (asistente) | Pendiente | — |
-| T-49 Controles de tiempo | IA (asistente) | Pendiente | — |
-| T-50 Medidor en pantalla | IA (asistente) | Pendiente | — |
-| T-51 Panel de información | IA (asistente) | Pendiente | — |
-| T-52 Glosario | IA (asistente) | Pendiente | — |
-| T-53 Controles del narrador | IA (asistente) | Pendiente | — |
-| T-54 Ventana de pregunta | IA (asistente) | Pendiente | — |
-| T-55 Controles laterales | IA (asistente) | Pendiente | — |
-| T-56 Teclado y pantalla completa | IA (asistente) | Pendiente | — |
-| T-57 Accesibilidad | IA (asistente) | Pendiente | — |
-| T-58 Avisos permanentes | IA (asistente) | Pendiente | — |
-| T-59 Pantalla de créditos | IA (asistente) | Pendiente | — |
-| T-60 Integración completa | IA (asistente) | Pendiente | — |
-| T-61 Script de voces | IA (asistente) | Pendiente | — |
-| T-62 Script de Blender: recorte y renombrado | IA (asistente) | Pendiente | — |
-| T-63 Script de Blender: capas y exportación | IA (asistente) | Pendiente | — |
-| T-64 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
-| T-65 Estructuras de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-66 Contenido médico de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-67 Guion de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-68 Preguntas y glosario de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-69 Modelos de cuerpo y órgano | IA (asistente) | Pendiente | — |
-| T-70 Modelo de tejido y animaciones | IA (asistente) | Pendiente | — |
-| T-71 Efectos y sonidos de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-72 Voces de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-73 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
-| T-74 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
-| T-75 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
-| T-76 Control del mínimo aceptable | Sebastian Madrigal Torres | Pendiente | — |
-| T-77 Cáncer de pulmón: contenido | IA (asistente) | Pendiente | — |
-| T-78 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Pendiente | — |
-| T-79 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
-| T-80 Diabetes tipo 2: contenido | IA (asistente) | Pendiente | — |
-| T-81 Diabetes tipo 2: modelos, efectos y voces | IA (asistente) | Pendiente | — |
-| T-82 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
-| T-83 Tuberculosis: contenido | IA (asistente) | Pendiente | — |
-| T-84 Tuberculosis: modelos, efectos y voces | IA (asistente) | Pendiente | — |
-| T-85 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
-| T-86 Pruebas automáticas | IA (asistente) | Pendiente | — |
-| T-87 Rendimiento por enfermedad | IA (asistente) | Pendiente | — |
-| T-88 Sin internet y privacidad | IA (asistente) | Pendiente | — |
-| T-89 Navegadores y tamaños | IA (asistente) | Pendiente | — |
-| T-90 Lighthouse | IA (asistente) | Pendiente | — |
-| T-91 Casos de prueba manuales | IA (asistente) | Pendiente | — |
-| T-92 Revisión del historial de verificación | Sebastian Madrigal Torres | Pendiente | — |
-| T-93 Enlaces de fuentes | IA (asistente) | Pendiente | — |
-| T-94 Ruta de nuevas enfermedades | IA (asistente) | Pendiente | — |
-| T-95 Ensayo de la presentación | Sebastian Madrigal Torres | Pendiente | — |
-| T-96 README final | IA (asistente) | Pendiente | — |
-| T-97 Créditos y licencias completos | IA (asistente) | Pendiente | — |
-| T-98 Limitaciones conocidas | IA (asistente) | Pendiente | — |
-| T-99 Entrega final | Sebastian Madrigal Torres | Pendiente | — |
+| T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Pendiente | — |
+| T-03 README inicial | IA (asistente) | Pendiente | — |
+| T-04 Decodificador Draco | IA (asistente) | Pendiente | — |
+| T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
+| T-06 Créditos iniciales | IA (asistente) | Pendiente | — |
+| T-07 Prueba de Piper | IA (asistente) | Pendiente | — |
+| T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Pendiente | — |
+| T-09 Plantilla de enfermedad | IA (asistente) | Pendiente | — |
+| T-10 Tipos de las entidades | IA (asistente) | Pendiente | — |
+| T-11 Enfermedad de ejemplo ficticia | IA (asistente) | Pendiente | — |
+| T-12 Cargador | IA (asistente) | Pendiente | — |
+| T-13 Validador: campos obligatorios | IA (asistente) | Pendiente | — |
+| T-14 Validador: reglas de tiempo | IA (asistente) | Pendiente | — |
+| T-15 Validador: citas y versiones | IA (asistente) | Pendiente | — |
+| T-16 Validador: referencias y rangos | IA (asistente) | Pendiente | — |
+| T-17 Validador: límites de contenido | IA (asistente) | Pendiente | — |
+| T-18 Prueba de datos reales | IA (asistente) | Pendiente | — |
+| T-19 Estado central | IA (asistente) | Pendiente | — |
+| T-20 Fases, unidades y cursor | IA (asistente) | Pendiente | — |
+| T-21 Reloj: estados y acciones | IA (asistente) | Pendiente | — |
+| T-22 Velocidades y cambio de fase | IA (asistente) | Pendiente | — |
+| T-23 Etapa actual e interpolación | IA (asistente) | Pendiente | — |
+| T-24 Datos del medidor | IA (asistente) | Pendiente | — |
+| T-25 Lista de pendientes | IA (asistente) | Pendiente | — |
+| T-26 Eventos sonoros | IA (asistente) | Pendiente | — |
+| T-27 Reproductor de narración | IA (asistente) | Pendiente | — |
+| T-28 Subtítulos | IA (asistente) | Pendiente | — |
+| T-29 Lógica de preguntas | IA (asistente) | Pendiente | — |
+| T-30 Arranque y bucle mínimo | IA (asistente) | Pendiente | — |
+| T-31 Visor | IA (asistente) | Pendiente | — |
+| T-32 Carga de modelos | IA (asistente) | Pendiente | — |
+| T-33 Capas | IA (asistente) | Pendiente | — |
+| T-34 Selección de estructuras | IA (asistente) | Pendiente | — |
+| T-35 Cámara entre niveles | IA (asistente) | Pendiente | — |
+| T-36 Efectos simples | IA (asistente) | Pendiente | — |
+| T-37 Efecto de animación | IA (asistente) | Pendiente | — |
+| T-38 Partículas | IA (asistente) | Pendiente | — |
+| T-39 Resaltado | IA (asistente) | Pendiente | — |
+| T-40 Niveles de calidad | IA (asistente) | Pendiente | — |
+| T-41 Vista comparada | IA (asistente) | Pendiente | — |
+| T-42 Encuadres de narración | IA (asistente) | Pendiente | — |
+| T-43 Errores de la escena | IA (asistente) | Pendiente | — |
+| T-44 Mezclador | IA (asistente) | Pendiente | — |
+| T-45 Sintetizadores | IA (asistente) | Pendiente | — |
+| T-46 Ambiente por nivel y etapa | IA (asistente) | Pendiente | — |
+| T-47 Ritmo compartido | IA (asistente) | Pendiente | — |
+| T-48 Pantalla de inicio | IA (asistente) | Pendiente | — |
+| T-49 Carga y errores en pantalla | IA (asistente) | Pendiente | — |
+| T-50 Controles de tiempo | IA (asistente) | Pendiente | — |
+| T-51 Medidor en pantalla | IA (asistente) | Pendiente | — |
+| T-52 Panel de información | IA (asistente) | Pendiente | — |
+| T-53 Glosario | IA (asistente) | Pendiente | — |
+| T-54 Controles del narrador | IA (asistente) | Pendiente | — |
+| T-55 Ventana de pregunta | IA (asistente) | Pendiente | — |
+| T-56 Controles laterales | IA (asistente) | Pendiente | — |
+| T-57 Teclado y pantalla completa | IA (asistente) | Pendiente | — |
+| T-58 Accesibilidad | IA (asistente) | Pendiente | — |
+| T-59 Avisos permanentes | IA (asistente) | Pendiente | — |
+| T-60 Pantalla de créditos | IA (asistente) | Pendiente | — |
+| T-61 Integración completa | IA (asistente) | Pendiente | — |
+| T-62 Script de voces | IA (asistente) | Pendiente | — |
+| T-63 Script de Blender: recorte y renombrado | IA (asistente) | Pendiente | — |
+| T-64 Script de Blender: capas y exportación | IA (asistente) | Pendiente | — |
+| T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
+| T-66 Estructuras de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-67 Contenido médico de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-68 Guion de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-69 Preguntas y glosario de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-70 Modelos de cuerpo y órgano | IA (asistente) | Pendiente | — |
+| T-71 Modelo de tejido y animaciones | IA (asistente) | Pendiente | — |
+| T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-73 Voces de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
+| T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
+| T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
+| T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Pendiente | — |
+| T-78 Cáncer de pulmón: contenido | IA (asistente) | Pendiente | — |
+| T-79 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Pendiente | — |
+| T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
+| T-81 Diabetes tipo 2: contenido | IA (asistente) | Pendiente | — |
+| T-82 Diabetes tipo 2: modelos, efectos y voces | IA (asistente) | Pendiente | — |
+| T-83 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
+| T-84 Tuberculosis: contenido | IA (asistente) | Pendiente | — |
+| T-85 Tuberculosis: modelos, efectos y voces | IA (asistente) | Pendiente | — |
+| T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
+| T-87 Pruebas automáticas | IA (asistente) | Pendiente | — |
+| T-88 Rendimiento por enfermedad | IA (asistente) | Pendiente | — |
+| T-89 Sin internet y privacidad | IA (asistente) | Pendiente | — |
+| T-90 Navegadores y tamaños | IA (asistente) | Pendiente | — |
+| T-91 Sitio publicado en Vercel | IA (asistente) | Pendiente | — |
+| T-92 Lighthouse | IA (asistente) | Pendiente | — |
+| T-93 Casos de prueba manuales | IA (asistente) | Pendiente | — |
+| T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Pendiente | — |
+| T-95 Enlaces de fuentes | IA (asistente) | Pendiente | — |
+| T-96 Ruta de nuevas enfermedades | IA (asistente) | Pendiente | — |
+| T-97 Ensayo de la presentación | Sebastian Madrigal Torres | Pendiente | — |
+| T-98 README final | IA (asistente) | Pendiente | — |
+| T-99 Créditos y licencias completos | IA (asistente) | Pendiente | — |
+| T-100 Limitaciones conocidas | IA (asistente) | Pendiente | — |
+| T-101 Entrega final | Sebastian Madrigal Torres | Pendiente | — |
 
 ## 12. Checklist final
 
 - [ ] Tareas obligatorias terminadas y comprobadas (o el mínimo aceptable del spec §2).
 - [ ] Requisitos implementados.
 - [ ] Restricciones respetadas.
-- [ ] Pruebas documentadas: `vitest run`, CA-01 a CA-24 y CP-01 a CP-27.
+- [ ] Pruebas documentadas: `vitest run`, CA-01 a CA-25 y CP-01 a CP-28.
+- [ ] Sitio publicado en Vercel y copia local sin internet comprobados.
 - [ ] Todas las citas verificadas por el responsable y todos los audios escuchados.
 - [ ] Errores críticos resueltos.
 - [ ] Código y documentación entregados.
@@ -2021,7 +2065,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 ## 13. Cierre
 
 - **Estado del proyecto:** Pendiente
-- **Tareas completadas:** 0 de 99
+- **Tareas completadas:** 0 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** documentos aprobados el 2026-12-08; se puede empezar por T-01.
+- **Observaciones:** antes de T-01 falta aprobar `@types/three` (PLAN §3) y firmar la constitución.

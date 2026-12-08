@@ -13,18 +13,18 @@
 
 ## 1. Descripción, objetivos y usuarios
 
-Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una línea de tiempo. El usuario elige una enfermedad y ve qué partes ataca, en qué orden y cuándo la persona empieza a sentir algo, con cámara cinematográfica, sonido ambiental y un narrador. Puede elegir la velocidad, pausar, acercarse del cuerpo al tejido, comparar con un cuerpo sano y responder preguntas de predicción. Muestra un **curso típico**: los tiempos son aproximados y varían entre personas. Es un proyecto académico para presentar en clase con proyector; la app no se publica como sitio web (el código está en un repositorio público).
+Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una línea de tiempo. El usuario elige una enfermedad y ve qué partes ataca, en qué orden y cuándo la persona empieza a sentir algo, con cámara cinematográfica, sonido ambiental y un narrador. Puede elegir la velocidad, pausar, acercarse del cuerpo al tejido, comparar con un cuerpo sano y responder preguntas de predicción. Muestra un **curso típico**: los tiempos son aproximados y varían entre personas. Es un proyecto académico para presentar en clase con proyector; se publica en Vercel y también funciona sin internet en el portátil de la presentación. El código está en un repositorio público.
 
 - **Objetivo general:** que una persona entienda qué pasa, dónde, en qué orden y en cuánto tiempo avanza una enfermedad, y cuánto tiempo puede avanzar sin síntomas.
 - **Usuarios:** estudiantes de bachillerato y de primeros semestres de salud, y docentes. Los libros muestran imágenes fijas y es difícil ver cómo avanza un proceso de años.
 
 ## 2. Alcance
 
-**Incluye:** cuatro enfermedades (§8); línea de tiempo dividida por fases, con velocidad ajustable y salto entre etapas; medidor de síntomas y diagnóstico típico; cuerpo 3D con capas y tres niveles (cuerpo, órgano, tejido); vista opcional sano vs. enfermo; animaciones y partículas; cámara cinematográfica; sonido ambiental y efectos; narrador con voz sintética y subtítulos; modo opcional de preguntas de predicción; panel por etapa con glosario y fuentes; pantalla de créditos.
+**Incluye:** cuatro enfermedades (§8); línea de tiempo dividida por fases, con velocidad ajustable y salto entre etapas; medidor de síntomas y diagnóstico típico; cuerpo 3D con capas y tres niveles (cuerpo, órgano, tejido); vista opcional sano vs. enfermo; animaciones y partículas; cámara cinematográfica; sonido ambiental y efectos; narrador con voz sintética y subtítulos; modo opcional de preguntas de predicción; panel por etapa con glosario y fuentes; pantalla de créditos; publicación del sitio en Vercel.
 
 **Mínimo aceptable:** si a dos semanas de la presentación (fecha anotada en el README) no están completas las cuatro enfermedades, se entrega aterosclerosis completa y las otras tres sin el nivel tejido. Es lo único que se puede recortar.
 
-**No incluye:** elegir factores de riesgo o tratamientos (las etapas que no ocurren en todas las personas se muestran como **condicionales**, RN-11); narración generada en vivo; música; quiz con puntaje; otros idiomas; cuentas; guardado; realidad virtual; celulares; pantallas táctiles; publicar la app como sitio web ni uso comercial.
+**No incluye:** elegir factores de riesgo o tratamientos (las etapas que no ocurren en todas las personas se muestran como **condicionales**, RN-11); narración generada en vivo; música; quiz con puntaje; otros idiomas; cuentas; guardado; realidad virtual; celulares; pantallas táctiles ni uso comercial.
 
 ## 3. Requisitos funcionales
 
@@ -51,10 +51,10 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 ## 4. Requisitos no funcionales
 
 - **RNF-01 (Rendimiento):** ≥ 30 fps en calidad alta en el **equipo de referencia**: el portátil de la presentación, con el cargador conectado (especificaciones y fps medidos al empezar, anotados en el README). Hay dos niveles de calidad: *alta*, con efectos visuales de acabado, y *básica*, con solo el contorno de resaltado. Si los fps bajan de 30 durante 3 s, pasa sola a básica y no vuelve sola; una elección manual desactiva el cambio automático.
-- **RNF-02 (Seguridad y privacidad):** sitio estático sin servidor, sin datos personales ni cookies; las respuestas a las preguntas no se guardan.
+- **RNF-02 (Seguridad y privacidad):** sitio estático sin servidor, sin datos personales, cookies ni analítica (tampoco la de Vercel); las respuestas a las preguntas no se guardan.
 - **RNF-03 (Usabilidad):** español; todos los controles con teclado y foco visible (§10); contraste WCAG AA; subtítulos siempre disponibles (≥ 28 px a 1280×720) y panel ≥ 18 px; un lector de pantalla anuncia la etapa, los subtítulos y las preguntas; se respeta la preferencia del sistema de reducir movimiento.
-- **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el motor ni recompilar, siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
-- **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa con la tecla F. Funciona completa sin internet; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad y carga completa ≤ 10 s.
+- **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el código del motor (en el sitio publicado basta con volver a construirlo, y Vercel lo hace solo al unir a `main`), siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
+- **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa con la tecla F. Se publica en Vercel: cada PR tiene una vista previa y cada unión a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
 - **RNF-06 (Estilo visual y sonoro):** semiilustrado y no gráfico. Fondo azul oscuro; tejido sano en rosados y rojos suaves; lesiones en ámbar y amarillo; resaltado con contorno cian. Iluminación común a todas las enfermedades y materiales que parecen tejido húmedo. Los efectos de sonido no sobresaltan: suenan por debajo del volumen máximo y sin entrar de golpe.
 
 ## 5. Tecnologías, recursos y arquitectura
@@ -212,6 +212,7 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 - **CA-22 (RF-13):** con la vista comparada, ambos lados usan la misma cámara; "Sano" no cambia al avanzar el tiempo; al desactivarla vuelve la calidad anterior.
 - **CA-23 (RF-14):** con el modo activo, cada pregunta aparece una sola vez al inicio de su etapa, el reloj espera hasta "Continuar" u "Omitir", el panel no adelanta la respuesta y la explicación se muestra; con el modo apagado no aparece ninguna.
 - **CA-24 (RF-15):** cada término del glosario se subraya en su primera aparición en el panel y su definición, con su fuente, se abre con el ratón y con Tab.
+- **CA-25 (RNF-02, RNF-05):** el sitio publicado en Vercel muestra las cuatro enfermedades, carga cada una en ≤ 10 s con 20 Mb/s, solo con contenido verificado, y sin cookies ni analítica.
 
 ## 15. Casos de prueba
 
@@ -233,7 +234,7 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 | CP-14 | §13 | Audio que se corta (red limitada en las herramientas del navegador) | 5 s después de lo que debía durar, el reloj sigue |
 | CP-15 | RF-01 | Cambiar de enfermedad durante una pregunta | Se cierra la pregunta y la nueva enfermedad carga desde cero |
 | CP-16 | §9 | Ocultar la pestaña 30 s mientras se reproduce | Al volver está en pausa y no se saltó nada |
-| CP-17 | RNF-04 | Agregar una enfermedad de prueba solo con archivos y el índice | Aparece en el menú sin recompilar |
+| CP-17 | RNF-04 | Agregar una enfermedad de prueba solo con archivos y el índice | Aparece en el menú sin cambiar el código |
 | CP-18 | RF-10 | Ir al nivel corazón y reproducir hasta el infarto | El latido visual y el sonoro se aceleran juntos y el efecto suena en su momento |
 | CP-19 | §9 | Reproducir hasta una narración en el nivel tejido | El flujo de sangre y el latido siguen mientras habla el narrador |
 | CP-20 | RNF-01 | Limitar la CPU en las herramientas del navegador hasta bajar de 30 fps | A los 3 s pasa a calidad básica y se queda ahí |
@@ -244,6 +245,7 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 | CP-25 | RF-13 | Activar la vista comparada en el nivel tejido y avanzar | "Sano" no cambia, "Enfermo" sí, ambos con la misma cámara |
 | CP-26 | RF-14 | Activar el modo preguntas, responder una mal y luego reiniciar | Se marca la correcta con su explicación; tras reiniciar, la pregunta vuelve a aparecer |
 | CP-27 | RF-15 | Tab hasta un término subrayado del panel | Aparece su definición y su fuente |
+| CP-28 | RNF-05 | Abrir el sitio publicado en una ventana privada, con la red limitada a 20 Mb/s | Las cuatro enfermedades cargan en ≤ 10 s y no hay cookies |
 
 ## 16. Ruta para agregar una enfermedad
 
@@ -253,7 +255,7 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 2. **Registrarla:** se agrega a la tabla de §8 siguiendo la gestión de cambios de la constitución (§11), que sube la versión de este documento.
 3. **Contenido:** fases, etapas, síntomas, diagnóstico típico, narraciones, preguntas y términos nuevos del glosario, todo con citas (RN-02, RN-12). Si faltan partes del cuerpo en el catálogo de estructuras, se agregan con su cita.
 4. **Modelos, animaciones y voces:** dentro de los límites de RNF-05, con el estilo de RNF-06 y las voces de RN-13.
-5. **Publicarla en la app:** se añade al índice y aparece en el menú sin recompilar.
+5. **Publicarla:** se añade al índice y aparece en el menú sin cambiar el motor; al unirse a `main`, Vercel la publica en el sitio.
 6. **Aprobarla:** el responsable verifica las citas, escucha los audios, la aprueba con la lista de CA-19, y la enfermedad cumple CA-03 a CA-06, CA-10 a CA-12, CA-14, CA-17, CA-18, CA-21 y CA-23, además de cargar sin errores en ≤ 10 s.
 
 ## 17. Instrucciones para la IA, orden y terminado
@@ -261,13 +263,13 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 **Instrucciones:** leer `CONSTITUTION.md` y este documento; respetar el alcance y las tecnologías; no inventar funcionalidades ni dependencias; preguntar ante contradicciones; hacer las tareas de `TASKS.md` una por una, explicando cada cambio y reportando por separado las pruebas ejecutadas y las pendientes; escribir el contenido médico solo según RN-12.
 
 **Orden recomendado:**
-1. Preparación: proyecto base, medición del equipo de referencia y preparación de los recursos de §5.
+1. Preparación: proyecto base, publicación en Vercel, medición del equipo de referencia y preparación de los recursos de §5.
 2. Lógica principal: datos y validación, reloj, narrador, preguntas y sonido, con pruebas.
 3. **Prueba vertical de aterosclerosis**, completa, aprobada por el responsable (CA-19).
 4. Las otras tres enfermedades (con el mínimo aceptable de §2 si el tiempo no alcanza), y luego los criterios y casos de prueba.
 5. Documentación: README, créditos y licencias.
 
-**Terminado:** requisitos implementados (o el mínimo aceptable) y restricciones respetadas · CA-01 a CA-24 verificados y CP-01 a CP-27 documentados · todas las citas verificadas y todos los audios escuchados · limitaciones conocidas registradas · código, documentación y créditos disponibles.
+**Terminado:** requisitos implementados (o el mínimo aceptable) y restricciones respetadas · CA-01 a CA-25 verificados y CP-01 a CP-28 documentados · todas las citas verificadas y todos los audios escuchados · limitaciones conocidas registradas · código, documentación y créditos disponibles.
 
 ## 18. Registro de cambios
 

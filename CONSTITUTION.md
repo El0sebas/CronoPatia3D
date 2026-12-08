@@ -13,7 +13,7 @@
 
 ## 1. Propósito y jerarquía
 
-Reglas para construir una aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con animación, sonido y un narrador, cómo avanzan enfermedades bien estudiadas (con una guía de práctica clínica vigente o una ficha de la OMS/OPS). Es un **proyecto académico** para presentar en clase: la app no se publica como sitio web ni tiene uso comercial; el repositorio es público. Aplica a toda persona y a todo agente de IA que participe.
+Reglas para construir una aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con animación, sonido y un narrador, cómo avanzan enfermedades bien estudiadas (con una guía de práctica clínica vigente o una ficha de la OMS/OPS). Es un **proyecto académico** para presentar en clase: la app se publica en Vercel como sitio educativo, sin uso comercial, y el repositorio es público. Aplica a toda persona y a todo agente de IA que participe.
 
 **Jerarquía:** `CONSTITUTION.md` > `PROJECT_SPEC.md` > `PLAN.md` > `TASKS.md`. Si dos documentos se contradicen, manda el de mayor rango hasta que el conflicto se resuelva con §11.
 
@@ -40,7 +40,7 @@ La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisi
 | Tipos de Three.js (`@types/three`) | Comprobar con TypeScript el código que usa Three.js (solo al programar; no va dentro de la app) |
 | Blender (scripts de Python) | Preparar y animar modelos |
 
-**Herramientas permitidas** (no van dentro de la app): Node.js y npm para ejecutar Vite y Vitest; Python para los scripts de `herramientas/`; Piper TTS y ffmpeg para generar las voces; Lighthouse para revisar la accesibilidad; git para el control de versiones. No se usa ninguna otra dependencia ni herramienta. Para agregar una, se sigue §11.
+**Herramientas permitidas** (no van dentro de la app): Node.js y npm para ejecutar Vite y Vitest; Python para los scripts de `herramientas/`; Piper TTS y ffmpeg para generar las voces; Lighthouse para revisar la accesibilidad; git para el control de versiones; Vercel (plan Hobby, solo uso no comercial) para publicar el sitio. No se usa ninguna otra dependencia ni herramienta. Para agregar una, se sigue §11.
 
 ## 4. Principios de desarrollo
 
@@ -64,7 +64,7 @@ La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisi
 - **Archivos:** `kebab-case` (`linea-tiempo.ts`, `aterosclerosis-iam.json`).
 - **Variables y funciones:** `camelCase`. **Clases, tipos y módulos:** `PascalCase`. **Constantes:** `MAYUSCULAS_CON_GUION`.
 - **Comentarios:** explican el *por qué*, no el *qué*.
-- **Estructura:** una carpeta por módulo en `src/`. Los datos, modelos y audios se leen en tiempo de ejecución desde `public/`, para no recompilar. Los scripts que generan voces y modelos van en `herramientas/` y no forman parte de la app.
+- **Estructura:** una carpeta por módulo en `src/`. Los datos, modelos y audios se leen en tiempo de ejecución desde `public/`, así que agregarlos no exige cambiar el código. Los scripts que generan voces y modelos van en `herramientas/` y no forman parte de la app.
 
 ## 6. Restricciones no negociables
 
@@ -85,7 +85,7 @@ El proyecto **NO** debe:
 
 - **Datos tratados:** solo contenido educativo. No se guarda ningún dato personal.
 - **Validaciones obligatorias:** el JSON de cada enfermedad se valida al cargarse según las reglas del spec.
-- **Servicios externos:** ninguno. La app funciona sin internet en el equipo de presentación; solo los enlaces a fuentes, que abre el usuario, usan la red. Sin analítica ni cookies.
+- **Servicios externos:** la app no llama a ninguno. El sitio se aloja en Vercel sin Vercel Analytics ni Speed Insights; la app también funciona sin internet en el equipo de presentación, y solo los enlaces a fuentes, que abre el usuario, usan la red. Sin analítica ni cookies.
 - **Secretos y credenciales:** no aplica.
 
 ## 9. Reglas para el uso de IA
@@ -103,7 +103,7 @@ El proyecto **NO** debe:
 
 - **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
 - **Ramas y commits:** `main` (estable) y una rama por tarea `tarea/T-XX-descripcion`; commits `T-XX: descripción breve en español`.
-- **Unión a `main`:** requiere la aprobación del responsable y `vitest run` pasando con su evidencia.
+- **Unión a `main`:** requiere la aprobación del responsable y `vitest run` pasando con su evidencia. Cada PR tiene una vista previa en Vercel y cada unión a `main` publica el sitio.
 - **Binarios:** máximo 10 MB por archivo GLB o MP3; un archivo mayor se optimiza antes de subirlo.
 
 ## 11. Gestión de cambios
@@ -122,7 +122,7 @@ El proyecto **NO** debe:
 
 - [x] Tecnologías, principios, convenciones, restricciones, seguridad y licencias documentados.
 - [x] Roles asignados, recursos elegidos y coherencia con `PROJECT_SPEC.md` v1.1 verificada.
-- [ ] `creditos.json` creado (T-05 de `TASKS.md`).
+- [ ] `creditos.json` creado (T-06 de `TASKS.md`).
 - [x] Constitución firmada por el responsable:
 
 | Nombre | Rol | Fecha | Decisión |

@@ -4,10 +4,14 @@
 <script type="module">
 import { Visor } from '/src/escena/visor.ts';
 import { cargarModelos, liberar } from '/src/escena/modelos.ts';
+import { activarSeleccion } from '/src/escena/seleccion.ts';
 const base = '/pruebas/ejemplo/';
 const enfermedad = await (await fetch(base + 'enfermedades/ejemplo.json')).json();
 const catalogo = (await (await fetch(base + 'estructuras.json')).json()).estructuras;
 const visor = new Visor(document.getElementById('c'));
+let raiz = visor.escena;
+activarSeleccion(visor.renderizador.domElement, visor.camara, () => raiz, () => new Map(catalogo.map((e) => [e.id, e])));
+visor.renderizador.setAnimationLoop(() => visor.dibujar());
 const memoria = [];
 for (let i = 0; i < 5; i++) {
   const progreso = [];

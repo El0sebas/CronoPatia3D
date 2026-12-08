@@ -41,7 +41,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - **Objetivo:** Crear el proyecto con Vite, TypeScript (`strict: true`), Three.js y Vitest, con la estructura de carpetas del plan.
 - **Requisitos relacionados:** C§3, C§5, P§3, P§5
 - **Archivos afectados:** `package.json`, `index.html`, `tsconfig.json`, `src/`, `public/`, `herramientas/`, `pruebas/`
-- **Dependencias:** Aprobación de `@types/three` (P§3)
+- **Dependencias:** Constitución firmada (C§12)
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -146,8 +146,9 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 **Actividades:**
 
 - [ ] Registrar Z-Anatomy, BodyParts3D y la voz de Piper con autor, licencia, enlace y cambios.
+- [ ] Registrar también Three.js (MIT) y su decodificador Draco (Apache-2.0), que van dentro de la app.
 
-**Criterio de finalización:** Los tres recursos están registrados.
+**Criterio de finalización:** Los cinco recursos están registrados.
 
 **Evidencia:** Commit con `creditos.json`.
 
@@ -1952,8 +1953,8 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 |---|---|---|---|
 | T-01 Proyecto base | IA (asistente) | Completada | commit T-01 (salida de pruebas en el mensaje) |
 | T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Pendiente | — |
-| T-03 README inicial | IA (asistente) | Pendiente | — |
-| T-04 Decodificador Draco | IA (asistente) | Pendiente | — |
+| T-03 README inicial | IA (asistente) | Completada | commit T-03; falta anotar la dirección de Vercel cuando termine T-02 |
+| T-04 Decodificador Draco | IA (asistente) | Bloqueada | decodificador copiado y servido (commit T-04); falta un GLB con Draco para probar la carga sin internet, llega con T-08 |
 | T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
 | T-06 Créditos iniciales | IA (asistente) | Pendiente | — |
 | T-07 Prueba de Piper | IA (asistente) | Pendiente | — |
@@ -2066,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 1 de 101
+- **Tareas completadas:** 2 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** antes de T-01 falta aprobar `@types/three` (PLAN §3) y firmar la constitución.
+- **Observaciones:** documentos aprobados el 2026-12-08. T-01 y T-03 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08); T-02 (conectar Vercel) es del responsable.

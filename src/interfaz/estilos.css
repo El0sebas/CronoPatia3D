@@ -116,3 +116,12 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 }
 .definicion small { display: block; margin-top: 4px; color: var(--tenue); }
 .termino:hover .definicion, .termino:focus .definicion { display: block; }
+
+/* Narrador: subtítulos ≥ 28 px sobre el 3D (RNF-03). */
+.subtitulo {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 6; width: min(90%, 900px); margin: 0;
+  padding: 8px 16px; text-align: center; font: 600 28px/1.3 system-ui, sans-serif; background: #08142ae6; border-radius: 10px;
+}
+.narrador { display: flex; gap: 6px; align-items: center; }
+.narrador button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
+.narrador input { width: 90px; accent-color: var(--acento); }

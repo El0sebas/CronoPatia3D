@@ -2,7 +2,7 @@
 // en el bucle por fotograma (PLAN §7.3).
 import * as THREE from 'three';
 import type { Cargado } from './carga';
-import type { EventoSonoro, IdNivel } from './datos/tipos';
+import type { EventoSonoro, IdNivel, Narracion } from './datos/tipos';
 import type { AlmacenEstado, Estado } from './estado';
 import { EfectosAnimacion } from './escena/animaciones';
 import { aplicarCapas } from './escena/capas';
@@ -18,6 +18,7 @@ import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
 import { el } from './interfaz/dom';
 import { dibujarMedidor } from './interfaz/medidor';
+import { controlesNarrador } from './interfaz/narrador';
 import { crearPanel } from './interfaz/panel';
 import { controlesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
@@ -27,6 +28,8 @@ import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
 import { ListaPendientes, type ElementoPendiente } from './narrador/pendientes';
 import { etapaDelPanel } from './narrador/preguntas';
+import { duracion, Reproductor } from './narrador/reproductor';
+import { crearTemporizador, subtituloEn } from './narrador/subtitulos';
 import { Ambiente } from './sonido/ambiente';
 import type { Mezclador } from './sonido/mezclador';
 
@@ -43,6 +46,10 @@ export class Simulador {
   private eventosDelCuadro: EventoSonoro[] = [];
   /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
   private preguntaAbierta = false;
+  private camara: Camarografo;
+  private reproductor: Reproductor;
+  /** Narración en curso: con audio, o solo subtítulos con un reloj real (narrador apagado o audio que falla, RN-09). */
+  private narracion: { n: Narracion; audio: boolean; reloj: ReturnType<typeof crearTemporizador> } | null = null;
 
   constructor(
     private cargado: Cargado,
@@ -69,7 +76,10 @@ export class Simulador {
     const ciclos = [...niveles].map(([id, g]) => new EfectosAnimacion(g, animaciones.get(id) ?? [], enfermedad.efectos));
     const particulas = new Particulas(this.modelo, enfermedad.efectos);
     const encuadres = new Map(enfermedad.niveles.map((n) => [n.id, n.camara]));
-    const camara = new Camarografo(this.visor.camara, this.visor.controles, niveles, encuadres);
+    const camara = (this.camara = new Camarografo(this.visor.camara, this.visor.controles, niveles, encuadres));
+    this.reproductor = new Reproductor(cargado.opcion.raiz);
+    this.reproductor.volumen = this.estado.leer().volumenNarrador;
+    this.reproductor.precargar(enfermedad.narraciones);
     const inicial = encuadres.get('cuerpo') ?? enfermedad.niveles[0].camara;
     this.visor.camara.position.fromArray(inicial.posicion);
     this.visor.controles.target.fromArray(inicial.objetivo);
@@ -127,6 +137,28 @@ export class Simulador {
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
     const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
     let etapaEnPanel = -1;
+    const narrador = controlesNarrador(
+      {
+        activar: (activo) => {
+          if (!activo) this.saltarNarracion();
+          this.estado.cambiar({ narradorActivo: activo });
+        },
+        saltar: () => this.saltarNarracion(),
+        repetir: () => {
+          const n = this.pendientes.ultimaNarracion(this.reloj.tiempo);
+          if (!n) return;
+          if (this.estado.leer().narradorActivo) this.reloj.esperarNarracion();
+          this.narrar(n);
+        },
+        volumen: (v) => {
+          this.reproductor.ponerVolumen(v);
+          this.estado.cambiar({ volumenNarrador: v });
+        },
+      },
+      { activo: this.estado.leer().narradorActivo, volumen: this.estado.leer().volumenNarrador },
+    );
+    vista.append(narrador.subtitulo);
+    tiempo.elemento.querySelector('.botones')!.insertBefore(narrador.controles, tiempo.elemento.querySelector('.curso-tipico'));
     this.elemento = el('div', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.
@@ -186,6 +218,15 @@ export class Simulador {
       const enPanel = etapaDelPanel(indice, this.preguntaAbierta);
       if (enPanel !== etapaEnPanel) infoEtapa.mostrar(ubicadas[(etapaEnPanel = enPanel)].etapa);
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
+      const n = this.narracion;
+      const segundos = n ? (n.audio ? this.reproductor.tiempoActual() : n.reloj.segundos()) : 0;
+      if (n && !n.audio && segundos >= duracion(n.n)) this.narracion = null;
+      narrador.actualizar({
+        activo: e.narradorActivo,
+        texto: this.narracion ? (subtituloEn(this.narracion.n, segundos)?.texto ?? null) : null,
+        hablando: !!this.narracion,
+        hayAnterior: !!this.pendientes.ultimaNarracion(this.reloj.tiempo),
+      });
       // 7. Calidad: baja sola a básica tras 3 s por debajo de 30 fps, salvo elección manual (RNF-01).
       if (e.calidad === 'alta' && !e.calidadManual && !e.vistaComparada && vigilante.medir(real)) this.estado.cambiar({ calidad: 'basica' });
     });
@@ -193,16 +234,46 @@ export class Simulador {
 
   private reproducir() {
     this.reloj.reproducir();
+    this.reproductor.reanudar();
     void this.mezclador?.reanudar();
   }
 
   private pausar() {
     this.reloj.pausar();
+    this.reproductor.pausar();
     void this.mezclador?.pausar();
+  }
+
+  /** Suena la narración (con encuadre si tiene) y, al terminar, el reloj sigue (RF-07, RN-07, RN-09, spec §13). */
+  private narrar(n: Narracion) {
+    this.reproductor.detener();
+    const reloj = crearTemporizador();
+    const audio = this.estado.leer().narradorActivo;
+    this.narracion = { n, audio, reloj };
+    this.camara.irANarracion(n);
+    if (n.camara) this.estado.cambiar({ nivel: this.camara.nivel }); // botones de nivel y ambiente del nivel nuevo
+    if (!audio) return;
+    this.mezclador?.narracion(true);
+    this.reproductor.reproducir(n, (fin) => {
+      this.mezclador?.narracion(false);
+      if (this.narracion?.n === n) this.narracion = fin === 'fallo' ? { n, audio: false, reloj } : null; // sin audio, siguen los subtítulos
+      this.reloj.continuar();
+    });
+  }
+
+  /** "Saltar": se corta el audio y el reloj sigue (CP-04). */
+  private saltarNarracion() {
+    this.reproductor.detener();
+    this.mezclador?.narracion(false);
+    this.narracion = null;
+    if (this.reloj.estado === 'pausaNarracion') this.reloj.continuar();
   }
 
   /** Cursor y etapas: lo que queda en el punto o después vuelve a estar pendiente (RN-06, RN-08). */
   private saltar(t: number) {
+    this.reproductor.detener(); // al saltar no suena nada intermedio (RN-08)
+    this.mezclador?.narracion(false);
+    this.narracion = null;
     this.reloj.irA(t);
     this.pendientes.recalcular(this.reloj.tiempo);
     if (this.reloj.estado !== 'pausaUsuario') void this.mezclador?.reanudar();
@@ -210,13 +281,16 @@ export class Simulador {
 
   private alActivar(e: ElementoPendiente) {
     if (e.tipo === 'evento') this.eventosDelCuadro.push(e.evento);
-    // shortcut: sin narrador ni preguntas todavía, el reloj sigue al instante; llegan en T-54 y T-55.
+    else if (e.tipo === 'narracion') this.narrar(e.narracion);
+    // shortcut: sin ventana de pregunta todavía, el reloj sigue al instante; llega en T-55.
     else queueMicrotask(() => this.reloj.continuar());
   }
 
   /** Cancela y libera todo al volver al menú o cambiar de enfermedad (RF-01). */
   destruir() {
     this.visor.renderizador.setAnimationLoop(null);
+    this.reproductor.detener();
+    this.mezclador?.narracion(false);
     for (const q of this.quitar) q();
     for (const g of this.cargado.modelos.niveles.values()) liberar(g);
     this.ambiente?.liberar();

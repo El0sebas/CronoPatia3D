@@ -80,6 +80,11 @@ export class Reproductor {
     this.actual = null;
   }
 
+  ponerVolumen(v: number) {
+    this.volumen = v;
+    if (this.actual) this.actual.audio.volume = v;
+  }
+
   /** Segundos de audio ya reproducidos, para los subtítulos. */
   tiempoActual() {
     return this.actual?.audio.currentTime ?? 0;

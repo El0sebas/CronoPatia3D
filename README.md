@@ -1,0 +1,66 @@
+# CronoPatía 3D
+
+Aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con animación, sonido y un narrador, cómo avanza una enfermedad con el tiempo: qué partes ataca, en qué orden, cuánto tiempo puede pasar sin síntomas y en qué se diferencia de un cuerpo sano.
+
+> **Material educativo. No reemplaza la consulta médica.** Muestra un curso típico: los tiempos son aproximados y varían entre personas.
+
+Proyecto académico, sin uso comercial.
+
+## Sitio publicado
+
+Se publica en Vercel con cada subida a `main`.
+
+- **Dirección:** se anota al conectar Vercel (T-02).
+
+## Ver el avance en local (solo en tu computador)
+
+Necesitas **Node.js 22 LTS** (22.12 o superior).
+
+```bash
+git clone https://github.com/El0sebas/CronoPatia3D.git
+cd CronoPatia3D
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173`. Solo se ve en tu computador, no se publica, y es la única versión que muestra el contenido médico todavía sin verificar (con una franja de aviso).
+
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | Versión de desarrollo, para ver el avance |
+| `npm test` | Ejecuta las pruebas (`vitest run`) |
+| `npm run build` | Revisa los tipos y construye la versión de presentación en `dist/` |
+| `npm run preview` | Abre la versión de presentación; funciona sin internet, como respaldo en clase |
+
+## Documentos del proyecto (SDD)
+
+| Documento | Qué contiene |
+|---|---|
+| [`CONSTITUTION.md`](CONSTITUTION.md) | Reglas que respetan el desarrollador y la IA |
+| [`PROJECT_SPEC.md`](PROJECT_SPEC.md) | Qué se construye y con qué condiciones |
+| [`PLAN.md`](PLAN.md) | Cómo se construye técnicamente |
+| [`TASKS.md`](TASKS.md) | Las tareas, su estado y su evidencia |
+
+## Módulos
+
+Cada sección se completa en la tarea que construye el módulo.
+
+| Módulo | Carpeta | Descripción |
+|---|---|---|
+| Datos | `src/datos/` | Pendiente |
+| Línea de tiempo | `src/linea-tiempo/` | Pendiente |
+| Narrador | `src/narrador/` | Pendiente |
+| Escena 3D | `src/escena/` | Pendiente |
+| Sonido | `src/sonido/` | Pendiente |
+| Interfaz | `src/interfaz/` | Pendiente |
+| Estado y arranque | `src/estado.ts`, `src/principal.ts` | Pendiente |
+| Herramientas | `herramientas/` | Pendiente |
+
+## Presentación
+
+- **Fecha de presentación:** por definir.
+- **Equipo de referencia** (portátil de la presentación, se mide en T-05): por definir.
+
+## Créditos y licencias
+
+Los recursos de terceros y sus licencias se listan en la pantalla de créditos de la app y en `public/datos/creditos.json`.

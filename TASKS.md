@@ -1979,7 +1979,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-26 Eventos sonoros | IA (asistente) | Completada | commit T-26: la prueba pasa (de varios eventos en un fotograma, el más fuerte); la activación sin detener el reloj ya la prueba T-25 |
 | T-27 Reproductor de narración | IA (asistente) | Completada | commit T-27: 4 pruebas con audio simulado pasan (fin, CP-14 corte a duración + 5 s, bloqueo o error, detener y pausa) |
 | T-28 Subtítulos | IA (asistente) | Completada | commit T-28: 2 pruebas de subtítulos pasan (segmentos por tiempo y temporizador sin narrador) |
-| T-29 Lógica de preguntas | IA (asistente) | Pendiente | — |
+| T-29 Lógica de preguntas | IA (asistente) | Completada | commit T-29: 3 pruebas de preguntas pasan; que con el modo apagado no aparezcan lo prueba T-25 |
 | T-30 Arranque y bucle mínimo | IA (asistente) | Pendiente | — |
 | T-31 Visor | IA (asistente) | Pendiente | — |
 | T-32 Carga de modelos | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 28 de 101
+- **Tareas completadas:** 29 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-28. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-29. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba de capas (T-33)</title></head>
+<body style="margin:0"><div id="c" style="width:100vw;height:100vh"></div>
+<!-- Solo en desarrollo: una "piel" (esfera) tapa un "órgano" (cubo) resaltado. ?resaltar=0 lo quita, ?piel=0 la oculta. -->
+<script type="module">
+import * as THREE from 'three';
+import { Visor } from '/src/escena/visor.ts';
+import { aplicarCapas } from '/src/escena/capas.ts';
+import { ESTADO_INICIAL } from '/src/estado.ts';
+const q = new URLSearchParams(location.search);
+const visor = new Visor(document.getElementById('c'));
+const parte = (nombre, capa, geo, color) => Object.assign(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color })), { name: nombre, userData: { capa } });
+visor.escena.add(parte('piel', 'piel', new THREE.SphereGeometry(1.4, 48, 32), '#e8b8a0'), parte('corazon', 'organos', new THREE.BoxGeometry(), '#c0392b'));
+aplicarCapas(visor.escena, { ...ESTADO_INICIAL.capas, piel: q.get('piel') !== '0' }, new Set(q.get('resaltar') === '0' ? [] : ['corazon']));
+visor.renderizador.setAnimationLoop(() => visor.dibujar());
+</script></body></html>

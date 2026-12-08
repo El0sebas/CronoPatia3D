@@ -25,6 +25,13 @@ export function asignarCapas(raiz: THREE.Object3D, archivo: string, catalogo: Es
   });
 }
 
+/** Cada parte recibe su propio material: los efectos y las capas cambian una parte sin tocar las demás. */
+function materialesPropios(raiz: THREE.Object3D) {
+  raiz.traverse((o) => {
+    if (o instanceof THREE.Mesh) o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+  });
+}
+
 /** Carga los GLB de cada nivel. Un archivo repetido se descarga una vez y se clona. */
 export async function cargarModelos(
   enfermedad: Enfermedad,
@@ -56,6 +63,7 @@ export async function cargarModelos(
       if (!cargado) continue;
       const copia = cargado.scene.clone();
       asignarCapas(copia, archivo, catalogo);
+      materialesPropios(copia);
       grupo.add(copia);
       animaciones.set(nivel.id, [...(animaciones.get(nivel.id) ?? []), ...cargado.animations]);
     }

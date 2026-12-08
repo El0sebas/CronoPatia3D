@@ -52,3 +52,11 @@ button:disabled { opacity: 0.45; cursor: default; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 2px 12px; text-align: center; font: 600 14px system-ui;
   background: repeating-linear-gradient(45deg, #f5b942, #f5b942 12px, #e0a530 12px, #e0a530 24px); color: #1a1200;
 }
+
+/* Carga y errores */
+.pantalla-carga, .pantalla-error { max-width: 760px; margin: 18vh auto 0; padding: 0 24px; }
+.progreso { display: flex; gap: 12px; align-items: center; }
+.progreso progress { flex: 1; height: 14px; accent-color: var(--acento); }
+.pantalla-error h1 { color: var(--ambar); }
+.pantalla-error ul { max-height: 50vh; overflow: auto; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 12px 12px 32px; }
+.pantalla-error li { margin: 4px 0; }

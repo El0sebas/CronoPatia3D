@@ -1999,7 +1999,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-46 Ambiente por nivel y etapa | IA (asistente) | Completada | evidencias/T-46: a 1,5 s de pasar a tejido sus sonidos están al 99 % y la respiración al 1 %; narrando el ambiente baja 12 dB y sigue sonando (CP-19); solo la pausa del usuario lo detiene |
 | T-47 Ritmo compartido | IA (asistente) | Completada | evidencias/T-47/sincronia.png: 13 inicios del latido visual contra los golpes oídos, con el ritmo de 70 a 130 lpm: error máximo 15,8 ms (≤ 100 ms, CA-10) |
 | T-48 Pantalla de inicio | IA (asistente) | Completada | evidencias/T-48/inicio.png: aviso educativo, tarjeta de la enfermedad de ejemplo con imagen y resumen, casilla 'Modo preguntas' y botón 'Créditos' |
-| T-49 Carga y errores en pantalla | IA (asistente) | Pendiente | — |
+| T-49 Carga y errores en pantalla | IA (asistente) | Completada | evidencias/T-49: carga normal; datos inexistentes, mal escritos, incoherentes y con una parte que no está en el modelo muestran su mensaje; a los 10 s aparece 'La carga está tardando' con Cancelar (con foco) y Cancelar vuelve al inicio |
 | T-50 Controles de tiempo | IA (asistente) | Pendiente | — |
 | T-51 Medidor en pantalla | IA (asistente) | Pendiente | — |
 | T-52 Panel de información | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 48 de 101
+- **Tareas completadas:** 49 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-48. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-49. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

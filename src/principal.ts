@@ -1,8 +1,10 @@
 // Arranque de la app (PLAN §7.1). El bucle por fotograma vive en el simulador (T-61).
+import { cargarTodo, ErrorDeValidacion, type Cargado } from './carga';
 import { cargarIndice } from './datos/cargador';
 import { crearEstado } from './estado';
 import './interfaz/estilos.css';
 import { el } from './interfaz/dom';
+import { pantallaCarga, pantallaError } from './interfaz/carga';
 import { pantallaInicio, type Opcion } from './interfaz/inicio';
 import { activarConGesto, crearMezclador } from './sonido/mezclador';
 
@@ -25,10 +27,39 @@ async function mostrarInicio() {
       entradas: listas.flat(),
       modoPreguntas: estado.leer().modoPreguntas,
       alCambiarModoPreguntas: (modoPreguntas) => estado.cambiar({ modoPreguntas }),
-      alElegir: (opcion) => console.info('elegida', opcion.entrada.id), // la carga llega en T-49
+      alElegir: (opcion) => void elegir(opcion),
       alCreditos: () => console.info('créditos'), // T-60
     }),
   );
+}
+
+/** Cada elección cancela la anterior (RF-01): solo la última puede mostrarse. */
+let eleccion = 0;
+
+async function elegir(opcion: Opcion) {
+  const mia = ++eleccion;
+  const cancelada = () => mia !== eleccion;
+  const carga = pantallaCarga(opcion.entrada.nombre, () => {
+    eleccion++;
+    void mostrarInicio();
+  });
+  app.replaceChildren(carga.elemento);
+  try {
+    const cargado = await cargarTodo(opcion, carga.progreso, cancelada);
+    if (cargado && !cancelada()) mostrarSimulador(cargado);
+  } catch (error) {
+    if (cancelada()) return;
+    const detalles = error instanceof ErrorDeValidacion ? error.problemas.map((p) => `${p.elemento} — ${p.regla}: ${p.detalle}`) : [];
+    const titulo = error instanceof ErrorDeValidacion ? 'No se pudo cargar la enfermedad: sus datos no cumplen las reglas' : (error as Error).message;
+    app.replaceChildren(pantallaError(titulo, detalles, () => void mostrarInicio()));
+  } finally {
+    carga.cerrar();
+  }
+}
+
+// shortcut: muestra solo el nombre; el simulador completo llega con la integración (T-61).
+function mostrarSimulador(cargado: Cargado) {
+  app.replaceChildren(el('main', { className: 'pantalla-carga' }, el('h1', {}, cargado.datos.enfermedad.nombre), el('p', {}, 'Cargada.')));
 }
 
 void mostrarInicio();

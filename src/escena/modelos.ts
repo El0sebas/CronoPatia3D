@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Capa, Enfermedad, Estructura, IdNivel } from '../datos/tipos';
+import type { ProblemaDatos } from '../datos/validar';
 
 export interface ModelosCargados {
   /** Un grupo por nivel, con todos sus modelos. */
@@ -83,4 +84,33 @@ export function liberar(raiz: THREE.Object3D) {
       material.dispose();
     }
   });
+}
+
+/**
+ * Lo que los datos piden del modelo y no está: nodos, deformaciones, clips y caminos (spec §13, CP-12).
+ * Si un modelo no cargó, no se revisa: ese nivel ya muestra "Vista no disponible".
+ */
+export function revisarModelos(enfermedad: Enfermedad, m: ModelosCargados): ProblemaDatos[] {
+  if (m.fallidos.length) return [];
+  const nombres = new Set<string>();
+  const morphs = new Set<string>();
+  for (const grupo of m.niveles.values()) {
+    grupo.traverse((o) => {
+      nombres.add(o.name);
+      if (o instanceof THREE.Mesh) Object.keys(o.morphTargetDictionary ?? {}).forEach((k) => morphs.add(k));
+    });
+  }
+  const clips = new Set([...m.animaciones.values()].flat().map((c) => c.name));
+  const problemas: ProblemaDatos[] = [];
+  const mal = (elemento: string, detalle: string) => problemas.push({ elemento, regla: 'parte del modelo', detalle });
+  for (const e of enfermedad.efectos) {
+    const p = e.parametros ?? {};
+    if (e.tipo === 'particulas') {
+      if (!nombres.has(`${p.camino}_00`)) mal(`Efecto ${e.clave}`, `el camino ${p.camino} (${p.camino}_00…) no está en el modelo`);
+    } else if (!nombres.has(e.nodo)) mal(`Efecto ${e.clave}`, `el nodo ${e.nodo} no está en el modelo`);
+    if (e.tipo === 'morph' && !morphs.has(String(p.morph))) mal(`Efecto ${e.clave}`, `la deformación ${p.morph} no está en el modelo`);
+    if (e.tipo === 'animacion' && !clips.has(String(p.clip))) mal(`Efecto ${e.clave}`, `el clip ${p.clip} no está en el modelo`);
+  }
+  for (const id of enfermedad.estructuras) if (!nombres.has(id)) mal(`Estructura ${id}`, 'no está en el modelo');
+  return problemas;
 }

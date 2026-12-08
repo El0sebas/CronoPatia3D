@@ -64,6 +64,15 @@ blender -b -P herramientas/blender/prueba-z-anatomy.py -- Z-Anatomy/Startup.blen
 
 La prueba exporta el corazón y las arterias coronarias (2,3 MB sin comprimir, 252 KB con Draco).
 
+### Medir el portátil de la presentación (T-05)
+
+1. Conecta el cargador del portátil.
+2. Ejecuta `npm run dev` y abre `http://localhost:5173/herramientas/escena-prueba/` en Chrome.
+3. Abre el medidor de fps: F12 → menú ⋮ → *More tools* → *Rendering* → activa *Frame rendering stats*.
+4. Deja la escena girando 60 segundos y anota los fps promedio, junto con el procesador, la tarjeta gráfica (o "gráficos integrados") y la memoria RAM del portátil.
+
+La escena carga 20 copias del corazón de T-08 con los efectos de la calidad alta. No forma parte de la app y no se publica.
+
 ## Documentos del proyecto (SDD)
 
 | Documento | Qué contiene |

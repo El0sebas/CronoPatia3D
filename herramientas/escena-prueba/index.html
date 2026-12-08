@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Escena de prueba de rendimiento (T-05)</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; background: #0b1a33; color: #e6eefc; font: 16px system-ui, sans-serif; }
+      #info { position: fixed; top: 12px; left: 12px; background: #0b1a33cc; padding: 8px 12px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="info">Cargando…</div>
+    <!-- Herramienta para medir el portátil (T-05). No forma parte de la app ni se publica. -->
+    <script type="module">
+      import * as THREE from 'three';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
+      import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+      const COPIAS = 20; // ~ la carga de un cuerpo completo, con las 7 estructuras de T-08 por copia
+      const ancho = innerWidth, alto = innerHeight;
+      const renderizador = new THREE.WebGLRenderer({ antialias: true });
+      renderizador.setPixelRatio(devicePixelRatio);
+      renderizador.setSize(ancho, alto);
+      renderizador.toneMapping = THREE.ACESFilmicToneMapping;
+      document.body.appendChild(renderizador.domElement);
+
+      const escena = new THREE.Scene();
+      escena.background = new THREE.Color('#0b1a33');
+      escena.environment = new THREE.PMREMGenerator(renderizador).fromScene(new RoomEnvironment()).texture;
+      const camara = new THREE.PerspectiveCamera(45, ancho / alto, 0.01, 100);
+
+      const compositor = new EffectComposer(renderizador);
+      compositor.addPass(new RenderPass(escena, camara));
+      compositor.addPass(new SSAOPass(escena, camara, ancho, alto));
+      const contorno = new OutlinePass(new THREE.Vector2(ancho, alto), escena, camara);
+      contorno.visibleEdgeColor.set('#22d3ee');
+      compositor.addPass(contorno);
+      compositor.addPass(new UnrealBloomPass(new THREE.Vector2(ancho, alto), 0.2, 0.4, 0.9));
+      compositor.addPass(new OutputPass());
+
+      const grupo = new THREE.Group();
+      escena.add(grupo);
+      const draco = new DRACOLoader().setDecoderPath('/decodificadores/');
+      new GLTFLoader().setDRACOLoader(draco).load('/evidencias/T-08/corazon-prueba.glb', (gltf) => {
+        const caja = new THREE.Box3().setFromObject(gltf.scene);
+        const tam = caja.getSize(new THREE.Vector3()).length();
+        // Z-Anatomy pone el corazón a la altura del pecho: se centra dentro de un grupo para poder moverlo.
+        gltf.scene.position.sub(caja.getCenter(new THREE.Vector3()));
+        const tejido = new THREE.MeshStandardMaterial({ color: '#d98088', roughness: 0.45 }); // rosado de tejido (RNF-06)
+        gltf.scene.traverse((o) => { if (o.isMesh) o.material = tejido; });
+        const base = new THREE.Group().add(gltf.scene);
+        for (let i = 0; i < COPIAS; i++) {
+          const copia = base.clone();
+          copia.position.set(((i % 5) - 2) * tam, (Math.floor(i / 5) - 1.5) * tam, 0);
+          grupo.add(copia);
+        }
+        contorno.selectedObjects = [grupo.children[0]];
+        camara.position.set(0, 0, tam * 6);
+        document.getElementById('info').textContent =
+          `${COPIAS} copias del corazón · calidad alta (oclusión ambiental, contorno, bloom). Mide los fps con el medidor de Chrome.`;
+        renderizador.setAnimationLoop(() => {
+          grupo.rotation.y += 0.005;
+          compositor.render();
+        });
+      });
+    </script>
+  </body>
+</html>

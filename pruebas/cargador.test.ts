@@ -1,8 +1,7 @@
+import { leerJson as leerDisco } from './leer-json';
 import { describe, expect, test } from 'vitest';
 import { cargarEnfermedad, cargarIndice, ErrorDeCarga, type Leer } from '../src/datos/cargador';
 
-// Vitest resuelve los JSON con import(); así no hacen falta los tipos de Node.
-const leerDisco: Leer = async (ruta) => (await import(`../${ruta}`)).default;
 const BASE = 'pruebas/ejemplo/';
 
 describe('cargador (T-12)', () => {

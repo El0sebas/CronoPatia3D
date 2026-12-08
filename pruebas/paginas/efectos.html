@@ -6,6 +6,7 @@
 import { Visor } from '/src/escena/visor.ts';
 import { cargarModelos } from '/src/escena/modelos.ts';
 import { EfectosSimples } from '/src/escena/efectos.ts';
+import { EfectosAnimacion } from '/src/escena/animaciones.ts';
 import { construirLinea, deCursor } from '/src/linea-tiempo/fases.ts';
 import { ubicarEtapas, estadoEn, etapaEn } from '/src/linea-tiempo/etapas.ts';
 const base = '/pruebas/ejemplo/';
@@ -18,6 +19,7 @@ visor.escena.add(raiz);
 const linea = construirLinea(enf.fases);
 const ubicadas = ubicarEtapas(enf, linea);
 const efectos = new EfectosSimples(raiz, enf.efectos);
+const animacion = new EfectosAnimacion(raiz, animaciones.get('cuerpo'), enf.efectos);
 const cursor = document.getElementById('cursor');
 window.PRUEBA = { visor, raiz, enf, linea, ubicadas, animaciones, tiempo: () => deCursor(linea, Number(cursor.value)) };
 let anterior = performance.now();
@@ -25,6 +27,7 @@ visor.renderizador.setAnimationLoop((ahora) => {
   const paso = Math.min((ahora - anterior) / 1000, 0.1); anterior = ahora;
   const t = window.PRUEBA.tiempo();
   const estado = estadoEn(ubicadas, t);
+  animacion.actualizar(estado.visual, estado.sonoro, paso); // antes: la escala se suma al clip
   efectos.aplicar(estado.visual);
   window.PRUEBA.alFotograma?.(estado, paso, t);
   document.getElementById('etapa').textContent = etapaEn(ubicadas, t).ubicada.etapa.id;

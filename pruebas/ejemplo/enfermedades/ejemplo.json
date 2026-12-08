@@ -130,6 +130,14 @@
         "cantidadMax": 200,
         "velocidad": "flujo.intensidad"
       }
+    },
+    {
+      "clave": "girar",
+      "nodo": "nodo_a",
+      "tipo": "animacion",
+      "parametros": {
+        "clip": "girar"
+      }
     }
   ],
   "sonidos": [
@@ -242,7 +250,8 @@
         "crecer": 0,
         "aparecer": 0,
         "lesion": 0,
-        "agrandar": 0
+        "agrandar": 0,
+        "girar": 0
       },
       "estadoSonoro": {},
       "citas": [
@@ -310,7 +319,8 @@
         "crecer": 0.6,
         "aparecer": 1,
         "lesion": 0.5,
-        "agrandar": 0.3
+        "agrandar": 0.3,
+        "girar": 0.5
       },
       "estadoSonoro": {
         "flujo.intensidad": 0.4
@@ -381,7 +391,8 @@
         "aparecer": 1,
         "lesion": 1,
         "agrandar": 1,
-        "sangre": 0.3
+        "sangre": 0.3,
+        "girar": 1
       },
       "estadoSonoro": {
         "latido.ritmo": 130,

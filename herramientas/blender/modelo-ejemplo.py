@@ -1,7 +1,7 @@
 """T-11: modelo sencillo para la enfermedad de ejemplo ficticia (pruebas).
 
-Crea dos nodos (`nodo_a` con una deformación "crecer" y `nodo_b` con una
-animación "latir"), un camino de puntos vacíos `camino_00` a `camino_03`
+Crea dos nodos (`nodo_a` con una deformación "crecer" y una animación no
+cíclica "girar"; `nodo_b` con una animación cíclica "latir"), un camino de puntos vacíos `camino_00` a `camino_03`
 (glTF no exporta curvas) y lo exporta como GLB con Draco.
 
 Uso: blender -b -P modelo-ejemplo.py -- <salida.glb>
@@ -20,6 +20,11 @@ nodo_a.shape_key_add(name="Basis")
 crecer = nodo_a.shape_key_add(name="crecer")
 for v in crecer.data:
     v.co *= 1.6
+nodo_a.animation_data_create()
+nodo_a.animation_data.action = bpy.data.actions.new("girar")
+for cuadro, angulo in ((1, 0.0), (24, 1.5708)):
+    nodo_a.rotation_euler = (0, 0, angulo)
+    nodo_a.keyframe_insert(data_path="rotation_euler", frame=cuadro)
 
 bpy.ops.mesh.primitive_cube_add(size=0.8, location=(1, 0, 0))
 nodo_b = bpy.context.object

@@ -57,8 +57,17 @@ function aplicarUno(efecto: Efecto, nodo: THREE.Object3D, v: number) {
         if (m.userData.colorBase) (m as THREE.MeshStandardMaterial).color.copy(m.userData.colorBase).lerp(new THREE.Color(String(p.color)), v);
       }
       break;
-    case 'escala':
-      nodo.scale.copy(nodo.userData.escalaBase).multiplyScalar(1 + (Number(p.max) - 1) * v);
+    case 'escala': {
+      const u = nodo.userData;
+      const factor = Math.max(1 + (Number(p.max) - 1) * v, 1e-4);
+      // Si un clip mueve la parte (T-37), la escala se suma a la del clip. El mezclador solo reescribe
+      // cuando el clip cambia: si no la tocó, se quita el factor anterior para no acumularlo.
+      if (!u.animado) nodo.scale.copy(u.escalaBase);
+      else if (u.escalaEscrita?.equals(nodo.scale)) nodo.scale.divideScalar(u.factorEscala);
+      nodo.scale.multiplyScalar(factor);
+      u.factorEscala = factor;
+      u.escalaEscrita = nodo.scale.clone();
       break;
+    }
   }
 }

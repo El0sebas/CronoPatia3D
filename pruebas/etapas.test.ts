@@ -12,7 +12,7 @@ const ANIO = SEGUNDOS.anio;
 describe('etapa actual e interpolación (T-23)', () => {
   test('el estado sano usa el inicial de cada efecto y los parámetros de cada sonido', () => {
     const { visual, sonoro } = estadoInicial(enfermedad);
-    expect(visual).toEqual({ crecer: 0, aparecer: 0, lesion: 0, agrandar: 0, latido: 1, sangre: 1 });
+    expect(visual).toEqual({ crecer: 0, aparecer: 0, lesion: 0, agrandar: 0, latido: 1, sangre: 1, girar: 0 });
     expect(sonoro['latido.ritmo']).toBe(70);
   });
 

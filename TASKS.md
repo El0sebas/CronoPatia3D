@@ -1987,7 +1987,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-34 Selección de estructuras | IA (asistente) | Completada | evidencias/T-34/etiqueta.png: el clic sobre la estructura A muestra su nombre y descripción del catálogo |
 | T-35 Cámara entre niveles | IA (asistente) | Completada | evidencias/T-35/viaje.mp4: cuerpo → tejido con fundido en 1,2 s, aparece Volver y vuelve al cuerpo |
 | T-36 Efectos simples | IA (asistente) | Completada | evidencias/T-36/efectos.mp4: al mover el cursor, A crece y se vuelve amarilla, B aparece y se agranda |
-| T-37 Efecto de animación | IA (asistente) | Pendiente | — |
+| T-37 Efecto de animación | IA (asistente) | Completada | evidencias/T-37/animaciones.mp4: 'latir' se repite al ritmo del latido y 'girar' llega a 1,57 rad (90°) al final del cursor |
 | T-38 Partículas | IA (asistente) | Pendiente | — |
 | T-39 Resaltado | IA (asistente) | Pendiente | — |
 | T-40 Niveles de calidad | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 36 de 101
+- **Tareas completadas:** 37 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-36. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-37. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

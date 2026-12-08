@@ -1995,7 +1995,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-42 Encuadres de narración | IA (asistente) | Completada | evidencias/T-42/encuadre.mp4: n2 lleva al tejido y a su encuadre (0, 1, 3) y se queda; al arrastrar durante el viaje, el usuario recupera el control |
 | T-43 Errores de la escena | IA (asistente) | Completada | evidencias/T-43: 'Vista no disponible: no se pudo cargar placa-que-no-existe.glb' en tejido; al perder el contexto aparece 'Recargar vista' y la escena vuelve iluminada |
 | T-44 Mezclador | IA (asistente) | Completada | evidencias/T-44: mezclador creado con efectos a −6 dB; sin Web Audio la página sigue sin errores |
-| T-45 Sintetizadores | IA (asistente) | Pendiente | — |
+| T-45 Sintetizadores | IA (asistente) | Completada | evidencias/T-45: latido 8 → 14 golpes en 4 s al pasar de 60 a 120 lpm; flujo 4× más fuerte con intensidad 0,9; respiración 2 ciclos en 8 s a 15 rpm; zumbido 80 y 160 Hz medidos; impacto con entrada de 80 ms y pico a −11 dBFS |
 | T-46 Ambiente por nivel y etapa | IA (asistente) | Pendiente | — |
 | T-47 Ritmo compartido | IA (asistente) | Pendiente | — |
 | T-48 Pantalla de inicio | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 44 de 101
+- **Tareas completadas:** 45 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-44. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-45. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

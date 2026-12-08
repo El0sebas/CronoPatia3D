@@ -1,0 +1,65 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba de sintetizadores (T-45)</title></head>
+<body style="margin:0;padding:24px;background:#0b1a33;color:#fff;font:16px/1.5 system-ui"><pre id="salida">Calculando…</pre>
+<!-- Solo en desarrollo: renderiza cada sonido sin conexión (OfflineAudioContext) y mide que responda a sus parámetros. -->
+<script type="module">
+import { Latido, Flujo, Respiracion, Zumbido, impacto, ENTRADA_EFECTO } from '/src/sonido/sintes.ts';
+import { Mezclador } from '/src/sonido/mezclador.ts';
+const SR = 22050;
+async function render(segundos, armar) {
+  const c = new OfflineAudioContext(1, SR * segundos, SR);
+  armar(c);
+  return (await c.startRendering()).getChannelData(0);
+}
+const programar = (s, hasta) => { for (let t = 0; t < hasta; t += 0.05) s.programar(t); };
+const rms = (d, a, b) => { let x = 0, n = 0; for (let i = Math.floor(a * SR); i < Math.min(Math.floor(b * SR), d.length); i++, n++) x += d[i] ** 2; return Math.sqrt(x / Math.max(n, 1)); };
+// Envolvente por ventanas de 10 ms y conteo de subidas por encima de un umbral.
+function golpes(d, umbral, desde = 0, hasta = d.length / SR) {
+  let n = 0, arriba = false;
+  for (let t = desde; t < hasta; t += 0.01) {
+    const e = rms(d, t, t + 0.01);
+    if (!arriba && e > umbral) { n++; arriba = true; } else if (arriba && e < umbral / 3) arriba = false;
+  }
+  return n;
+}
+const R = {};
+// Latido: 4 s a 60 lpm y 4 s a 120 lpm. Cada latido son dos golpes (lub-dub).
+const lat = await render(8, (c) => { const l = new Latido(c); l.salida.connect(c.destination); l.poner({ ritmo: 60, volumen: 0.6 }); programar(l, 4); l.poner({ ritmo: 120 }); for (let t = 4; t < 8; t += 0.05) l.programar(t); });
+R.latido = { golpes_a_60_lpm_en_4s: golpes(lat, 0.05, 0, 4), golpes_a_120_lpm_en_4s: golpes(lat, 0.05, 4, 8) };
+// Flujo: más intensidad, más volumen.
+const flujo = async (i) => rms(await render(2, (c) => { const f = new Flujo(c); f.salida.connect(c.destination); f.poner({ intensidad: i, volumen: 0.4 }, 0); }), 1, 2);
+R.flujo = { rms_intensidad_02: +(await flujo(0.2)).toFixed(4), rms_intensidad_09: +(await flujo(0.9)).toFixed(4) };
+// Respiración a 15 rpm: un ciclo cada 4 s.
+const resp = await render(8, (c) => { const r = new Respiracion(c); r.salida.connect(c.destination); r.poner({ ritmo: 15, volumen: 0.3 }); programar(r, 8); });
+const env = []; for (let t = 0; t < 8; t += 0.25) env.push(rms(resp, t, t + 0.25));
+let ciclos = 0; for (let i = 1; i < env.length - 1; i++) if (env[i] > env[i - 1] && env[i] >= env[i + 1] && env[i] > 0.02) ciclos++;
+R.respiracion = { ciclos_en_8s_a_15_rpm: ciclos };
+// Zumbido: frecuencia por cruces por cero.
+const zumbido = async (tono) => { const d = await render(1, (c) => { const z = new Zumbido(c); z.salida.connect(c.destination); z.poner({ tono, volumen: 0.5 }, 0); }); let n = 0; for (let i = SR / 2 + 1; i < SR; i++) if (d[i - 1] < 0 && d[i] >= 0) n++; return n * 2; };
+R.zumbido = { hz_medidos_con_tono_80: await zumbido(80), hz_medidos_con_tono_160: await zumbido(160) };
+// Impacto por el bus de efectos del mezclador: entrada ≥ 50 ms y pico ≤ −6 dB.
+const imp = await render(2, (c) => { const m = new Mezclador(c); m.general.gain.value = 1; impacto(c, m.efectos, { intensidad: 1, volumen: 1 }, 0.1); });
+let pico = 0, tPico = 0; for (let t = 0; t < 2; t += 0.005) { const e = Math.max(...imp.slice(t * SR, (t + 0.005) * SR).map(Math.abs)); if (e > pico) { pico = e; tPico = t; } }
+const comienzo = (() => { for (let t = 0; t < 2; t += 0.001) if (Math.abs(imp[Math.round(t * SR)]) > 0.001) return t; })();
+R.impacto = { entrada_programada_ms: ENTRADA_EFECTO * 1000, pico_dBFS: +(20 * Math.log10(pico)).toFixed(1), ms_hasta_el_pico_aprox: Math.round((tPico - comienzo) * 1000) };
+// Demostración de 12 s: latido que se acelera, flujo, respiración, zumbido e impacto.
+const demo = await render(12, (c) => {
+  const m = new Mezclador(c); m.general.gain.value = 0.9;
+  const sintes = [new Latido(c), new Flujo(c), new Respiracion(c), new Zumbido(c)];
+  for (const s of sintes) s.salida.connect(m.ambiente);
+  const [l, f, r, z] = sintes;
+  l.poner({ ritmo: 70, volumen: 0.6 }); f.poner({ intensidad: 0.5, volumen: 0.4 }, 0); r.poner({ ritmo: 14, volumen: 0.3 }); z.poner({ tono: 80, volumen: 0.2 }, 0);
+  for (let t = 0; t < 12; t += 0.05) {
+    if (Math.abs(t - 6) < 0.01) { l.poner({ ritmo: 130 }); f.poner({ intensidad: 0.1 }, t); impacto(c, m.efectos, { intensidad: 0.8 }, t); }
+    for (const s of sintes) s.programar(t);
+  }
+});
+// WAV de 16 bits para la evidencia.
+const wav = new DataView(new ArrayBuffer(44 + demo.length * 2));
+const txt = (o, s) => [...s].forEach((ch, i) => wav.setUint8(o + i, ch.charCodeAt(0)));
+txt(0, 'RIFF'); wav.setUint32(4, 36 + demo.length * 2, true); txt(8, 'WAVEfmt '); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+wav.setUint32(24, SR, true); wav.setUint32(28, SR * 2, true); wav.setUint16(32, 2, true); wav.setUint16(34, 16, true); txt(36, 'data'); wav.setUint32(40, demo.length * 2, true);
+demo.forEach((v, i) => wav.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+let bin = ''; new Uint8Array(wav.buffer).forEach((b) => (bin += String.fromCharCode(b)));
+window.RESULTADO = R; window.WAV = btoa(bin);
+document.getElementById('salida').textContent = JSON.stringify(R, null, 2);
+</script></body></html>

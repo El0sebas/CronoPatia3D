@@ -53,7 +53,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 - **RNF-01 (Rendimiento):** ≥ 30 fps en calidad alta en el **equipo de referencia**: el portátil de la presentación, con el cargador conectado (especificaciones y fps medidos al empezar, anotados en el README). Hay dos niveles de calidad: *alta*, con efectos visuales de acabado, y *básica*, con solo el contorno de resaltado. Si los fps bajan de 30 durante 3 s, pasa sola a básica y no vuelve sola; una elección manual desactiva el cambio automático.
 - **RNF-02 (Seguridad y privacidad):** sitio estático sin servidor, sin datos personales, cookies ni analítica (tampoco la de Vercel); las respuestas a las preguntas no se guardan.
 - **RNF-03 (Usabilidad):** español; todos los controles con teclado y foco visible (§10); contraste WCAG AA; subtítulos siempre disponibles (≥ 28 px a 1280×720) y panel ≥ 18 px; un lector de pantalla anuncia la etapa, los subtítulos y las preguntas; se respeta la preferencia del sistema de reducir movimiento.
-- **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el código del motor (en el sitio publicado basta con volver a construirlo, y Vercel lo hace solo al unir a `main`), siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
+- **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el código del motor (en el sitio publicado basta con volver a construirlo, y Vercel lo hace solo al subir a `main`), siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
 - **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa con la tecla F. Se publica en Vercel: cada subida a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
 - **RNF-06 (Estilo visual y sonoro):** semiilustrado y no gráfico. Fondo azul oscuro; tejido sano en rosados y rojos suaves; lesiones en ámbar y amarillo; resaltado con contorno cian. Iluminación común a todas las enfermedades y materiales que parecen tejido húmedo. Los efectos de sonido no sobresaltan: suenan por debajo del volumen máximo y sin entrar de golpe.
 
@@ -66,7 +66,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 ## 6. Estructura inicial de carpetas
 
 ```text
-cronopatia-3d/
+CronoPatia3D/
 ├── CONSTITUTION.md, PROJECT_SPEC.md, PLAN.md, TASKS.md, README.md
 ├── public/          # datos, modelos y audios que la app lee al ejecutarse
 ├── herramientas/    # scripts que generan voces y modelos (no van en la app)

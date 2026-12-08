@@ -84,7 +84,7 @@ Las versiones exactas quedan fijadas en `package.json` en T-01 y no se actualiza
 ## 5. Estructura de carpetas
 
 ```text
-cronopatia-3d/
+CronoPatia3D/
 ├── CONSTITUTION.md, PROJECT_SPEC.md, PLAN.md, TASKS.md, README.md
 ├── index.html                    # la única página
 ├── package.json                  # dependencias con versiones fijas y versión de Node (engines)
@@ -107,7 +107,7 @@ cronopatia-3d/
 └── pruebas/                      # pruebas de Vitest y la enfermedad de ejemplo ficticia
 ```
 
-**Cambios respecto a `PROJECT_SPEC.md` §6:** se agregan `index.html`, `package.json` y `tsconfig.json` (los exigen Vite y TypeScript), `estado.ts` y `principal.ts` (estado central y arranque), las subcarpetas de `public/` y `herramientas/`, y `pruebas/`. No se usa `docs/`: la documentación vive en el README y en los cuatro documentos SDD. Tampoco hace falta `vercel.json`: Vercel reconoce Vite, ejecuta `npm run build` y publica la carpeta `dist/`.
+**Cambios respecto a `PROJECT_SPEC.md` §6:** se agregan `index.html`, `package.json` y `tsconfig.json` (los exigen Vite y TypeScript), `estado.ts` y `principal.ts` (estado central y arranque), las subcarpetas de `public/` y `herramientas/`, `pruebas/` y `evidencias/` (donde queda la evidencia de cada tarea, porque no se usan PR). No se usa `docs/`: la documentación vive en el README y en los cuatro documentos SDD. Tampoco hace falta `vercel.json`: Vercel reconoce Vite, ejecuta `npm run build` y publica la carpeta `dist/`.
 
 ## 6. Módulos y responsabilidades
 

@@ -1,0 +1,88 @@
+{
+  "id": "<id en kebab-case, sin tildes: igual al nombre del archivo, ej. aterosclerosis-iam>",
+  "nombre": "<nombre visible de la enfermedad>",
+  "estructuras": ["<id de cada estructura del catálogo (estructuras.json) que usa la enfermedad>"],
+  "diagnostico": {
+    "fase": "<id de la fase en que suele diagnosticarse>",
+    "desde": 0,
+    "hasta": 0,
+    "citas": [{ "campo": "diagnostico", "fuente": "<id de fuente>", "ubicacion": "<página o sección>", "fragmento": "<≤ 50 palabras, idioma original>", "traduccion": "<solo si el fragmento no está en español>", "verificada": false }]
+  },
+  "niveles": [
+    {
+      "id": "cuerpo | organo | tejido",
+      "modelos": ["<ruta del GLB dentro de public/, ej. modelos/aterosclerosis-iam/organo.glb>"],
+      "camara": { "posicion": [0, 0, 0], "objetivo": [0, 0, 0] },
+      "capasIniciales": ["piel | musculos | esqueleto | organos | vasos"],
+      "etapas": ["<ids de etapas en que está disponible; vacío = todas>"],
+      "ambiente": ["<ids de sonidos que suenan en este nivel>"]
+    }
+  ],
+  "efectos": [
+    {
+      "clave": "<nombre del valor en estadoVisual, ej. placa>",
+      "nodo": "<nombre del nodo en el GLB>",
+      "tipo": "morph | opacidad | color | escala | animacion | particulas",
+      "inicial": 0,
+      "ciclico": false,
+      "frecuencia": "<Hz, o un parámetro de sonido como latido.ritmo (solo si es cíclico)>",
+      "parametros": { "clip": "<animacion>", "color": "<color>", "max": 1, "camino": "<particulas>", "cantidadMax": 0, "velocidad": 0 }
+    }
+  ],
+  "sonidos": [
+    { "id": "<id del sonido>", "tipo": "latido | flujo | respiracion | impacto | zumbido", "parametros": { "ritmo": 70, "intensidad": 0.5, "tono": 100, "volumen": 0.5 } }
+  ],
+  "fases": [
+    {
+      "id": "<id de la fase, ej. cronica>",
+      "nombre": "<nombre visible, ej. Fase crónica>",
+      "unidad": "segundo | minuto | hora | dia | semana | mes | anio",
+      "duracion": 0,
+      "velocidades": [{ "valor": 1, "unidad": "anio" }],
+      "velocidadInicial": { "valor": 1, "unidad": "anio" }
+    }
+  ],
+  "etapas": [
+    {
+      "id": "<id de la etapa>",
+      "fase": "<id de su fase>",
+      "inicio": 0,
+      "fin": 0,
+      "nombre": "<nombre visible de la etapa>",
+      "descripcion": "<qué ocurre, ≤ 65 palabras>",
+      "rango": "<rango típico, ej. 10–30 años>",
+      "sintomas": ["<síntoma>"],
+      "nivelSintomas": "ninguno | leves | evidentes | graves",
+      "condicional": false,
+      "estructuras": ["<ids de estructuras afectadas>"],
+      "estadoVisual": { "<clave de efecto>": 0 },
+      "estadoSonoro": { "<id de sonido>.<parametro>": 0 },
+      "citas": [{ "campo": "descripcion | tiempos | rango | sintomas | nivelSintomas | condicional", "fuente": "<id de fuente>", "ubicacion": "<página o sección>", "fragmento": "<≤ 50 palabras>", "verificada": false }]
+    }
+  ],
+  "narraciones": [
+    {
+      "id": "<id; el audio se llama así>",
+      "fase": "<id de su fase>",
+      "momento": 0,
+      "audio": "<ruta del MP3 dentro de public/, ej. audio/aterosclerosis-iam/<id>.mp3>",
+      "subtitulos": [{ "desde": 0, "hasta": 0, "texto": "<lo que se lee>", "voz": "<cómo se pronuncia, solo si cambia>" }],
+      "camara": { "nivel": "cuerpo | organo | tejido", "posicion": [0, 0, 0], "objetivo": [0, 0, 0] }
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "<id de la pregunta>",
+      "etapa": "<id de la etapa (no la primera; máximo una por etapa)>",
+      "enunciado": "<¿Qué crees que pasará…?>",
+      "opciones": ["<opción 1>", "<opción 2>", "<opción 3 (opcional)>"],
+      "correcta": 0,
+      "explicacion": "<por qué es la correcta, ≤ 30 palabras>",
+      "citas": [{ "campo": "correcta | explicacion", "fuente": "<id de fuente>", "ubicacion": "<página o sección>", "fragmento": "<≤ 50 palabras>", "verificada": false }]
+    }
+  ],
+  "eventosSonoros": [{ "fase": "<id de fase>", "momento": 0, "sonido": "<id de sonido>" }],
+  "fuentes": [
+    { "id": "<id de la fuente>", "tipo": "guia | oms-ops | cdc-nih | libro | articulo", "cita": "<cita completa>", "anio": 2025, "url": "<enlace>", "doi": "<opcional>", "consultada": "AAAA-MM-DD" }
+  ]
+}

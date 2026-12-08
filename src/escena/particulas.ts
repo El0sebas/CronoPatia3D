@@ -68,7 +68,7 @@ export class Particulas {
       const densidad = visual[s.efecto.clave] ?? s.efecto.inicial ?? 0;
       // Repartidas a lo largo del trayecto: con menos densidad se usa una de cada tantas.
       const paso = densidad > 0 ? Math.max(1, Math.round(1 / densidad)) : Infinity;
-      s.avance = (s.avance + pasoReal * hercios(p.velocidad, sonoro)) % 1;
+      s.avance = (((s.avance + pasoReal * hercios(p.velocidad, sonoro)) % 1) + 1) % 1; // siempre en [0, 1)
       let n = 0;
       for (let i = 0; densidad > 0 && i < s.desfases.length; i += paso) {
         s.curva.getPointAt((s.desfases[i] + s.avance) % 1, punto).add(s.laterales[i]);

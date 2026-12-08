@@ -19,7 +19,7 @@ if (import.meta.env.DEV) {
 
 let anterior = performance.now();
 visor.renderizador.setAnimationLoop((ahora) => {
-  const paso = Math.min((ahora - anterior) / 1000, PASO_MAXIMO);
+  const paso = Math.min(Math.max((ahora - anterior) / 1000, 0), PASO_MAXIMO);
   anterior = ahora;
   void paso; // lo usan el reloj y los ciclos desde T-36
   visor.dibujar();

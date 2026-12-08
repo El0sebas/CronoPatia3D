@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { COLOR_RESALTE } from './resaltado';
 
 export const COLOR_FONDO = '#0b1a33'; // azul oscuro (RNF-06)
 
@@ -10,14 +15,23 @@ export class Visor {
   readonly escena = new THREE.Scene();
   readonly camara = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
   readonly controles: OrbitControls;
+  readonly composicion: EffectComposer;
+  /** Contorno cian de las partes resaltadas (RF-06): poner las partes en `contorno.selectedObjects`. */
+  readonly contorno: OutlinePass;
 
   constructor(contenedor: HTMLElement) {
     this.renderizador = new THREE.WebGLRenderer({ antialias: true });
     this.renderizador.setPixelRatio(devicePixelRatio);
-    this.renderizador.toneMapping = THREE.ACESFilmicToneMapping;
+    // Neutral deja casi igual los tonos oscuros: el fondo sigue siendo el azul de RNF-06 tras la composición.
+    this.renderizador.toneMapping = THREE.NeutralToneMapping;
     contenedor.appendChild(this.renderizador.domElement);
 
-    this.escena.background = new THREE.Color(COLOR_FONDO);
+    // NeutralToneMapping resta x − 6,25x² (x = canal menor) a los tonos muy oscuros; se suma lo justo
+    // para que, tras la composición, el fondo salga exactamente COLOR_FONDO.
+    const fondo = new THREE.Color(COLOR_FONDO);
+    const menor = Math.min(fondo.r, fondo.g, fondo.b);
+    const extra = Math.sqrt(menor / 6.25) - menor;
+    this.escena.background = fondo.addScalar(extra);
     const entorno = new THREE.PMREMGenerator(this.renderizador);
     this.escena.environment = entorno.fromScene(new RoomEnvironment()).texture;
     entorno.dispose();
@@ -26,11 +40,23 @@ export class Visor {
     this.controles = new OrbitControls(this.camara, this.renderizador.domElement);
     this.controles.enableDamping = true; // movimiento suave con ratón y panel táctil
 
+    this.composicion = new EffectComposer(this.renderizador);
+    this.composicion.addPass(new RenderPass(this.escena, this.camara));
+    this.contorno = new OutlinePass(new THREE.Vector2(1, 1), this.escena, this.camara);
+    this.contorno.visibleEdgeColor.set(COLOR_RESALTE);
+    this.contorno.hiddenEdgeColor.set(COLOR_RESALTE).multiplyScalar(0.4);
+    this.contorno.edgeStrength = 5;
+    this.contorno.edgeThickness = 2;
+    this.contorno.edgeGlow = 0.6;
+    this.composicion.addPass(this.contorno);
+    this.composicion.addPass(new OutputPass()); // mapeo de tonos y sRGB al final de la cadena
+
     const ajustar = () => {
       const { clientWidth: ancho, clientHeight: alto } = contenedor;
       this.camara.aspect = ancho / alto;
       this.camara.updateProjectionMatrix();
       this.renderizador.setSize(ancho, alto);
+      this.composicion.setSize(ancho, alto);
     };
     new ResizeObserver(ajustar).observe(contenedor);
     ajustar();
@@ -38,6 +64,6 @@ export class Visor {
 
   dibujar() {
     this.controles.update();
-    this.renderizador.render(this.escena, this.camara);
+    this.composicion.render();
   }
 }

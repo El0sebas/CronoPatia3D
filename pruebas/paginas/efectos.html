@@ -1,5 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba de efectos (T-36 a T-38)</title></head>
 <body style="margin:0"><div id="c" style="width:100vw;height:100vh"></div>
+<label style="position:fixed;top:12px;left:12px;color:#fff;font:16px system-ui"><input id="resaltado" type="checkbox" checked> Resaltar</label>
 <label style="position:fixed;bottom:16px;left:16px;right:16px;color:#fff;font:16px system-ui">Cursor <input id="cursor" type="range" min="0" max="1" step="0.001" value="0" style="width:80%"> <span id="etapa"></span></label>
 <!-- Solo en desarrollo: el cursor recorre la enfermedad de ejemplo y la escena sigue al estado interpolado. -->
 <script type="module">
@@ -8,6 +9,7 @@ import { cargarModelos } from '/src/escena/modelos.ts';
 import { EfectosSimples } from '/src/escena/efectos.ts';
 import { EfectosAnimacion } from '/src/escena/animaciones.ts';
 import { Particulas } from '/src/escena/particulas.ts';
+import { resaltar } from '/src/escena/resaltado.ts';
 import { construirLinea, deCursor } from '/src/linea-tiempo/fases.ts';
 import { ubicarEtapas, estadoEn, etapaEn } from '/src/linea-tiempo/etapas.ts';
 const base = '/pruebas/ejemplo/';
@@ -26,14 +28,16 @@ const cursor = document.getElementById('cursor');
 window.PRUEBA = { particulas, visor, raiz, enf, linea, ubicadas, animaciones, tiempo: () => deCursor(linea, Number(cursor.value)) };
 let anterior = performance.now();
 visor.renderizador.setAnimationLoop((ahora) => {
-  const paso = Math.min((ahora - anterior) / 1000, 0.1); anterior = ahora;
+  const paso = Math.min(Math.max((ahora - anterior) / 1000, 0), 0.1); anterior = ahora;
   const t = window.PRUEBA.tiempo();
   const estado = estadoEn(ubicadas, t);
   animacion.actualizar(estado.visual, estado.sonoro, paso); // antes: la escala se suma al clip
   efectos.aplicar(estado.visual);
   particulas.actualizar(estado.visual, estado.sonoro, paso);
   window.PRUEBA.alFotograma?.(estado, paso, t);
-  document.getElementById('etapa').textContent = etapaEn(ubicadas, t).ubicada.etapa.id;
+  const etapa = etapaEn(ubicadas, t).ubicada.etapa;
+  document.getElementById('etapa').textContent = etapa.id;
+  visor.contorno.selectedObjects = resaltar(raiz, new Set(etapa.estructuras), document.getElementById('resaltado').checked);
   visor.dibujar();
 });
 </script></body></html>

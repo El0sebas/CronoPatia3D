@@ -44,7 +44,7 @@ export class EfectosAnimacion {
       const duracion = accion.getClip().duration;
       if (efecto.ciclico) {
         const ref = String(efecto.frecuencia);
-        const fase = ((this.fases.get(ref) ?? 0) + pasoReal * hercios(efecto.frecuencia, sonoro)) % 1;
+        const fase = ((((this.fases.get(ref) ?? 0) + pasoReal * hercios(efecto.frecuencia, sonoro)) % 1) + 1) % 1;
         this.fases.set(ref, fase);
         accion.time = fase * duracion;
         accion.setEffectiveWeight(v);

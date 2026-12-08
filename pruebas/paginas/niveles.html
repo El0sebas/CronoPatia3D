@@ -20,7 +20,7 @@ for (const id of ['cuerpo', 'tejido']) document.getElementById(id).onclick = () 
 volver.onclick = () => cam.volver();
 let anterior = performance.now();
 visor.renderizador.setAnimationLoop((ahora) => {
-  cam.actualizar(Math.min((ahora - anterior) / 1000, 0.1)); anterior = ahora;
+  cam.actualizar(Math.min(Math.max((ahora - anterior) / 1000, 0), 0.1)); anterior = ahora;
   volver.hidden = cam.nivel === 'cuerpo';
   visor.dibujar();
 });

@@ -1952,11 +1952,11 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | Tarea | Responsable | Estado | Evidencia |
 |---|---|---|---|
 | T-01 Proyecto base | IA (asistente) | Completada | commit T-01 (salida de pruebas en el mensaje) |
-| T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Pendiente | — |
-| T-03 README inicial | IA (asistente) | Completada | commit T-03; falta anotar la dirección de Vercel cuando termine T-02 |
+| T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Completada | https://crono-patia3-d.vercel.app publica la página vacía; Vercel marcó el último commit de main como publicado |
+| T-03 README inicial | IA (asistente) | Completada | commits T-03 y T-06 (dirección del sitio anotada) |
 | T-04 Decodificador Draco | IA (asistente) | Bloqueada | decodificador copiado y servido (commit T-04); falta un GLB con Draco para probar la carga sin internet, llega con T-08 |
 | T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Pendiente | — |
-| T-06 Créditos iniciales | IA (asistente) | Pendiente | — |
+| T-06 Créditos iniciales | IA (asistente) | Completada | commit T-06: cinco recursos en public/datos/creditos.json |
 | T-07 Prueba de Piper | IA (asistente) | Pendiente | — |
 | T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Pendiente | — |
 | T-09 Plantilla de enfermedad | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 2 de 101
+- **Tareas completadas:** 4 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** documentos aprobados el 2026-12-08. T-01 y T-03 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08); T-02 (conectar Vercel) es del responsable.
+- **Observaciones:** T-01, T-02, T-03 y T-06 completadas; T-04 bloqueada hasta tener un GLB con Draco (T-08). Sitio: https://crono-patia3-d.vercel.app

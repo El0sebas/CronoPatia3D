@@ -10,7 +10,7 @@ Proyecto académico, sin uso comercial.
 
 Se publica en Vercel con cada subida a `main`.
 
-- **Dirección:** se anota al conectar Vercel (T-02).
+- **Dirección:** https://crono-patia3-d.vercel.app
 
 ## Ver el avance en local (solo en tu computador)
 

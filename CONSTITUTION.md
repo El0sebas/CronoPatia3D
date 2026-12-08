@@ -122,7 +122,7 @@ El proyecto **NO** debe:
 
 - [x] Tecnologías, principios, convenciones, restricciones, seguridad y licencias documentados.
 - [x] Roles asignados, recursos elegidos y coherencia con `PROJECT_SPEC.md` v1.1 verificada.
-- [ ] `creditos.json` creado (T-06 de `TASKS.md`).
+- [x] `creditos.json` creado (T-06 de `TASKS.md`).
 - [x] Constitución firmada por el responsable:
 
 | Nombre | Rol | Fecha | Decisión |

@@ -1,0 +1,44 @@
+{
+  "recursos": [
+    {
+      "id": "z-anatomy",
+      "nombre": "Z-Anatomy - The libre 3D atlas of anatomy",
+      "autor": "Gauthier Kervyn",
+      "licencia": "CC BY-SA 4.0",
+      "enlace": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+      "cambios": "Pendiente: se recorta a las estructuras de cada enfermedad, se renombran los nodos al español y se exporta a GLB con Draco (T-63 y T-64)."
+    },
+    {
+      "id": "bodyparts3d",
+      "nombre": "BodyParts3D - The Database Center for Life Science",
+      "autor": "Kousaku Okubo, The Database Center for Life Science",
+      "licencia": "CC BY-SA 2.1 JP",
+      "enlace": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+      "cambios": "Se usa a través de Z-Anatomy, que deriva de este modelo."
+    },
+    {
+      "id": "voz-piper",
+      "nombre": "Voz es_MX-claude-high de Piper",
+      "autor": "HirCoir (Piper-TTS-Spanish)",
+      "licencia": "Apache-2.0",
+      "enlace": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high",
+      "cambios": "Ninguno: se usa para generar las narraciones."
+    },
+    {
+      "id": "three",
+      "nombre": "Three.js",
+      "autor": "three.js authors",
+      "licencia": "MIT",
+      "enlace": "https://github.com/mrdoob/three.js",
+      "cambios": "Ninguno."
+    },
+    {
+      "id": "draco",
+      "nombre": "Decodificador Draco (variante glTF)",
+      "autor": "Google",
+      "licencia": "Apache-2.0",
+      "enlace": "https://github.com/google/draco",
+      "cambios": "Ninguno: copiado del paquete de Three.js 0.187.0."
+    }
+  ]
+}

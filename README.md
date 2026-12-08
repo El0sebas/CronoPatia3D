@@ -100,7 +100,9 @@ Cada sección se completa en la tarea que construye el módulo.
 ## Presentación
 
 - **Fecha de presentación:** por definir.
-- **Equipo de referencia** (portátil de la presentación, se mide en T-05): por definir.
+- **Equipo de referencia** (portátil de la presentación, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
+  - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.
+  - **Consejo:** el portátil tiene dos gráficas. Para que Chrome use la NVIDIA también con el proyector: *Configuración → Sistema → Pantalla → Gráficos → Google Chrome → Alto rendimiento*.
 
 ## Créditos y licencias
 

@@ -1955,7 +1955,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-02 Conectar el repositorio a Vercel | Sebastian Madrigal Torres | Completada | https://crono-patia3-d.vercel.app publica la página vacía; Vercel marcó el último commit de main como publicado |
 | T-03 README inicial | IA (asistente) | Completada | commits T-03 y T-06 (dirección del sitio anotada) |
 | T-04 Decodificador Draco | IA (asistente) | Completada | evidencias/T-04/carga-draco-sin-internet.txt: 7 mallas con el decodificador local, sin peticiones a internet |
-| T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | En progreso | escena lista en herramientas/escena-prueba (evidencias/T-05/escena-prueba.png); falta que el responsable mida su portátil |
+| T-05 Medir el equipo de referencia | Sebastian Madrigal Torres | Completada | README: i5-12450H, 16 GB, RTX 3050 Laptop; escena de prueba a 60 fps estables (medido por el responsable el 2026-12-08) |
 | T-06 Créditos iniciales | IA (asistente) | Completada | commit T-06: cinco recursos en public/datos/creditos.json |
 | T-07 Prueba de Piper | IA (asistente) | Completada | commit T-07; evidencias/T-07/prueba-voz.mp3 |
 | T-08 Prueba técnica de Z-Anatomy | IA (asistente) | Completada | evidencias/T-08/corazon-prueba.glb: 7 estructuras, 252 KB con Draco (2,3 MB sin comprimir) |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 13 de 101
+- **Tareas completadas:** 14 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-04 y T-06 a T-14; T-05 espera la medición del responsable (la escena está lista). Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-14. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

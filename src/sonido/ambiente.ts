@@ -53,11 +53,19 @@ export class Ambiente {
     if (s?.tipo === 'impacto') impacto(this.mezclador.contexto, this.mezclador.efectos, s.parametros);
   }
 
-  /** Fase del latido que se oye ahora (0 = golpe), para que la escena lata junto (T-47). */
-  faseLatido(): number | null {
-    const latido = [...this.sintes.values()].find((s): s is Latido => s instanceof Latido);
+  /**
+   * Fase (0–1, 0 = golpe) de cada latido que se oye ahora, por su ritmo ("latido.ritmo"), para que
+   * la escena lata junto (T-47, CA-10). Descuenta la latencia de salida: es lo que ya llega a los parlantes.
+   */
+  fases(): Record<string, number> {
     const c = this.mezclador.contexto as AudioContext;
-    return latido?.fase(c.currentTime - (c.outputLatency ?? c.baseLatency ?? 0)) ?? null;
+    const oido = c.currentTime - (c.outputLatency || c.baseLatency || 0);
+    const fases: Record<string, number> = {};
+    for (const [id, s] of this.sintes) {
+      const f = s instanceof Latido ? s.fase(oido) : null;
+      if (f !== null) fases[`${id}.ritmo`] = f;
+    }
+    return fases;
   }
 
   liberar() {

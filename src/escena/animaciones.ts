@@ -38,13 +38,14 @@ export class EfectosAnimacion {
     }
   }
 
-  actualizar(visual: Valores, sonoro: Valores, pasoReal: number) {
+  /** `externas`: fases que da el sonido (ritmo compartido, T-47); sin sonido, cada ciclo lleva la suya. */
+  actualizar(visual: Valores, sonoro: Valores, pasoReal: number, externas: Record<string, number> = {}) {
     for (const { efecto, accion } of this.acciones) {
       const v = visual[efecto.clave] ?? efecto.inicial ?? 0;
       const duracion = accion.getClip().duration;
       if (efecto.ciclico) {
         const ref = String(efecto.frecuencia);
-        const fase = ((((this.fases.get(ref) ?? 0) + pasoReal * hercios(efecto.frecuencia, sonoro)) % 1) + 1) % 1;
+        const fase = externas[ref] ?? ((((this.fases.get(ref) ?? 0) + pasoReal * hercios(efecto.frecuencia, sonoro)) % 1) + 1) % 1;
         this.fases.set(ref, fase);
         accion.time = fase * duracion;
         accion.setEffectiveWeight(v);

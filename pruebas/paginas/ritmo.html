@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba del ritmo compartido (T-47)</title></head>
+<body style="margin:0;padding:24px;background:#0b1a33;color:#fff;font:16px/1.5 system-ui"><pre id="salida">Midiendo 8 s…</pre>
+<!-- Solo en desarrollo: el latido del ejemplo suena en tiempo real y el clip "latir" toma su fase; a los 4 s
+     el ritmo pasa de 70 a 130 lpm. Se compara cada inicio del ciclo visual con el golpe que se oye. -->
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { Mezclador } from '/src/sonido/mezclador.ts';
+import { Ambiente } from '/src/sonido/ambiente.ts';
+import { EfectosAnimacion } from '/src/escena/animaciones.ts';
+import { estadoInicial } from '/src/linea-tiempo/etapas.ts';
+const enf = await (await fetch('/pruebas/ejemplo/enfermedades/ejemplo.json')).json();
+const gltf = await new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/decodificadores/')).loadAsync('/pruebas/ejemplo/modelo-ejemplo.glb');
+const anim = new EfectosAnimacion(gltf.scene, gltf.animations, enf.efectos);
+const m = new Mezclador(new AudioContext());
+await m.reanudar();
+const amb = new Ambiente(m, enf);
+amb.ponerNivel('tejido');
+let sonoro = estadoInicial(enf).sonoro;
+const c = m.contexto;
+const inicio = c.currentTime;
+const visuales = []; let anterior = 1, cambio = false;
+const golpes = () => amb['sintes'].get('latido')['latidos'].map((l) => l.inicio);
+const todos = new Set();
+function cuadro() {
+  const t = c.currentTime - inicio;
+  if (t > 4 && !cambio) { sonoro = { ...sonoro, 'latido.ritmo': 130 }; cambio = true; }
+  amb.actualizar(sonoro);
+  golpes().forEach((g) => todos.add(g));
+  const fases = amb.fases();
+  anim.actualizar({}, sonoro, 1 / 60, fases);
+  const f = fases['latido.ritmo'];
+  const oido = c.currentTime - (c.outputLatency || c.baseLatency || 0);
+  if (f !== undefined && f < anterior) visuales.push(oido); // el cuadro en que el clip vuelve a empezar
+  if (f !== undefined) anterior = f;
+  if (t < 8) return requestAnimationFrame(cuadro);
+  const g = [...todos].sort((a, b) => a - b);
+  const errores = visuales.map((v) => Math.min(...g.map((x) => Math.abs(v - x))) * 1000);
+  const R = { inicios_visuales: visuales.length, golpes_oidos: g.filter((x) => x <= c.currentTime).length, error_max_ms: +Math.max(...errores).toFixed(1), error_medio_ms: +(errores.reduce((a, b) => a + b, 0) / errores.length).toFixed(1), latencia_de_salida_ms: +(1000 * (c.outputLatency || c.baseLatency || 0)).toFixed(1) };
+  window.RESULTADO = R;
+  document.getElementById('salida').textContent = JSON.stringify(R, null, 2);
+}
+requestAnimationFrame(cuadro);
+</script></body></html>

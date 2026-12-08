@@ -60,3 +60,11 @@ test('la escala de un efecto se suma al movimiento del clip en la misma parte', 
   simples.aplicar({ g: 0 });
   expect(b.scale.x).toBeCloseTo(1.75);
 });
+
+test('con sonido, el ciclo usa la fase del latido que se oye (ritmo compartido, T-47)', () => {
+  const { b, anim } = preparar({ clave: 'l', nodo: 'b', tipo: 'animacion', inicial: 1, ciclico: true, frecuencia: 'latido.ritmo', parametros: { clip: 'latir' } });
+  anim.actualizar({}, { 'latido.ritmo': 60 }, 0.3, { 'latido.ritmo': 0.7 });
+  expect(b.position.x).toBeCloseTo(0.7);
+  anim.actualizar({}, { 'latido.ritmo': 60 }, 0.1); // si el sonido falta, sigue desde ahí con su propio reloj
+  expect(b.position.x).toBeCloseTo(0.8);
+});

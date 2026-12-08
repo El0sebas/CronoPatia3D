@@ -1997,7 +1997,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-44 Mezclador | IA (asistente) | Completada | evidencias/T-44: mezclador creado con efectos a −6 dB; sin Web Audio la página sigue sin errores |
 | T-45 Sintetizadores | IA (asistente) | Completada | evidencias/T-45: latido 8 → 14 golpes en 4 s al pasar de 60 a 120 lpm; flujo 4× más fuerte con intensidad 0,9; respiración 2 ciclos en 8 s a 15 rpm; zumbido 80 y 160 Hz medidos; impacto con entrada de 80 ms y pico a −11 dBFS |
 | T-46 Ambiente por nivel y etapa | IA (asistente) | Completada | evidencias/T-46: a 1,5 s de pasar a tejido sus sonidos están al 99 % y la respiración al 1 %; narrando el ambiente baja 12 dB y sigue sonando (CP-19); solo la pausa del usuario lo detiene |
-| T-47 Ritmo compartido | IA (asistente) | Pendiente | — |
+| T-47 Ritmo compartido | IA (asistente) | Completada | evidencias/T-47/sincronia.png: 13 inicios del latido visual contra los golpes oídos, con el ritmo de 70 a 130 lpm: error máximo 15,8 ms (≤ 100 ms, CA-10) |
 | T-48 Pantalla de inicio | IA (asistente) | Pendiente | — |
 | T-49 Carga y errores en pantalla | IA (asistente) | Pendiente | — |
 | T-50 Controles de tiempo | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 46 de 101
+- **Tareas completadas:** 47 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-46. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-47. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

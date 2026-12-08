@@ -2,8 +2,8 @@
   "id": "ejemplo",
   "nombre": "Enfermedad de ejemplo [EJEMPLO — no es contenido médico]",
   "estructuras": [
-    "estructura_a",
-    "estructura_b"
+    "nodo_a",
+    "nodo_b"
   ],
   "diagnostico": {
     "fase": "aguda",
@@ -304,7 +304,7 @@
       "nivelSintomas": "leves",
       "condicional": false,
       "estructuras": [
-        "estructura_a"
+        "nodo_a"
       ],
       "estadoVisual": {
         "crecer": 0.6,
@@ -374,7 +374,7 @@
       "nivelSintomas": "graves",
       "condicional": true,
       "estructuras": [
-        "estructura_a"
+        "nodo_a"
       ],
       "estadoVisual": {
         "crecer": 1,

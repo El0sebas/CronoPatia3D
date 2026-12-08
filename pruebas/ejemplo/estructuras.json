@@ -11,8 +11,8 @@
   ],
   "estructuras": [
     {
-      "id": "estructura_a",
-      "nombreOriginal": "nodo_a",
+      "id": "nodo_a",
+      "nombreOriginal": "Example node A",
       "nombre": "Estructura A [EJEMPLO — no es contenido médico]",
       "capa": "organos",
       "descripcion": "[EJEMPLO — no es contenido médico] Estructura inventada.",
@@ -27,8 +27,8 @@
       ]
     },
     {
-      "id": "estructura_b",
-      "nombreOriginal": "nodo_b",
+      "id": "nodo_b",
+      "nombreOriginal": "Example node B",
       "nombre": "Estructura B [EJEMPLO — no es contenido médico]",
       "capa": "organos",
       "descripcion": "[EJEMPLO — no es contenido médico] Estructura inventada.",

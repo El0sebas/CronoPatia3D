@@ -1982,7 +1982,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-29 Lógica de preguntas | IA (asistente) | Completada | commit T-29: 3 pruebas de preguntas pasan; que con el modo apagado no aparezcan lo prueba T-25 |
 | T-30 Arranque y bucle mínimo | IA (asistente) | Completada | evidencias/T-30/cubo.png: el cubo gira sobre el fondo azul oscuro, sin errores en la consola |
 | T-31 Visor | IA (asistente) | Completada | evidencias/T-31: el modelo de ejemplo se ve iluminado; arrastrar rota y la rueda acerca (OrbitControls) |
-| T-32 Carga de modelos | IA (asistente) | Pendiente | — |
+| T-32 Carga de modelos | IA (asistente) | Completada | evidencias/T-32: 5 cargas y liberaciones seguidas dejan 3 geometrías en la GPU cada vez (memoria estable); capas asignadas |
 | T-33 Capas | IA (asistente) | Pendiente | — |
 | T-34 Selección de estructuras | IA (asistente) | Pendiente | — |
 | T-35 Cámara entre niveles | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 31 de 101
+- **Tareas completadas:** 32 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-31. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-32. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

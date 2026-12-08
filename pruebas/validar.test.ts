@@ -21,7 +21,7 @@ describe('validador: campos obligatorios (T-13)', () => {
     expect(revisarCampos(datos)).toEqual([
       { elemento: 'Etapa e1, cita 3', regla: 'campo obligatorio', detalle: 'falta el campo fragmento' },
       { elemento: 'Etapa e2', regla: 'campo obligatorio', detalle: 'falta el campo descripcion' },
-      { elemento: 'Estructura estructura_a', regla: 'campo obligatorio', detalle: 'falta el campo capa' },
+      { elemento: 'Estructura nodo_a', regla: 'campo obligatorio', detalle: 'falta el campo capa' },
     ]);
   });
 
@@ -165,7 +165,7 @@ describe('validador: límites de contenido (T-17)', () => {
     d.estructuras.estructuras[0].descripcion = texto(31);
     expect(detalles(d)).toEqual([
       'Etapa e1: la descripción tiene 66 palabras (máximo 65)',
-      'Estructura estructura_a: la descripción tiene 31 palabras (máximo 30)',
+      'Estructura nodo_a: la descripción tiene 31 palabras (máximo 30)',
       'Término lesion: la definición tiene 26 palabras (máximo 25)',
       'Pregunta p1: la explicación tiene 31 palabras (máximo 30)',
     ]);

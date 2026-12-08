@@ -1,0 +1,78 @@
+import * as THREE from 'three';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import type { Capa, Enfermedad, Estructura, IdNivel } from '../datos/tipos';
+
+export interface ModelosCargados {
+  /** Un grupo por nivel, con todos sus modelos. */
+  niveles: Map<IdNivel, THREE.Group>;
+  /** Clips de animación de cada nivel (los usan los efectos). */
+  animaciones: Map<IdNivel, THREE.AnimationClip[]>;
+  /** Archivos que no cargaron: su nivel muestra "Vista no disponible" (spec §13). */
+  fallidos: string[];
+}
+
+let cargador: GLTFLoader | null = null;
+const gltf = () => (cargador ??= new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/decodificadores/')));
+
+/** Capa de cada parte: en el cuerpo, por el archivo (cuerpo-<capa>.glb); en lo demás, por el catálogo. */
+export function asignarCapas(raiz: THREE.Object3D, archivo: string, catalogo: Estructura[]) {
+  const capaArchivo = /cuerpo-([a-z]+)\.glb$/.exec(archivo)?.[1] as Capa | undefined;
+  const capas = new Map(catalogo.map((e) => [e.id, e.capa]));
+  raiz.traverse((o) => {
+    const capa = capaArchivo ?? capas.get(o.name) ?? (o.parent?.userData.capa as Capa | undefined);
+    if (capa) o.userData.capa = capa;
+  });
+}
+
+/** Carga los GLB de cada nivel. Un archivo repetido se descarga una vez y se clona. */
+export async function cargarModelos(
+  enfermedad: Enfermedad,
+  base: string,
+  catalogo: Estructura[],
+  alProgreso: (hechos: number, total: number) => void = () => {},
+): Promise<ModelosCargados> {
+  const archivos = [...new Set(enfermedad.niveles.flatMap((n) => n.modelos))];
+  const cargados = new Map<string, GLTF>();
+  const fallidos: string[] = [];
+  let hechos = 0;
+  await Promise.all(
+    archivos.map(async (archivo) => {
+      try {
+        cargados.set(archivo, await gltf().loadAsync(base + archivo));
+      } catch {
+        fallidos.push(archivo);
+      }
+      alProgreso(++hechos, archivos.length);
+    }),
+  );
+  const niveles = new Map<IdNivel, THREE.Group>();
+  const animaciones = new Map<IdNivel, THREE.AnimationClip[]>();
+  for (const nivel of enfermedad.niveles) {
+    const grupo = new THREE.Group();
+    grupo.name = nivel.id;
+    for (const archivo of nivel.modelos) {
+      const cargado = cargados.get(archivo);
+      if (!cargado) continue;
+      const copia = cargado.scene.clone();
+      asignarCapas(copia, archivo, catalogo);
+      grupo.add(copia);
+      animaciones.set(nivel.id, [...(animaciones.get(nivel.id) ?? []), ...cargado.animations]);
+    }
+    niveles.set(nivel.id, grupo);
+  }
+  return { niveles, animaciones, fallidos };
+}
+
+/** Libera geometrías, materiales y texturas al cambiar de enfermedad (RF-01). */
+export function liberar(raiz: THREE.Object3D) {
+  raiz.removeFromParent();
+  raiz.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    o.geometry.dispose();
+    for (const material of [o.material].flat() as THREE.Material[]) {
+      for (const valor of Object.values(material)) if (valor instanceof THREE.Texture) valor.dispose();
+      material.dispose();
+    }
+  });
+}

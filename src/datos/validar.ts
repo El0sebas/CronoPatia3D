@@ -259,3 +259,10 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
   if (e.diagnostico.hasta <= e.diagnostico.desde) mal('Diagnóstico', 'debe ser un rango, no un momento exacto (RN-14)');
   return problemas;
 }
+
+/** Todas las revisiones juntas. Si faltan campos, las demás no se ejecutan para no fallar con datos incompletos. */
+export function validarEnfermedad(datos: EnfermedadCargada, version: Version): ProblemaDatos[] {
+  const campos = revisarCampos(datos);
+  if (campos.length) return campos;
+  return [...revisarTiempos(datos), ...revisarCitas(datos, version), ...revisarReferencias(datos), ...revisarLimites(datos)];
+}

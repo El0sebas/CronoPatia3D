@@ -1968,7 +1968,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-15 Validador: citas y versiones | IA (asistente) | Completada | commit T-15: 4 pruebas de citas pasan (desarrollo acepta, presentación rechaza 24 sin verificar, faltante y fuente inexistente) |
 | T-16 Validador: referencias y rangos | IA (asistente) | Completada | commit T-16: 4 pruebas de referencias y rangos pasan; los nodos, clips y caminos del GLB se revisan al cargar el modelo (escena) |
 | T-17 Validador: límites de contenido | IA (asistente) | Completada | commit T-17: 3 pruebas de límites pasan (textos, preguntas, narraciones y diagnóstico) |
-| T-18 Prueba de datos reales | IA (asistente) | Pendiente | — |
+| T-18 Prueba de datos reales | IA (asistente) | Completada | commit T-18: npm test -- datos-reales pasa (índice vacío por ahora; el validador completo acepta el ejemplo y rechaza una copia rota) |
 | T-19 Estado central | IA (asistente) | Pendiente | — |
 | T-20 Fases, unidades y cursor | IA (asistente) | Pendiente | — |
 | T-21 Reloj: estados y acciones | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 17 de 101
+- **Tareas completadas:** 18 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-17. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-18. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

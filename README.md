@@ -29,6 +29,7 @@ Abre `http://localhost:5173`. Solo se ve en tu computador, no se publica, y es l
 |---|---|
 | `npm run dev` | Versión de desarrollo, para ver el avance |
 | `npm test` | Ejecuta las pruebas (`vitest run`) |
+| `npm test -- datos-reales` | Valida todas las enfermedades del índice en modo presentación (ruta de nuevas enfermedades) |
 | `npm run build` | Revisa los tipos y construye la versión de presentación en `dist/` |
 | `npm run preview` | Abre la versión de presentación; funciona sin internet, como respaldo en clase |
 

@@ -305,7 +305,7 @@
       "inicio": 20,
       "fin": 40,
       "nombre": "Etapa e2 [EJEMPLO — no es contenido médico]",
-      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e2.",
+      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e2: aparece una lesión ficticia.",
       "rango": "10–20 años (ficticio)",
       "sintomas": [
         "Síntoma ficticio de e2"
@@ -376,7 +376,7 @@
       "inicio": 0,
       "fin": 6,
       "nombre": "Etapa e3 [EJEMPLO — no es contenido médico]",
-      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e3.",
+      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e3: las lesiones ficticias crecen.",
       "rango": "10–20 años (ficticio)",
       "sintomas": [
         "Síntoma ficticio de e3"

@@ -99,3 +99,20 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 .tramo-sintomas.condicional { background-image: repeating-linear-gradient(135deg, transparent 0 8px, #ffffff66 8px 14px); outline: 2px dashed #0b1a33; outline-offset: -4px; }
 .marca-diagnostico { position: absolute; top: 0; height: 22px; border: 2px solid var(--acento); border-bottom: none; border-radius: 6px 6px 0 0; }
 .marca-diagnostico span { position: absolute; bottom: 100%; left: 0; transform: translateY(18px); padding: 0 4px; font: 600 13px system-ui; color: var(--acento); white-space: nowrap; }
+
+/* Panel de la etapa (RF-08) y glosario (RF-15): ≥ 18 px. */
+.panel h2 { font-size: 24px; }
+.panel h3 { font-size: 18px; margin-top: 1.2em; color: var(--tenue); }
+.panel dt { font-weight: 700; margin-top: 0.6em; }
+.panel dd { margin: 0; }
+.panel dd.sintoma::before { content: '• '; color: var(--acento); }
+.puede-ocurrir { padding: 6px 10px; border: 2px dashed var(--ambar); border-radius: 8px; color: var(--ambar); font-weight: 600; }
+.fuentes { padding-left: 20px; font-size: 16px; color: var(--tenue); }
+.fuentes .campos { font-style: italic; }
+.termino { position: relative; text-decoration: underline dotted var(--acento) 2px; text-underline-offset: 3px; cursor: help; }
+.definicion {
+  display: none; position: absolute; z-index: 20; left: 0; top: 100%; width: 260px; margin-top: 6px; padding: 8px 10px;
+  background: #08142a; border: 1px solid var(--acento); border-radius: 8px; font-size: 16px; font-weight: 400; color: var(--texto);
+}
+.definicion small { display: block; margin-top: 4px; color: var(--tenue); }
+.termino:hover .definicion, .termino:focus .definicion { display: block; }

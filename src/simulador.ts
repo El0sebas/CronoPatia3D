@@ -18,6 +18,7 @@ import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
 import { el } from './interfaz/dom';
 import { dibujarMedidor } from './interfaz/medidor';
+import { crearPanel } from './interfaz/panel';
 import { controlesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
 import { construirLinea, deCursor } from './linea-tiempo/fases';
@@ -25,6 +26,7 @@ import { datosMedidor } from './linea-tiempo/medidor';
 import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
 import { ListaPendientes, type ElementoPendiente } from './narrador/pendientes';
+import { etapaDelPanel } from './narrador/preguntas';
 import { Ambiente } from './sonido/ambiente';
 import type { Mezclador } from './sonido/mezclador';
 
@@ -39,6 +41,8 @@ export class Simulador {
   private ambiente: Ambiente | null;
   private quitar: (() => void)[] = [];
   private eventosDelCuadro: EventoSonoro[] = [];
+  /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
+  private preguntaAbierta = false;
 
   constructor(
     private cargado: Cargado,
@@ -121,6 +125,8 @@ export class Simulador {
       volverAlMenu: alVolverAlMenu,
     });
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
+    const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
+    let etapaEnPanel = -1;
     this.elemento = el('div', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.
@@ -177,6 +183,8 @@ export class Simulador {
       // 5. Sonido.
       if (!pausaUsuario) this.ambiente?.actualizar(sonoro);
       // 6. Interfaz.
+      const enPanel = etapaDelPanel(indice, this.preguntaAbierta);
+      if (enPanel !== etapaEnPanel) infoEtapa.mostrar(ubicadas[(etapaEnPanel = enPanel)].etapa);
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
       // 7. Calidad: baja sola a básica tras 3 s por debajo de 30 fps, salvo elección manual (RNF-01).
       if (e.calidad === 'alta' && !e.calidadManual && !e.vistaComparada && vigilante.medir(real)) this.estado.cambiar({ calidad: 'basica' });

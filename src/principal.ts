@@ -1,33 +1,26 @@
 // Arranque de la app y bucle por fotograma (PLAN §7.1 y §7.3).
-import * as THREE from 'three';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Visor } from './escena/visor';
 import { PASO_MAXIMO } from './linea-tiempo/reloj';
 
-const renderizador = new THREE.WebGLRenderer({ antialias: true });
-renderizador.setPixelRatio(devicePixelRatio);
-renderizador.setSize(innerWidth, innerHeight);
 document.body.style.margin = '0';
-document.body.appendChild(renderizador.domElement);
+const contenedor = document.createElement('div');
+contenedor.style.cssText = 'width:100vw;height:100vh';
+document.body.appendChild(contenedor);
+const visor = new Visor(contenedor);
 
-const escena = new THREE.Scene();
-escena.background = new THREE.Color('#0b1a33'); // fondo azul oscuro (RNF-06)
-const camara = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
-camara.position.z = 4;
-
-// shortcut: cubo de prueba de T-30; lo reemplaza el visor de T-31.
-const cubo = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());
-escena.add(cubo);
+// shortcut: en desarrollo muestra el modelo de ejemplo hasta que llegue la integración (T-61).
+if (import.meta.env.DEV) {
+  new GLTFLoader()
+    .setDRACOLoader(new DRACOLoader().setDecoderPath('/decodificadores/'))
+    .load('/pruebas/ejemplo/modelo-ejemplo.glb', (gltf) => visor.escena.add(gltf.scene));
+}
 
 let anterior = performance.now();
-renderizador.setAnimationLoop((ahora) => {
+visor.renderizador.setAnimationLoop((ahora) => {
   const paso = Math.min((ahora - anterior) / 1000, PASO_MAXIMO);
   anterior = ahora;
-  cubo.rotation.x += paso;
-  cubo.rotation.y += paso * 0.7;
-  renderizador.render(escena, camara);
-});
-
-addEventListener('resize', () => {
-  camara.aspect = innerWidth / innerHeight;
-  camara.updateProjectionMatrix();
-  renderizador.setSize(innerWidth, innerHeight);
+  void paso; // lo usan el reloj y los ciclos desde T-36
+  visor.dibujar();
 });

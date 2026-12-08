@@ -26,6 +26,10 @@ export class Visor {
   private oclusion: GTAOPass;
   private brillo: UnrealBloomPass;
   private desenfoque: BokehPass;
+  private dibujo: RenderPass;
+  /** Vista comparada (RF-13): a la izquierda esta escena ("Sano"), a la derecha la principal. */
+  private comparada: THREE.Scene | null = null;
+  private rotulos: HTMLElement[];
 
   constructor(contenedor: HTMLElement) {
     this.renderizador = new THREE.WebGLRenderer({ antialias: true });
@@ -49,7 +53,8 @@ export class Visor {
     this.controles.enableDamping = true; // movimiento suave con ratón y panel táctil
 
     this.composicion = new EffectComposer(this.renderizador);
-    this.composicion.addPass(new RenderPass(this.escena, this.camara));
+    this.dibujo = new RenderPass(this.escena, this.camara);
+    this.composicion.addPass(this.dibujo);
     this.oclusion = new GTAOPass(this.escena, this.camara);
     this.desenfoque = new BokehPass(this.escena, this.camara, { aperture: 0.002, maxblur: 0.006 });
     // Suave y solo sobre los reflejos (luz > 1,5): con umbral bajo, el tejido iluminado vela todo el fondo.
@@ -64,16 +69,40 @@ export class Visor {
     this.composicion.addPass(this.contorno);
     this.composicion.addPass(new OutputPass()); // mapeo de tonos y sRGB al final de la cadena
 
-    const ajustar = () => {
-      const { clientWidth: ancho, clientHeight: alto } = contenedor;
-      this.camara.aspect = ancho / alto;
-      this.camara.updateProjectionMatrix();
-      this.renderizador.setSize(ancho, alto);
-      this.composicion.setSize(ancho, alto);
-    };
-    new ResizeObserver(ajustar).observe(contenedor);
-    ajustar();
+    contenedor.style.position ||= 'relative';
+    this.rotulos = ['Sano', 'Enfermo'].map((texto, i) => {
+      const r = document.createElement('div');
+      r.textContent = texto;
+      r.hidden = true;
+      r.style.cssText = `position:absolute;top:12px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#0b1a33cc;color:#fff;font:600 18px system-ui,sans-serif;pointer-events:none`;
+      contenedor.appendChild(r);
+      return r;
+    });
+    new ResizeObserver(() => this.ajustar()).observe(contenedor);
+    this.ajustar();
     this.ponerCalidad('alta', false);
+  }
+
+  /** Con la vista comparada cada lado ocupa media pantalla, con la misma cámara. */
+  private ajustar() {
+    const contenedor = this.renderizador.domElement.parentElement!;
+    const { clientWidth: ancho, clientHeight: alto } = contenedor;
+    const mitad = this.comparada ? ancho / 2 : ancho;
+    this.camara.aspect = mitad / alto;
+    this.camara.updateProjectionMatrix();
+    this.renderizador.setSize(ancho, alto);
+    this.composicion.setSize(mitad, alto);
+  }
+
+  /** Activa o quita la vista comparada; quien llama pone la calidad básica mientras esté activa (RF-13). */
+  ponerComparada(sana: THREE.Scene | null) {
+    this.comparada = sana;
+    if (sana) {
+      sana.background = this.escena.background;
+      sana.environment = this.escena.environment;
+    }
+    for (const r of this.rotulos) r.hidden = !sana;
+    this.ajustar();
   }
 
   /** Básica: solo el contorno de resaltado. La profundidad de campo es solo para el nivel tejido. */
@@ -86,6 +115,21 @@ export class Visor {
     this.controles.update();
     // Enfoca lo que la cámara mira.
     (this.desenfoque.uniforms as Record<string, THREE.IUniform>).focus.value = this.camara.position.distanceTo(this.controles.target);
-    this.composicion.render();
+    if (!this.comparada) return this.composicion.render();
+    // Dos dibujos por fotograma, cada uno en su mitad: el último paso va a la pantalla dentro del recorte.
+    const { width: ancho, height: alto } = this.renderizador.getSize(new THREE.Vector2());
+    const resaltadas = this.contorno.selectedObjects;
+    this.renderizador.setScissorTest(true);
+    for (const [escena, x] of [[this.comparada, 0], [this.escena, ancho / 2]] as const) {
+      this.renderizador.setViewport(x, 0, ancho / 2, alto);
+      this.renderizador.setScissor(x, 0, ancho / 2, alto);
+      this.dibujo.scene = this.contorno.renderScene = escena;
+      this.contorno.selectedObjects = escena === this.escena ? resaltadas : [];
+      this.composicion.render();
+    }
+    this.dibujo.scene = this.contorno.renderScene = this.escena;
+    this.contorno.selectedObjects = resaltadas;
+    this.renderizador.setScissorTest(false);
+    this.renderizador.setViewport(0, 0, ancho, alto);
   }
 }

@@ -11,6 +11,8 @@ import { EfectosAnimacion } from '/src/escena/animaciones.ts';
 import { Particulas } from '/src/escena/particulas.ts';
 import { resaltar } from '/src/escena/resaltado.ts';
 import { VigilanteFps } from '/src/escena/calidad.ts';
+import { VistaComparada } from '/src/escena/comparada.ts';
+import { ESTADO_INICIAL } from '/src/estado.ts';
 import { construirLinea, deCursor } from '/src/linea-tiempo/fases.ts';
 import { ubicarEtapas, estadoEn, etapaEn } from '/src/linea-tiempo/etapas.ts';
 const base = '/pruebas/ejemplo/';
@@ -20,6 +22,9 @@ const visor = new Visor(document.getElementById('c'));
 const { niveles, animaciones } = await cargarModelos(enf, base, catalogo);
 const raiz = niveles.get('cuerpo');
 visor.escena.add(raiz);
+// ?comparada=1: el lado sano se copia antes de aplicar efectos (ver comparada.ts) y la calidad pasa a básica.
+const comparada = new URLSearchParams(location.search).get('comparada') ? new VistaComparada(enf, new Map([['cuerpo', raiz]]), animaciones) : null;
+if (comparada) visor.ponerComparada(comparada.escena);
 const linea = construirLinea(enf.fases);
 const ubicadas = ubicarEtapas(enf, linea);
 const efectos = new EfectosSimples(raiz, enf.efectos);
@@ -29,7 +34,7 @@ const cursor = document.getElementById('cursor');
 window.PRUEBA = { particulas, visor, raiz, enf, linea, ubicadas, animaciones, tiempo: () => deCursor(linea, Number(cursor.value)) };
 // ?calidad=alta|basica la fija a mano (sin cambio automático); sin ella empieza en alta y puede bajar sola.
 const manual = new URLSearchParams(location.search).get('calidad');
-let calidad = manual ?? 'alta';
+let calidad = comparada ? 'basica' : manual ?? 'alta';
 const vigilante = new VigilanteFps();
 const inicio = performance.now();
 window.PRUEBA.bajada = null;
@@ -52,6 +57,7 @@ visor.renderizador.setAnimationLoop((ahora) => {
   animacion.actualizar(estado.visual, estado.sonoro, paso); // antes: la escala se suma al clip
   efectos.aplicar(estado.visual);
   particulas.actualizar(estado.visual, estado.sonoro, paso);
+  comparada?.actualizar(paso, ESTADO_INICIAL.capas);
   window.PRUEBA.alFotograma?.(estado, paso, t);
   const etapa = etapaEn(ubicadas, t).ubicada.etapa;
   document.getElementById('etapa').textContent = etapa.id;

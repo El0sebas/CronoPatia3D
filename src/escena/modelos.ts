@@ -26,7 +26,7 @@ export function asignarCapas(raiz: THREE.Object3D, archivo: string, catalogo: Es
 }
 
 /** Cada parte recibe su propio material: los efectos y las capas cambian una parte sin tocar las demás. */
-function materialesPropios(raiz: THREE.Object3D) {
+export function materialesPropios(raiz: THREE.Object3D) {
   raiz.traverse((o) => {
     if (o instanceof THREE.Mesh) o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
   });

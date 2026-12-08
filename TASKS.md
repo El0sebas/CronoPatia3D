@@ -1991,7 +1991,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-38 Partículas | IA (asistente) | Completada | evidencias/T-38/particulas.mp4: 200 partículas recorren el trayecto en e1 y bajan a 67 en e3 (densidad 0,3), más lentas al bajar el flujo |
 | T-39 Resaltado | IA (asistente) | Completada | evidencias/T-39: nodo_a brilla en cian con contorno en e2–e3 y vuelve a su color al desmarcar 'Resaltar' |
 | T-40 Niveles de calidad | IA (asistente) | Completada | evidencias/T-40: alta vs básica; con la CPU limitada 6× baja sola a básica a los 3,6 s (fps 4 → 15) y se queda ahí (CP-20) |
-| T-41 Vista comparada | IA (asistente) | Pendiente | — |
+| T-41 Vista comparada | IA (asistente) | Completada | evidencias/T-41: tras avanzar a e3 y girar la cámara, 'Sano' sigue sano y 'Enfermo' cambia, ambos con la misma cámara, en calidad básica (CP-25) |
 | T-42 Encuadres de narración | IA (asistente) | Pendiente | — |
 | T-43 Errores de la escena | IA (asistente) | Pendiente | — |
 | T-44 Mezclador | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 40 de 101
+- **Tareas completadas:** 41 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-40. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-41. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

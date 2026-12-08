@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { EnfermedadCargada } from '../src/datos/cargador';
-import { revisarCampos, revisarTiempos } from '../src/datos/validar';
+import { revisarCampos, revisarCitas, revisarTiempos } from '../src/datos/validar';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -72,5 +72,35 @@ describe('validador: reglas de tiempo (T-14)', () => {
     const datos = ejemplo();
     datos.enfermedad.etapas = [datos.enfermedad.etapas[2], datos.enfermedad.etapas[0], datos.enfermedad.etapas[1]];
     expect(detalles(datos)).toContain('Etapa e1: está fuera del orden de las fases');
+  });
+});
+
+describe('validador: citas y versiones (T-15)', () => {
+  test('en desarrollo el ejemplo sin verificar se acepta', () => {
+    expect(revisarCitas(ejemplo(), 'desarrollo')).toEqual([]);
+  });
+
+  test('en presentación cada cita sin verificar se rechaza', () => {
+    const problemas = revisarCitas(ejemplo(), 'presentacion');
+    expect(problemas).toHaveLength(24); // 18 en etapas, 2 en la pregunta, 1 en el diagnóstico, 2 en estructuras y 1 en el glosario
+    expect(problemas.every((p) => p.regla === 'cita sin verificar')).toBe(true);
+  });
+
+  test('con todo verificado, la presentación lo acepta', () => {
+    const datos = ejemplo();
+    const todas = [datos.enfermedad.diagnostico.citas, ...datos.enfermedad.etapas.map((e) => e.citas), ...datos.enfermedad.preguntas.map((p) => p.citas),
+      ...datos.estructuras.estructuras.map((e) => e.citas), ...datos.glosario.terminos.map((t) => t.citas)].flat();
+    for (const c of todas) c.verificada = true;
+    expect(revisarCitas(datos, 'presentacion')).toEqual([]);
+  });
+
+  test('un síntoma sin cita y una fuente inexistente se rechazan', () => {
+    const datos = ejemplo();
+    datos.enfermedad.etapas[1].citas = datos.enfermedad.etapas[1].citas.filter((c) => c.campo !== 'sintomas');
+    datos.glosario.terminos[0].citas[0].fuente = 'no-existe';
+    expect(revisarCitas(datos, 'desarrollo')).toEqual([
+      { elemento: 'Etapa e2', regla: 'cita', detalle: 'falta una cita para sintomas' },
+      { elemento: 'Término lesion', regla: 'cita', detalle: 'la cita 1 usa la fuente no-existe, que no existe' },
+    ]);
   });
 });

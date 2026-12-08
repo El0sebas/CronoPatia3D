@@ -1,4 +1,5 @@
 import type { EnfermedadCargada } from './cargador';
+import type { CampoMedico, Cita, Fuente } from './tipos';
 
 /** Un problema en los datos: qué elemento, qué regla y el detalle (spec §13). */
 export interface ProblemaDatos {
@@ -106,5 +107,29 @@ export function revisarTiempos({ enfermedad }: EnfermedadCargada): ProblemaDatos
     if (f && (momento < 0 || momento > f.fase.duracion)) mal(elemento, `el momento ${momento} está fuera de su fase (0 a ${f.fase.duracion})`);
   }
   if (enfermedad.diagnostico.hasta < enfermedad.diagnostico.desde) mal('Diagnóstico', 'el rango termina antes de empezar');
+  return problemas;
+}
+
+export type Version = 'desarrollo' | 'presentacion';
+
+/** T-15: cada dato médico tiene su cita, cada cita su fuente y, en presentación, todas verificadas (RN-02, RF-11). */
+export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCargada, version: Version): ProblemaDatos[] {
+  const problemas: ProblemaDatos[] = [];
+  const revisar = (elemento: string, citas: Cita[], campos: CampoMedico[], fuentes: Fuente[]) => {
+    const ids = new Set(fuentes.map((f) => f.id));
+    for (const campo of campos) {
+      if (!citas.some((c) => c.campo === campo)) problemas.push({ elemento, regla: 'cita', detalle: `falta una cita para ${campo}` });
+    }
+    for (const [i, c] of citas.entries()) {
+      if (!ids.has(c.fuente)) problemas.push({ elemento, regla: 'cita', detalle: `la cita ${i + 1} usa la fuente ${c.fuente}, que no existe` });
+      if (version === 'presentacion' && !c.verificada) problemas.push({ elemento, regla: 'cita sin verificar', detalle: `la cita ${i + 1} (${c.campo}) no está verificada` });
+    }
+  };
+  const CAMPOS_ETAPA: CampoMedico[] = ['descripcion', 'tiempos', 'rango', 'sintomas', 'nivelSintomas', 'condicional'];
+  revisar('Diagnóstico', enfermedad.diagnostico.citas, ['diagnostico'], enfermedad.fuentes);
+  for (const e of enfermedad.etapas) revisar(`Etapa ${e.id}`, e.citas, CAMPOS_ETAPA, enfermedad.fuentes);
+  for (const p of enfermedad.preguntas) revisar(`Pregunta ${p.id}`, p.citas, ['correcta', 'explicacion'], enfermedad.fuentes);
+  for (const e of estructuras.estructuras) revisar(`Estructura ${e.id}`, e.citas, ['descripcion'], estructuras.fuentes);
+  for (const t of glosario.terminos) revisar(`Término ${t.id}`, t.citas, ['definicion'], glosario.fuentes);
   return problemas;
 }

@@ -2003,7 +2003,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-50 Controles de tiempo | IA (asistente) | Completada | evidencias/T-50: reproducir a 5 años/s avanza (11 años en 2 s), pausar detiene, etapa siguiente salta a 20 años, al fin de la fase aparece 'Cambio de escala: ahora 1 s = 1 minuto' con las velocidades de la fase aguda, el cursor actualiza la vista en 2 ms (< 200 ms) y al final se ofrecen Reiniciar y Volver al menú |
 | T-51 Medidor en pantalla | IA (asistente) | Completada | evidencias/T-51/medidor.png: bajo el cursor, 'Sin síntomas: la persona no nota nada', 'Síntomas leves' y 'Síntomas graves · Puede ocurrir' (rayado) con la marca 'Diagnóstico típico (aprox.)' sobre su rango (CP-24 con el ejemplo) |
 | T-52 Panel de información | IA (asistente) | Completada | evidencias/T-52: el panel cambia de e1 a e2 y e3 con nombre, descripción, rango, síntomas, 'Puede ocurrir' en e3 y la fuente con enlace y los datos que respalda |
-| T-53 Glosario | IA (asistente) | Pendiente | — |
+| T-53 Glosario | IA (asistente) | Completada | evidencias/T-53/termino-con-tab.png: con Tab se llega a 'lesión' subrayada y aparece su definición con su fuente (CP-27); 2 pruebas de la búsqueda de términos pasan |
 | T-54 Controles del narrador | IA (asistente) | Pendiente | — |
 | T-55 Ventana de pregunta | IA (asistente) | Pendiente | — |
 | T-56 Controles laterales | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 52 de 101
+- **Tareas completadas:** 53 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-52. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-53. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

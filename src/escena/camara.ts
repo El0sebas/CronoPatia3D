@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { Encuadre, Enfermedad, IdNivel } from '../datos/tipos';
+import type { Encuadre, Enfermedad, IdNivel, Narracion } from '../datos/tipos';
 import { actualizarOpacidad, materiales } from './capas';
 
 const ORDEN: IdNivel[] = ['cuerpo', 'organo', 'tejido'];
@@ -63,6 +63,28 @@ export class Camarografo {
     let arriba = nivelSuperior(this.nivel);
     while (arriba && !this.encuadres.has(arriba)) arriba = nivelSuperior(arriba);
     if (arriba) this.ir(arriba);
+  }
+
+  /** Encuadre de una narración (RF-07): su nivel y su encuadre; sin encuadre no se mueve. */
+  irANarracion(narracion: Narracion) {
+    if (narracion.camara) this.ir(narracion.camara.nivel, narracion.camara);
+  }
+
+  /** El usuario toma la cámara: el viaje se corta donde está y el nivel nuevo queda del todo visible. */
+  cancelar() {
+    const v = this.viaje;
+    if (!v) return;
+    this.viaje = null;
+    if (v.anterior !== this.nivel) {
+      fundir(this.grupos.get(v.anterior)!, 0);
+      fundir(this.grupos.get(this.nivel)!, 1);
+    }
+    this.controles.enabled = true;
+  }
+
+  /** Arrastrar, girar la rueda o tocar el lienzo durante un viaje devuelve el control al usuario (RF-07). */
+  escucharUsuario(lienzo: HTMLElement) {
+    for (const evento of ['pointerdown', 'wheel', 'touchstart']) lienzo.addEventListener(evento, () => this.cancelar(), { passive: true });
   }
 
   /** Avanza el viaje con el tiempo real del fotograma. */

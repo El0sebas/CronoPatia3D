@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><title>Prueba de niveles (T-35)</title></head>
 <body style="margin:0"><div id="c" style="width:100vw;height:100vh"></div>
-<div style="position:fixed;top:12px;left:12px;display:flex;gap:8px"><button id="cuerpo">Cuerpo</button><button id="tejido">Tejido</button><button id="volver" hidden>Volver</button></div>
+<div style="position:fixed;top:12px;left:12px;display:flex;gap:8px"><button id="cuerpo">Cuerpo</button><button id="tejido">Tejido</button><button id="volver" hidden>Volver</button><button id="narracion">Narración n2</button></div>
 <!-- Solo en desarrollo: viaja entre los niveles del ejemplo. -->
 <script type="module">
 import { Visor } from '/src/escena/visor.ts';
@@ -18,6 +18,9 @@ visor.camara.position.set(0, 0, 6);
 const volver = document.getElementById('volver');
 for (const id of ['cuerpo', 'tejido']) document.getElementById(id).onclick = () => cam.ir(id);
 volver.onclick = () => cam.volver();
+cam.escucharUsuario(visor.renderizador.domElement);
+document.getElementById('narracion').onclick = () => cam.irANarracion(enf.narraciones.find((n) => n.id === 'n2'));
+window.PRUEBA = { cam, visor };
 let anterior = performance.now();
 visor.renderizador.setAnimationLoop((ahora) => {
   cam.actualizar(Math.min(Math.max((ahora - anterior) / 1000, 0), 0.1)); anterior = ahora;

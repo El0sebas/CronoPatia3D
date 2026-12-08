@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { expect, test } from 'vitest';
-import type { Encuadre, Enfermedad, IdNivel } from '../src/datos/tipos';
+import type { Encuadre, Enfermedad, IdNivel, Narracion } from '../src/datos/tipos';
 import { Camarografo, DURACION_VIAJE, nivelDisponible, nivelSuperior } from '../src/escena/camara';
 
 const grupo = () => new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()));
@@ -55,4 +55,28 @@ test('"Volver" sube un nivel; si la etapa no tiene el nivel actual, se sube al m
   expect(nivelDisponible(enfermedad, 'cuerpo', 'e3')).toBe('cuerpo');
   const todas = { niveles: [{ id: 'cuerpo', etapas: [] as string[] }, { id: 'tejido', etapas: ['e2'] }] } as Enfermedad;
   expect(nivelDisponible(todas, 'tejido', 'e1')).toBe('cuerpo');
+});
+
+test('la narración lleva a su nivel y encuadre; si el usuario toca, recupera el control al instante (T-42)', () => {
+  const { camara, controles, grupos, c } = preparar();
+  const lienzo = new EventTarget() as HTMLElement;
+  c.escucharUsuario(lienzo);
+  c.irANarracion({ camara: { nivel: 'tejido', posicion: [1, 2, 3], objetivo: [0, 0, 1] } } as Narracion);
+  c.actualizar(DURACION_VIAJE / 4);
+  lienzo.dispatchEvent(new Event('pointerdown'));
+  expect([c.viajando, controles.enabled, c.nivel]).toEqual([false, true, 'tejido']);
+  expect([grupos.get('cuerpo')!.visible, grupos.get('tejido')!.visible]).toEqual([false, true]);
+  const dondeQuedo = camara.position.toArray();
+  c.actualizar(1); // ya no se mueve sola
+  expect(camara.position.toArray()).toEqual(dondeQuedo);
+  c.irANarracion({} as Narracion); // sin encuadre: se queda donde está
+  expect(c.viajando).toBe(false);
+});
+
+test('sin interrupción llega al encuadre de la narración y se queda ahí', () => {
+  const { camara, c } = preparar();
+  c.irANarracion({ camara: { nivel: 'organo', posicion: [1, 2, 3], objetivo: [0, 0, 1] } } as Narracion);
+  c.actualizar(DURACION_VIAJE);
+  c.actualizar(5);
+  expect(camara.position.toArray()).toEqual([1, 2, 3]);
 });

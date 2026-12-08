@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { EnfermedadCargada } from '../src/datos/cargador';
-import { revisarCampos, revisarCitas, revisarTiempos } from '../src/datos/validar';
+import { revisarCampos, revisarCitas, revisarReferencias, revisarTiempos } from '../src/datos/validar';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -102,5 +102,49 @@ describe('validador: citas y versiones (T-15)', () => {
       { elemento: 'Etapa e2', regla: 'cita', detalle: 'falta una cita para sintomas' },
       { elemento: 'Término lesion', regla: 'cita', detalle: 'la cita 1 usa la fuente no-existe, que no existe' },
     ]);
+  });
+});
+
+describe('validador: referencias y rangos (T-16)', () => {
+  const detalles = (datos: EnfermedadCargada) => revisarReferencias(datos).map((p) => `${p.elemento}: ${p.detalle}`);
+
+  test('el ejemplo no tiene referencias rotas', () => {
+    expect(revisarReferencias(ejemplo())).toEqual([]);
+  });
+
+  test('detecta referencias a cosas que no existen', () => {
+    const d = ejemplo();
+    d.enfermedad.etapas[1].estructuras = ['no_existe'];
+    d.enfermedad.etapas[1].estadoVisual = { fantasma: 0.5 };
+    d.enfermedad.eventosSonoros[0].sonido = 'trueno';
+    d.enfermedad.preguntas[0].correcta = 3;
+    d.enfermedad.niveles[1].ambiente = ['silbido'];
+    d.enfermedad.efectos[4].frecuencia = 'latido.velocidad';
+    expect(detalles(d)).toEqual(expect.arrayContaining([
+      'Etapa e2: la estructura no_existe no está en el catálogo',
+      'Etapa e2: la clave visual fantasma no es ningún efecto',
+      'Evento sonoro 1: el sonido trueno no existe',
+      'Pregunta p1: la opción correcta 3 no existe',
+      'Nivel tejido: el sonido silbido no existe',
+      'Efecto latido: el sonido latido no tiene el parámetro velocidad',
+    ]));
+  });
+
+  test('detecta valores fuera de rango', () => {
+    const d = ejemplo();
+    d.enfermedad.etapas[2].estadoVisual.crecer = 1.4;
+    d.enfermedad.etapas[2].estadoSonoro['latido.ritmo'] = 250;
+    d.enfermedad.sonidos[2].parametros.ritmo = 3;
+    expect(detalles(d)).toEqual(expect.arrayContaining([
+      'Etapa e3: crecer = 1.4 está fuera de 0–1',
+      'Etapa e3: latido.ritmo = 250 está fuera de 40–180',
+      'Sonido respiracion: ritmo = 3 está fuera de 8–40',
+    ]));
+  });
+
+  test('detecta un encuadre en un nivel no disponible en esa etapa', () => {
+    const d = ejemplo();
+    d.enfermedad.narraciones[0].camara = { nivel: 'tejido', posicion: [0, 0, 3], objetivo: [0, 0, 0] };
+    expect(detalles(d)).toContain('Narración n1: su encuadre usa el nivel tejido, que no está disponible en la etapa e1');
   });
 });

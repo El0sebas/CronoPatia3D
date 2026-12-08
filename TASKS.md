@@ -1966,7 +1966,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-13 Validador: campos obligatorios | IA (asistente) | Completada | commit T-13: 3 pruebas de campos obligatorios pasan (ejemplo sano, faltantes en etapa, cita y estructura) |
 | T-14 Validador: reglas de tiempo | IA (asistente) | Completada | commit T-14: 5 pruebas de reglas de tiempo pasan (huecos, solapes, fuera de fase, velocidades, unidades, orden) |
 | T-15 Validador: citas y versiones | IA (asistente) | Completada | commit T-15: 4 pruebas de citas pasan (desarrollo acepta, presentación rechaza 24 sin verificar, faltante y fuente inexistente) |
-| T-16 Validador: referencias y rangos | IA (asistente) | Pendiente | — |
+| T-16 Validador: referencias y rangos | IA (asistente) | Completada | commit T-16: 4 pruebas de referencias y rangos pasan; los nodos, clips y caminos del GLB se revisan al cargar el modelo (escena) |
 | T-17 Validador: límites de contenido | IA (asistente) | Pendiente | — |
 | T-18 Prueba de datos reales | IA (asistente) | Pendiente | — |
 | T-19 Estado central | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 15 de 101
+- **Tareas completadas:** 16 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-15. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-16. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

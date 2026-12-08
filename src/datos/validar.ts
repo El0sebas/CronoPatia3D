@@ -133,3 +133,93 @@ export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCa
   for (const t of glosario.terminos) revisar(`Término ${t.id}`, t.citas, ['definicion'], glosario.fuentes);
   return problemas;
 }
+
+/** Rango válido de cada parámetro, por tipo de sonido (plan §8). */
+const PARAMETROS_SONIDO: Record<string, Record<string, [number, number]>> = {
+  latido: { ritmo: [40, 180], volumen: [0, 1] },
+  flujo: { intensidad: [0, 1], volumen: [0, 1] },
+  respiracion: { ritmo: [8, 40], volumen: [0, 1] },
+  impacto: { intensidad: [0, 1], volumen: [0, 1] },
+  zumbido: { tono: [40, 200], volumen: [0, 1] },
+};
+const TIPOS_EFECTO = ['morph', 'opacidad', 'color', 'escala', 'animacion', 'particulas'];
+const NIVELES = ['cuerpo', 'organo', 'tejido'];
+
+/**
+ * T-16: referencias y rangos (spec §13). Los nodos, clips y caminos del GLB
+ * se revisan al cargar el modelo, en la escena.
+ */
+export function revisarReferencias({ enfermedad: e, estructuras }: EnfermedadCargada): ProblemaDatos[] {
+  const problemas: ProblemaDatos[] = [];
+  const mal = (elemento: string, detalle: string) => problemas.push({ elemento, regla: 'referencia o rango', detalle });
+  const ids = (xs: { id: string }[]) => new Set(xs.map((x) => x.id));
+  const fases = ids(e.fases), etapas = ids(e.etapas), catalogo = ids(estructuras.estructuras);
+  const claves = new Set(e.efectos.map((x) => x.clave));
+  const sonidos = new Map(e.sonidos.map((s) => [s.id, s.tipo]));
+  const niveles = new Map(e.niveles.map((n) => [n.id, n]));
+
+  /** "latido.ritmo" → rango, o un detalle de error. */
+  const parametro = (ref: string): [number, number] | string => {
+    const [id, param] = ref.split('.');
+    const tipo = sonidos.get(id);
+    if (!tipo) return `el sonido ${id} no existe`;
+    return PARAMETROS_SONIDO[tipo]?.[param] ?? `el sonido ${id} no tiene el parámetro ${param}`;
+  };
+  const enRango = (elemento: string, nombre: string, valor: number, [min, max]: [number, number]) => {
+    if (valor < min || valor > max) mal(elemento, `${nombre} = ${valor} está fuera de ${min}–${max}`);
+  };
+
+  for (const id of e.estructuras) if (!catalogo.has(id)) mal(`Enfermedad ${e.id}`, `la estructura ${id} no está en el catálogo`);
+  for (const f of e.efectos) {
+    if (!TIPOS_EFECTO.includes(f.tipo)) mal(`Efecto ${f.clave}`, `tipo inválido: ${f.tipo}`);
+    for (const ref of [f.frecuencia, f.parametros?.velocidad]) {
+      if (typeof ref === 'string') { const r = parametro(ref); if (typeof r === 'string') mal(`Efecto ${f.clave}`, r); }
+    }
+  }
+  for (const s of e.sonidos) {
+    const rangos = PARAMETROS_SONIDO[s.tipo];
+    if (!rangos) { mal(`Sonido ${s.id}`, `tipo inválido: ${s.tipo}`); continue; }
+    for (const [param, valor] of Object.entries(s.parametros)) {
+      if (rangos[param]) enRango(`Sonido ${s.id}`, param, valor, rangos[param]);
+      else mal(`Sonido ${s.id}`, `no tiene el parámetro ${param}`);
+    }
+  }
+  for (const n of e.niveles) {
+    if (!NIVELES.includes(n.id)) mal(`Nivel ${n.id}`, 'id inválido');
+    for (const id of n.etapas) if (!etapas.has(id)) mal(`Nivel ${n.id}`, `la etapa ${id} no existe`);
+    for (const id of n.ambiente) if (!sonidos.has(id)) mal(`Nivel ${n.id}`, `el sonido ${id} no existe`);
+  }
+  for (const et of e.etapas) {
+    const el = `Etapa ${et.id}`;
+    if (!fases.has(et.fase)) mal(el, `la fase ${et.fase} no existe`);
+    for (const id of et.estructuras) if (!catalogo.has(id)) mal(el, `la estructura ${id} no está en el catálogo`);
+    for (const [clave, valor] of Object.entries(et.estadoVisual)) {
+      if (!claves.has(clave)) mal(el, `la clave visual ${clave} no es ningún efecto`);
+      else enRango(el, clave, valor, [0, 1]);
+    }
+    for (const [ref, valor] of Object.entries(et.estadoSonoro)) {
+      const r = parametro(ref);
+      if (typeof r === 'string') mal(el, r); else enRango(el, ref, valor, r);
+    }
+  }
+  for (const n of e.narraciones) {
+    if (!fases.has(n.fase)) mal(`Narración ${n.id}`, `la fase ${n.fase} no existe`);
+    if (!n.camara) continue;
+    const nivel = niveles.get(n.camara.nivel);
+    const etapa = e.etapas.find((x) => x.fase === n.fase && x.inicio <= n.momento && n.momento < x.fin);
+    if (!nivel) mal(`Narración ${n.id}`, `el nivel ${n.camara.nivel} no existe`);
+    else if (etapa && nivel.etapas.length && !nivel.etapas.includes(etapa.id)) {
+      mal(`Narración ${n.id}`, `su encuadre usa el nivel ${nivel.id}, que no está disponible en la etapa ${etapa.id}`);
+    }
+  }
+  for (const [i, ev] of e.eventosSonoros.entries()) {
+    if (!fases.has(ev.fase)) mal(`Evento sonoro ${i + 1}`, `la fase ${ev.fase} no existe`);
+    if (!sonidos.has(ev.sonido)) mal(`Evento sonoro ${i + 1}`, `el sonido ${ev.sonido} no existe`);
+  }
+  for (const p of e.preguntas) {
+    if (!etapas.has(p.etapa)) mal(`Pregunta ${p.id}`, `la etapa ${p.etapa} no existe`);
+    if (!Number.isInteger(p.correcta) || p.correcta < 0 || p.correcta >= p.opciones.length) mal(`Pregunta ${p.id}`, `la opción correcta ${p.correcta} no existe`);
+  }
+  if (!fases.has(e.diagnostico.fase)) mal('Diagnóstico', `la fase ${e.diagnostico.fase} no existe`);
+  return problemas;
+}

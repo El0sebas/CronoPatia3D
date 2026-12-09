@@ -301,7 +301,7 @@ export class Simulador {
       // 5. Sonido.
       if (!pausaUsuario) this.ambiente?.actualizar(sonoro);
       // 6. Interfaz.
-      const enPanel = etapaDelPanel(indice, !!this.preguntaAbierta);
+      const enPanel = etapaDelPanel(indice, !!this.preguntaAbierta || this.pendientes.preguntaEn(this.reloj.tiempo));
       if (enPanel !== etapaEnPanel) {
         const etapa = ubicadas[(etapaEnPanel = enPanel)].etapa;
         infoEtapa.mostrar(etapa);

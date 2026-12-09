@@ -26,9 +26,9 @@ async function leerOFallar<T>(leer: Leer, ruta: string): Promise<T> {
   }
 }
 
-/** `base` es la carpeta de datos con barra final, p. ej. "/datos/". */
-export function cargarIndice(base: string, leer: Leer = leerConFetch): Promise<EntradaIndice[]> {
-  return leerOFallar(leer, base + 'indice.json');
+/** `base` es la carpeta de datos con barra final, p. ej. "/datos/"; `ruta`, otro índice de esa misma carpeta. */
+export function cargarIndice(base: string, leer: Leer = leerConFetch, ruta = base + 'indice.json'): Promise<EntradaIndice[]> {
+  return leerOFallar(leer, ruta);
 }
 
 /** Recursos de terceros para la pantalla de créditos (RF-09); uno sin autor, licencia o enlace es un error. */

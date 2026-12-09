@@ -134,6 +134,7 @@ def exportar(salida: str, objetos: list[bpy.types.Object], draco: bool) -> None:
             export_apply=True,
             export_yup=True,
             export_draco_mesh_compression_enable=draco,
+            export_animations=True,
         )
 
 

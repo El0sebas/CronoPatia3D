@@ -2,3 +2,4 @@ node_modules/
 dist/
 herramientas/voces/modelos/
 herramientas/voces/.venv/
+__pycache__/

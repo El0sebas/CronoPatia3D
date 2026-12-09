@@ -80,4 +80,17 @@ describe('lista de pendientes (T-25)', () => {
     expect(lista.proximo(0)).toBe(0);
     expect(lista.ultimaNarracion(10 * ANIO)).toBeNull();
   });
+
+  test('preguntaEn: la pregunta de una etapa cuenta como pendiente hasta que se abre (el panel no adelanta la respuesta)', () => {
+    const enfermedad = base();
+    const linea = construirLinea(enfermedad.fases);
+    const lista = new ListaPendientes(enfermedad, linea, { modoPreguntas: () => true, narradorActivo: () => true, alActivar: () => {} });
+    const inicioE2 = aGlobal(linea, 'cronica', 20);
+    expect(lista.preguntaEn(inicioE2)).toBe(true);
+    expect(lista.preguntaEn(inicioE2 - 1)).toBe(false);
+    expect(lista.activar(inicioE2)).toBe('pregunta');
+    expect(lista.preguntaEn(inicioE2)).toBe(false);
+    const sinModo = new ListaPendientes(enfermedad, linea, { modoPreguntas: () => false, narradorActivo: () => true, alActivar: () => {} });
+    expect(sinModo.preguntaEn(inicioE2)).toBe(false);
+  });
 });

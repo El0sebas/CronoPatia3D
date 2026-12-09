@@ -16,8 +16,16 @@ const estado = crearEstado();
 const mezclador = crearMezclador();
 activarConGesto(mezclador);
 
-/** Datos publicados; en desarrollo, también la enfermedad de ejemplo ficticia (pruebas/ejemplo). */
-const FUENTES = [{ datos: '/datos/', raiz: '/' }, ...(import.meta.env.DEV ? [{ datos: '/pruebas/ejemplo/', raiz: '/pruebas/ejemplo/' }] : [])];
+/**
+ * Datos publicados. En desarrollo, también la enfermedad de ejemplo ficticia y las enfermedades en preparación:
+ * sus datos ya están en public/datos/, pero entran al índice publicado solo con las citas verificadas (PLAN §7.4).
+ */
+const FUENTES: { datos: string; raiz: string; indice?: string }[] = [
+  { datos: '/datos/', raiz: '/' },
+  ...(import.meta.env.DEV
+    ? [{ datos: '/pruebas/ejemplo/', raiz: '/pruebas/ejemplo/' }, { datos: '/datos/', raiz: '/', indice: '/pruebas/en-preparacion.json' }]
+    : []),
+];
 
 const app = el('div', { id: 'app' });
 document.body.append(app, avisosPermanentes());
@@ -31,7 +39,9 @@ async function mostrarInicio() {
   simulador = null;
   estado.cambiar({ enfermedadId: null });
   const listas = await Promise.all(
-    FUENTES.map((f) => cargarIndice(f.datos).then((lista) => lista.map((entrada): Opcion => ({ entrada, ...f })), () => [])),
+    FUENTES.map((f) =>
+      cargarIndice(f.datos, undefined, f.indice).then((lista) => lista.map((entrada): Opcion => ({ entrada, datos: f.datos, raiz: f.raiz })), () => []),
+    ),
   );
   app.replaceChildren(
     pantallaInicio({

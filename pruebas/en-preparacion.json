@@ -1,0 +1,9 @@
+[
+  {
+    "id": "aterosclerosis-iam",
+    "nombre": "Aterosclerosis e infarto de miocardio",
+    "resumen": "Cómo se forma la placa en una arteria del corazón durante décadas y, si se rompe, cómo puede llegar el infarto.",
+    "imagen": "modelos/aterosclerosis-iam/tarjeta.jpg",
+    "archivo": "enfermedades/aterosclerosis-iam.json"
+  }
+]

@@ -86,7 +86,8 @@
       ],
       "etapas": [],
       "ambiente": [
-        "latido"
+        "latido",
+        "flujo"
       ]
     },
     {
@@ -117,7 +118,100 @@
       ]
     }
   ],
-  "efectos": [],
+  "efectos": [
+    {
+      "clave": "estria",
+      "nodo": "estria_grasa",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "placa",
+      "nodo": "placa",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "ruptura",
+      "nodo": "placa",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "romper"
+      }
+    },
+    {
+      "clave": "coagulo",
+      "nodo": "coagulo",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "necrosis",
+      "nodo": "zona_infarto",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "cicatriz",
+      "nodo": "cicatriz",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "sangre",
+      "nodo": "sangre",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "sangre",
+        "color": "#c0392b",
+        "cantidadMax": 70,
+        "velocidad": "flujo.intensidad"
+      }
+    },
+    {
+      "clave": "pulso",
+      "nodo": "tejido",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": "latido.ritmo",
+      "parametros": {
+        "clip": "latir"
+      }
+    },
+    {
+      "clave": "latido",
+      "nodo": "latido",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": "latido.ritmo",
+      "parametros": {
+        "clip": "latir"
+      }
+    },
+    {
+      "clave": "lesion_arteria",
+      "nodo": "arteria_interventricular_anterior",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "lesion_ventriculo",
+      "nodo": "ventriculo_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    }
+  ],
   "sonidos": [
     {
       "id": "latido",
@@ -141,6 +235,14 @@
       "parametros": {
         "ritmo": 14,
         "volumen": 0.25
+      }
+    },
+    {
+      "id": "impacto",
+      "tipo": "impacto",
+      "parametros": {
+        "intensidad": 0.6,
+        "volumen": 0.7
       }
     }
   ],
@@ -231,8 +333,22 @@
       "nivelSintomas": "ninguno",
       "condicional": false,
       "estructuras": [],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 0,
+        "placa": 0,
+        "ruptura": 0,
+        "coagulo": 0,
+        "necrosis": 0,
+        "cicatriz": 0,
+        "sangre": 1,
+        "lesion_arteria": 0,
+        "lesion_ventriculo": 0
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 70,
+        "flujo.intensidad": 0.6,
+        "respiracion.ritmo": 14
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -303,8 +419,22 @@
         "arteria_interventricular_anterior",
         "intima_arterial"
       ],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 0,
+        "ruptura": 0,
+        "coagulo": 0,
+        "necrosis": 0,
+        "cicatriz": 0,
+        "sangre": 1,
+        "lesion_arteria": 0.2,
+        "lesion_ventriculo": 0
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 70,
+        "flujo.intensidad": 0.6,
+        "respiracion.ritmo": 14
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -400,8 +530,22 @@
         "arteria_interventricular_anterior",
         "intima_arterial"
       ],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 0,
+        "coagulo": 0,
+        "necrosis": 0,
+        "cicatriz": 0,
+        "sangre": 0.6,
+        "lesion_arteria": 0.7,
+        "lesion_ventriculo": 0
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 72,
+        "flujo.intensidad": 0.4,
+        "respiracion.ritmo": 14
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -499,7 +643,8 @@
       "sintomas": [
         "Dolor, opresión o molestia en el centro o en el lado izquierdo del pecho, que no desaparece con el reposo",
         "Dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
-        "Falta de aire, sudoración sin motivo, náuseas o vómitos, o mareo repentino"
+        "Falta de aire, sudoración sin motivo, náuseas o vómitos, o mareo repentino",
+        "Latidos rápidos o irregulares"
       ],
       "nivelSintomas": "graves",
       "condicional": true,
@@ -507,8 +652,22 @@
         "arteria_interventricular_anterior",
         "intima_arterial"
       ],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 1,
+        "coagulo": 1,
+        "necrosis": 0.2,
+        "cicatriz": 0,
+        "sangre": 0.08,
+        "lesion_arteria": 1,
+        "lesion_ventriculo": 0.15
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 100,
+        "flujo.intensidad": 0.1,
+        "respiracion.ritmo": 20
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -625,6 +784,13 @@
           "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
           "fragmento": "Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.",
           "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "latidos rápidos o irregulares",
+          "verificada": false
         }
       ]
     },
@@ -640,6 +806,7 @@
         "Dolor, opresión o molestia en el centro o en el lado izquierdo del pecho, que no desaparece con el reposo",
         "Dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
         "Falta de aire, sudoración sin motivo, náuseas o vómitos, o mareo repentino",
+        "Latidos rápidos o irregulares",
         "Los síntomas pueden aparecer y desaparecer durante varias horas"
       ],
       "nivelSintomas": "graves",
@@ -648,8 +815,22 @@
         "ventriculo_izquierdo",
         "arteria_interventricular_anterior"
       ],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 1,
+        "coagulo": 1,
+        "necrosis": 1,
+        "cicatriz": 0,
+        "sangre": 0.05,
+        "lesion_arteria": 1,
+        "lesion_ventriculo": 0.6
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 110,
+        "flujo.intensidad": 0.05,
+        "respiracion.ritmo": 22
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -789,6 +970,13 @@
           "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
           "fragmento": "Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.",
           "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "latidos rápidos o irregulares",
+          "verificada": false
         }
       ]
     },
@@ -809,8 +997,22 @@
       "estructuras": [
         "ventriculo_izquierdo"
       ],
-      "estadoVisual": {},
-      "estadoSonoro": {},
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 1,
+        "coagulo": 1,
+        "necrosis": 1,
+        "cicatriz": 1,
+        "sangre": 0.05,
+        "lesion_arteria": 1,
+        "lesion_ventriculo": 0.6
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 78,
+        "flujo.intensidad": 0.1,
+        "respiracion.ritmo": 15
+      },
       "citas": [
         {
           "campo": "descripcion",
@@ -908,7 +1110,20 @@
           "hasta": 9.12,
           "texto": "Su pared tiene tres capas, y la sangre pasa sin obstáculos llevando oxígeno al músculo del corazón."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0.6,
+          0.15,
+          3.2
+        ],
+        "objetivo": [
+          0,
+          -0.4,
+          0
+        ]
+      }
     },
     {
       "id": "n2",
@@ -926,7 +1141,20 @@
           "hasta": 11.77,
           "texto": "Grasas y células se acumulan en la capa interna de la arteria, la íntima. Todavía no producen síntomas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0.6,
+          0.15,
+          3.2
+        ],
+        "objetivo": [
+          0,
+          -0.4,
+          0
+        ]
+      }
     },
     {
       "id": "n3",
@@ -950,7 +1178,20 @@
           "texto": "Según el NHLBI, algunas personas no notan nada hasta que la placa causa un problema grave.",
           "voz": "Según el Instituto Nacional del Corazón, los Pulmones y la Sangre de Estados Unidos, algunas personas no notan nada hasta que la placa causa un problema grave."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0.6,
+          0.15,
+          3.2
+        ],
+        "objetivo": [
+          0,
+          -0.4,
+          0
+        ]
+      }
     },
     {
       "id": "n4",
@@ -974,7 +1215,20 @@
           "texto": "El músculo deja de recibir oxígeno, y a los 10–15 minutos ya hay cambios en sus células.",
           "voz": "El músculo deja de recibir oxígeno, y a los diez o quince minutos ya hay cambios en sus células."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0.6,
+          0.15,
+          3.2
+        ],
+        "objetivo": [
+          0,
+          -0.4,
+          0
+        ]
+      }
     },
     {
       "id": "n5",
@@ -998,7 +1252,20 @@
           "hasta": 13.51,
           "texto": "La lesión avanza durante varias horas. Por eso cada minuto cuenta."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.08,
+          1.34,
+          0.36
+        ],
+        "objetivo": [
+          0.022,
+          1.3,
+          0.024
+        ]
+      }
     },
     {
       "id": "n6",
@@ -1017,7 +1284,20 @@
           "hasta": 13.85,
           "texto": "Muchas personas retoman sus actividades normales en unas pocas semanas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0.6,
+          0.15,
+          3.2
+        ],
+        "objetivo": [
+          0,
+          -0.4,
+          0
+        ]
+      }
     }
   ],
   "preguntas": [
@@ -1226,7 +1506,13 @@
       ]
     }
   ],
-  "eventosSonoros": [],
+  "eventosSonoros": [
+    {
+      "fase": "aguda",
+      "momento": 0,
+      "sonido": "impacto"
+    }
+  ],
   "fuentes": [
     {
       "id": "nhlbi-aterosclerosis",

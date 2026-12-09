@@ -49,6 +49,14 @@ export class ListaPendientes implements Pendientes {
     return 'seguir'; // eventos, y narraciones con el narrador apagado: solo subtítulos (RN-09)
   }
 
+  /**
+   * Hay una pregunta en `t` que todavía no se abrió (p. ej. en la pausa por cambio de fase, antes de seguir):
+   * el panel aún no debe mostrar la etapa nueva, para no adelantar la respuesta (RF-14, CA-23).
+   */
+  preguntaEn(t: number): boolean {
+    return this.pendientes(t).some((e) => e.tipo === 'pregunta' && e.momento === t);
+  }
+
   /** Tras saltar o reiniciar a `t`: queda pendiente lo que está en `t` o después (RN-06, RN-08). */
   recalcular(t: number) {
     this.pasados = new Set(this.elementos.filter((e) => e.momento < t));

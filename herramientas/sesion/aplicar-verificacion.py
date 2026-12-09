@@ -4,8 +4,10 @@ Pone `verificada: true` en cada cita marcada y `false` en las que desmarcó; no 
 comprueba que su fragmento sigue siendo el de la lista (si el JSON cambió después de generar la lista, avisa y no la
 toca). Al final dice cuántas cambió; revisa el cambio con `git diff` y súbelo en un commit tuyo.
 
-Uso: python3 herramientas/sesion/aplicar-verificacion.py verificacion/citas-<id>.md [--probar]
+Uso: python3 herramientas/sesion/aplicar-verificacion.py verificacion/citas-<id>.md [...] [--probar] [--todas]
      --probar  muestra lo que cambiaría sin escribir nada
+     --todas   para el responsable que ya revisó todas las citas de esas listas: las toma como marcadas sin
+               editar las casillas una por una
 """
 import json, re, sys
 from pathlib import Path
@@ -14,14 +16,14 @@ RAIZ = Path(__file__).resolve().parents[2]
 ITEM = re.compile(r"^\d+\. \[([ xX])\] .*<!-- cita (\S+) (\S+) -->$")
 
 
-def main(lista: Path, probar: bool) -> int:
+def main(lista: Path, probar: bool, todas: bool = False) -> int:
     lineas = lista.read_text(encoding="utf-8").splitlines()
     archivos: dict[str, dict] = {}
     cambios, avisos = 0, []
     for i, linea in enumerate(lineas):
         m = ITEM.match(linea)
         if not m: continue
-        marcada, archivo, ruta = m.group(1).lower() == "x", m.group(2), m.group(3)
+        marcada, archivo, ruta = todas or m.group(1).lower() == "x", m.group(2), m.group(3)
         datos = archivos.setdefault(archivo, json.loads((RAIZ / archivo).read_text(encoding="utf-8")))
         nodo = datos
         try:
@@ -46,4 +48,6 @@ def main(lista: Path, probar: bool) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]), "--probar" in sys.argv[2:]))
+    opciones = {a for a in sys.argv[1:] if a.startswith("--")}
+    listas = [Path(a) for a in sys.argv[1:] if not a.startswith("--")]
+    sys.exit(max(main(l, "--probar" in opciones, "--todas" in opciones) for l in listas))

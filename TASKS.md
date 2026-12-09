@@ -2030,7 +2030,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Presentación): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
 | T-78 Cáncer de pulmón: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — cancer-pulmon.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-79 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-79/recorrido-cancer-pulmon.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas |
-| T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
+| T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Cáncer de pulmón: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 75 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,4 s) |
 | T-81 Diabetes tipo 2: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — diabetes-2.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-82 Diabetes tipo 2: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-82/recorrido-diabetes-2.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas de cada encuadre |
 | T-83 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 83 de 101
+- **Tareas completadas:** 84 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-76. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-80. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

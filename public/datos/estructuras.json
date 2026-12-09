@@ -31,6 +31,54 @@
       "anio": 2026,
       "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
       "consultada": "2026-12-08"
+    },
+    {
+      "id": "seer-pulmon",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Review: Anatomy of the Lung (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/lung/anatomy/review.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-bronquios",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Bronchi, Bronchial Tree, & Lungs (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.training.seer.cancer.gov/anatomy/respiratory/passages/bronchi.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-ganglios",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Lymph Nodes (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/lymphatic/components/nodes.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-cerebro",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Brain (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/brain/tumors/anatomy/brain.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-esqueleto",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Introduction to the Skeletal System (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.training.seer.cancer.gov/anatomy/skeletal/",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-higado",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Anatomy of the Liver & Gallbladder (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.training.seer.cancer.gov/biliary/anatomy/liver.html",
+      "consultada": "2026-12-09"
     }
   ],
   "estructuras": [
@@ -277,6 +325,156 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "The outermost layer, which attaches the vessel to the surrounding tissue, is the tunica externa or tunica adventitia. This layer is connective tissue with varying amounts of elastic and collagenous fibers.",
           "traduccion": "La capa más externa, que une el vaso al tejido que lo rodea, es la túnica externa o túnica adventicia. Es tejido conectivo con cantidades variables de fibras elásticas y de colágeno.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "lobulo_superior_pulmon_derecho",
+      "nombreOriginal": "Superior lobe of right lung",
+      "nombre": "Lóbulo superior del pulmón derecho",
+      "capa": "organos",
+      "descripcion": "Parte de arriba del pulmón derecho, que tiene tres lóbulos y es algo más grande que el izquierdo, de dos lóbulos.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Repaso",
+          "fragmento": "The lungs, the major organs of the respiratory system, are divided into sections, or lobes. The right lung has three lobes and is slightly larger than the left lung, which has two lobes.",
+          "traduccion": "Los pulmones, los órganos principales del aparato respiratorio, se dividen en secciones o lóbulos. El pulmón derecho tiene tres lóbulos y es algo más grande que el izquierdo, que tiene dos.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "bronquio_lobar_superior_derecho",
+      "nombreOriginal": "Right superior lobar bronchus",
+      "nombre": "Bronquio del lóbulo superior derecho",
+      "capa": "organos",
+      "descripcion": "Conducto que lleva el aire al lóbulo superior del pulmón derecho: cada lóbulo recibe uno de los bronquios secundarios.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-bronquios",
+          "ubicacion": "Sección sobre los pulmones",
+          "fragmento": "It is divided into three lobes and each lobe is supplied by one of the secondary bronchi.",
+          "traduccion": "(El pulmón derecho) se divide en tres lóbulos, y cada lóbulo recibe uno de los bronquios secundarios.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "ganglios_traqueobronquiales_inferiores",
+      "nombreOriginal": "Inferior tracheobronchial nodes",
+      "nombre": "Ganglios linfáticos entre los pulmones",
+      "capa": "vasos",
+      "descripcion": "Ganglios del mediastino, entre los pulmones: estructuras pequeñas con forma de frijol que filtran la linfa antes de que vuelva a la sangre.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Repaso",
+          "fragmento": "The lungs are separated by the mediastinum. This area contains the heart, trachea, esophagus, and many lymph nodes.",
+          "traduccion": "Los pulmones están separados por el mediastino. Esta zona contiene el corazón, la tráquea, el esófago y muchos ganglios linfáticos.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-ganglios",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Lymph nodes are small bean-shaped structures that are usually less than 2.5 cm in length.",
+          "traduccion": "Los ganglios linfáticos son estructuras pequeñas con forma de frijol que suelen medir menos de 2,5 cm de largo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-ganglios",
+          "ubicacion": "Sección inicial",
+          "fragmento": "They are widely distributed throughout the body along the lymphatic pathways where they filter the lymph before it is returned to the blood.",
+          "traduccion": "Están repartidos por todo el cuerpo a lo largo de las vías linfáticas, donde filtran la linfa antes de que vuelva a la sangre.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "cerebro",
+      "nombreOriginal": "Cerebrum",
+      "nombre": "Cerebro",
+      "capa": "organos",
+      "descripcion": "La parte más alta y más grande del encéfalo: recibe y procesa las sensaciones conscientes, genera el pensamiento y controla la actividad consciente.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-cerebro",
+          "ubicacion": "Sección «Cerebrum»",
+          "fragmento": "The cerebrum is the part of the brain that receives and processes conscious sensation, generates thought, and controls conscious activity.",
+          "traduccion": "El cerebro es la parte del encéfalo que recibe y procesa las sensaciones conscientes, genera el pensamiento y controla la actividad consciente.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-cerebro",
+          "ubicacion": "Sección «Cerebrum»",
+          "fragmento": "It is the uppermost and largest part of the brain",
+          "traduccion": "Es la parte más alta y más grande del encéfalo",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "columna_vertebral",
+      "nombreOriginal": "Vertebral column",
+      "nombre": "Columna vertebral",
+      "capa": "esqueleto",
+      "descripcion": "Las vértebras rodean y protegen la médula espinal; como el resto del esqueleto, forman un armazón rígido que sostiene y protege los órganos blandos.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-esqueleto",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Bones provide a rigid framework, known as the skeleton, that support and protect the soft organs of the body.",
+          "traduccion": "Los huesos forman un armazón rígido, el esqueleto, que sostiene y protege los órganos blandos del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-esqueleto",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Vertebrae surround and protect the spinal cord",
+          "traduccion": "Las vértebras rodean y protegen la médula espinal",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "higado",
+      "nombreOriginal": "Liver",
+      "nombre": "Hígado",
+      "capa": "organos",
+      "descripcion": "El órgano interno más grande del cuerpo, con dos lóbulos: el derecho, más grande, y el izquierdo. La mayoría de los tumores del hígado son metástasis.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-higado",
+          "ubicacion": "Sección «Liver»",
+          "fragmento": "The liver is the largest internal organ in the body.",
+          "traduccion": "El hígado es el órgano interno más grande del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-higado",
+          "ubicacion": "Sección «Liver»",
+          "fragmento": "The liver is divided into two lobes, right (larger) and left.",
+          "traduccion": "El hígado se divide en dos lóbulos: el derecho (más grande) y el izquierdo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-higado",
+          "ubicacion": "Sección «Liver»",
+          "fragmento": "A primary liver cancer is uncommon; most liver tumors are metastatic.",
+          "traduccion": "El cáncer que empieza en el hígado es poco común; la mayoría de los tumores del hígado son metástasis.",
           "verificada": false
         }
       ]

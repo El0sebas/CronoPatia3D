@@ -48,6 +48,38 @@
       "anio": 2026,
       "url": "https://www.genome.gov/es/genetics-glossary/Fibroblasto",
       "consultada": "2026-12-08"
+    },
+    {
+      "id": "nci-diccionario-metastasis",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: metástasis (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/metastasis",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nci-diccionario-carcinoma-in-situ",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: carcinoma in situ (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.cancer.gov/espanol/publicaciones/diccionario?cdrid=46488",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nci-diccionario-ganglio",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: ganglio linfático (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.cancer.gov/espanol/publicaciones/diccionario?CdrID=45762",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nci-diccionario-displasia",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. NCI Dictionary of Cancer Terms: dysplasia (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dysplasia",
+      "consultada": "2026-12-09"
     }
   ],
   "terminos": [
@@ -172,6 +204,84 @@
           "fuente": "nhgri-fibroblasto",
           "ubicacion": "Definición",
           "fragmento": "Los fibroblastos secretan colágeno, una proteína que ayuda a mantener el marco estructural de los tejidos. También tienen un rol importante en la cicatrización de heridas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "metastasis",
+      "termino": "metástasis",
+      "variantes": [
+        "metástasis cancerosa"
+      ],
+      "definicion": "Diseminación de células cancerosas desde el lugar donde se formó el cáncer hasta otra parte del cuerpo.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-metastasis",
+          "ubicacion": "Definición",
+          "fragmento": "Diseminación de células cancerosas desde el lugar donde se formó el cáncer por primera vez hasta otra parte del cuerpo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "carcinoma-in-situ",
+      "termino": "carcinoma in situ",
+      "variantes": [
+        "estadio 0"
+      ],
+      "definicion": "Células anormales, parecidas a las cancerosas, que están solo donde se formaron y todavía no se diseminaron al tejido cercano.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-carcinoma-in-situ",
+          "ubicacion": "Definición",
+          "fragmento": "Afección por la que se encuentran células anormales, que parecen células cancerosas, al microscopio solo en el lugar donde se formaron y que todavía no se diseminaron al tejido cercano.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "ganglio-linfatico",
+      "termino": "ganglio linfático",
+      "variantes": [
+        "ganglios linfáticos",
+        "ganglios"
+      ],
+      "definicion": "Estructura que filtra lo que transporta la linfa y contiene glóbulos blancos que ayudan a combatir infecciones y enfermedades.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-ganglio",
+          "ubicacion": "Definición",
+          "fragmento": "Los ganglios linfáticos filtran las sustancias que el líquido linfático transporta y contienen linfocitos (glóbulos blancos) que ayudan a combatir infecciones y enfermedades.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "displasia",
+      "termino": "displasia",
+      "variantes": [
+        "displasias"
+      ],
+      "definicion": "Presencia de células anormales en un tejido u órgano. No es cáncer, pero a veces puede convertirse en cáncer.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-displasia",
+          "ubicacion": "Definición",
+          "fragmento": "A term used to describe the presence of abnormal cells within a tissue or organ.",
+          "traduccion": "Término que describe la presencia de células anormales en un tejido u órgano.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-displasia",
+          "ubicacion": "Definición",
+          "fragmento": "Dysplasia is not cancer, but it may sometimes become cancer.",
+          "traduccion": "La displasia no es cáncer, pero a veces puede convertirse en cáncer.",
           "verificada": false
         }
       ]

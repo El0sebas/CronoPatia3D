@@ -13,7 +13,30 @@ import bpy
 ID_VALIDO = re.compile(r"^[a-z0-9_]+$")  # español sin tildes ni ñ (constitución §5)
 CAPAS = {"piel", "musculos", "esqueleto", "organos", "vasos"}
 ESCENA = "cronopatia"
-PROPIO = "modelo propio"  # nombreOriginal de las estructuras que no salen de Z-Anatomy
+PROPIO = "modelo propio"
+# Colores de RNF-06 (sRGB): tejido en rosados y rojos suaves, hueso marfil; aspecto de tejido húmedo.
+COLORES = {
+    "piel": (0.91, 0.72, 0.64), "musculos": (0.71, 0.33, 0.30), "esqueleto": (0.91, 0.88, 0.80),
+    "organos": (0.85, 0.50, 0.53), "vasos": (0.75, 0.22, 0.17),
+}
+
+
+def lineal(c: float) -> float:
+    """Blender trabaja en color lineal; los colores del proyecto están en sRGB."""
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def material_capa(capa: str):
+    """Un material por capa con el color del proyecto; la app lo copia para cada parte."""
+    nombre = f"tejido_{capa}"
+    if nombre in bpy.data.materials:
+        return bpy.data.materials[nombre]
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*map(lineal, COLORES[capa]), 1)
+    bsdf.inputs["Roughness"].default_value = 0.35
+    return m  # nombreOriginal de las estructuras que no salen de Z-Anatomy
 
 
 def argumentos() -> list[str]:
@@ -71,6 +94,11 @@ def recortar_y_renombrar(lista: list[dict]) -> list[bpy.types.Object]:
         copia["nombreOriginal"] = e["nombreOriginal"]
         if "capa" in e:
             copia["capa"] = e["capa"]
+            malla.materials.clear()
+            malla.materials.append(material_capa(e["capa"]))
+            for p in malla.polygons:
+                p.use_smooth = True
+                p.material_index = 0
         escena.collection.objects.link(copia)
         copias.append(copia)
     if bpy.context.window:  # con interfaz, que se vea la escena nueva

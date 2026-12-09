@@ -1,0 +1,26 @@
+public/modelos/aterosclerosis-iam/cuerpo-piel.glb: 0.08 MB · 1 nodos · 17060 vértices · 27 s
+    piel                       17060 vértices
+public/modelos/aterosclerosis-iam/cuerpo-musculos.glb: 0.53 MB · 1 nodos · 87964 vértices · 30 s
+    musculos                   87964 vértices
+public/modelos/aterosclerosis-iam/cuerpo-esqueleto.glb: 0.41 MB · 1 nodos · 75454 vértices · 10 s
+    esqueleto                  75454 vértices
+public/modelos/aterosclerosis-iam/cuerpo-organos.glb: 0.07 MB · 3 nodos · 10915 vértices · 0 s
+    corazon                     5710 vértices
+    pulmon_izquierdo            2283 vértices
+    pulmon_derecho              2922 vértices
+public/modelos/aterosclerosis-iam/cuerpo-vasos.glb: 0.13 MB · 2 nodos · 30180 vértices · 0 s
+    aorta                       2064 vértices
+    coronarias                 28116 vértices
+Total: 1.22 MB con Draco
+GLB: public/modelos/aterosclerosis-iam/organo.glb (280 KB, Draco)
+  aorta_ascendente                 ← Ascending aorta                capa vasos
+  arteria_circunfleja              ← Circumflex artery of heart     capa vasos
+  arteria_coronaria_derecha        ← Right coronary artery          capa vasos
+  arteria_coronaria_izquierda      ← Left coronary artery           capa vasos
+  arteria_interventricular_anterior ← Anterior interventricular artery capa vasos
+  auricula_derecha                 ← Right atrium                   capa organos
+  auricula_izquierda               ← Left atrium                    capa organos
+  ventriculo_derecho               ← Right ventricle                capa organos
+  ventriculo_izquierdo             ← Left ventricle                 capa organos
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+Total de la enfermedad: 1.51 MB

@@ -35,6 +35,7 @@
       "id": "cuerpo",
       "modelos": [
         "modelos/aterosclerosis-iam/cuerpo-piel.glb",
+        "modelos/aterosclerosis-iam/cuerpo-musculos.glb",
         "modelos/aterosclerosis-iam/cuerpo-esqueleto.glb",
         "modelos/aterosclerosis-iam/cuerpo-organos.glb",
         "modelos/aterosclerosis-iam/cuerpo-vasos.glb"
@@ -42,12 +43,12 @@
       "camara": {
         "posicion": [
           0,
-          1.3,
-          2.2
+          0.95,
+          2.7
         ],
         "objetivo": [
           0,
-          1.3,
+          0.95,
           0
         ]
       },
@@ -69,14 +70,14 @@
       ],
       "camara": {
         "posicion": [
-          0,
-          0,
-          0.35
+          0.08,
+          1.34,
+          0.36
         ],
         "objetivo": [
-          0,
-          0,
-          0
+          0.022,
+          1.3,
+          0.024
         ]
       },
       "capasIniciales": [

@@ -26,11 +26,6 @@ import bmesh  # noqa: E402
 import comun  # noqa: E402
 
 ETIQUETA = re.compile(r"\.(g|j|t|s|i)$")  # puntos y rótulos de Z-Anatomy: no tienen forma
-# Colores de RNF-06: tejido en rosados y rojos suaves, hueso marfil; aspecto de tejido húmedo (poca rugosidad).
-COLORES = {
-    "piel": (0.91, 0.72, 0.64, 1), "musculos": (0.71, 0.33, 0.30, 1), "esqueleto": (0.91, 0.88, 0.80, 1),
-    "organos": (0.85, 0.50, 0.53, 1), "vasos": (0.75, 0.22, 0.17, 1),
-}
 
 
 def opciones(args):
@@ -103,15 +98,6 @@ def aplicar(objeto, escena, *modificadores):
     bpy.data.meshes.remove(vieja)
 
 
-def material(capa):
-    m = bpy.data.materials.new(f"tejido_{capa}")
-    m.use_nodes = True
-    bsdf = m.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = COLORES[capa]
-    bsdf.inputs["Roughness"].default_value = 0.35
-    return m
-
-
 def construir_nodo(capa, nodo, escena):
     if "envolvente" in nodo:
         fuentes = de_colecciones(nodo["envolvente"])
@@ -128,7 +114,9 @@ def construir_nodo(capa, nodo, escena):
         aplicar(objeto, escena, ("DECIMATE", {"ratio": nodo["proporcion"]}))
     for p in objeto.data.polygons:
         p.use_smooth = True
-    objeto.data.materials.append(material(capa))
+        p.material_index = 0  # un solo material: el nodo sale como una sola pieza con su id
+    objeto.data.materials.clear()
+    objeto.data.materials.append(comun.material_capa(capa))
     objeto["capa"] = capa
     objeto["nombreOriginal"] = ("envolvente de: " + ", ".join(nodo["envolvente"])) if "envolvente" in nodo else \
         ", ".join(nodo.get("nombresOriginales") or nodo["colecciones"])

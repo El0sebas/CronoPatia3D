@@ -6,7 +6,7 @@
       "autor": "Gauthier Kervyn",
       "licencia": "CC BY-SA 4.0",
       "enlace": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
-      "cambios": "Pendiente: se recorta a las estructuras de cada enfermedad, se renombran los nodos al español y se exporta a GLB con Draco (T-63 y T-64)."
+      "cambios": "Se recorta a las estructuras de cada enfermedad, se renombran los nodos al español, se convierten las curvas (vasos) en mallas, se simplifican las mallas y se exporta a GLB con Draco. La piel del cuerpo no está en Z-Anatomy: es una superficie generada a partir de sus músculos y huesos. Los modelos derivados conservan la licencia CC BY-SA 4.0."
     },
     {
       "id": "bodyparts3d",

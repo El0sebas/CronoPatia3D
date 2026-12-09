@@ -1,0 +1,14 @@
+{
+  "piel": [{ "id": "piel", "envolvente": ["4: Muscular system", "1: Skeletal system"], "voxel": 0.008, "proporcion": 0.5 }],
+  "musculos": [{ "id": "musculos", "colecciones": ["4: Muscular system"], "proporcion": 0.08 }],
+  "esqueleto": [{ "id": "esqueleto", "colecciones": ["1: Skeletal system"], "proporcion": 0.25 }],
+  "organos": [
+    { "id": "corazon", "nombresOriginales": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"], "proporcion": 0.5 },
+    { "id": "pulmon_izquierdo", "nombresOriginales": ["Superior lobe of left lung", "Inferior lobe of left lung"] },
+    { "id": "pulmon_derecho", "nombresOriginales": ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"] }
+  ],
+  "vasos": [
+    { "id": "aorta", "nombresOriginales": ["Ascending aorta", "Aortic arch", "Thoracic aorta", "Abdominal aorta"] },
+    { "id": "coronarias", "nombresOriginales": ["Left coronary artery", "Anterior interventricular artery", "Circumflex artery of heart", "Right coronary artery"] }
+  ]
+}

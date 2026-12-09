@@ -6,9 +6,9 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | CronoPatía 3D |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Responsable | Sebastian Madrigal Torres |
-| Fecha | 2026-12-06 |
+| Fecha | 2026-12-09 |
 | Estado | Aprobado |
 
 ## 1. Objetivo del plan
@@ -22,7 +22,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 ## 2. Documentos de referencia
 
 - `CONSTITUTION.md` — versión 1.4
-- `PROJECT_SPEC.md` — versión 1.1
+- `PROJECT_SPEC.md` — versión 1.2
 - Decisiones aprobadas en la clarificación:
   - La IA escribe el contenido médico con una cita por dato; solo el responsable lo verifica (RN-12).
   - Voz sintética con Piper (`es_MX-claude-high`) y modelo anatómico Z-Anatomy.
@@ -45,7 +45,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 | Python | Scripts de `herramientas/` | 3.11 o superior |
 | Blender | Preparar, animar y exportar modelos | 5.2 LTS |
 | Piper TTS | Generar las voces con `es_MX-claude-high` | 1.9.x |
-| ffmpeg | Convertir las voces a MP3 | 6 o superior |
+| ffmpeg | Convertir las voces a MP3 y subir su tono con el filtro `rubberband`, que trae ffmpeg | 6 o superior |
 | Lighthouse | Revisar la accesibilidad | El incluido en Chrome |
 | git | Control de versiones | Cualquiera reciente |
 
@@ -93,13 +93,15 @@ CronoPatia3D/
 │   ├── datos/                    # indice.json, estructuras.json, glosario.json, creditos.json
 │   │   └── enfermedades/         # <id>.json, uno por enfermedad
 │   ├── modelos/<id>/             # cuerpo-<capa>.glb, organo.glb, tejido.glb
-│   ├── audio/<id>/               # <id-narracion>.mp3
+│   ├── audio/<id>/               # <id-narracion>.mp3 y bienvenida.mp3
+│   ├── fuentes/                  # tipografías del diseño claro con su licencia
 │   └── decodificadores/          # decodificador Draco, copiado del paquete de Three.js
 ├── herramientas/
 │   ├── voces/                    # script de Python con Piper y ffmpeg
 │   ├── blender/                  # scripts de Blender
 │   └── plantilla-enfermedad.json # punto de partida para una enfermedad nueva
 ├── evidencias/                   # T-XX/: capturas, videos e informes de cada tarea
+├── verificacion/                 # listas para que el responsable verifique citas y escuche audios
 ├── src/
 │   ├── principal.ts              # arranque y bucle por fotograma
 │   ├── estado.ts                 # estado central y suscripciones
@@ -184,14 +186,16 @@ CronoPatia3D/
 - **Responsabilidad:** botones, textos, teclado y avisos.
 - **Entradas:** el estado completo y lo que el usuario hace con el ratón y el teclado.
 - **Procesamiento:**
-  - Dibuja las pantallas (inicio, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
+  - Dibuja las pantallas (portada, menú, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
+  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`) y la tarjeta «Así se siente» (`sintomas.ts`); los iconos son SVG propios (`iconos.ts`).
+  - Ajustes es un cajón dentro del 3D (también en pantalla completa); el aviso de escala y el final flotan sobre el 3D.
   - Muestra el panel con el glosario: la primera aparición de cada término y sus variantes. Mientras hay una pregunta abierta, muestra la etapa anterior.
   - Muestra la ventana de pregunta, que retiene el foco.
   - Aplica el mapa de teclas de §10 del spec.
   - Muestra los avisos permanentes, la franja de desarrollo y los errores.
   - Gestiona la región `aria-live`, el `aria-label` del lienzo y la pantalla completa.
 - **Salidas:** la página HTML y las llamadas a funciones del estado.
-- **Requisitos relacionados:** RF-01, RF-03 a RF-05, RF-07 a RF-15, RN-05, RN-11, RNF-03, RNF-05.
+- **Requisitos relacionados:** RF-01, RF-03 a RF-05, RF-07 a RF-19, RN-05, RN-11, RNF-03, RNF-05, RNF-06.
 
 ### Módulo 7 — Estado y arranque (`src/estado.ts`, `src/principal.ts`)
 
@@ -206,8 +210,10 @@ CronoPatia3D/
 - **Responsabilidad:** producir voces, modelos e imágenes.
 - **Entradas:** textos y formas de pronunciación de las narraciones; Z-Anatomy; lista de estructuras de cada enfermedad.
 - **Procesamiento:**
-  - **Voces:** Piper genera un segmento a la vez y lo une con 0,25 s de silencio; se calculan `desde` y `hasta`, se convierte a MP3 con ffmpeg y la voz se registra en `creditos.json`.
-  - **Blender:** recorta Z-Anatomy, renombra los nodos al español (guarda `nombreOriginal`), divide el cuerpo por capas, crea los modelos y animaciones del nivel tejido, exporta con Draco y renderiza la imagen de cada tarjeta.
+  - **Voces:** Piper genera un segmento a la vez y lo une con 0,25 s de silencio; se calculan `desde` y `hasta`, se convierte a MP3 con ffmpeg y la voz se registra en `creditos.json`. Para una voz alegre (RNF-06), Piper habla algo más rápido y con más entonación, y `rubberband` sube el tono un 7 % sin cambiar la duración, así los tiempos de los subtítulos no se mueven. La voz de bienvenida se genera igual.
+  - **Contenido de la bienvenida:** `herramientas/sesion/presentaciones.py` escribe `presentacion` con sus citas (sin marcarlas como verificadas).
+  - **Verificación:** `herramientas/sesion/listar-citas.py` arma las listas de `verificacion/` y `aplicar-verificacion.py` pasa a los JSON solo las citas que el responsable marcó (RN-12).
+  - **Blender:** recorta Z-Anatomy, renombra los nodos al español (guarda `nombreOriginal`), divide el cuerpo por capas, crea los modelos y animaciones del nivel tejido, exporta con Draco y renderiza la imagen de cada tarjeta; `aclarar-tarjeta.py` le pone el fondo lavanda del diseño claro.
   - **Plantilla:** `plantilla-enfermedad.json` es el punto de partida de una enfermedad nueva.
 - **Salidas:** MP3, subtítulos con tiempos, GLB e imágenes de tarjetas.
 - **Requisitos relacionados:** RN-13, RNF-05, RNF-06, spec §5 y §16.
@@ -224,14 +230,14 @@ CronoPatia3D/
 
 ### 7.1 Arranque
 1. `principal.ts` crea el estado, la escena, el sonido y la interfaz.
-2. `datos/` lee `indice.json` y la interfaz muestra el inicio.
+2. `datos/` lee `indice.json` y la interfaz muestra la portada (o el menú si la dirección termina en `#enfermedades`).
 3. El sonido se activa con el primer clic o Enter, porque el navegador no deja sonar antes.
 
 ### 7.2 Elegir una enfermedad (RF-01)
 1. Si había otra cargada: se detienen el audio y el sonido, se cierra la pregunta y se liberan geometrías, texturas y audios.
 2. Se carga y valida (§8).
 3. Se cargan los modelos y los audios con barra de progreso; a los 10 s aparece "La carga está tardando" con Cancelar.
-4. Todo queda en t = 0, en estado detenido.
+4. Todo queda en t = 0, en estado detenido, y aparece la bienvenida (RF-17). "¡Empezar el viaje!" muestra la guía si no se ha visto, o reproduce.
 
 ### 7.3 Cada fotograma (bucle de `principal.ts`)
 1. **Paso real:** el tiempo desde el fotograma anterior, limitado a 100 ms.
@@ -262,13 +268,15 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 
 | Dato | Tipo | Origen | Destino |
 |---|---|---|---|
-| Índice de enfermedades | JSON (`indice.json`) | `public/datos/` | Datos → pantalla de inicio |
+| Índice de enfermedades | JSON (`indice.json`) | `public/datos/` | Datos → portada y menú |
 | Enfermedad | JSON (`enfermedades/<id>.json`) | `public/datos/` | Datos → línea de tiempo, narrador, escena, sonido, interfaz |
 | Catálogo de estructuras | JSON (`estructuras.json`, con su lista `fuentes`) | `public/datos/` | Datos → escena (etiquetas) e interfaz |
 | Glosario | JSON (`glosario.json`, con su lista `fuentes`) | `public/datos/` | Datos → interfaz (panel) |
 | Créditos | JSON (`creditos.json`) | `public/datos/` | Datos → pantalla de créditos |
 | Modelos | GLB con Draco; texturas PNG o JPEG ≤ 2048 px | `public/modelos/<id>/` | Escena |
 | Narraciones | MP3 | `public/audio/<id>/` | Narrador |
+| Voz de bienvenida | MP3 (`bienvenida.mp3`) | `public/audio/<id>/` | Interfaz (bienvenida) |
+| Guía de uso vista | `localStorage` (`cronopatia-guia-vista`), envuelto en try/catch | Navegador | Interfaz |
 | Estado de la app | Objeto en memoria | `estado.ts` | Todos los módulos |
 | Respuestas a preguntas | En memoria, solo mientras la pregunta está abierta | Interfaz | Narrador (se descartan) |
 
@@ -279,31 +287,34 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | Efecto | `clave`, `nodo`, `tipo` (`morph`, `opacidad`, `color`, `escala`, `animacion`, `particulas`), `inicial` (0 por defecto; 1 para flujo y latido), `ciclico`, `frecuencia` (Hz, o un parámetro de sonido como `"latido.ritmo"`), `parametros` |
 | Etapa | `estadoVisual`: valores 0–1 por `clave`; `estadoSonoro`: valores por `"<sonido>.<parametro>"` |
 | Sonido | `latido` (ritmo 40–180 lpm), `flujo` (intensidad 0–1), `respiracion` (ritmo 8–40 rpm), `impacto` (intensidad 0–1), `zumbido` (tono 40–200 Hz); todos con volumen 0–1 |
-| Cita | `campo` con los nombres de RN-02 (`descripcion`, `tiempos`, `rango`, `sintomas`, `nivelSintomas`, `condicional`, `definicion`, `correcta`, `explicacion`, `diagnostico`) y `verificada` (true/false) |
+| Cita | `campo` con los nombres de RN-02 (`descripcion`, `tiempos`, `rango`, `sintomas`, `nivelSintomas`, `condicional`, `definicion`, `correcta`, `explicacion`, `diagnostico`, `presentacion`) y `verificada` (true/false) |
+| Presentación | `queEs` (≤ 45 palabras), `paraImaginar` (≤ 30, opcional), `audio`, `subtitulos` (como una narración, ≤ 30 s) y `citas` |
 | Estructura | `id` = nombre del nodo en el GLB, ya renombrado al español; `nombreOriginal` = el de Z-Anatomy |
 | Partículas | Trayecto = cadena de puntos vacíos del GLB (`<camino>_00`, `<camino>_01`…), porque glTF no exporta curvas |
 | Tiempo | Interno en segundos simulados; mes = 30,44 días; año = 365,25 días |
 
-- **Persistencia:** no aplica. Nada se guarda (spec §10, RNF-02).
+- **Persistencia:** solo si la guía de uso ya se vio (RF-18, RNF-02); nada más se guarda.
 - **Validaciones:**
   - Campos obligatorios.
   - Etapas contiguas, sin solapes y dentro de su fase; momentos dentro de su fase; fases con velocidades (RN-01, RN-03).
   - Una cita para cada dato médico; en la versión de presentación, todas verificadas (RN-02).
   - Referencias existentes: estructuras, efectos, sonidos, etapas, opciones, niveles, nodos, clips y trayectos; encuadres en niveles disponibles.
   - Rangos: 0–1 y los rangos de los sonidos.
-  - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración ≤ 30 s, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
+  - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración y voz de bienvenida ≤ 30 s, «qué es» ≤ 45 y «para imaginarla» ≤ 30, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
 
 ## 9. Diseño de interfaz
 
 - **Tipo:** web, en Chrome, Edge o Firefox, desde 1280×720 (proyector).
 - **Pantallas:**
-  - **Inicio:** aviso educativo, tarjetas, casilla "Modo preguntas" y botón "Créditos".
+  - **Portada:** visor animado en CSS y SVG (sin librerías), cómo funciona, niveles, funciones y viajes disponibles.
+  - **Menú:** casilla "Modo preguntas", tarjetas, "Créditos y fuentes" y vuelta a la portada.
+  - **Bienvenida:** ventana a pantalla completa sobre el simulador.
   - **Carga:** barra de progreso; a los 10 s, "La carga está tardando" con Cancelar.
   - **Simulador:**
-    - Al centro, el 3D (dividido si la vista comparada está activa).
-    - Abajo, el cursor con el medidor de síntomas, y el narrador con subtítulos de ≥ 28 px.
+    - A la izquierda y lo más grande posible, el 3D (dividido si la vista comparada está activa), con el menú, los niveles, la etapa, "Comparar con sano", «Así se siente», los subtítulos de ≥ 28 px y, en la esquina, Ajustes, guía y pantalla completa.
+    - Abajo, la línea de tiempo con el cursor, el medidor de síntomas y el narrador.
     - A la derecha, el panel con el glosario (≥ 18 px).
-    - A la izquierda, capas, vista comparada, modo preguntas, volumen del ambiente, calidad y resaltado.
+    - Ajustes: cajón dentro del 3D con capas, vista comparada, modo preguntas, volumen del ambiente, calidad y resaltado.
   - **Créditos:** cada recurso con autor, licencia y enlace.
   - **Ventana de pregunta:** sobre el 3D.
 - **Controles principales:**
@@ -315,6 +326,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Cada clic o tecla llama a una función del estado; la escena y la interfaz se actualizan en el siguiente fotograma.
   - Avisos siempre visibles: "Material educativo…", "Curso típico" y, en desarrollo, la franja "Contenido sin verificar".
   - Accesibilidad: foco siempre visible, región `aria-live` para la etapa, los subtítulos y las preguntas, y respeto por la reducción de movimiento.
+- **Estilo (RNF-06):** claro y tipo pegatina. Colores: tinta `#24204a`, cielo `#eef1ff`, papel `#ffffff`, coral `#ff5d73`, sol `#ffc93c`, menta `#2ec4a6` y uva `#6b48ff`; tinta sobre coral, sol y menta, y blanco solo sobre uva y tinta (contraste AA). Bordes de 2,5 px en tinta y sombra sólida de 4 px. Títulos en Fredoka y texto en Nunito, servidas desde `public/fuentes/`. Viajes de cámara de 1,5 s con un efecto de túnel de zum y transiciones suavizadas entre etapas.
 
 ## 10. Fases de implementación
 
@@ -463,6 +475,10 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-06 | `@types/three` como dependencia de desarrollo | Three.js no trae sus tipos y TypeScript `strict` los necesita | Sebastian Madrigal Torres |
 | 2026-12-08 | Publicar el sitio en Vercel (plan Hobby) | Despliegue automático desde GitHub, sin configuración extra para Vite | Sebastian Madrigal Torres |
 | 2026-12-08 | Subir directo a `main`, sin ramas por tarea ni PR | Es una sola persona; la evidencia va en el commit, en `evidencias/` y en `TASKS.md` | Sebastian Madrigal Torres |
+| 2026-12-09 | Diseño claro, portada, bienvenida, guía y «Así se siente» sin librerías nuevas (DOM, CSS y SVG propios) | Interfaz más amena pedida por el responsable (spec 1.2) sin agregar dependencias | Sebastian Madrigal Torres |
+| 2026-12-09 | Voz alegre con parámetros de Piper y el filtro `rubberband` de ffmpeg | Sube el tono sin cambiar la duración: los subtítulos siguen a ± 250 ms (CA-05) | Sebastian Madrigal Torres |
+| 2026-12-09 | Ajustes en un cajón dentro del 3D y avisos flotantes | Más espacio para el 3D a 1280×720 y sin saltos de la pantalla | Sebastian Madrigal Torres |
+| 2026-12-09 | Listas de verificación con un script que solo aplica lo que marca el responsable | Facilita RN-12 sin que la IA marque citas | Sebastian Madrigal Torres |
 
 ## 17. Resultado esperado
 

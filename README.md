@@ -88,7 +88,7 @@ blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend he
 
 Con la receta de prueba, las cinco capas pesan 1,25 MB con Draco (10,6 MB sin él).
 
-**Imagen de la tarjeta** (`imagen-tarjeta.py`, T-65): importa los GLB, pinta el tejido con los colores del proyecto y los nodos de `--lesion` en ámbar, ilumina igual para todas las enfermedades (con una luz de contra cian, como el contorno del resaltado) y renderiza con Cycles en la CPU un JPEG de 800 × 500 sobre el fondo `#0b1a33`. Después, `herramientas/sesion/aclarar-tarjetas.py` cambia ese fondo por el lavanda del diseño claro.
+**Imagen de la tarjeta** (`imagen-tarjeta.py`, T-65): importa los GLB, pinta el tejido con los colores del proyecto y los nodos de `--lesion` en ámbar, ilumina igual para todas las enfermedades (con una luz de contra cian, como el contorno del resaltado) y renderiza con Cycles en la CPU un JPEG de 800 × 500 sobre el fondo `#0b1a33`. Después, `aclarar-tarjeta.py` (también en Blender: `blender -b --python herramientas/blender/aclarar-tarjeta.py -- public/modelos/<id>/tarjeta.jpg`) cambia ese fondo por el lavanda del diseño claro.
 
 ```bash
 blender -b -P herramientas/blender/imagen-tarjeta.py -- tarjeta.jpg organo.glb --lesion arteria_interventricular_anterior
@@ -163,7 +163,7 @@ Revisa el cambio con `git diff` y súbelo en un commit tuyo (RN-12: la IA nunca 
 - **Pantalla completa:** botón de la esquina del 3D o tecla **F**. Dentro quedan los subtítulos, las preguntas, la etapa actual y un botón flotante de reproducir y pausar.
 - **«Así se siente»:** al empezar cada etapa, una tarjeta animada sobre el 3D con lo que nota la persona (los síntomas citados de la etapa, con un icono cada uno).
 - **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; los cambios entre etapas se suavizan en vez de saltar.
-- **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en el inicio, la bienvenida y el simulador.
+- **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en la portada, el menú, la bienvenida, el simulador y Ajustes.
 
 ## Módulos
 

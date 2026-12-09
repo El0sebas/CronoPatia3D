@@ -1,6 +1,13 @@
 {
   "id": "<id en kebab-case, sin tildes: igual al nombre del archivo, ej. aterosclerosis-iam>",
   "nombre": "<nombre visible de la enfermedad>",
+  "presentacion": {
+    "queEs": "<qué es la enfermedad en palabras sencillas, ≤ 45 palabras, sin tono científico (bienvenida, RF-17)>",
+    "paraImaginar": "<opcional: una comparación cotidiana para imaginarla, ≤ 30 palabras>",
+    "audio": "audio/<id>/bienvenida.mp3",
+    "subtitulos": [{ "desde": 0, "hasta": 0, "texto": "<frase de la voz de bienvenida: saludo, qué es y «¡Vamos!»; ≤ 30 s en total>", "voz": "<opcional: cómo se pronuncia>" }],
+    "citas": [{ "campo": "presentacion", "fuente": "<id de fuente>", "ubicacion": "<página o sección>", "fragmento": "<≤ 50 palabras, idioma original>", "traduccion": "<solo si el fragmento no está en español>", "verificada": false }]
+  },
   "estructuras": ["<id de cada estructura del catálogo (estructuras.json) que usa la enfermedad>"],
   "diagnostico": {
     "fase": "<id de la fase en que suele diagnosticarse>",

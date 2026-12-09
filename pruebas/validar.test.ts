@@ -80,24 +80,24 @@ describe('validador: citas y versiones (T-15)', () => {
     expect(revisarCitas(ejemplo(), 'desarrollo')).toEqual([]);
   });
 
-  test('en presentación cada cita sin verificar se rechaza', () => {
-    const problemas = revisarCitas(ejemplo(), 'presentacion');
+  test('en la versión publicada cada cita sin verificar se rechaza', () => {
+    const problemas = revisarCitas(ejemplo(), 'publicada');
     expect(problemas).toHaveLength(24); // 18 en etapas, 2 en la pregunta, 1 en el diagnóstico, 2 en estructuras y 1 en el glosario
     expect(problemas.every((p) => p.regla === 'cita sin verificar')).toBe(true);
   });
 
-  test('con todo verificado, la presentación lo acepta', () => {
+  test('con todo verificado, la versión publicada lo acepta', () => {
     const datos = ejemplo();
     const todas = [datos.enfermedad.diagnostico.citas, ...datos.enfermedad.etapas.map((e) => e.citas), ...datos.enfermedad.preguntas.map((p) => p.citas),
       ...datos.estructuras.estructuras.map((e) => e.citas), ...datos.glosario.terminos.map((t) => t.citas)].flat();
     for (const c of todas) c.verificada = true;
-    expect(revisarCitas(datos, 'presentacion')).toEqual([]);
+    expect(revisarCitas(datos, 'publicada')).toEqual([]);
   });
 
-  test('una presentación sin cita se rechaza', () => {
+  test('una bienvenida sin cita se rechaza', () => {
     const datos = ejemplo();
     datos.enfermedad.presentacion = { queEs: 'Qué es.', citas: [] };
-    expect(revisarCitas(datos, 'desarrollo')).toEqual([{ elemento: 'Presentación', regla: 'cita', detalle: 'falta una cita para presentacion' }]);
+    expect(revisarCitas(datos, 'desarrollo')).toEqual([{ elemento: 'Bienvenida', regla: 'cita', detalle: 'falta una cita para presentacion' }]);
   });
 
   test('un síntoma sin cita y una fuente inexistente se rechazan', () => {
@@ -193,13 +193,13 @@ describe('validador: límites de contenido (T-17)', () => {
     ]));
   });
 
-  test('la presentación respeta sus límites y su voz dura ≤ 30 s', () => {
+  test('la bienvenida respeta sus límites y su voz dura ≤ 30 s', () => {
     const d = ejemplo();
     d.enfermedad.presentacion = { queEs: texto(46), paraImaginar: texto(31), subtitulos: [{ desde: 0, hasta: 31, texto: 'hola' }], citas: [] };
     expect(detalles(d)).toEqual([
-      'Presentación: «qué es» tiene 46 palabras (máximo 45)',
-      'Presentación: «para imaginarla» tiene 31 palabras (máximo 30)',
-      'Presentación: dura 31 s (máximo 30)',
+      'Bienvenida: «qué es» tiene 46 palabras (máximo 45)',
+      'Bienvenida: «para imaginarla» tiene 31 palabras (máximo 30)',
+      'Bienvenida: dura 31 s (máximo 30)',
     ]);
   });
 });

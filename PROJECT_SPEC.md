@@ -13,7 +13,7 @@
 
 ## 1. Descripción, objetivos y usuarios
 
-Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una línea de tiempo, con un tono cercano y entretenido para cualquier persona. Una portada explica qué hace la app; el usuario elige una enfermedad, una bienvenida le cuenta en palabras sencillas qué es, y ve qué partes ataca, en qué orden y cuándo la persona empieza a sentir algo, con cámara cinematográfica, sonido ambiental y un narrador. Puede elegir la velocidad, pausar, acercarse del cuerpo al tejido, comparar con un cuerpo sano y responder preguntas de predicción. Muestra un **curso típico**: los tiempos son aproximados y varían entre personas. Es un proyecto académico para presentar en clase con proyector; se publica en Vercel y también funciona sin internet en el portátil de la presentación. El código está en un repositorio público.
+Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una línea de tiempo, con un tono cercano y entretenido para cualquier persona. Una portada explica qué hace la app; el usuario elige una enfermedad, una bienvenida le cuenta en palabras sencillas qué es, y ve qué partes ataca, en qué orden y cuándo la persona empieza a sentir algo, con cámara cinematográfica, sonido ambiental y un narrador. Puede elegir la velocidad, pausar, acercarse del cuerpo al tejido, comparar con un cuerpo sano y responder preguntas de predicción. Muestra un **curso típico**: los tiempos son aproximados y varían entre personas. Se publica en Vercel y también funciona sin internet en una copia local. El código está en un repositorio público.
 
 - **Objetivo general:** que una persona entienda qué pasa, dónde, en qué orden y en cuánto tiempo avanza una enfermedad, y cuánto tiempo puede avanzar sin síntomas.
 - **Usuarios:** estudiantes de bachillerato y de primeros semestres de salud, y docentes. Los libros muestran imágenes fijas y es difícil ver cómo avanza un proceso de años.
@@ -22,7 +22,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 
 **Incluye:** portada que explica la app; bienvenida de cada enfermedad con voz; guía de uso; cuatro enfermedades (§8); línea de tiempo dividida por fases, con velocidad ajustable y salto entre etapas; medidor de síntomas y diagnóstico típico; cuerpo 3D con capas y tres niveles (cuerpo, órgano, tejido); vista opcional sano vs. enfermo; animaciones y partículas; cámara cinematográfica; sonido ambiental y efectos; narrador con voz sintética y subtítulos; modo opcional de preguntas de predicción; tarjeta «Así se siente» con los síntomas de cada etapa; panel por etapa con glosario y fuentes; pantalla de créditos; publicación del sitio en Vercel.
 
-**Mínimo aceptable:** si a dos semanas de la presentación (fecha anotada en el README) no están completas las cuatro enfermedades, se entrega aterosclerosis completa y las otras tres sin el nivel tejido. Es lo único que se puede recortar.
+**Mínimo aceptable:** si no se pueden completar las cuatro enfermedades, se entrega aterosclerosis completa y las otras tres sin el nivel tejido. Es lo único que se puede recortar.
 
 **No incluye:** elegir factores de riesgo o tratamientos (las etapas que no ocurren en todas las personas se muestran como **condicionales**, RN-11); narración generada en vivo; música; quiz con puntaje; otros idiomas; cuentas; guardado; realidad virtual; celulares; pantallas táctiles ni uso comercial.
 
@@ -42,7 +42,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 | RF-08 | Panel de información | Cambio de etapa | Nombre, qué ocurre (≤ 65 palabras), rango típico, síntomas, marca "Puede ocurrir" si es condicional, y las fuentes con enlace |
 | RF-09 | Créditos | Botón "Créditos y fuentes" en la portada y en el menú | Modelos, voces, autores y licencias de cada recurso |
 | RF-10 | Sonido ambiental y efectos | Nivel, etapa, eventos sonoros, narración; volumen del ambiente y botón para silenciarlo | Cada nivel suena con su ambiente, que cambia con la etapa (p. ej., el latido se acelera en el infarto). Los efectos suenan en su momento; si varios coinciden, suena solo el más fuerte. El ambiente baja de volumen mientras habla el narrador. El ambiente y los movimientos cíclicos solo se detienen cuando el usuario pausa |
-| RF-11 | Modo de desarrollo | Abrir la versión de desarrollo | Carga contenido con citas sin verificar y muestra una franja "Contenido sin verificar". En la versión de presentación no existe |
+| RF-11 | Modo de desarrollo | Abrir la versión de desarrollo | Carga contenido con citas sin verificar y muestra una franja "Contenido sin verificar". En la versión publicada no existe |
 | RF-12 | Medidor de síntomas | Cambio de etapa (automático) | Bajo el cursor, una barra muestra el nivel de síntomas de cada etapa (ninguno, leves, evidentes, graves) con color y texto, y una marca "Diagnóstico típico" sobre su rango. El tramo sin síntomas dice "Sin síntomas: la persona no nota nada" |
 | RF-13 | Vista sano vs. enfermo | Botón "Comparar con sano" sobre el 3D, casilla de Ajustes o tecla V (apagada por defecto) | La vista 3D se divide en dos con la misma cámara: a la izquierda, "Sano", que no cambia con el tiempo; a la derecha, "Enfermo", en el estado actual. Los dos lados se ven igual (las mismas capas, la misma piel semitransparente, el mismo cuerpo tenue de cerca y la misma zona resaltada), para comparar el deterioro en el mismo lugar. Mientras está activa, la calidad pasa a básica |
 | RF-14 | Modo preguntas de predicción | Casilla en el menú o tecla P (apagado por defecto) | Al llegar a una etapa que tiene pregunta, el reloj espera y aparece la pregunta con 2–3 opciones y "Omitir". Mientras está abierta, el panel sigue mostrando la etapa anterior, para no adelantar la respuesta. Al responder se marca la correcta y se muestra su explicación (≤ 30 palabras); "Continuar" sigue. Esc o apagar el modo equivale a "Omitir". La primera etapa no tiene pregunta |
@@ -54,11 +54,11 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 
 ## 4. Requisitos no funcionales
 
-- **RNF-01 (Rendimiento):** ≥ 30 fps en calidad alta en el **equipo de referencia**: el portátil de la presentación, con el cargador conectado (especificaciones y fps medidos al empezar, anotados en el README). Hay dos niveles de calidad: *alta*, con efectos visuales de acabado, y *básica*, con solo el contorno de resaltado. Si los fps bajan de 30 durante 3 s, pasa sola a básica y no vuelve sola; una elección manual desactiva el cambio automático.
+- **RNF-01 (Rendimiento):** ≥ 30 fps en calidad alta en el **equipo de referencia**: el portátil del responsable, con el cargador conectado (especificaciones y fps medidos al empezar, anotados en el README). Hay dos niveles de calidad: *alta*, con efectos visuales de acabado, y *básica*, con solo el contorno de resaltado. Si los fps bajan de 30 durante 3 s, pasa sola a básica y no vuelve sola; una elección manual desactiva el cambio automático.
 - **RNF-02 (Seguridad y privacidad):** sitio estático sin servidor, sin datos personales, cookies ni analítica (tampoco la de Vercel); las respuestas a las preguntas no se guardan. Lo único que guarda el navegador es si la guía de uso ya se vio (RF-18).
 - **RNF-03 (Usabilidad):** español; todos los controles con teclado y foco visible (§10); contraste WCAG AA; subtítulos siempre disponibles (≥ 28 px a 1280×720) y panel ≥ 18 px; un lector de pantalla anuncia la etapa, los subtítulos y las preguntas; se respeta la preferencia del sistema de reducir movimiento.
 - **RNF-04 (Mantenibilidad):** agregar una enfermedad = agregar su archivo de datos, modelos y audios, y añadirla al índice, sin cambiar el código del motor (en el sitio publicado basta con volver a construirlo, y Vercel lo hace solo al subir a `main`), siguiendo la ruta de §16. Las enfermedades solo usan los efectos visuales y sonoros de §8.
-- **RNF-05 (Compatibilidad y tamaño):** Chrome, Edge y Firefox recientes; desde 1280×720 (proyector); pantalla completa del 3D con la tecla F o con su botón. Se publica en Vercel: cada subida a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
+- **RNF-05 (Compatibilidad y tamaño):** Chrome reciente (Edge y Firefox recientes deberían funcionar, pero no se prueban); desde 1280×720; pantalla completa del 3D con la tecla F o con su botón. Se publica en Vercel: cada subida a `main` actualiza el sitio. También funciona completa sin internet en el equipo de referencia; solo los enlaces a fuentes usan la red. ≤ 30 MB de modelos por enfermedad; carga completa ≤ 10 s, en el sitio publicado con una conexión de 20 Mb/s.
 - **RNF-06 (Estilo visual y sonoro):** semiilustrado, no gráfico, claro y juguetón, con textos cercanos y sin tono científico. Fondo lavanda claro; botones y tarjetas tipo pegatina con borde oscuro y colores alegres; tipografías redondeadas; tejido sano en rosados y rojos suaves; lesiones en ámbar y amarillo; resaltado con contorno violeta. Iluminación común a todas las enfermedades y materiales que parecen tejido húmedo. Los viajes de cámara se ven como un zum animado, nunca como un corte: entre dos lugares lejanos (del ojo al pie) la cámara se aleja hasta ver los dos y se acerca al segundo, y al saltar a otra etapa viaja al lugar de esa etapa. Con «reducir movimiento» se apagan las animaciones decorativas, pero el zum se mantiene porque muestra a dónde se va. La voz del narrador suena alegre. Los efectos de sonido no sobresaltan: suenan por debajo del volumen máximo y sin entrar de golpe.
 
 ## 5. Tecnologías, recursos y arquitectura
@@ -90,7 +90,7 @@ CronoPatia3D/
 
 | Entidad | Información principal | Propósito |
 |---|---|---|
-| Enfermedad | Nombre, resumen e imagen para el menú; presentación para la bienvenida (qué es, para imaginarla, voz con subtítulos y citas); niveles; fases; etapas; narraciones; preguntas; sonidos y eventos sonoros; diagnóstico típico (fase y rango); fuentes | Describe una enfermedad |
+| Enfermedad | Nombre, resumen e imagen para el menú; datos de la bienvenida (qué es, para imaginarla, voz con subtítulos y citas); niveles; fases; etapas; narraciones; preguntas; sonidos y eventos sonoros; diagnóstico típico (fase y rango); fuentes | Describe una enfermedad |
 | Nivel | Cuerpo, órgano o tejido; modelos; encuadre inicial; capas visibles al entrar; etapas en que está disponible; ambiente sonoro | Una vista del 3D |
 | Fase | Nombre, unidad de tiempo, duración, velocidades y velocidad inicial | Tramo de tiempo con su escala |
 | Etapa | Fase, inicio, fin, nombre, descripción, rango típico, síntomas, nivel de síntomas, si es condicional, estructuras afectadas, estado visual y sonoro al final de la etapa, citas | Momento de la enfermedad |
@@ -206,14 +206,13 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 - **CA-10 (§8):** a la mitad de una etapa, el estado está a medio camino entre el de la etapa anterior y el suyo; las partículas siguen su trayecto; el ambiente y los movimientos cíclicos siguen durante narraciones, preguntas y cambios de fase; el latido visual y el sonoro coinciden en ± 100 ms.
 - **CA-11 (contenido):** descripciones ≤ 65 palabras, narraciones y voces de bienvenida ≤ 30 s y todas las citas (bienvenida, etapas, estructuras, glosario, preguntas, diagnóstico) verificadas por el responsable en sus propios commits.
 - **CA-12 (RN-04, RN-11):** al reproducir hacia otra fase, el reloj se detiene en el límite y aparece el aviso; las etapas condicionales se marcan en el panel, el cursor, el medidor y la narración.
-- **CA-13 (RN-05, RF-09, RF-11):** el aviso educativo y "Curso típico" están siempre visibles; los créditos muestran cada recurso con autor, licencia y enlace; la franja del modo de desarrollo aparece en la versión de desarrollo y no existe en la de presentación.
+- **CA-13 (RN-05, RF-09, RF-11):** el aviso educativo y "Curso típico" están siempre visibles; los créditos muestran cada recurso con autor, licencia y enlace; la franja del modo de desarrollo aparece en la versión de desarrollo y no existe en la publicada.
 - **CA-14 (RNF-01):** ≥ 30 fps en calidad alta durante 60 s de reproducción de cada enfermedad en el equipo de referencia; con la vista comparada, ≥ 30 fps en calidad básica.
 - **CA-15 (RNF-02, RNF-05):** sin cookies ni peticiones de red, salvo al abrir enlaces de fuentes; todo carga con el wifi apagado.
 - **CA-16 (RNF-03):** contraste AA sin errores críticos en Lighthouse.
-- **CA-17 (RNF-05):** CA-01 se cumple en Chrome, Edge y Firefox, y los modelos de cada enfermedad suman ≤ 30 MB.
+- **CA-17 (RNF-05):** CA-01 se cumple en Chrome y los modelos de cada enfermedad suman ≤ 30 MB.
 - **CA-18 (RF-10, RNF-06):** al cambiar de nivel, el ambiente cambia en ≤ 1,5 s; sigue a la etapa; baja mientras habla el narrador; los efectos suenan a ≤ 100 ms de su momento y sin sobresaltar.
 - **CA-19 (inmersión):** antes de hacer las otras tres enfermedades, el responsable aprueba la prueba vertical de aterosclerosis con esta lista: transiciones sin saltos ni parpadeos, sonido sincronizado (CA-18), el cuerpo nunca se congela salvo en pausa, la voz se entiende, pronuncia bien y suena alegre, la historia se entiende sin leer el panel, y la tarjeta «Así se siente» (RF-19) muestra los síntomas de cada etapa.
-- **CA-20 (presentación):** con proyector a 1280×720 y los parlantes del salón, en pantalla completa, se cumplen los tamaños de texto de RNF-03 y CA-14.
 - **CA-21 (RF-12):** cada etapa tiene nivel de síntomas; el medidor muestra el tramo sin síntomas y la marca "Diagnóstico típico" sobre su rango.
 - **CA-22 (RF-13):** con la vista comparada, ambos lados usan la misma cámara; "Sano" no cambia al avanzar el tiempo; al desactivarla vuelve la calidad anterior.
 - **CA-23 (RF-14):** con el modo activo, cada pregunta aparece una sola vez al inicio de su etapa, el reloj espera hasta "Continuar" u "Omitir", el panel no adelanta la respuesta y la explicación se muestra; con el modo apagado no aparece ninguna.
@@ -231,7 +230,7 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 | CP-05 | RN-08 | Arrastrar el cursor sobre varias narraciones y preguntas | No suena ni aparece ninguna; "repetir" reproduce la última narración |
 | CP-06 | RN-09 | Desactivar el narrador y reproducir | El reloj no espera por narraciones; solo aparecen subtítulos |
 | CP-07 | RN-02 | Cargar una enfermedad con un síntoma sin cita | Mensaje con la etapa y el dato |
-| CP-08 | RF-11 | Cargar contenido con citas sin verificar en la versión de desarrollo y en la de presentación | En desarrollo carga con la franja; en presentación no carga |
+| CP-08 | RF-11 | Cargar contenido con citas sin verificar en la versión de desarrollo y en la publicada | En desarrollo carga con la franja; en la versión publicada no carga |
 | CP-09 | RN-04 | Reproducir hasta el fin de la fase crónica | El reloj se detiene en el límite, aparece el aviso y se aplica la velocidad inicial de la fase aguda |
 | CP-10 | RN-07 | A velocidad máxima, dos narraciones casi en el mismo momento | Suenan las dos, en orden y sin solaparse |
 | CP-11 | RF-03 | Mostrar la piel con una estructura interna resaltada | La piel se vuelve semitransparente sobre ella |
@@ -246,7 +245,6 @@ El sistema **NO** debe: pedir datos personales, mostrar la edad de una persona, 
 | CP-20 | RNF-01 | Limitar la CPU en las herramientas del navegador hasta bajar de 30 fps | A los 3 s pasa a calidad básica y se queda ahí |
 | CP-21 | RNF-05 | Apagar el wifi y cargar las cuatro enfermedades | Todo carga y funciona |
 | CP-22 | RN-13 | Escuchar cada narración con su subtítulo | Pronuncia bien siglas, números y términos; subtítulos a ± 250 ms |
-| CP-23 | CA-20 | Ensayo completo con proyector, parlantes y pantalla completa | Se lee, se oye y mantiene ≥ 30 fps |
 | CP-24 | RF-12 | Reproducir aterosclerosis desde cero | El medidor muestra décadas "Sin síntomas" y la marca de diagnóstico típico |
 | CP-25 | RF-13 | Activar la vista comparada en el nivel tejido y avanzar | "Sano" no cambia, "Enfermo" sí, ambos con la misma cámara |
 | CP-26 | RF-14 | Activar el modo preguntas, responder una mal y luego reiniciar | Se marca la correcta con su explicación; tras reiniciar, la pregunta vuelve a aparecer |
@@ -275,7 +273,7 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 4. Las otras tres enfermedades (con el mínimo aceptable de §2 si el tiempo no alcanza), y luego los criterios y casos de prueba.
 5. Documentación: README, créditos y licencias.
 
-**Terminado:** requisitos implementados (o el mínimo aceptable) y restricciones respetadas · CA-01 a CA-25 verificados y CP-01 a CP-28 documentados · todas las citas verificadas y todos los audios escuchados · limitaciones conocidas registradas · código, documentación y créditos disponibles.
+**Terminado:** requisitos implementados (o el mínimo aceptable) y restricciones respetadas · CA-01 a CA-25 (sin CA-20) verificados y CP-01 a CP-28 (sin CP-23) documentados · todas las citas verificadas y todos los audios escuchados · limitaciones conocidas registradas · código, documentación y créditos disponibles.
 
 ## 18. Registro de cambios
 
@@ -283,4 +281,4 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 |---|---|---|---|
 | 1.0 | 2026-12-03 | Versión inicial: cuatro enfermedades, línea de tiempo y narrador | Sebastian Madrigal Torres |
 | 1.1 | 2026-12-06 | Mejora: tiempo por fases, animación, sonido, medidor de síntomas, vista sano vs. enfermo, modo preguntas, glosario, citas verificadas, presentación sin internet y ruta para nuevas enfermedades | Sebastian Madrigal Torres |
-| 1.2 | 2026-12-09 | Mejora pedida por el responsable tras ver el avance: interfaz más amena para cualquier persona. Portada (RF-16), bienvenida con voz (RF-17), guía de uso (RF-18), «Así se siente» (RF-19), botones del final "Ver otra vez" y "Elegir otra enfermedad" (RF-04), estilo claro, tipografías Fredoka y Nunito (§5), voz alegre y viajes de cámara que se alejan y se acercan entre lugares (RNF-06), velocidad de la voz (RF-07), los dos lados de la vista comparada iguales (RF-13), Ajustes en un cajón sobre el 3D y pantalla completa con botón (§10). Impacto: plan §5, §6, §8, §9 y §16; CA-01, CA-07, CA-11, CA-19 y CP-01 amplían lo que comprueban, sin cambiar sus IDs | Sebastian Madrigal Torres |
+| 1.2 | 2026-12-09 | Mejora pedida por el responsable tras ver el avance: interfaz más amena para cualquier persona. Portada (RF-16), bienvenida con voz (RF-17), guía de uso (RF-18), «Así se siente» (RF-19), botones del final "Ver otra vez" y "Elegir otra enfermedad" (RF-04), estilo claro, tipografías Fredoka y Nunito (§5), voz alegre y viajes de cámara que se alejan y se acercan entre lugares (RNF-06), velocidad de la voz (RF-07), los dos lados de la vista comparada iguales (RF-13), sin referencias a una presentación en clase (se retiran CA-20 y CP-23, y el mínimo aceptable ya no depende de una fecha), solo Chrome como navegador probado (RNF-05, CA-17), Ajustes en un cajón sobre el 3D y pantalla completa con botón (§10). Impacto: plan §5, §6, §8, §9 y §16; CA-01, CA-07, CA-11, CA-19 y CP-01 amplían lo que comprueban, sin cambiar sus IDs | Sebastian Madrigal Torres |

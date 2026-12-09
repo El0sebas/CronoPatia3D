@@ -30,7 +30,7 @@ const FUENTES: { datos: string; raiz: string; indice?: string }[] = [
 
 const app = el('div', { id: 'app' });
 document.body.append(app, avisosPermanentes());
-// import.meta.env.DEV es una constante: en la compilación de presentación la franja ni siquiera se incluye.
+// import.meta.env.DEV es una constante: en la compilación publicada la franja ni siquiera se incluye.
 if (import.meta.env.DEV) document.body.prepend(franjaDesarrollo());
 
 let simulador: Simulador | null = null;

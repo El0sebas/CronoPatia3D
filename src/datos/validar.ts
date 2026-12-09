@@ -110,9 +110,9 @@ export function revisarTiempos({ enfermedad }: EnfermedadCargada): ProblemaDatos
   return problemas;
 }
 
-export type Version = 'desarrollo' | 'presentacion';
+export type Version = 'desarrollo' | 'publicada';
 
-/** T-15: cada dato médico tiene su cita, cada cita su fuente y, en presentación, todas verificadas (RN-02, RF-11). */
+/** T-15: cada dato médico tiene su cita, cada cita su fuente y, en la versión publicada, todas verificadas (RN-02, RF-11). */
 export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCargada, version: Version): ProblemaDatos[] {
   const problemas: ProblemaDatos[] = [];
   const revisar = (elemento: string, citas: Cita[], campos: CampoMedico[], fuentes: Fuente[]) => {
@@ -122,12 +122,12 @@ export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCa
     }
     for (const [i, c] of citas.entries()) {
       if (!ids.has(c.fuente)) problemas.push({ elemento, regla: 'cita', detalle: `la cita ${i + 1} usa la fuente ${c.fuente}, que no existe` });
-      if (version === 'presentacion' && !c.verificada) problemas.push({ elemento, regla: 'cita sin verificar', detalle: `la cita ${i + 1} (${c.campo}) no está verificada` });
+      if (version === 'publicada' && !c.verificada) problemas.push({ elemento, regla: 'cita sin verificar', detalle: `la cita ${i + 1} (${c.campo}) no está verificada` });
     }
   };
   const CAMPOS_ETAPA: CampoMedico[] = ['descripcion', 'tiempos', 'rango', 'sintomas', 'nivelSintomas', 'condicional'];
   revisar('Diagnóstico', enfermedad.diagnostico.citas, ['diagnostico'], enfermedad.fuentes);
-  if (enfermedad.presentacion) revisar('Presentación', enfermedad.presentacion.citas, ['presentacion'], enfermedad.fuentes);
+  if (enfermedad.presentacion) revisar('Bienvenida', enfermedad.presentacion.citas, ['presentacion'], enfermedad.fuentes);
   for (const e of enfermedad.etapas) revisar(`Etapa ${e.id}`, e.citas, CAMPOS_ETAPA, enfermedad.fuentes);
   for (const p of enfermedad.preguntas) revisar(`Pregunta ${p.id}`, p.citas, ['correcta', 'explicacion'], enfermedad.fuentes);
   for (const e of estructuras.estructuras) revisar(`Estructura ${e.id}`, e.citas, ['descripcion'], estructuras.fuentes);
@@ -238,8 +238,8 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
 
   for (const et of e.etapas) maxPalabras(`Etapa ${et.id}`, 'la descripción', et.descripcion, 65);
   if (e.presentacion) {
-    maxPalabras('Presentación', '«qué es»', e.presentacion.queEs, 45);
-    if (e.presentacion.paraImaginar) maxPalabras('Presentación', '«para imaginarla»', e.presentacion.paraImaginar, 30);
+    maxPalabras('Bienvenida', '«qué es»', e.presentacion.queEs, 45);
+    if (e.presentacion.paraImaginar) maxPalabras('Bienvenida', '«para imaginarla»', e.presentacion.paraImaginar, 30);
   }
   for (const s of estructuras.estructuras) maxPalabras(`Estructura ${s.id}`, 'la descripción', s.descripcion, 30);
   for (const t of glosario.terminos) maxPalabras(`Término ${t.id}`, 'la definición', t.definicion, 25);
@@ -254,7 +254,7 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
   for (const [etapa, n] of preguntasPorEtapa) if (n > 1) mal(`Etapa ${etapa}`, `tiene ${n} preguntas (máximo una)`);
 
   const voces: [string, Subtitulo[]][] = e.narraciones.map((n) => [`Narración ${n.id}`, n.subtitulos]);
-  if (e.presentacion?.subtitulos) voces.push(['Presentación', e.presentacion.subtitulos]);
+  if (e.presentacion?.subtitulos) voces.push(['Bienvenida', e.presentacion.subtitulos]);
   for (const [elemento, subtitulos] of voces) {
     let anterior = 0;
     for (const [i, s] of subtitulos.entries()) {

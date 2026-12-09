@@ -26,7 +26,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 - Decisiones aprobadas en la clarificación:
   - La IA escribe el contenido médico con una cita por dato; solo el responsable lo verifica (RN-12).
   - Voz sintética con Piper (`es_MX-claude-high`) y modelo anatómico Z-Anatomy.
-  - Proyecto académico sin uso comercial: el sitio se publica en Vercel (plan Hobby), el repositorio es público y la app también funciona sin internet.
+  - Proyecto sin uso comercial: el sitio se publica en Vercel (plan Hobby), el repositorio es público y la app también funciona sin internet.
   - Node.js, npm, Python y git son herramientas permitidas (constitución 1.2), y `@types/three` es una dependencia de desarrollo permitida (constitución 1.3).
   - No se usan texturas KTX2, porque crearlas exige una herramienta no autorizada.
   - Las reglas de proceso (como RN-12) se comprueban con una revisión documentada, no con Vitest.
@@ -37,7 +37,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 |---|---|---|
 | TypeScript (`strict: true`) | Lenguaje de desarrollo | 7.0.x |
 | Three.js (`three`) | 3D, cargadores, controles de cámara, posprocesado y decodificador Draco | 0.187.x |
-| Vite | Servidor de desarrollo, compilación (`vite build`) y versión de presentación (`vite preview`) | 8.4.x |
+| Vite | Servidor de desarrollo, compilación (`vite build`) y versión publicada (`vite preview`) | 8.4.x |
 | Vitest | Pruebas de la lógica y de los datos | 5.1.x |
 | Web Audio API, `<audio>`, Fullscreen API, `aria-live` | Sonido, narración, pantalla completa y accesibilidad | Las del navegador (Chrome, Edge y Firefox recientes) |
 | Node.js y npm | Ejecutar Vite y Vitest, en local y en Vercel | Node.js 22 LTS (≥ 22.12, que exige Vitest), fijado en `package.json` (`engines`) |
@@ -79,7 +79,7 @@ Las versiones exactas quedan fijadas en `package.json` en T-01 y no se actualiza
   - Un único objeto de estado guarda todo lo que cambia: enfermedad, tiempo, etapa, nivel, capas, modos, volumen y calidad.
   - Los módulos lo leen y lo cambian con funciones de nombre claro (`reproducir`, `cambiarNivel`). Cuando cambia, avisa a quien se suscribió.
   - Nadie habla directamente con nadie, salvo dos casos: `principal.ts` llama a cada módulo en el bucle, y la escena pide el ritmo compartido al sonido.
-  - Un módulo de lógica o de datos nunca importa uno de presentación.
+  - Un módulo de lógica o de datos nunca importa uno de la capa de presentación.
 
 ## 5. Estructura de carpetas
 
@@ -116,12 +116,12 @@ CronoPatia3D/
 ### Módulo 1 — Datos (`src/datos/`)
 
 - **Responsabilidad:** leer y validar los archivos de datos. Es el único que sabe cómo están escritos.
-- **Entradas:** `indice.json`; el JSON de la enfermedad elegida; `estructuras.json`; `glosario.json`; `creditos.json`; la versión de la app (desarrollo o presentación).
+- **Entradas:** `indice.json`; el JSON de la enfermedad elegida; `estructuras.json`; `glosario.json`; `creditos.json`; la versión de la app (desarrollo o publicada).
 - **Procesamiento:**
   - Define los tipos de todas las entidades.
   - Carga los archivos e informa el progreso.
   - Valida con un validador escrito a mano, sin librerías: campos obligatorios, reglas de tiempo, citas, referencias, rangos y límites de contenido (§8 de este plan).
-  - En la versión de presentación rechaza citas sin verificar.
+  - En la versión publicada rechaza citas sin verificar.
 - **Salidas:** la enfermedad lista para usar, o una lista de errores que dice el elemento y la regla incumplida.
 - **Requisitos relacionados:** RF-01, RF-09, RF-11, RN-01, RN-02, RN-10, RN-14, spec §13.
 
@@ -255,13 +255,13 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 2. Se valida con `vitest run` y se revisa en la versión de desarrollo, con la franja de aviso.
 3. Se generan las voces y se preparan los modelos con `herramientas/`.
 4. El responsable verifica cada cita, escucha cada audio y marca `verificada` en un commit propio.
-5. Se añade la enfermedad al índice; desde ahí carga también en la versión de presentación.
+5. Se añade la enfermedad al índice; desde ahí carga también en la versión publicada.
 
 ### 7.5 Publicación en Vercel
 1. Cada tarea se sube directo a `main` cuando sus pruebas y `npm run build` pasan.
-2. Vercel ejecuta `npm install` y `npm run build` con Node.js 22 y publica `dist/`. Siempre es la versión de presentación: el contenido con citas sin verificar no carga ahí y se revisa en la versión de desarrollo local.
+2. Vercel ejecuta `npm install` y `npm run build` con Node.js 22 y publica `dist/`. Siempre es la versión publicada: el contenido con citas sin verificar no carga ahí y se revisa en la versión de desarrollo local.
 3. Con cada subida, Vercel publica el sitio; el responsable revisa el avance ahí o en local y pide los cambios necesarios.
-4. Si Vercel o el wifi del salón fallan el día de la presentación, se usa la copia local (`vite build` + `vite preview`), que funciona sin internet.
+4. Si Vercel o el wifi fallan, se usa la copia local (`vite build` + `vite preview`), que funciona sin internet.
 5. **Ver el avance solo nosotros:** con `npm install` y `npm run dev` en el computador del responsable, la app se abre en `http://localhost:5173`. No se publica, solo se ve en esa máquina y es la única versión que muestra el contenido sin verificar, con su franja de aviso.
 
 ## 8. Diseño de datos
@@ -297,14 +297,14 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 - **Validaciones:**
   - Campos obligatorios.
   - Etapas contiguas, sin solapes y dentro de su fase; momentos dentro de su fase; fases con velocidades (RN-01, RN-03).
-  - Una cita para cada dato médico; en la versión de presentación, todas verificadas (RN-02).
+  - Una cita para cada dato médico; en la versión publicada, todas verificadas (RN-02).
   - Referencias existentes: estructuras, efectos, sonidos, etapas, opciones, niveles, nodos, clips y trayectos; encuadres en niveles disponibles.
   - Rangos: 0–1 y los rangos de los sonidos.
   - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración y voz de bienvenida ≤ 30 s, «qué es» ≤ 45 y «para imaginarla» ≤ 30, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
 
 ## 9. Diseño de interfaz
 
-- **Tipo:** web, en Chrome, Edge o Firefox, desde 1280×720 (proyector).
+- **Tipo:** web, probada en Chrome, desde 1280×720 (Edge y Firefox recientes deberían funcionar).
 - **Pantallas:**
   - **Portada:** visor animado en CSS y SVG (sin librerías), cómo funciona, niveles, funciones y viajes disponibles.
   - **Menú:** casilla "Modo preguntas", tarjetas, "Créditos y fuentes" y vuelta a la portada.
@@ -360,7 +360,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 
 - **Objetivo:** comprobar todos los criterios y entregar.
 - **Actividades:** pruebas automáticas, rendimiento, modo sin internet, navegadores, sitio publicado en Vercel, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, ensayo con proyector, README y créditos.
-- **Entregable:** CA-01 a CA-25 verificados, CP-01 a CP-28 documentados y el proyecto listo para presentar (T-87 a T-101).
+- **Entregable:** CA-01 a CA-25 (sin CA-20) verificados, CP-01 a CP-28 (sin CP-23) documentados y el proyecto terminado (T-87 a T-101).
 
 ## 11. Estrategia de pruebas
 
@@ -373,7 +373,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 - **Integración:**
   - Una prueba de Vitest valida todos los JSON reales de `public/datos/`; también es el comando de validación de la ruta de nuevas enfermedades.
   - La enfermedad de ejemplo se recorre de principio a fin en el navegador (T-61).
-- **Funcionales:** los casos de prueba CP-01 a CP-28 del spec, a mano, en el navegador (en local o en el sitio publicado). Los fps se miden con el medidor que trae Chrome.
+- **Funcionales:** los casos de prueba CP-01 a CP-28 del spec (sin CP-23), a mano, en el navegador (en local o en el sitio publicado). Los fps se miden con el medidor que trae Chrome.
 - **Errores:**
   - Copias rotas de la enfermedad de ejemplo: campo faltante, cita faltante, solapes, referencias inexistentes y valores fuera de rango.
   - Archivos ausentes, audio cortado (red limitada en las herramientas del navegador), sin Web Audio y sin WebGL.
@@ -399,7 +399,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | RF-15 | Unitaria de búsqueda de términos; CP-27, CA-24 | `vitest run`; captura |
 | RNF-01 | CP-20 y CA-14 con el medidor de Chrome | fps anotados en el README |
 | RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado; CP-28 y CA-25 en el sitio publicado | Captura de la pestaña de red y enlace del sitio |
-| RNF-03 | CA-07, CA-16 (Lighthouse) y CA-20 | Informe de Lighthouse; captura |
+| RNF-03 | CA-07 y CA-16 (Lighthouse) | Informe de Lighthouse; captura |
 | RNF-04 | Prueba de datos reales; CP-17 | `vitest run`; captura del menú |
 | RNF-06 | CA-19 (lista de inmersión) | Aprobación del responsable en el resumen de avance de `TASKS.md` |
 
@@ -416,9 +416,9 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - El sitio publicado es visible para cualquiera con el enlace.
 - **Validaciones:**
   - Las de §8, al cargar cada enfermedad.
-  - En la versión de presentación, ninguna cita sin verificar.
+  - En la versión publicada, ninguna cita sin verificar.
   - Sin cookies, sin almacenamiento y sin servicios externos (RNF-02); en Vercel no se activan Analytics ni Speed Insights.
-  - El sitio publicado es la versión de presentación, así que solo muestra contenido verificado, siempre con el aviso educativo (RN-05).
+  - El sitio publicado es la versión publicada, así que solo muestra contenido verificado, siempre con el aviso educativo (RN-05).
 - **Respuesta ante fallos:** la de spec §13, módulo por módulo:
   - **Datos:** mensaje con el elemento y la regla; no se carga.
   - **Escena:** "Vista no disponible" en ese nivel, mensaje de navegador no compatible, o botón "Recargar vista".
@@ -436,7 +436,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | El tiempo no alcanza | Alto | Control del mínimo aceptable en T-77 (spec §2) |
 | Los tipos de `@types/three` no coinciden con la versión de Three.js | Bajo | Fijar ambos en la misma versión (0.187.x) en T-01 |
 | TypeScript 7 es una versión mayor reciente | Bajo | Fijar la versión en T-01; si algo falla, se propone otra por gestión de cambios |
-| Vercel o el wifi del salón fallan el día de la presentación | Medio | Copia local con `vite preview`, que funciona sin internet (P§7.5) |
+| Vercel o el wifi fallan | Medio | Copia local con `vite preview`, que funciona sin internet (P§7.5) |
 | El proyecto deja de ser no comercial | Bajo | El plan Hobby solo permite uso no comercial; si eso cambia, se revisa por gestión de cambios |
 | Fuentes de pago que no se pueden leer completas | Medio | Usar solo el texto leído (constitución §9.7) y preferir guías y OMS/OPS de acceso libre |
 
@@ -486,5 +486,5 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 
 Al terminar:
 - **Estructura:** un repositorio con la estructura de §5. La lógica de datos, tiempo y narración está probada con Vitest y separada del 3D; la escena, el sonido y la interfaz solo muestran el estado. Las cuatro enfermedades (o el mínimo aceptable) son archivos JSON verificados, con sus modelos y voces.
-- **Ejecución:** el sitio está publicado en Vercel, y la misma versión de presentación, compilada con `vite build` y abierta con `vite preview`, corre sin internet en el portátil de la presentación a ≥ 30 fps. Muestra, con animación, sonido y narración, cómo avanza cada enfermedad, cuánto tiempo pasa sin síntomas y en qué se diferencia de un cuerpo sano.
+- **Ejecución:** el sitio está publicado en Vercel, y la misma versión publicada, compilada con `vite build` y abierta con `vite preview`, corre sin internet en el equipo de referencia a ≥ 30 fps. Muestra, con animación, sonido y narración, cómo avanza cada enfermedad, cuánto tiempo pasa sin síntomas y en qué se diferencia de un cuerpo sano.
 - **Ampliación:** agregar una enfermedad nueva es seguir la ruta del spec §16 desde la plantilla, sin tocar el motor.

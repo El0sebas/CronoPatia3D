@@ -85,7 +85,7 @@ El proyecto **NO** debe:
 
 - **Datos tratados:** solo contenido educativo. No se guarda ningún dato personal.
 - **Validaciones obligatorias:** el JSON de cada enfermedad se valida al cargarse según las reglas del spec.
-- **Servicios externos:** la app no llama a ninguno. El sitio se aloja en Vercel sin Vercel Analytics ni Speed Insights; la app también funciona sin internet en el equipo de presentación, y solo los enlaces a fuentes, que abre el usuario, usan la red. Sin analítica ni cookies.
+- **Servicios externos:** la app no llama a ninguno. El sitio se aloja en Vercel sin Vercel Analytics ni Speed Insights; la app también funciona sin internet en una copia local, y solo los enlaces a fuentes, que abre el usuario, usan la red. Sin analítica ni cookies.
 - **Secretos y credenciales:** no aplica.
 
 ## 9. Reglas para el uso de IA
@@ -116,7 +116,7 @@ El proyecto **NO** debe:
 | 1.1 | 2026-12-06 | Mejora: roles, jerarquía y qué va en cada documento, licencias, contenido médico escrito por la IA con cita por dato, voces sintéticas, repositorio privado | Sebastian Madrigal Torres |
 | 1.2 | 2026-12-06 | Mejora: Node.js, npm, Python y git como herramientas permitidas; pruebas de Vitest solo para reglas que son lógica de la app | Sebastian Madrigal Torres |
 | 1.3 | 2026-12-06 | Mejora: `@types/three` como dependencia de desarrollo | Sebastian Madrigal Torres |
-| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir). Ajuste del 2026-12-09, sin cambio de versión por decisión del responsable: OFL 1.1 permitida solo para tipografías | Sebastian Madrigal Torres |
+| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir). Ajuste del 2026-12-09, sin cambio de versión por decisión del responsable: OFL 1.1 permitida solo para tipografías; y se quita la mención al equipo de presentación (§8: la copia local funciona sin internet) | Sebastian Madrigal Torres |
 
 ## 12. Checklist de aprobación
 

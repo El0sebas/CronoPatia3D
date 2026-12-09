@@ -11,7 +11,7 @@ La tarea sigue **abierta**: depende de T-87, y varios casos necesitan el equipo 
 | CP-05 | Automático | PASA: al arrastrar sonaron ninguna, preguntas abiertas 0; «Repetir» reprodujo ['n6.mp3'] | cp05-arrastre.png |
 | CP-06 | Automático | PASA: sin narrador sonaron ningún audio, el reloj sigue (Fase crónica · 3,7 años), subtítulos en pantalla: 1 | cp06-sin-narrador.png |
 | CP-07 | Prueba unitaria | Pasa: `pruebas/validar.test.ts` («un síntoma sin cita… se rechazan», con la etapa y el dato). | — |
-| CP-08 | Prueba unitaria y T-87 | Pasa: en desarrollo cargan con la franja; en presentación el validador las rechaza (ver `evidencias/T-87/adelanto.md`). | — |
+| CP-08 | Prueba unitaria y T-87 | Pasa: en desarrollo cargan con la franja; en la versión publicada el validador las rechaza (ver `evidencias/T-87/adelanto.md`). | — |
 | CP-09 | Prueba unitaria | Pasa: `pruebas/velocidades.test.ts` (límite de fase, aviso y velocidad inicial de la fase siguiente). | — |
 | CP-10 | Prueba unitaria | Pasa: `pruebas/pendientes.test.ts` (dos narraciones en orden, sin solaparse). | — |
 | CP-11 | Prueba unitaria | Pasa: `pruebas/capas.test.ts` (piel semitransparente sobre lo resaltado). | — |

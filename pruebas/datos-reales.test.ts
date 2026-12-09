@@ -9,11 +9,11 @@ import glosario from './ejemplo/glosario.json';
 
 // Comando de validación de la ruta de nuevas enfermedades (spec §16): npm test -- datos-reales
 describe('datos reales (T-18)', () => {
-  test('cada enfermedad del índice pasa el validador en modo presentación', async () => {
+  test('cada enfermedad del índice pasa el validador en modo publicación', async () => {
     const indice = await cargarIndice('public/datos/', leer);
     for (const entrada of indice) {
       const datos = await cargarEnfermedad('public/datos/', entrada, leer);
-      expect(validarEnfermedad(datos, 'presentacion'), entrada.id).toEqual([]);
+      expect(validarEnfermedad(datos, 'publicada'), entrada.id).toEqual([]);
     }
   });
 

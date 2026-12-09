@@ -13,7 +13,7 @@ export function avisosPermanentes() {
   );
 }
 
-/** Franja de la versión de desarrollo (RF-11, CP-08). Solo se llama en desarrollo: en la compilación de presentación no existe. */
+/** Franja de la versión de desarrollo (RF-11, CP-08). Solo se llama en desarrollo: en la compilación publicada no existe. */
 export function franjaDesarrollo() {
   return el(
     'div',

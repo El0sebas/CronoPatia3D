@@ -18,7 +18,7 @@ print('claves de la plantilla sin llenar:', faltan or 'ninguna', '| claves extra
 txt = json.dumps(d, ensure_ascii=False)
 txt = txt.replace('"modelo-ejemplo.glb"', f'"modelos/{id_}/modelo.glb"').replace('"n1.mp3"', f'"audio/{id_}/n1.mp3"').replace('"n2.mp3"', f'"audio/{id_}/n2.mp3"')
 d = json.loads(txt)
-# Contenido ficticio de prueba: se marca verificado solo aquí, para que pase el modo presentación. Nunca se sube.
+# Contenido ficticio de prueba: se marca verificado solo aquí, para que pase el modo publicación. Nunca se sube.
 def marcar(x):
     if isinstance(x, dict):
         if 'verificada' in x: x['verificada'] = True

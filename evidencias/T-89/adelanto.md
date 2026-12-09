@@ -13,7 +13,7 @@ La portada y el menú tampoco piden nada fuera del sitio: las tipografías se si
 
 ## Cierre (2026-12-09, 17:15)
 
-Repetido con la **versión de presentación** (`vite build` y `vite preview`) ya con las cuatro enfermedades verificadas en el índice, bloqueando todo lo que no sea `localhost`:
+Repetido con la **versión publicada** (`vite build` y `vite preview`) ya con las cuatro enfermedades verificadas en el índice, bloqueando todo lo que no sea `localhost`:
 - portada, menú y las cuatro enfermedades (cargas de 2,2–3,0 s), reproduciendo 4 s cada una;
 - **ninguna petición fuera del sitio, ninguna cookie y ningún error.** Lo único guardado es `cronopatia-guia-vista` (RNF-02).
 

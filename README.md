@@ -4,7 +4,7 @@ Aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con an
 
 > **Material educativo. No reemplaza la consulta médica.** Muestra un curso típico: los tiempos son aproximados y varían entre personas.
 
-Proyecto académico, sin uso comercial.
+Proyecto sin uso comercial.
 
 ## Sitio publicado
 
@@ -29,9 +29,9 @@ Abre `http://localhost:5173`. Solo se ve en tu computador, no se publica, y es l
 |---|---|
 | `npm run dev` | Versión de desarrollo, para ver el avance |
 | `npm test` | Ejecuta las pruebas (`vitest run`) |
-| `npm test -- datos-reales` | Valida todas las enfermedades del índice en modo presentación (ruta de nuevas enfermedades) |
-| `npm run build` | Revisa los tipos y construye la versión de presentación en `dist/` |
-| `npm run preview` | Abre la versión de presentación; funciona sin internet, como respaldo en clase |
+| `npm test -- datos-reales` | Valida todas las enfermedades del índice en modo publicación (ruta de nuevas enfermedades) |
+| `npm run build` | Revisa los tipos y construye la versión publicada en `dist/` |
+| `npm run preview` | Abre la versión publicada; funciona sin internet |
 
 ## Herramientas de producción (no van dentro de la app)
 
@@ -126,9 +126,9 @@ python3 herramientas/sesion/efectos-tuberculosis.py public/datos/enfermedades/tu
 
 ### Medir los fps de cada enfermedad (T-88)
 
-En el portátil de la presentación, con `npm run dev`: abre las herramientas del navegador (F12), pulsa `Ctrl+Shift+P`, escribe **«Show frame rate»** y actívalo. Elige la enfermedad y reproduce 60 s en calidad alta. Repite con la vista sano vs. enfermo en calidad básica, y anota el mínimo de fps (criterio: ≥ 30). Los pasos detallados están en `evidencias/T-88/adelanto.md`.
+En el equipo de referencia, con `npm run dev`: abre las herramientas del navegador (F12), pulsa `Ctrl+Shift+P`, escribe **«Show frame rate»** y actívalo. Elige la enfermedad y reproduce 60 s en calidad alta. Repite con la vista sano vs. enfermo en calidad básica, y anota el mínimo de fps (criterio: ≥ 30). Los pasos detallados están en `evidencias/T-88/adelanto.md`.
 
-### Medir el portátil de la presentación (T-05)
+### Medir el equipo de referencia (T-05)
 
 1. Conecta el cargador del portátil.
 2. Ejecuta `npm run dev` y abre `http://localhost:5173/herramientas/escena-prueba/` en Chrome.
@@ -177,7 +177,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 
 | Módulo | Carpeta | Qué hace |
 |---|---|---|
-| Datos | `src/datos/` | `tipos.ts` define los JSON; `cargador.ts` los lee (fetch en la app, disco en las pruebas); `validar.ts` revisa campos, ids, tiempos, límites de palabras y duración, y citas (en modo presentación exige que estén verificadas). |
+| Datos | `src/datos/` | `tipos.ts` define los JSON; `cargador.ts` los lee (fetch en la app, disco en las pruebas); `validar.ts` revisa campos, ids, tiempos, límites de palabras y duración, y citas (en modo publicación exige que estén verificadas). |
 | Línea de tiempo | `src/linea-tiempo/` | `fases.ts` convierte unidades y velocidades por fase; `reloj.ts` es el reloj con pausas, saltos y pendientes; `etapas.ts` calcula el estado visual y sonoro de cada momento; `medidor.ts` arma los tramos de la barra de síntomas. |
 | Narrador | `src/narrador/` | `reproductor.ts` reproduce cada MP3 y lo sincroniza con el reloj; `subtitulos.ts` elige el subtítulo del segundo actual; `pendientes.ts` ordena preguntas y narraciones de un mismo momento; `preguntas.ts` lleva el modo preguntas; `eventos.ts` decide qué evento sonoro suena. |
 | Escena 3D | `src/escena/` | `visor.ts` (renderizador, cámara, posprocesado y vista comparada), `escenario.ts` (luces, fondo lavanda y polvo), `modelos.ts` (GLB por nivel, con Draco), `capas.ts` (capas del cuerpo y desvanecido del contexto), `camara.ts` (viajes de 1,5 s entre niveles), `efectos.ts`, `animaciones.ts` y `particulas.ts` (cambios de cada etapa), `apariencia.ts` (materiales de tejido), `resaltado.ts` y `seleccion.ts` (contorno y clic), `comparada.ts` (lado sano), `calidad.ts` (aviso de fps bajos), `errores.ts` (modelos que no cargan). |
@@ -200,17 +200,17 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
 | `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
 | `sesion/` | `cerrar.py`, `gen_tasks.py` | Cierran tareas en `TASKS.md` con su evidencia y generan la lista de tareas. |
-| `escena-prueba/` | `index.html` | Escena de 20 corazones para medir el portátil de la presentación (T-05). |
+| `escena-prueba/` | `index.html` | Escena de 20 corazones para medir el equipo de referencia (T-05). |
 | — | `plantilla-enfermedad.json` | Plantilla con todos los campos de una enfermedad nueva (spec §16). |
 
-## Presentación
+## Estado del proyecto
 
-- **Fecha de presentación:** por definir.
 - **Aprobación de la prueba vertical (T-76, CA-19):** el responsable (Sebastian Madrigal Torres) aprobó el 2026-12-09 el avance de las cuatro enfermedades con el diseño claro, la portada, la bienvenida y la voz alegre. Ese mismo día verificó las 430 citas (commit `bd5db96`) y confirmó que escuchó todos los audios (`evidencias/T-74/audios-revisados.md`). La IA registró en el chat, a pedido suyo, la aprobación y la escucha.
 - **Mínimo aceptable (T-77, spec §2):** aplicado. Decisión del responsable (Sebastian Madrigal Torres) del 2026-12-08, registrada por la IA a pedido suyo: se entrega **aterosclerosis completa** (cuerpo, órgano y tejido) y **cáncer de pulmón, diabetes tipo 2 y tuberculosis sin el nivel tejido** (solo cuerpo y órgano). Es el único recorte; los demás requisitos se mantienen.
-- **Equipo de referencia** (portátil de la presentación, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
+- **Equipo de referencia** (portátil del responsable, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
   - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.
-  - **Consejo:** el portátil tiene dos gráficas. Para que Chrome use la NVIDIA también con el proyector: *Configuración → Sistema → Pantalla → Gráficos → Google Chrome → Alto rendimiento*.
+  - **Las cuatro enfermedades** (T-88, medido por el responsable el 2026-12-09): **60 fps** con el diseño claro.
+  - **Consejo:** el portátil tiene dos gráficas. Para que Chrome use la NVIDIA: *Configuración → Sistema → Pantalla → Gráficos → Google Chrome → Alto rendimiento*.
 
 ## Limitaciones conocidas
 
@@ -218,7 +218,8 @@ Al 2026-12-09:
 
 - **Publicación:** el responsable verificó las 430 citas (commit `bd5db96` del 2026-12-09), y las cuatro enfermedades pasaron al índice publicado (`public/datos/indice.json`). `pruebas/en-preparacion.json` queda vacío para las próximas enfermedades.
 - **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
-- **Probado solo en Chrome y con render por software.** Faltan Edge y Firefox (T-90) y medir los fps con el diseño nuevo en el equipo de referencia (T-88). Las cargas de 2,3–2,8 s se midieron en este entorno, no en el portátil.
+- **Navegador:** se prueba solo en Chrome (spec RNF-05). Edge y Firefox recientes deberían funcionar, pero no se prueban.
+- **Rendimiento:** en el equipo de referencia, las cuatro enfermedades van a 60 fps (T-88). Los modelos pesan de 1,96 a 2,22 MB por enfermedad (límite 30 MB).
 - **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo después de escuchar (T-74 y equivalentes). Los audios se regeneraron con la voz alegre y hay que escucharlos de nuevo.
 - **Voz de bienvenida:** suena sola si el navegador lo permite. Si la bloquea, se escucha con el botón «Escuchar».
 - **Guía de uso:** si el navegador no deja guardar datos (por ejemplo, en algunos modos privados), la guía aparece cada vez.

@@ -8,7 +8,7 @@ La tarea sigue **abierta** (depende de T-87). Prueba hecha en una **copia tempor
    - usaba estructuras que no estaban en el catálogo (`nodo_a`);
    - las citas de los catálogos comunes (estructuras y glosario) no estaban verificadas.
 
-   En la copia temporal se usaron los catálogos ficticios de la enfermedad de ejemplo, verificados solo allí. Con eso, la enfermedad pasó el modo presentación.
+   En la copia temporal se usaron los catálogos ficticios de la enfermedad de ejemplo, verificados solo allí. Con eso, la enfermedad pasó el modo publicación.
 4. **Índice:** se añadió su entrada a `public/datos/indice.json`.
 5. **`vite build` y `vite preview`:** sin cambiar el código:
    - la tarjeta aparece en el menú (`menu-con-prueba.png`);
@@ -17,4 +17,4 @@ La tarea sigue **abierta** (depende de T-87). Prueba hecha en una **copia tempor
    - no hay franja de desarrollo ni errores en la consola.
 6. **Retirada:** la copia temporal se borró y el repositorio quedó igual.
 
-**Lo que se aprendió:** el modo presentación revisa también los catálogos comunes, así que **ninguna enfermedad se publica hasta que estén verificadas las citas de `verificacion/citas-catalogos.md`**. Conviene que el responsable empiece por esa lista.
+**Lo que se aprendió:** el modo publicación revisa también los catálogos comunes, así que **ninguna enfermedad se publica hasta que estén verificadas las citas de `verificacion/citas-catalogos.md`**. Conviene que el responsable empiece por esa lista.

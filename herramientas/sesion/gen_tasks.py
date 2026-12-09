@@ -14,12 +14,12 @@ t("T-02","Conectar el repositorio a Vercel","Publicar el sitio automáticamente 
  ["Entrar a Vercel con la cuenta de GitHub, en el plan Hobby","Importar `El0sebas/CronoPatia3D` con el preset de Vite (`npm run build`, salida `dist/`)","No activar Vercel Analytics ni Speed Insights","Pasar la dirección del sitio a la IA para el README"],
  "La dirección de Vercel muestra la página vacía de T-01, y una subida nueva a `main` se publica sola","Dirección del sitio y captura en `evidencias/`")
 t("T-03","README inicial","Escribir el README de partida","C§4, spec §2","`README.md`","T-01",IA,
- ["Describir el proyecto y anotar la dirección del sitio en Vercel","Explicar cómo ver el avance en local: `npm install` y `npm run dev` (P§7.5)","Agregar una sección por módulo (vacía por ahora)","Dejar espacio para la fecha de presentación y el equipo de referencia"],
+ ["Describir el proyecto y anotar la dirección del sitio en Vercel","Explicar cómo ver el avance en local: `npm install` y `npm run dev` (P§7.5)","Agregar una sección por módulo (vacía por ahora)","Dejar espacio para la fecha publicada y el equipo de referencia"],
  "El README tiene esas secciones","Commit con el README")
 t("T-04","Decodificador Draco","Servir el decodificador Draco sin internet","RNF-05, P§5","`public/decodificadores/`","T-01",IA,
  ["Copiar el decodificador desde el paquete de Three.js","Cargar un GLB de prueba comprimido con Draco"],
  "El GLB de prueba carga con el wifi apagado",EC)
-t("T-05","Medir el equipo de referencia","Conocer los fps del portátil de la presentación","RNF-01, P§13","`README.md`","T-04",SE,
+t("T-05","Medir el equipo de referencia","Conocer los fps del equipo de referencia","RNF-01, P§13","`README.md`","T-04",SE,
  ["Abrir la escena de prueba que entrega la IA, con el cargador conectado","Medir los fps con el medidor de Chrome","Anotar las especificaciones y los fps en el README"],
  "El README tiene las especificaciones y los fps, y se decide si los presupuestos de tamaño se mantienen","Captura del medidor de fps y commit del README")
 t("T-06","Créditos iniciales","Registrar los recursos de terceros elegidos","RF-09, C§7, spec §5","`public/datos/creditos.json`","T-01",IA,
@@ -52,8 +52,8 @@ t("T-14","Validador: reglas de tiempo","Detectar tiempos incoherentes","RN-01, R
  ["Rechazar huecos, solapes y etapas fuera de su fase","Rechazar momentos fuera de su fase, fases sin velocidades y unidades inválidas"],
  "Cada caso inválido se rechaza con la regla incumplida",EV)
 t("T-15","Validador: citas y versiones","Exigir citas y su verificación según la versión","RN-02, RF-11, CP-07","`src/datos/`, `pruebas/`","T-13",IA,
- ["Exigir una cita por cada dato médico de RN-02","En la versión de presentación, rechazar citas sin `verificada`","En la de desarrollo, aceptarlas"],
- "Un síntoma sin cita se rechaza; una cita sin verificar se acepta en desarrollo y se rechaza en presentación",EV)
+ ["Exigir una cita por cada dato médico de RN-02","En la versión publicada, rechazar citas sin `verificada`","En la de desarrollo, aceptarlas"],
+ "Un síntoma sin cita se rechaza; una cita sin verificar se acepta en desarrollo y se rechaza en la versión publicada",EV)
 t("T-16","Validador: referencias y rangos","Detectar referencias rotas y valores fuera de rango","Spec §13, P§8","`src/datos/`, `pruebas/`","T-13",IA,
  ["Comprobar referencias a estructuras, efectos, sonidos, etapas, opciones y niveles","Comprobar rangos de 0 a 1 y de los sonidos","Rechazar encuadres en niveles no disponibles"],
  "Cada referencia rota o valor fuera de rango se rechaza con el elemento",EV)
@@ -242,13 +242,13 @@ t("T-74","Escuchar los audios de aterosclerosis","Comprobar que la voz se entien
  "Todos los audios se entienden y pronuncian bien","Lista de audios revisados")
 t("T-75","Verificar las citas de aterosclerosis","Confirmar cada dato con su fuente","RN-12, CA-11","El JSON de aterosclerosis, `estructuras.json`, `glosario.json`","T-72, T-74",SE,
  ["Comparar cada dato con su fragmento","Marcar `verificada` en un commit propio"],
- "La enfermedad carga en la versión de presentación","Commits del responsable")
+ "La enfermedad carga en la versión publicada","Commits del responsable")
 t("T-76","Aprobar la prueba vertical","Decidir si la calidad es la buscada","CA-19","—","T-75",SE,
  ["Recorrer la lista de CA-19","Ejecutar los casos de prueba aplicables"],
  "La prueba vertical queda aprobada, o con cambios pedidos","Aprobación anotada en el resumen de avance, con capturas en `evidencias/`")
 sub("Las otras tres enfermedades")
 t("T-77","Control del mínimo aceptable","Decidir si se sigue completo o se aplica el mínimo","Spec §2","`README.md`","T-76",SE,
- ["Dos semanas antes de la presentación, revisar el avance","Decidir y anotarlo en el README"],
+ ["Revisar el avance","Decidir y anotarlo en el README"],
  "La decisión está escrita en el README","Commit del README")
 for (ida,idb,idc,nombre,clave,dep) in [("T-78","T-79","T-80","Cáncer de pulmón","cancer-pulmon","T-77"),
                                        ("T-81","T-82","T-83","Diabetes tipo 2","diabetes-2","T-80"),
@@ -261,11 +261,11 @@ for (ida,idb,idc,nombre,clave,dep) in [("T-78","T-79","T-80","Cáncer de pulmón
       "La enfermedad se recorre completa en la versión de desarrollo","Video corto con sonido")
     t(idc,f"{nombre}: escuchar, verificar y aprobar",f"Validar {nombre.lower()} como la prueba vertical","RN-12, RN-13, CA-19","—",idb,SE,
       ["Escuchar los audios (como T-74)","Verificar las citas (como T-75)","Aprobar con la lista de CA-19 (como T-76)"],
-      "La enfermedad carga en la versión de presentación y queda aprobada","Commits del responsable y aprobación en el resumen de avance")
+      "La enfermedad carga en la versión publicada y queda aprobada","Commits del responsable y aprobación en el resumen de avance")
 
 fase(8,"Fase 5 — Pruebas")
 t("T-87","Pruebas automáticas","Comprobar toda la lógica y los datos","P§11, RN-02","`pruebas/`","T-86",IA,
- ["Ejecutar `vitest run`","Incluir la prueba de datos reales en modo presentación"],
+ ["Ejecutar `vitest run`","Incluir la prueba de datos reales en modo publicación"],
  "Todas las pruebas pasan y todas las citas están verificadas",EV)
 t("T-88","Rendimiento por enfermedad","Comprobar los fps","RNF-01, CA-14","`README.md`","T-87",IA,
  ["Medir 60 s de cada enfermedad en calidad alta","Medir con la vista comparada en calidad básica"],
@@ -273,9 +273,6 @@ t("T-88","Rendimiento por enfermedad","Comprobar los fps","RNF-01, CA-14","`READ
 t("T-89","Sin internet y privacidad","Comprobar que la app no usa la red","RNF-02, RNF-05, CA-15, CP-21","—","T-87",IA,
  ["Cargar las cuatro enfermedades con el wifi apagado","Revisar cookies y peticiones de red"],
  "Todo funciona y no hay cookies ni peticiones, salvo los enlaces a fuentes","Captura de la pestaña de red")
-t("T-90","Navegadores y tamaños","Comprobar compatibilidad y límites","CA-01, CA-17","—","T-87",IA,
- ["Probar Chrome, Edge y Firefox","Sumar el tamaño de los modelos de cada enfermedad"],
- "Las cuatro cargan en ≤ 10 s en los tres navegadores y pesan ≤ 30 MB",EC)
 t("T-91","Sitio publicado en Vercel","Comprobar el sitio de producción","RNF-02, RNF-05, CA-25, CP-28","—","T-87",IA,
  ["Abrir el sitio en una ventana privada con la red limitada a 20 Mb/s en las herramientas del navegador","Cargar las cuatro enfermedades","Comprobar que no hay cookies ni analítica y que solo aparece contenido verificado"],
  "CA-25 y CP-28 se cumplen","Dirección del sitio y capturas")
@@ -294,18 +291,13 @@ t("T-95","Enlaces de fuentes","Comprobar que las fuentes se pueden abrir","Spec 
 t("T-96","Ruta de nuevas enfermedades","Probar que se puede agregar una enfermedad sin tocar el motor","Spec §16, RNF-04, CP-17","`public/datos/`","T-87, T-09",IA,
  ["Crear una enfermedad de prueba desde la plantilla","Validarla y añadirla al índice","Retirarla al terminar"],
  "Pasa el validador y aparece en el menú sin cambiar el código, comprobado en local con `vite build` y `vite preview` (no se sube a `main`)",EVC)
-t("T-97","Ensayo de la presentación","Probar en las condiciones reales de la clase","CA-20, CP-23","—","T-88 a T-96",SE,
- ["Conectar el proyector a 1280×720 y los parlantes del salón","Recorrer la presentación en pantalla completa en el sitio publicado","Probar la copia local sin internet, por si falla el wifi del salón"],
- "Se lee desde el fondo, se oye bien y mantiene ≥ 30 fps","Foto o video del ensayo")
-
-fase(9,"Fase 6 — Documentación y entrega")
-t("T-98","README final","Completar la documentación","C§4, spec §17","`README.md`","T-97",IA,
- ["Describir cada módulo y cada script","Documentar la instalación, cómo ejecutar las versiones de desarrollo y presentación y cómo se publica en Vercel","Incluir la dirección del sitio, el equipo de referencia, los fps y la fecha de presentación"],
+t("T-98","README final","Completar la documentación","C§4, spec §17","`README.md`","T-88 a T-96",IA,
+ ["Describir cada módulo y cada script","Documentar la instalación, cómo ejecutar las versiones de desarrollo y publicada y cómo se publica en Vercel","Incluir la dirección del sitio, el equipo de referencia, los fps y la fecha publicada"],
  "El README permite instalar y ejecutar el proyecto desde cero","Commit del README")
-t("T-99","Créditos y licencias completos","Dar crédito a todos los recursos","RF-09, C§7","`public/datos/creditos.json`","T-97",IA,
+t("T-99","Créditos y licencias completos","Dar crédito a todos los recursos","RF-09, C§7","`public/datos/creditos.json`","T-88 a T-96",IA,
  ["Revisar que estén todos los recursos y sus cambios"],
  "La pantalla de créditos muestra todos los recursos",EC)
-t("T-100","Limitaciones conocidas","Registrar lo que queda pendiente","Spec §17","`README.md`","T-97",IA,
+t("T-100","Limitaciones conocidas","Registrar lo que queda pendiente","Spec §17","`README.md`","T-88 a T-96",IA,
  ["Listar los errores y limitaciones que quedan"],
  "El README tiene la lista","Commit del README")
 t("T-101","Entrega final","Cerrar el proyecto","Spec §17","Repositorio","T-98, T-99, T-100",SE,

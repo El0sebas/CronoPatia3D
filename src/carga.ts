@@ -4,7 +4,7 @@ import { validarEnfermedad, type ProblemaDatos } from './datos/validar';
 import { cargarModelos, liberar, revisarModelos, type ModelosCargados } from './escena/modelos';
 import type { Opcion } from './interfaz/inicio';
 
-export const VERSION = import.meta.env.DEV ? 'desarrollo' : 'presentacion';
+export const VERSION = import.meta.env.DEV ? 'desarrollo' : 'publicada';
 
 /** Datos que no pasan la validación: no se cargan (spec §13). */
 export class ErrorDeValidacion extends ErrorDeCarga {

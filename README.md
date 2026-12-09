@@ -220,12 +220,13 @@ Al 2026-12-09:
 - **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
 - **Navegador:** se prueba solo en Chrome (spec RNF-05). Edge y Firefox recientes deberían funcionar, pero no se prueban.
 - **Rendimiento:** en el equipo de referencia, las cuatro enfermedades van a 60 fps (T-88). Los modelos pesan de 1,96 a 2,22 MB por enfermedad (límite 30 MB).
-- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo después de escuchar (T-74 y equivalentes). Los audios se regeneraron con la voz alegre y hay que escucharlos de nuevo.
+- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El responsable escuchó y aprobó todos los audios de la voz alegre el 2026-12-09.
 - **Voz de bienvenida:** suena sola si el navegador lo permite. Si la bloquea, se escucha con el botón «Escuchar».
 - **Guía de uso:** si el navegador no deja guardar datos (por ejemplo, en algunos modos privados), la guía aparece cada vez.
 - **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna, pero no está pensado para tocar.
 - **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
 - **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
+- **Comprobaciones que quedan abiertas:** abrir el sitio de Vercel en una ventana privada con las cuatro enfermedades (T-91), probar los enlaces de las fuentes (T-95) y tres casos que necesitan el portátil o el sitio publicado (T-93: CP-19, CP-21 y CP-28).
 
 ## Créditos y licencias
 

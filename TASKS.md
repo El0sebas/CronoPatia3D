@@ -12,7 +12,7 @@
 
 ## 1. Objetivo
 
-Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye y prueba toda la lógica sin 3D; luego lo que se ve y se oye, con una enfermedad de ejemplo ficticia; después el contenido real, empezando por la prueba vertical de aterosclerosis; y al final la verificación y la entrega.
+Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye y prueba toda la lógica sin 3D; luego lo que se ve y se oye, con una enfermedad de ejemplo ficticia; después el contenido real, empezando por la prueba vertical de aterosclerosis; y al final la verificación y la entrega.
 
 **Referencias:** RF, RNF, RN, CA y CP = `PROJECT_SPEC.md`; P§ = `PLAN.md`; C§ = `CONSTITUTION.md`. Los identificadores usan el formato `T-XX` de la constitución §10 (commits `T-XX: …`).
 
@@ -91,7 +91,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Describir el proyecto y anotar la dirección del sitio en Vercel.
 - [ ] Explicar cómo ver el avance en local: `npm install` y `npm run dev` (P§7.5).
 - [ ] Agregar una sección por módulo (vacía por ahora).
-- [ ] Dejar espacio para la fecha de presentación y el equipo de referencia.
+- [ ] Dejar espacio para la fecha publicada y el equipo de referencia.
 
 **Criterio de finalización:** El README tiene esas secciones.
 
@@ -117,7 +117,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 ### T-05 — Medir el equipo de referencia
 
-- **Objetivo:** Conocer los fps del portátil de la presentación.
+- **Objetivo:** Conocer los fps del equipo de referencia.
 - **Requisitos relacionados:** RNF-01, P§13
 - **Archivos afectados:** `README.md`
 - **Dependencias:** T-04
@@ -317,10 +317,10 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 **Actividades:**
 
 - [ ] Exigir una cita por cada dato médico de RN-02.
-- [ ] En la versión de presentación, rechazar citas sin `verificada`.
+- [ ] En la versión publicada, rechazar citas sin `verificada`.
 - [ ] En la de desarrollo, aceptarlas.
 
-**Criterio de finalización:** Un síntoma sin cita se rechaza; una cita sin verificar se acepta en desarrollo y se rechaza en presentación.
+**Criterio de finalización:** Un síntoma sin cita se rechaza; una cita sin verificar se acepta en desarrollo y se rechaza en la versión publicada.
 
 **Evidencia:** Salida de `vitest run` en el commit.
 
@@ -1449,7 +1449,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Comparar cada dato con su fragmento.
 - [ ] Marcar `verificada` en un commit propio.
 
-**Criterio de finalización:** La enfermedad carga en la versión de presentación.
+**Criterio de finalización:** La enfermedad carga en la versión publicada.
 
 **Evidencia:** Commits del responsable.
 
@@ -1484,7 +1484,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Actividades:**
 
-- [ ] Dos semanas antes de la presentación, revisar el avance.
+- [ ] Revisar el avance.
 - [ ] Decidir y anotarlo en el README.
 
 **Criterio de finalización:** La decisión está escrita en el README.
@@ -1544,7 +1544,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Verificar las citas (como T-75).
 - [ ] Aprobar con la lista de CA-19 (como T-76).
 
-**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
+**Criterio de finalización:** La enfermedad carga en la versión publicada y queda aprobada.
 
 **Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
@@ -1601,7 +1601,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Verificar las citas (como T-75).
 - [ ] Aprobar con la lista de CA-19 (como T-76).
 
-**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
+**Criterio de finalización:** La enfermedad carga en la versión publicada y queda aprobada.
 
 **Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
@@ -1658,7 +1658,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - [ ] Verificar las citas (como T-75).
 - [ ] Aprobar con la lista de CA-19 (como T-76).
 
-**Criterio de finalización:** La enfermedad carga en la versión de presentación y queda aprobada.
+**Criterio de finalización:** La enfermedad carga en la versión publicada y queda aprobada.
 
 **Evidencia:** Commits del responsable y aprobación en el resumen de avance.
 
@@ -1676,7 +1676,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 **Actividades:**
 
 - [ ] Ejecutar `vitest run`.
-- [ ] Incluir la prueba de datos reales en modo presentación.
+- [ ] Incluir la prueba de datos reales en modo publicación.
 
 **Criterio de finalización:** Todas las pruebas pasan y todas las citas están verificadas.
 
@@ -1717,24 +1717,6 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 **Criterio de finalización:** Todo funciona y no hay cookies ni peticiones, salvo los enlaces a fuentes.
 
 **Evidencia:** Captura de la pestaña de red.
-
-### T-90 — Navegadores y tamaños
-
-- **Objetivo:** Comprobar compatibilidad y límites.
-- **Requisitos relacionados:** CA-01, CA-17
-- **Archivos afectados:** —
-- **Dependencias:** T-87
-- **Responsable:** IA (asistente)
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Probar Chrome, Edge y Firefox.
-- [ ] Sumar el tamaño de los modelos de cada enfermedad.
-
-**Criterio de finalización:** Las cuatro cargan en ≤ 10 s en los tres navegadores y pesan ≤ 30 MB.
-
-**Evidencia:** Captura con fecha en `evidencias/`.
 
 ### T-91 — Sitio publicado en Vercel
 
@@ -1846,41 +1828,20 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 
 **Evidencia:** Salida de `vitest run` en el commit y captura con fecha en `evidencias/`.
 
-### T-97 — Ensayo de la presentación
-
-- **Objetivo:** Probar en las condiciones reales de la clase.
-- **Requisitos relacionados:** CA-20, CP-23
-- **Archivos afectados:** —
-- **Dependencias:** T-88 a T-96
-- **Responsable:** Sebastian Madrigal Torres
-- **Estado:** Pendiente
-
-**Actividades:**
-
-- [ ] Conectar el proyector a 1280×720 y los parlantes del salón.
-- [ ] Recorrer la presentación en pantalla completa en el sitio publicado.
-- [ ] Probar la copia local sin internet, por si falla el wifi del salón.
-
-**Criterio de finalización:** Se lee desde el fondo, se oye bien y mantiene ≥ 30 fps.
-
-**Evidencia:** Foto o video del ensayo.
-
-## 9. Fase 6 — Documentación y entrega
-
 ### T-98 — README final
 
 - **Objetivo:** Completar la documentación.
 - **Requisitos relacionados:** C§4, spec §17
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-97
+- **Dependencias:** T-88 a T-96
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
 **Actividades:**
 
 - [ ] Describir cada módulo y cada script.
-- [ ] Documentar la instalación, cómo ejecutar las versiones de desarrollo y presentación y cómo se publica en Vercel.
-- [ ] Incluir la dirección del sitio, el equipo de referencia, los fps y la fecha de presentación.
+- [ ] Documentar la instalación, cómo ejecutar las versiones de desarrollo y publicada y cómo se publica en Vercel.
+- [ ] Incluir la dirección del sitio, el equipo de referencia, los fps y la fecha publicada.
 
 **Criterio de finalización:** El README permite instalar y ejecutar el proyecto desde cero.
 
@@ -1891,7 +1852,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - **Objetivo:** Dar crédito a todos los recursos.
 - **Requisitos relacionados:** RF-09, C§7
 - **Archivos afectados:** `public/datos/creditos.json`
-- **Dependencias:** T-97
+- **Dependencias:** T-88 a T-96
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -1908,7 +1869,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 - **Objetivo:** Registrar lo que queda pendiente.
 - **Requisitos relacionados:** Spec §17
 - **Archivos afectados:** `README.md`
-- **Dependencias:** T-97
+- **Dependencias:** T-88 a T-96
 - **Responsable:** IA (asistente)
 - **Estado:** Pendiente
 
@@ -2009,7 +1970,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-56 Controles laterales | IA (asistente) | Completada | evidencias/T-56: cada capa se oculta y se muestra; resaltado y calidad manual ('Elegida a mano'); la vista comparada fija básica y al quitarla vuelve la anterior; volumen 0,3 y silencio llegan al mezclador; apagar el modo con la pregunta abierta la omite y el reloj sigue |
 | T-57 Teclado y pantalla completa | IA (asistente) | Completada | evidencias/T-57/solo-teclado.mp4 y recorrido.txt: desde el menú (Tab + Enter) se usan todas las teclas de spec §10 sin ratón: Espacio, Inicio, RePág/AvPág, [ ], 1/2/3, Esc, flechas y +/− en el 3D, N, S, R, H, A, Q, V, P y F (pantalla completa); 25 paradas de Tab, todas con marco de foco (CA-07) |
 | T-58 Accesibilidad | IA (asistente) | Completada | evidencias/T-58: Lighthouse 100 en accesibilidad, sin fallos, en inicio, simulador y etapa 2 (lighthouse.html); la región aria-live anuncia etapa y pregunta; lienzo con aria-label; texto del panel ≥ 18 px; con reducir movimiento la cámara llega al instante |
-| T-59 Avisos permanentes | IA (asistente) | Completada | evidencias/T-59: en desarrollo la franja 'Contenido sin verificar' se ve en inicio y simulador (sin tapar nada); en la compilación de presentación no existe (0 archivos en dist) y la misma enfermedad con citas sin verificar no carga (24 problemas); 'Material educativo…' y 'Curso típico' siempre visibles (CP-08) |
+| T-59 Avisos permanentes | IA (asistente) | Completada | evidencias/T-59: en desarrollo la franja 'Contenido sin verificar' se ve en inicio y simulador (sin tapar nada); en la compilación publicada no existe (0 archivos en dist) y la misma enfermedad con citas sin verificar no carga (24 problemas); 'Material educativo…' y 'Curso típico' siempre visibles (CP-08) |
 | T-60 Pantalla de créditos | IA (asistente) | Completada | evidencias/T-60: los 5 recursos de creditos.json aparecen con autor, licencia, enlace y cambios (comprobado uno por uno contra el archivo); el foco empieza en 'Volver al menú' y Enter vuelve al inicio (CA-13) |
 | T-61 Integración completa | IA (asistente) | Completada | evidencias/T-61/recorrido-completo.mp4 y recorrido.txt: la enfermedad de ejemplo se recorre de principio a fin con voz y preguntas (n1, pregunta p1, cambio de escala, n2 con encuadre en tejido, final) sin errores; CP-16: con la pestaña oculta 5 s queda en pausa sin avanzar; CP-15: cambiar de enfermedad con una pregunta abierta la cierra y carga desde cero con un solo lienzo |
 | T-62 Script de voces | IA (asistente) | Completada | evidencias/T-62: con la narración de ejemplo, n1.mp3 (5,51 s; segmentos 0,00–3,34 y 3,59–5,45) y n2.mp3 (4,88 s) coinciden con los tiempos escritos en el JSON; ffmpeg encuentra el silencio entre segmentos donde dice el JSON, y la comprobación avisa si un corte o el final no coinciden |
@@ -2025,32 +1986,30 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Completada | evidencias/T-72: aterosclerosis se recorre completa en la versión de desarrollo sin errores (recorrido.txt y recorrido-aterosclerosis.mp4, 147 s): 6 narraciones con su encuadre (tejido y órgano), 5 preguntas, 2 cambios de escala con su aviso y el final; el panel ya no adelanta la etapa nueva en la pausa por cambio de fase. El video no lleva sonido (Chrome sin pantalla): el sonido lo revisa el responsable en T-74 y T-76 |
 | T-73 Voces de aterosclerosis | IA (asistente) | Completada | evidencias/T-73/salida.txt: los 6 MP3 de aterosclerosis (n1–n6, de 9,2 a 20,1 s, 625 KB en total) en public/audio/aterosclerosis-iam/ y los tiempos de sus subtítulos escritos en el JSON; el script no da avisos (coinciden con el audio ± 250 ms y ninguno pasa de 30 s) |
 | T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Completada | Audios de aterosclerosis escuchados por el responsable (confirmado en el chat el 2026-12-09); lista en evidencias/T-74/audios-revisados.md |
-| T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Completada | Citas de aterosclerosis, estructuras y glosario verificadas por el responsable en su commit bd5db96; la enfermedad carga en la versión de presentación (vite preview, 3,0 s) |
+| T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Completada | Citas de aterosclerosis, estructuras y glosario verificadas por el responsable en su commit bd5db96; la enfermedad carga en la versión publicada (vite preview, 3,0 s) |
 | T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Completada | Prueba vertical aprobada por el responsable el 2026-12-09 (evidencias/T-76/aprobacion.md, README Presentación) |
-| T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Presentación): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
+| T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Estado del proyecto): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
 | T-78 Cáncer de pulmón: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — cancer-pulmon.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-79 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-79/recorrido-cancer-pulmon.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas |
-| T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Cáncer de pulmón: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 75 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,4 s) |
+| T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Cáncer de pulmón: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 75 citas verificadas en su commit bd5db96; carga en la versión publicada (2,4 s) |
 | T-81 Diabetes tipo 2: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — diabetes-2.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-82 Diabetes tipo 2: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-82/recorrido-diabetes-2.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas de cada encuadre |
-| T-83 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Diabetes tipo 2: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 103 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,6 s) |
+| T-83 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Diabetes tipo 2: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 103 citas verificadas en su commit bd5db96; carga en la versión publicada (2,6 s) |
 | T-84 Tuberculosis: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 116 passed (116)  — tuberculosis.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-85 Tuberculosis: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-85/recorrido-tuberculosis.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas |
-| T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Tuberculosis: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 84 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,2 s) |
-| T-87 Pruebas automáticas | IA (asistente) | Completada | vitest run: 31 archivos y 121 pruebas pasan, incluida la de datos reales en modo presentación con las 4 enfermedades; 430 citas verificadas (evidencias/T-87/adelanto.md) |
-| T-88 Rendimiento por enfermedad | IA (asistente) | Pendiente | — |
-| T-89 Sin internet y privacidad | IA (asistente) | Completada | Versión de presentación con todo lo externo bloqueado: sin peticiones fuera del sitio, sin cookies, sin errores; solo se guarda si la guía se vio (evidencias/T-89/adelanto.md) |
-| T-90 Navegadores y tamaños | IA (asistente) | Pendiente | — |
+| T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Tuberculosis: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 84 citas verificadas en su commit bd5db96; carga en la versión publicada (2,2 s) |
+| T-87 Pruebas automáticas | IA (asistente) | Completada | vitest run: 31 archivos y 121 pruebas pasan, incluida la de datos reales en modo publicación con las 4 enfermedades; 430 citas verificadas (evidencias/T-87/adelanto.md) |
+| T-88 Rendimiento por enfermedad | IA (asistente) | Completada | Responsable: las cuatro enfermedades van a 60 fps en el equipo de referencia (HP Victus, RTX 3050), confirmado en el chat el 2026-12-09; anotado en el README |
+| T-89 Sin internet y privacidad | IA (asistente) | Completada | Versión publicada con todo lo externo bloqueado: sin peticiones fuera del sitio, sin cookies, sin errores; solo se guarda si la guía se vio (evidencias/T-89/adelanto.md) |
 | T-91 Sitio publicado en Vercel | IA (asistente) | Pendiente | — |
 | T-92 Lighthouse | IA (asistente) | Completada | Lighthouse accesibilidad 100 sin fallos en portada, menú, bienvenida, simulador, ajustes y etapa 2 (evidencias/T-92/lighthouse-tuberculosis.html) |
 | T-93 Casos de prueba manuales | IA (asistente) | Pendiente | — |
-| T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Pendiente | — |
+| T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Completada | git log -G'"verificada": true' -- public/datos: el único commit que marca citas verificadas es bd5db96 del responsable (El0sebas); cerrada a pedido del responsable el 2026-12-09 |
 | T-95 Enlaces de fuentes | IA (asistente) | Pendiente | — |
 | T-96 Ruta de nuevas enfermedades | IA (asistente) | Completada | Enfermedad de prueba desde la plantilla en copia temporal: pasa el validador, aparece en el menú y carga con vite build y vite preview sin cambiar el código; no se subió (evidencias/T-96/) |
-| T-97 Ensayo de la presentación | Sebastian Madrigal Torres | Pendiente | — |
-| T-98 README final | IA (asistente) | Pendiente | — |
-| T-99 Créditos y licencias completos | IA (asistente) | Pendiente | — |
-| T-100 Limitaciones conocidas | IA (asistente) | Pendiente | — |
+| T-98 README final | IA (asistente) | Completada | README final: instalación y comandos, sitio en Vercel, cada módulo y script, equipo de referencia con 60 fps, verificación, interfaz, estado del proyecto y limitaciones |
+| T-99 Créditos y licencias completos | IA (asistente) | Completada | Pantalla de créditos con todos los recursos (Z-Anatomy, BodyParts3D, voz de Piper, Three.js, Draco, Fredoka, Nunito); captura con fecha en evidencias/T-99/creditos-2026-12-09.png |
+| T-100 Limitaciones conocidas | IA (asistente) | Completada | README con la sección Limitaciones conocidas al 2026-12-09 |
 | T-101 Entrega final | Sebastian Madrigal Torres | Pendiente | — |
 
 ## 12. Checklist final
@@ -2067,7 +2026,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 90 de 101
+- **Tareas completadas:** 95 de 99
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-96. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-88. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

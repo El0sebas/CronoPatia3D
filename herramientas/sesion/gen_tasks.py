@@ -447,7 +447,9 @@ W("""
 - **Observaciones:** completadas T-01 a T-54. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app""")
 import re, json
 txt="\n".join(out)+"\n"
-assert [tk[0] for tk in T]==[f"T-{i+1:02d}" for i in range(len(T))], "IDs fuera de orden"
+# Los IDs van en orden y sin repetir; puede haber huecos (T-90 y T-97 se quitaron el 2026-12-09 a pedido del responsable).
+_num = [int(tk[0][2:]) for tk in T]
+assert _num == sorted(set(_num)), "IDs fuera de orden o repetidos"
 txt=txt.replace("{N}",str(len(T)))
 open('/home/claude/TASKS.md','w').write(txt)
 

@@ -183,6 +183,7 @@ Cada sección se completa en la tarea que construye el módulo.
 ## Presentación
 
 - **Fecha de presentación:** por definir.
+- **Aprobación de la prueba vertical (T-76, CA-19):** el responsable (Sebastian Madrigal Torres) aprobó el 2026-12-09, en el chat y registrado por la IA a pedido suyo, el avance de aterosclerosis y de las otras tres enfermedades con el diseño claro, la portada, la bienvenida y la voz alegre. T-76, T-80, T-83 y T-86 se cierran cuando él termine de escuchar los audios y verificar las citas (T-74, T-75 y sus equivalentes), porque esa parte no la puede hacer la IA (RN-12).
 - **Mínimo aceptable (T-77, spec §2):** aplicado. Decisión del responsable (Sebastian Madrigal Torres) del 2026-12-08, registrada por la IA a pedido suyo: se entrega **aterosclerosis completa** (cuerpo, órgano y tejido) y **cáncer de pulmón, diabetes tipo 2 y tuberculosis sin el nivel tejido** (solo cuerpo y órgano). Es el único recorte; los demás requisitos se mantienen.
 - **Equipo de referencia** (portátil de la presentación, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
   - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.

@@ -1,0 +1,13 @@
+abierta: Fase crónica · 20 años | panel: Etapa e1 [EJEMPLO — no es contenido médico] | foco: 1. Crece
+reloj tras 1,5 s (espera): Fase crónica · 20 años
+foco tras 4 Tab (retenido): dentro
+correcta: 1. Crece | incorrecta: 2. Desaparece | resultado: La respuesta es la 1. [EJEMPLO — no es contenido médico] En el ejemplo, crece.
+
+Fuente: [EJEMPLO — no es contenido médico] Fuente inventada para pruebas (2025). Abrir fuente
+panel con resultado: Etapa e1 [EJEMPLO — no es contenido médico]
+tras continuar: ventana 0 | panel: Etapa e2 [EJEMPLO — no es contenido médico] | reloj: Fase crónica · 25 años
+tras reiniciar vuelve a aparecer: [EJEMPLO — no es contenido médico] ¿Qué crees que pasará?
+Esc omite: ventana 0
+errores: ninguno
+modo apagado: reloj Fase aguda · 0 horas | preguntas vistas: 0
+errores: ninguno

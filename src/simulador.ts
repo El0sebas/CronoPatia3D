@@ -179,7 +179,13 @@ export class Simulador {
       volver.disabled = camara.nivel === 'cuerpo';
       avisoDeVista(sinVista.get(camara.nivel));
     };
-    this.quitar.push(this.estado.suscribir((e) => aplicarVista(e)));
+    this.quitar.push(
+      this.estado.suscribir((e, cambio) => {
+        // Apagar el modo con una pregunta abierta equivale a "Omitir" (RF-14).
+        if (cambio.modoPreguntas === false) this.preguntaAbierta?.cerrar();
+        aplicarVista(e);
+      }),
+    );
     this.estado.cambiar({ nivel: camara.nivel });
 
     // Bucle por fotograma (PLAN §7.3).

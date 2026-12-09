@@ -1,6 +1,6 @@
 // Se ejecuta desde una carpeta con lighthouse instalado (fuera del repositorio): npm i lighthouse puppeteer-core.
 // puppeteer-core ya es dependencia de Lighthouse; no va dentro de la app.
-// Lighthouse (snapshot de accesibilidad) con una enfermedad cargada: inicio y simulador.
+// Lighthouse (snapshot de accesibilidad): portada, menú, bienvenida, simulador, ajustes y etapa 2 con una enfermedad real.
 // Uso: node flujo.mjs <url> <carpeta-salida> [texto-tarjeta]
 import fs from 'node:fs';
 import puppeteer from 'puppeteer-core';
@@ -11,15 +11,25 @@ const navegador = await puppeteer.launch({ executablePath: '/usr/bin/google-chro
 const pagina = await navegador.newPage();
 const config = { extends: 'lighthouse:default', settings: { onlyCategories: ['accessibility'], screenEmulation: { mobile: false, width: 1280, height: 720, deviceScaleFactor: 1, disabled: false }, formFactor: 'desktop' } };
 const flujo = await startFlow(pagina, { config });
-await flujo.navigate(url, { name: 'Inicio' });
+await flujo.navigate(url, { name: 'Portada' });
+await pagina.waitForSelector('.heroe');
+await pagina.click('.heroe button.principal');
 await pagina.waitForSelector('.tarjeta');
+await flujo.snapshot({ name: 'Menú' });
 const tarjetas = await pagina.$$('.tarjeta');
 let elegida = tarjetas[0];
 if (tarjeta) for (const t of tarjetas) if ((await t.evaluate((e) => e.textContent)).includes(tarjeta)) elegida = t;
 await elegida.click();
 await pagina.waitForSelector('.simulador', { timeout: 30000 });
 await new Promise((r) => setTimeout(r, 2500));
+await flujo.snapshot({ name: 'Simulador con bienvenida' });
+await pagina.keyboard.press('Escape');
+await new Promise((r) => setTimeout(r, 800));
 await flujo.snapshot({ name: 'Simulador' });
+await pagina.click('.boton-ajustes');
+await new Promise((r) => setTimeout(r, 500));
+await flujo.snapshot({ name: 'Ajustes abiertos' });
+await pagina.click('.cerrar-ajustes');
 await pagina.click('.etapa-siguiente, button[aria-label="Etapa siguiente"]');
 await new Promise((r) => setTimeout(r, 800));
 await flujo.snapshot({ name: 'Simulador, etapa 2' });

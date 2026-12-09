@@ -55,6 +55,12 @@ button:disabled { opacity: 0.45; cursor: default; }
   background: repeating-linear-gradient(45deg, #f5b942, #f5b942 12px, #e0a530 12px, #e0a530 24px); color: #1a1200;
 }
 
+/* Dentro del simulador "Curso típico" va junto al cursor (spec §10). */
+body:has(.simulador) .curso-tipico-pie { display: none; }
+/* La franja de desarrollo no tapa nada: el contenido empieza debajo. */
+body:has(.franja-desarrollo) { padding-top: 24px; }
+body:has(.franja-desarrollo) .simulador { height: calc(100vh - 24px); }
+
 /* Carga y errores */
 .pantalla-carga, .pantalla-error { max-width: 760px; margin: 18vh auto 0; padding: 0 24px; }
 .progreso { display: flex; gap: 12px; align-items: center; }

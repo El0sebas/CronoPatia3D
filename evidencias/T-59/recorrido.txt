@@ -1,0 +1,7 @@
+desarrollo, inicio: {'franja': 'Contenido sin verificar · versión de desarrollo: las citas aún no las revisó el responsable', 'pie': 'Material educativo. No reemplaza la consulta médica. Curso típico: los tiempos varían entre personas.', 'cursoPie': 'inline', 'cursoCursor': None}
+desarrollo, simulador (carga con citas sin verificar): {'franja': 'Contenido sin verificar · versión de desarrollo: las citas aún no las revisó el responsable', 'pie': 'Material educativo. No reemplaza la consulta médica.', 'cursoPie': 'none', 'cursoCursor': 'Curso típico: los tiempos varían entre personas'}
+el botón Menú queda bajo la franja: True
+presentación, inicio: {'franja': None, 'pie': 'Material educativo. No reemplaza la consulta médica. Curso típico: los tiempos varían entre personas.', 'cursoPie': 'inline', 'cursoCursor': None}
+presentación, misma enfermedad con citas sin verificar: No se pudo cargar la enfermedad: sus datos no cumplen las reglas | 24 problemas; primero: Diagnóstico — cita sin verificar: la cita 1 (diagnostico) no está verificada
+avisos en el error: {'franja': None, 'pie': 'Material educativo. No reemplaza la consulta médica. Curso típico: los tiempos varían entre personas.', 'cursoPie': 'inline', 'cursoCursor': None}
+dist (npm run build) contiene 'Contenido sin verificar': 0 archivos

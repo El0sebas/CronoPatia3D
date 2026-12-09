@@ -3,6 +3,7 @@ import { cargarTodo, ErrorDeValidacion, type Cargado } from './carga';
 import { cargarIndice } from './datos/cargador';
 import { crearEstado } from './estado';
 import './interfaz/estilos.css';
+import { avisosPermanentes, franjaDesarrollo } from './interfaz/avisos';
 import { el } from './interfaz/dom';
 import { pantallaCarga, pantallaError } from './interfaz/carga';
 import { pantallaInicio, type Opcion } from './interfaz/inicio';
@@ -17,7 +18,9 @@ activarConGesto(mezclador);
 const FUENTES = [{ datos: '/datos/', raiz: '/' }, ...(import.meta.env.DEV ? [{ datos: '/pruebas/ejemplo/', raiz: '/pruebas/ejemplo/' }] : [])];
 
 const app = el('div', { id: 'app' });
-document.body.append(app, el('p', { className: 'aviso-educativo', role: 'note' }, 'Material educativo. No reemplaza la consulta médica.'));
+document.body.append(app, avisosPermanentes());
+// import.meta.env.DEV es una constante: en la compilación de presentación la franja ni siquiera se incluye.
+if (import.meta.env.DEV) document.body.prepend(franjaDesarrollo());
 
 let simulador: Simulador | null = null;
 

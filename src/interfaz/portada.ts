@@ -34,6 +34,13 @@ const ARTERIA = `
   <path class="placa" d="M70 142c10-34 90-34 100 0z"/>
   <g class="globulos"><circle cx="0" cy="88" r="9"/><circle cx="0" cy="112" r="9"/><circle cx="0" cy="100" r="9"/></g>`;
 
+/** «A, B o C», con los nombres que trae el índice, para no prometer viajes que aún no están publicados. */
+function nombres(entradas: Opcion[]): string {
+  const n = entradas.map((x) => x.entrada.nombre);
+  if (!n.length) return 'La que quieras conocer, de las que estén disponibles.';
+  return (n.length === 1 ? n[0] : `${n.slice(0, -1).join(', ')} o ${n[n.length - 1]}`) + '.';
+}
+
 const NIVELES: [string, string][] = [
   ['Cuerpo', 'Primero ves el cuerpo entero.'],
   ['Órgano', 'Luego te acercas al órgano afectado.'],
@@ -140,7 +147,7 @@ export function pantallaPortada(o: OpcionesPortada): HTMLElement {
       el(
         'ol',
         { className: 'pasos-portada' },
-        el('li', {}, el('span', { className: 'paso-icono' }, icono('lupa')), el('h3', {}, 'Elige una enfermedad'), el('p', {}, 'Aterosclerosis, cáncer de pulmón, diabetes o tuberculosis.')),
+        el('li', {}, el('span', { className: 'paso-icono' }, icono('lupa')), el('h3', {}, 'Elige una enfermedad'), el('p', {}, nombres(reales))),
         el('li', {}, el('span', { className: 'paso-icono' }, icono('reproducir')), el('h3', {}, 'Dale play'), el('p', {}, 'El tiempo empieza a correr y el cuerpo cambia frente a ti.')),
         el('li', {}, el('span', { className: 'paso-icono' }, icono('estrella')), el('h3', {}, 'Aprende'), el('p', {}, 'Entiende qué pasa por dentro y qué siente la persona en cada etapa.')),
       ),

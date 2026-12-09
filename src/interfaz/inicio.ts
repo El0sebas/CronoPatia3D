@@ -59,7 +59,7 @@ export function pantallaInicio(o: OpcionesInicio): HTMLElement {
     ),
     tarjetas.length
       ? el('ul', { className: 'tarjetas', 'aria-label': 'Enfermedades' }, ...tarjetas)
-      : el('p', { className: 'vacio' }, 'Todavía no hay enfermedades disponibles.'),
+      : el('p', { className: 'vacio' }, 'Los viajes están en revisión: aparecerán aquí cuando todos sus datos estén verificados.'),
     creditos,
   );
 }

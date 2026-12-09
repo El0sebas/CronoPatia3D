@@ -29,11 +29,17 @@ SILENCIO_ENTRE_SEGMENTOS = 0.25  # s (PLAN, módulo 8)
 SILENCIO_ENTRE_FRASES = 0.15  # s, dentro de un mismo segmento: sin él las frases se pegan
 DURACION_MAXIMA = 30.0  # s (RN-10)
 TOLERANCIA = 0.25  # s (spec §13, CA-05)
+# Voz más alegre (cambio pedido tras T-76): un poco más rápida, con más variación de entonación, y 7 % más aguda.
+# rubberband sube el tono sin cambiar la duración, así que los tiempos de los subtítulos no se mueven.
+RAPIDEZ = 0.9  # length_scale de Piper (< 1 = más rápido)
+EXPRESION = 0.85  # noise_scale: variación de entonación
+RITMO = 0.95  # noise_w_scale: variación de duración de los sonidos
+TONO = 1.07
 
 
 def sintetizar(voz: PiperVoice, texto: str) -> tuple[bytes, int]:
     """Audio PCM de 16 bits mono de un texto, y su frecuencia de muestreo."""
-    config = SynthesisConfig(sentence_silence=SILENCIO_ENTRE_FRASES)
+    config = SynthesisConfig(length_scale=RAPIDEZ, noise_scale=EXPRESION, noise_w_scale=RITMO, sentence_silence=SILENCIO_ENTRE_FRASES)
     trozos = list(voz.synthesize(texto, syn_config=config))
     if not trozos:
         raise ValueError(f"Piper no devolvió audio para: {texto!r}")
@@ -62,7 +68,7 @@ def a_mp3(pcm: bytes, frecuencia: int, destino: Path) -> None:
             w.setframerate(frecuencia)
             w.writeframes(pcm)
         subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-codec:a", "libmp3lame", "-q:a", "4", str(destino)],
+            ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-af", f"rubberband=pitch={TONO}", "-codec:a", "libmp3lame", "-q:a", "4", str(destino)],
             check=True,
         )
 
@@ -114,7 +120,11 @@ def main() -> int:
         sys.exit(f"Falta la voz: {MODELO} (ver README, «Voces»)")
     datos = json.loads(a.enfermedad.read_text(encoding="utf-8"))
     solo = {x for x in a.solo.split(",") if x}
-    narraciones = [n for n in datos["narraciones"] if not solo or n["id"] in solo]
+    todas = list(datos["narraciones"])
+    if datos.get("presentacion", {}).get("subtitulos"):
+        # La bienvenida (pantalla de inicio de la enfermedad) se genera igual que una narración, con id «bienvenida».
+        todas.append(dict(datos["presentacion"], id="bienvenida"))
+    narraciones = [n for n in todas if not solo or n["id"] in solo]
     if solo - {n["id"] for n in narraciones}:
         sys.exit(f"No existen: {sorted(solo - {n['id'] for n in narraciones})}")
 

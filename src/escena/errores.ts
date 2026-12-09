@@ -22,7 +22,7 @@ function aviso(contenedor: HTMLElement, estilo: string) {
   const div = document.createElement('div');
   div.setAttribute('role', 'alert');
   div.hidden = true;
-  div.style.cssText = `position:absolute;left:50%;transform:translateX(-50%);padding:16px 24px;border-radius:10px;background:#0b1a33f2;color:#fff;font:18px/1.4 system-ui,sans-serif;text-align:center;border:1px solid #4dd0e1;${estilo}`;
+  div.style.cssText = `position:absolute;left:50%;transform:translateX(-50%);padding:16px 24px;border-radius:10px;background:#ffffff;color:#24204a;font:18px/1.4 Nunito,system-ui,sans-serif;text-align:center;border:2.5px solid #24204a;box-shadow:0 4px 0 #24204a;${estilo}`;
   contenedor.appendChild(div);
   return div;
 }

@@ -25,7 +25,7 @@ export function activarSeleccion(lienzo: HTMLElement, camara: THREE.Camera, raiz
   const etiqueta = document.createElement('div');
   etiqueta.setAttribute('role', 'status');
   etiqueta.style.cssText =
-    'position:fixed;display:none;max-width:280px;padding:8px 12px;border-radius:8px;background:#0b1a33e6;color:#fff;font:16px/1.4 system-ui,sans-serif;pointer-events:none;border:1px solid #4dd0e1';
+    'position:fixed;display:none;max-width:280px;padding:8px 12px;border-radius:8px;background:#ffffff;color:#24204a;font:600 16px/1.4 Nunito,system-ui,sans-serif;pointer-events:none;border:2.5px solid #24204a;box-shadow:0 3px 0 #24204a';
   document.body.appendChild(etiqueta);
   let inicio = { x: 0, y: 0 };
   lienzo.addEventListener('pointerdown', (e) => (inicio = { x: e.clientX, y: e.clientY }));

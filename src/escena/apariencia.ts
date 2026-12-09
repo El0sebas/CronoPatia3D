@@ -10,8 +10,8 @@ import type { Capa } from '../datos/tipos';
 /** Opacidad propia de algunas partes, antes de capas y efectos (la combina `actualizarOpacidad`). */
 const OPACIDAD_PROPIA: Partial<Record<Capa, number>> = { piel: 0.22 };
 const BORDE: Partial<Record<Capa, [string, number]>> = {
-  piel: ['#5ee7ff', 1.6],
-  esqueleto: ['#9fd8ff', 0.25],
+  piel: ['#9b84ff', 0.9],
+  esqueleto: ['#c8bcff', 0.2],
   organos: ['#ffb3c1', 0.35],
   vasos: ['#ff6b6b', 0.25],
   musculos: ['#ff9aa2', 0.2],

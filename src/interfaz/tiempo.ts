@@ -2,6 +2,7 @@ import type { Velocidad } from '../datos/tipos';
 import { aCursor, tramoEn, type Linea } from '../linea-tiempo/fases';
 import type { EstadoReloj } from '../linea-tiempo/reloj';
 import { el } from './dom';
+import { conIcono, type NombreIcono } from './iconos';
 import { nombreUnidad, textoCambioEscala, textoTiempo, textoVelocidad } from './textos';
 
 export interface AccionesTiempo {
@@ -25,12 +26,13 @@ const mismaVelocidad = (a: Velocidad, b: Velocidad) => a.valor === b.valor && a.
 /** Reproducir, pausar, reiniciar, etapas, cursor por tramos y velocidad (RF-04, RF-05, RN-04). */
 /** `extra` va en la fila de botones, antes de "Curso típico" (los controles del narrador). */
 export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLElement) {
-  const boton = (texto: string, accion: () => void, etiqueta = texto) => {
-    const b = el('button', { type: 'button', 'aria-label': etiqueta }, texto);
+  const boton = (texto: string, accion: () => void, etiqueta = texto, imagen?: NombreIcono, soloIcono = false) => {
+    const b = el('button', { type: 'button', 'aria-label': etiqueta }, ...(imagen ? conIcono(imagen, texto, soloIcono) : [texto]));
     b.onclick = accion;
     return b;
   };
-  const reproducir = boton('▶ Reproducir', a.reproducirOPausar);
+  const reproducir = boton('Reproducir', a.reproducirOPausar, 'Reproducir', 'reproducir');
+  reproducir.classList.add('principal');
   const reloj = el('span', { className: 'reloj-texto' });
   const velocidad = el('select', { 'aria-label': 'Velocidad' });
   velocidad.onchange = () => a.cambiarVelocidad(JSON.parse(velocidad.value) as Velocidad);
@@ -57,9 +59,10 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLEle
   const final = el(
     'div',
     { className: 'final', role: 'status', hidden: true },
-    'Fin del recorrido. ',
-    boton('Reiniciar', a.reiniciar),
-    boton('Volver al menú', a.volverAlMenu),
+    el('strong', {}, '¡Llegaste al final del viaje!'),
+    ' ',
+    boton('Ver otra vez', a.reiniciar, 'Ver otra vez', 'reiniciar'),
+    boton('Elegir otra enfermedad', a.volverAlMenu, 'Elegir otra enfermedad', 'casa'),
   );
   const elemento = el(
     'section',
@@ -67,10 +70,10 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLEle
     el(
       'div',
       { className: 'botones' },
-      boton('⏮', a.reiniciar, 'Reiniciar'),
-      boton('◀ Etapa', a.etapaAnterior, 'Etapa anterior'),
+      boton('Desde el principio', a.reiniciar, 'Reiniciar', 'reiniciar', true),
+      boton('Etapa anterior', a.etapaAnterior, 'Etapa anterior', 'anterior', true),
       reproducir,
-      boton('Etapa ▶', a.etapaSiguiente, 'Etapa siguiente'),
+      boton('Etapa siguiente', a.etapaSiguiente, 'Etapa siguiente', 'siguiente', true),
       reloj,
       el('label', { className: 'velocidad' }, 'Velocidad ', velocidad),
       extra,
@@ -99,10 +102,10 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLEle
       const texto = textoTiempo(linea, v.tiempo);
       if (texto !== previo.reloj) reloj.textContent = previo.reloj = texto;
       const reproduciendo = !['detenido', 'pausaUsuario', 'pausaFase', 'terminado'].includes(v.estado);
-      const textoBoton = reproduciendo ? '⏸ Pausar' : '▶ Reproducir';
+      const textoBoton = reproduciendo ? 'Pausar' : 'Reproducir';
       if (textoBoton !== previo.boton) {
-        reproducir.textContent = previo.boton = textoBoton;
-        reproducir.setAttribute('aria-label', textoBoton.slice(2));
+        reproducir.replaceChildren(...conIcono(reproduciendo ? 'pausar' : 'reproducir', (previo.boton = textoBoton)));
+        reproducir.setAttribute('aria-label', textoBoton);
       }
       const aviso = v.estado === 'pausaFase' ? textoCambioEscala(v.velocidad) : '';
       if (aviso !== previo.aviso) {

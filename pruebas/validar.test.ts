@@ -94,6 +94,12 @@ describe('validador: citas y versiones (T-15)', () => {
     expect(revisarCitas(datos, 'presentacion')).toEqual([]);
   });
 
+  test('una presentación sin cita se rechaza', () => {
+    const datos = ejemplo();
+    datos.enfermedad.presentacion = { queEs: 'Qué es.', citas: [] };
+    expect(revisarCitas(datos, 'desarrollo')).toEqual([{ elemento: 'Presentación', regla: 'cita', detalle: 'falta una cita para presentacion' }]);
+  });
+
   test('un síntoma sin cita y una fuente inexistente se rechazan', () => {
     const datos = ejemplo();
     datos.enfermedad.etapas[1].citas = datos.enfermedad.etapas[1].citas.filter((c) => c.campo !== 'sintomas');
@@ -185,5 +191,15 @@ describe('validador: límites de contenido (T-17)', () => {
       'Narración n1: dura 31 s (máximo 30)',
       'Diagnóstico: debe ser un rango, no un momento exacto (RN-14)',
     ]));
+  });
+
+  test('la presentación respeta sus límites y su voz dura ≤ 30 s', () => {
+    const d = ejemplo();
+    d.enfermedad.presentacion = { queEs: texto(46), paraImaginar: texto(31), subtitulos: [{ desde: 0, hasta: 31, texto: 'hola' }], citas: [] };
+    expect(detalles(d)).toEqual([
+      'Presentación: «qué es» tiene 46 palabras (máximo 45)',
+      'Presentación: «para imaginarla» tiene 31 palabras (máximo 30)',
+      'Presentación: dura 31 s (máximo 30)',
+    ]);
   });
 });

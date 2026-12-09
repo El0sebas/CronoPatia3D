@@ -12,7 +12,7 @@ import type { Calidad } from './calidad';
 import { crearLuces, Escenario } from './escenario';
 import { COLOR_RESALTE } from './resaltado';
 
-export const COLOR_FONDO = '#0b1a33'; // azul oscuro (RNF-06)
+export const COLOR_FONDO = '#e6e8ff'; // lavanda clara, el mismo tono del borde del escenario
 
 /** Renderizador, escena con la luz de entorno común y cámara con OrbitControls (RF-02, RNF-06). */
 export class Visor {
@@ -40,16 +40,12 @@ export class Visor {
   constructor(contenedor: HTMLElement) {
     this.renderizador = new THREE.WebGLRenderer({ antialias: true });
     this.renderizador.setPixelRatio(devicePixelRatio);
-    // Neutral deja casi igual los tonos oscuros: el fondo sigue siendo el azul de RNF-06 tras la composición.
+    // Neutral comprime suave las luces altas: el escenario claro no se quema.
     this.renderizador.toneMapping = THREE.NeutralToneMapping;
     contenedor.appendChild(this.renderizador.domElement);
 
-    // NeutralToneMapping resta x − 6,25x² (x = canal menor) a los tonos muy oscuros; se suma lo justo
-    // para que, tras la composición, el fondo salga exactamente COLOR_FONDO.
-    const fondo = new THREE.Color(COLOR_FONDO);
-    const menor = Math.min(fondo.r, fondo.g, fondo.b);
-    const extra = Math.sqrt(menor / 6.25) - menor;
-    this.escena.background = fondo.addScalar(extra);
+    // El fondo real lo pinta el escenario (degradado lavanda); este color solo asoma si el escenario no se dibuja.
+    this.escena.background = new THREE.Color(COLOR_FONDO);
     this.crearEntorno();
     this.escena.environmentIntensity = 0.55; // el entorno solo rellena: el carácter lo dan las luces de color
     this.escena.fog = new THREE.FogExp2(COLOR_FONDO, 0);
@@ -67,7 +63,7 @@ export class Visor {
     this.oclusion = new GTAOPass(this.escena, this.camara);
     this.desenfoque = new BokehPass(this.escena, this.camara, { aperture: 0.002, maxblur: 0.006 });
     // Sobre los bordes luminosos y los reflejos (luz > 0,85); el fondo, muy oscuro, no llega a brillar.
-    this.brillo = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.55, 0.85);
+    this.brillo = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.18, 0.4, 0.97);
     for (const paso of [this.oclusion, this.desenfoque, this.brillo]) this.composicion.addPass(paso);
     this.contorno = new OutlinePass(new THREE.Vector2(1, 1), this.escena, this.camara);
     this.contorno.visibleEdgeColor.set(COLOR_RESALTE);
@@ -83,7 +79,7 @@ export class Visor {
       const r = document.createElement('div');
       r.textContent = texto;
       r.hidden = true;
-      r.style.cssText = `position:absolute;top:64px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#0b1a33cc;color:#fff;font:600 18px system-ui,sans-serif;pointer-events:none`;
+      r.style.cssText = `position:absolute;top:64px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#24204a;color:#fff;font:600 18px Fredoka,system-ui,sans-serif;pointer-events:none`;
       contenedor.appendChild(r);
       return r;
     });

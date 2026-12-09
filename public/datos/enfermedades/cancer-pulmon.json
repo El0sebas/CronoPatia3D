@@ -843,18 +843,18 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 5.17,
-          "texto": "En el revestimiento de un bronquio, las células empiezan a cambiar paso a paso."
+          "hasta": 6.23,
+          "texto": "Fíjate en el revestimiento de este bronquio: las células empiezan a cambiar, paso a paso."
         },
         {
-          "desde": 5.42,
-          "hasta": 13.62,
-          "texto": "Aparece la displasia y luego el carcinoma in situ: células anormales que todavía no invaden el tejido cercano."
+          "desde": 6.48,
+          "hasta": 14.38,
+          "texto": "Aparece la displasia y luego el carcinoma in situ: células anormales que todavía no invaden el tejido de al lado."
         },
         {
-          "desde": 13.87,
-          "hasta": 16.79,
-          "texto": "Muchas displasias graves desaparecen solas."
+          "desde": 14.63,
+          "hasta": 18.63,
+          "texto": "Y algo curioso: muchas displasias graves desaparecen solas."
         }
       ],
       "camara": {
@@ -879,14 +879,14 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.92,
-          "texto": "Las células se vuelven cancerosas y forman un tumor en el pulmón."
+          "hasta": 4.06,
+          "texto": "Ahora las células se vuelven cancerosas y forman un tumor en el pulmón."
         },
         {
-          "desde": 4.17,
-          "hasta": 12.02,
-          "texto": "A veces no causa ningún síntoma: una tomografía de baja dosis puede encontrarlo de 1 a 3,5 años antes.",
-          "voz": "A veces no causa ningún síntoma: una tomografía de baja dosis puede encontrarlo de uno a tres años y medio antes."
+          "desde": 4.31,
+          "hasta": 11.44,
+          "texto": "A veces no da ningún síntoma: una tomografía de baja dosis puede encontrarlo de 1 a 3,5 años antes.",
+          "voz": "A veces no da ningún síntoma: una tomografía de baja dosis puede encontrarlo de uno a tres años y medio antes."
         }
       ],
       "camara": {
@@ -911,18 +911,18 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.25,
+          "hasta": 3.0,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.5,
-          "hasta": 8.93,
-          "texto": "Algunas células se desprenden y viajan por el sistema linfático hasta los ganglios del tórax."
+          "desde": 3.25,
+          "hasta": 8.3,
+          "texto": "Algunas células se sueltan y viajan por el sistema linfático hasta los ganglios del tórax."
         },
         {
-          "desde": 9.18,
-          "hasta": 16.09,
-          "texto": "Muchas veces los síntomas aparecen ahora: tos que no se va, falta de aire o dolor en el pecho."
+          "desde": 8.55,
+          "hasta": 15.05,
+          "texto": "Muchas veces es ahora cuando aparecen los síntomas: tos que no se va, falta de aire o dolor en el pecho."
         }
       ],
       "camara": {
@@ -947,12 +947,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 9.28,
-          "texto": "Puede ocurrir: por la sangre y el sistema linfático, las células llegan a órganos alejados, como el encéfalo, los huesos o el hígado."
+          "hasta": 8.65,
+          "texto": "Puede ocurrir: por la sangre y el sistema linfático, las células llegan a órganos lejanos, como el encéfalo, los huesos o el hígado."
         },
         {
-          "desde": 9.53,
-          "hasta": 14.33,
+          "desde": 8.9,
+          "hasta": 13.45,
           "texto": "Allí forman tumores nuevos del mismo tipo de cáncer: son las metástasis."
         }
       ],
@@ -1157,5 +1157,70 @@
       "doi": "10.1186/s12890-020-01385-3",
       "consultada": "2026-12-09"
     }
-  ]
+  ],
+  "presentacion": {
+    "queEs": "El cáncer de pulmón empieza cuando células de las vías respiratorias acumulan cambios en sus genes y, paso a paso, se vuelven anormales. Forman un tumor, y algunas células pueden viajar por la sangre y la linfa. Al principio casi nunca se nota.",
+    "paraImaginar": "Imagina una fotocopia de una fotocopia: cada copia suma un pequeño error, hasta que la célula ya no sigue sus reglas.",
+    "audio": "audio/cancer-pulmon/bienvenida.mp3",
+    "subtitulos": [
+      {
+        "desde": 0.0,
+        "hasta": 4.57,
+        "texto": "¡Hola! Hoy vas a viajar por dentro del pulmón para conocer el cáncer de pulmón."
+      },
+      {
+        "desde": 4.82,
+        "hasta": 12.38,
+        "texto": "Empieza cuando unas células de las vías respiratorias acumulan cambios en sus genes y, paso a paso, se vuelven anormales."
+      },
+      {
+        "desde": 12.63,
+        "hasta": 14.7,
+        "texto": "Al principio casi nunca se nota."
+      },
+      {
+        "desde": 14.95,
+        "hasta": 16.95,
+        "texto": "¿Listo? ¡Vamos a ver qué pasa!"
+      }
+    ],
+    "citas": [
+      {
+        "campo": "presentacion",
+        "fuente": "acs-causas-pulmon",
+        "ubicacion": "Sección sobre los cambios en los genes",
+        "fragmento": "Normalmente los cambios en muchos genes diferentes son necesarios para que comience el cáncer de pulmón.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "ishizumi-2010",
+        "ubicacion": "Sección 2",
+        "fragmento": "Squamous cell carcinoma is thought to develop through a stepwise process where the epithelium changes from normal to hyperplasia, metaplasia, mild, moderate, and severe dysplasia and then carcinoma in situ",
+        "traduccion": "Se piensa que el carcinoma escamoso se desarrolla en un proceso por pasos, en el que el epitelio cambia de normal a hiperplasia, metaplasia, displasia leve, moderada y grave, y luego carcinoma in situ",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nci-pdq-cpcnp",
+        "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
+        "fragmento": "En el estadio 0, se encuentran células anormales en el revestimiento de las vías respiratorias.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nci-pdq-cpcnp",
+        "ubicacion": "Pie de la imagen del estadio IVB",
+        "fragmento": "células cancerosas que se diseminan desde el pulmón, a través de la sangre y el sistema linfático",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "acs-sintomas-pulmon",
+        "ubicacion": "Sección inicial",
+        "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
+        "verificada": false
+      }
+    ]
+  }
 }

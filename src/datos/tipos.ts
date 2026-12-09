@@ -9,7 +9,7 @@ export type TipoSonido = 'latido' | 'flujo' | 'respiracion' | 'impacto' | 'zumbi
 export type TipoFuente = 'guia' | 'oms-ops' | 'cdc-nih' | 'libro' | 'articulo';
 export type CampoMedico =
   | 'descripcion' | 'tiempos' | 'rango' | 'sintomas' | 'nivelSintomas' | 'condicional'
-  | 'definicion' | 'correcta' | 'explicacion' | 'diagnostico';
+  | 'definicion' | 'correcta' | 'explicacion' | 'diagnostico' | 'presentacion';
 
 export type Vector3 = [number, number, number];
 
@@ -168,6 +168,18 @@ export interface Enfermedad {
   preguntas: Pregunta[];
   eventosSonoros: EventoSonoro[];
   fuentes: Fuente[];
+  /** Bienvenida al entrar: qué es la enfermedad, en palabras sencillas (≤ 45 palabras, con cita), y su voz. */
+  presentacion?: Presentacion;
+}
+
+export interface Presentacion {
+  queEs: string;
+  /** Una imagen cotidiana para entenderla (≤ 30 palabras); explica, no es un dato médico. */
+  paraImaginar?: string;
+  /** Audio de bienvenida (ruta dentro de public/) y sus subtítulos. */
+  audio?: string;
+  subtitulos?: Subtitulo[];
+  citas: Cita[];
 }
 
 export interface EntradaIndice {

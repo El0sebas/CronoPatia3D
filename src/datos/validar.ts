@@ -1,5 +1,5 @@
 import type { EnfermedadCargada } from './cargador';
-import type { CampoMedico, CatalogoEstructuras, Cita, Fuente, Glosario } from './tipos';
+import type { CampoMedico, CatalogoEstructuras, Cita, Fuente, Glosario, Subtitulo } from './tipos';
 
 /** Un problema en los datos: qué elemento, qué regla y el detalle (spec §13). */
 export interface ProblemaDatos {
@@ -127,6 +127,7 @@ export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCa
   };
   const CAMPOS_ETAPA: CampoMedico[] = ['descripcion', 'tiempos', 'rango', 'sintomas', 'nivelSintomas', 'condicional'];
   revisar('Diagnóstico', enfermedad.diagnostico.citas, ['diagnostico'], enfermedad.fuentes);
+  if (enfermedad.presentacion) revisar('Presentación', enfermedad.presentacion.citas, ['presentacion'], enfermedad.fuentes);
   for (const e of enfermedad.etapas) revisar(`Etapa ${e.id}`, e.citas, CAMPOS_ETAPA, enfermedad.fuentes);
   for (const p of enfermedad.preguntas) revisar(`Pregunta ${p.id}`, p.citas, ['correcta', 'explicacion'], enfermedad.fuentes);
   for (const e of estructuras.estructuras) revisar(`Estructura ${e.id}`, e.citas, ['descripcion'], estructuras.fuentes);
@@ -236,6 +237,10 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
   };
 
   for (const et of e.etapas) maxPalabras(`Etapa ${et.id}`, 'la descripción', et.descripcion, 65);
+  if (e.presentacion) {
+    maxPalabras('Presentación', '«qué es»', e.presentacion.queEs, 45);
+    if (e.presentacion.paraImaginar) maxPalabras('Presentación', '«para imaginarla»', e.presentacion.paraImaginar, 30);
+  }
   for (const s of estructuras.estructuras) maxPalabras(`Estructura ${s.id}`, 'la descripción', s.descripcion, 30);
   for (const t of glosario.terminos) maxPalabras(`Término ${t.id}`, 'la definición', t.definicion, 25);
 
@@ -248,13 +253,15 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
   }
   for (const [etapa, n] of preguntasPorEtapa) if (n > 1) mal(`Etapa ${etapa}`, `tiene ${n} preguntas (máximo una)`);
 
-  for (const n of e.narraciones) {
+  const voces: [string, Subtitulo[]][] = e.narraciones.map((n) => [`Narración ${n.id}`, n.subtitulos]);
+  if (e.presentacion?.subtitulos) voces.push(['Presentación', e.presentacion.subtitulos]);
+  for (const [elemento, subtitulos] of voces) {
     let anterior = 0;
-    for (const [i, s] of n.subtitulos.entries()) {
-      if (s.desde < anterior || s.hasta <= s.desde) mal(`Narración ${n.id}`, `el subtítulo ${i + 1} está fuera de orden o se solapa`);
+    for (const [i, s] of subtitulos.entries()) {
+      if (s.desde < anterior || s.hasta <= s.desde) mal(elemento, `el subtítulo ${i + 1} está fuera de orden o se solapa`);
       anterior = s.hasta;
     }
-    if (anterior > 30) mal(`Narración ${n.id}`, `dura ${anterior} s (máximo 30)`);
+    if (anterior > 30) mal(elemento, `dura ${anterior} s (máximo 30)`);
   }
   if (e.diagnostico.hasta <= e.diagnostico.desde) mal('Diagnóstico', 'debe ser un rango, no un momento exacto (RN-14)');
   return problemas;

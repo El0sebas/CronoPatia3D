@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { materiales } from './capas';
 
-export const COLOR_RESALTE = '#4dd0e1'; // cian, igual que el contorno
+export const COLOR_RESALTE = '#7c5cff'; // uva, igual que el contorno (destaca sobre los rosados)
 const INTENSIDAD = 0.35;
 
 /**

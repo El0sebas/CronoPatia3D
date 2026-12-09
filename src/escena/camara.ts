@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Encuadre, Enfermedad, IdNivel, Narracion } from '../datos/tipos';
 
 const ORDEN: IdNivel[] = ['cuerpo', 'organo', 'tejido'];
-export const DURACION_VIAJE = 1.2; // s, dentro del máximo de 1,5 s (CA-08)
+export const DURACION_VIAJE = 1.5; // s, el máximo de CA-08: un viaje que se alcanza a ver
 
 /** "Volver" sube un nivel; en el cuerpo no hay a dónde subir. */
 export const nivelSuperior = (nivel: IdNivel): IdNivel | null => ORDEN[ORDEN.indexOf(nivel) - 1] ?? null;
@@ -27,6 +27,11 @@ export class Camarografo {
   nivel: IdNivel = 'cuerpo';
   private viaje: { desde: Encuadre; hacia: Encuadre; t: number } | null = null;
 
+  /** Hay un viaje de cámara en curso (la vista muestra un efecto de «zum»). */
+  get viajando() {
+    return !!this.viaje;
+  }
+
   constructor(
     private camara: THREE.Camera,
     private controles: { target: THREE.Vector3; enabled: boolean; minDistance?: number; maxDistance?: number },
@@ -35,10 +40,6 @@ export class Camarografo {
     private sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   ) {
     for (const grupo of grupos.values()) grupo.visible = true;
-  }
-
-  get viajando() {
-    return this.viaje !== null;
   }
 
   /** Viaja al nivel; con `encuadre` usa ese en vez del del nivel (narraciones, T-42). */

@@ -1,4 +1,5 @@
 import { el } from './dom';
+import { conIcono } from './iconos';
 
 export interface AccionesNarrador {
   activar(activo: boolean): void;
@@ -10,11 +11,11 @@ export interface AccionesNarrador {
 /** Subtítulos (≥ 28 px) y controles del narrador: activar, saltar, repetir y volumen (RF-07, RNF-03). */
 export function controlesNarrador(a: AccionesNarrador, inicial: { activo: boolean; volumen: number }) {
   const subtitulo = el('p', { className: 'subtitulo', 'aria-live': 'polite', hidden: true });
-  const activar = el('button', { type: 'button', 'aria-pressed': String(inicial.activo) }, 'Narrador');
+  const activar = el('button', { type: 'button', 'aria-pressed': String(inicial.activo), 'aria-label': 'Narrador' }, ...conIcono('altavoz', 'Narrador'));
   activar.onclick = () => a.activar(activar.getAttribute('aria-pressed') !== 'true');
-  const saltar = el('button', { type: 'button', disabled: true }, 'Saltar');
+  const saltar = el('button', { type: 'button', disabled: true, 'aria-label': 'Saltar' }, ...conIcono('saltar', 'Saltar', true));
   saltar.onclick = a.saltar;
-  const repetir = el('button', { type: 'button', disabled: true }, 'Repetir');
+  const repetir = el('button', { type: 'button', disabled: true, 'aria-label': 'Repetir' }, ...conIcono('repetir', 'Repetir', true));
   repetir.onclick = a.repetir;
   const volumen = el('input', { type: 'range', min: '0', max: '1', step: '0.05', value: String(inicial.volumen), 'aria-label': 'Volumen del narrador' });
   volumen.oninput = () => a.volumen(Number(volumen.value));

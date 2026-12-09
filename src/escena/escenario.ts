@@ -37,11 +37,11 @@ function luzDirigida(color: string, intensidad: number, desde: THREE.Vector3, ri
 export function crearLuces() {
   const rig = new THREE.Group();
   rig.name = 'luces';
-  luzDirigida('#fff0e0', 2.2, new THREE.Vector3(-1, 1.2, 0.8), rig);
-  luzDirigida('#8fc8ff', 0.7, new THREE.Vector3(1.2, -0.3, 0.6), rig);
-  luzDirigida('#5ee7ff', 2.6, new THREE.Vector3(0.4, 0.9, -2.2), rig); // desde detrás: perfila los bordes
-  luzDirigida('#ff7aa8', 1.0, new THREE.Vector3(-0.9, -0.6, -1.6), rig); // un toque magenta por debajo
-  rig.add(new THREE.HemisphereLight('#41608f', '#2a0f1f', 0.6));
+  luzDirigida('#fff4ea', 2.4, new THREE.Vector3(-1, 1.2, 0.8), rig);
+  luzDirigida('#dcd6ff', 0.9, new THREE.Vector3(1.2, -0.3, 0.6), rig);
+  luzDirigida('#ffffff', 2.0, new THREE.Vector3(0.4, 0.9, -2.2), rig); // desde detrás: perfila los bordes
+  luzDirigida('#ffb1bd', 0.8, new THREE.Vector3(-0.9, -0.6, -1.6), rig); // un toque coral por debajo
+  rig.add(new THREE.HemisphereLight('#f4f2ff', '#c9b8e8', 0.9));
   return rig;
 }
 
@@ -74,9 +74,9 @@ export class Escenario {
         vertexShader: VERTICE_FONDO,
         fragmentShader: FRAGMENTO_FONDO,
         uniforms: {
-          abajo: { value: new THREE.Color('#03070f') },
-          arriba: { value: new THREE.Color('#0e2448') },
-          resplandor: { value: new THREE.Color('#1c4f8a') },
+          abajo: { value: new THREE.Color('#c7cdfa') },
+          arriba: { value: new THREE.Color('#f6f4ff') },
+          resplandor: { value: new THREE.Color('#ffffff') },
         },
         side: THREE.BackSide,
         depthWrite: false,
@@ -89,7 +89,7 @@ export class Escenario {
     const n = 260;
     const posiciones = new Float32Array(n * 3);
     const colores = new Float32Array(n * 3);
-    const tonos = [new THREE.Color('#5ee7ff'), new THREE.Color('#ff9ec4'), new THREE.Color('#ffd27a')];
+    const tonos = [new THREE.Color('#ff5d73'), new THREE.Color('#7c5cff'), new THREE.Color('#2ec4a6')];
     for (let i = 0; i < n; i++) {
       const z = -(1.4 + Math.random() * 4); // siempre más lejos que el objetivo (que está a 1)
       posiciones.set([(Math.random() - 0.5) * 2.6 * -z, (Math.random() - 0.5) * 1.6 * -z, z], i * 3);
@@ -101,8 +101,8 @@ export class Escenario {
     this.polvo = new THREE.Points(
       geometria,
       new THREE.PointsMaterial({
-        size: 5, sizeAttenuation: false, map: textura(), vertexColors: true, transparent: true, opacity: 0.45,
-        depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+        size: 5, sizeAttenuation: false, map: textura(), vertexColors: true, transparent: true, opacity: 0.35,
+        depthWrite: false, blending: THREE.NormalBlending, fog: false,
       }),
     );
     this.polvo.frustumCulled = false;

@@ -22,7 +22,7 @@
       "autor": "HirCoir (Piper-TTS-Spanish)",
       "licencia": "Apache-2.0",
       "enlace": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high",
-      "cambios": "Ninguno: se usa para generar las narraciones."
+      "cambios": "Se usa para generar las narraciones; el tono se sube un 7 % con rubberband para una voz más alegre."
     },
     {
       "id": "three",
@@ -39,6 +39,22 @@
       "licencia": "Apache-2.0",
       "enlace": "https://github.com/google/draco",
       "cambios": "Ninguno: copiado del paquete de Three.js 0.187.0."
+    },
+    {
+      "id": "fuente-fredoka",
+      "nombre": "Tipografía Fredoka",
+      "autor": "The Fredoka Project Authors",
+      "licencia": "SIL Open Font License 1.1",
+      "enlace": "https://github.com/hafontia/Fredoka-One",
+      "cambios": "Ninguno: versión variable (latín) del paquete @fontsource-variable/fredoka, para títulos y botones."
+    },
+    {
+      "id": "fuente-nunito",
+      "nombre": "Tipografía Nunito",
+      "autor": "The Nunito Project Authors",
+      "licencia": "SIL Open Font License 1.1",
+      "enlace": "https://github.com/googlefonts/nunito",
+      "cambios": "Ninguno: versión variable (latín) del paquete @fontsource-variable/nunito, para el texto."
     }
   ]
 }

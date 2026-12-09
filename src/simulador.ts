@@ -21,6 +21,10 @@ import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
 import { crearAnunciador } from './interfaz/anunciador';
 import { el } from './interfaz/dom';
+import { conIcono, icono } from './interfaz/iconos';
+import { iniciarGuia } from './interfaz/guia';
+import { pantallaIntro } from './interfaz/intro';
+import { tarjetaSintomas } from './interfaz/sintomas';
 import { controlesLaterales } from './interfaz/lateral';
 import { dibujarMedidor, PUEDE_OCURRIR, TEXTO_NIVEL } from './interfaz/medidor';
 import { controlesNarrador } from './interfaz/narrador';
@@ -40,6 +44,8 @@ import { crearTemporizador, subtituloEn } from './narrador/subtitulos';
 import { Ambiente } from './sonido/ambiente';
 import type { Mezclador } from './sonido/mezclador';
 
+/** Estados del reloj en los que el botón principal dice «Reproducir». */
+const DETENIDO = ['detenido', 'pausaUsuario', 'pausaFase', 'terminado'];
 const NOMBRES_NIVEL: Record<IdNivel, string> = { cuerpo: 'Cuerpo', organo: 'Órgano', tejido: 'Tejido' };
 
 export class Simulador {
@@ -53,6 +59,7 @@ export class Simulador {
   private eventosDelCuadro: EventoSonoro[] = [];
   /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
   private preguntaAbierta: PreguntaAbierta | null = null;
+  private alReproducir?: () => void;
   private vista: HTMLElement;
   private anunciador = crearAnunciador();
   private camara: Camarografo;
@@ -118,23 +125,48 @@ export class Simulador {
       b.onclick = () => irANivel(n.id);
       return b;
     });
-    const volver = el('button', { type: 'button' }, '↑ Volver');
+    const volver = el('button', { type: 'button', 'aria-label': 'Volver' }, ...conIcono('subir', 'Volver'));
     const volverNivel = () => {
       if (volver.disabled) return;
       camara.volver();
       this.ponerNivel(camara.nivel);
     };
     volver.onclick = volverNivel;
-    const menu = el('button', { type: 'button', className: 'menu' }, '← Menú');
+    const menu = el('button', { type: 'button', className: 'menu', 'aria-label': 'Menú' }, ...conIcono('casa', 'Menú'));
     menu.onclick = alVolverAlMenu;
-    vista.append(menu, el('div', { className: 'niveles', role: 'group', 'aria-label': 'Nivel' }, ...botonesNivel, volver));
+    // Pantalla completa del 3D: la vista lleva consigo los subtítulos, las preguntas y la etapa actual.
+    const completa = el('button', { type: 'button', className: 'pantalla-completa', 'aria-label': 'Pantalla completa' }, icono('ampliar'));
+    const alternarCompleta = () =>
+      void (document.fullscreenElement ? document.exitFullscreen() : vista.requestFullscreen()).catch(() => {});
+    completa.onclick = alternarCompleta;
+    const alCambiarCompleta = () => {
+      const dentro = document.fullscreenElement === vista;
+      completa.replaceChildren(icono(dentro ? 'reducir' : 'ampliar'));
+      completa.setAttribute('aria-label', dentro ? 'Salir de pantalla completa' : 'Pantalla completa');
+    };
+    document.addEventListener('fullscreenchange', alCambiarCompleta);
+    this.quitar.push(() => document.removeEventListener('fullscreenchange', alCambiarCompleta));
+    const ayuda = el('button', { type: 'button', className: 'boton-ayuda', 'aria-label': '¿Cómo se usa?' }, icono('ayuda'));
+    const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
+    const sintomas = tarjetaSintomas();
+    // En pantalla completa la línea de tiempo queda fuera: un botón flotante permite pausar y seguir.
+    const flotante = el('button', { type: 'button', className: 'reproducir-flotante principal', 'aria-label': 'Reproducir en pantalla completa' }, icono('reproducir'));
+    let flotanteEnPausa = true;
+    vista.append(
+      flotante,
+      menu,
+      el('div', { className: 'niveles', role: 'group', 'aria-label': 'Nivel' }, ...botonesNivel, volver),
+      el('div', { className: 'esquina' }, ayuda, completa),
+      chipEtapa,
+      sintomas.elemento,
+    );
     const irANivel = (id: IdNivel) => {
       camara.ir(id);
       this.ponerNivel(id);
     };
 
     const tiempoAcciones: AccionesTiempo = {
-      reproducirOPausar: () => (['detenido', 'pausaUsuario', 'pausaFase', 'terminado'].includes(this.reloj.estado) ? this.reproducir() : this.pausar()),
+      reproducirOPausar: () => (DETENIDO.includes(this.reloj.estado) ? this.reproducir() : this.pausar()),
       reiniciar: () => {
         this.reloj.reiniciar();
         this.pendientes.recalcular(0);
@@ -148,6 +180,8 @@ export class Simulador {
       cambiarVelocidad: (v) => this.reloj.cambiarVelocidad(v),
       volverAlMenu: alVolverAlMenu,
     };
+    flotante.onclick = tiempoAcciones.reproducirOPausar;
+
     const activarNarrador = (activo: boolean) => {
       if (!activo) this.saltarNarracion();
       this.estado.cambiar({ narradorActivo: activo });
@@ -222,7 +256,7 @@ export class Simulador {
         },
         comparada: () => alternar('vistaComparada'),
         preguntas: () => alternar('modoPreguntas'),
-        pantallaCompleta: () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
+        pantallaCompleta: alternarCompleta,
       }),
     );
 
@@ -261,6 +295,23 @@ export class Simulador {
     );
     this.ponerNivel(camara.nivel, true);
 
+    // Bienvenida: qué es la enfermedad y qué se va a ver; después, la guía de los controles (la primera vez).
+    const guia = () => iniciarGuia(this.elemento, { vista, tiempo: tiempo.elemento, panel, lateral, reproducir: tiempo.elemento.querySelector('.principal') as HTMLElement });
+    ayuda.onclick = () => guia().mostrar();
+    // «¡Empezar el viaje!» arranca el reloj; la primera vez, antes, se muestra la guía de los controles.
+    const intro = pantallaIntro(enfermedad, cargado.opcion.raiz, this.reproductor.volumen, () => {
+      intro.cerrar();
+      const g = guia();
+      if (!g.vista()) g.mostrar();
+      else this.reproducir();
+    }, () => {
+      intro.cerrar();
+      lienzo.focus();
+    });
+    this.elemento.append(intro);
+    this.alReproducir = () => intro.isConnected && intro.cerrar(); // si alguien da play directo, la bienvenida se va
+    this.quitar.push(() => intro.detener());
+
     // La pestaña oculta pausa como el usuario (spec §9, CP-16): al volver no se saltó nada.
     const alOcultar = () => {
       if (document.hidden) this.pausar();
@@ -270,6 +321,7 @@ export class Simulador {
 
     // Bucle por fotograma (PLAN §7.3).
     const vigilante = new VigilanteFps();
+    const suave: Record<string, number> = {};
     let anterior = performance.now();
     this.visor.renderizador.setAnimationLoop((ahora) => {
       // 1. Paso real (sin tope para medir los fps; con tope para todo lo demás).
@@ -296,10 +348,14 @@ export class Simulador {
       const pasoCiclos = pausaUsuario ? 0 : paso;
       const fases = this.ambiente?.fases() ?? {};
       for (const c of ciclos) c.actualizar(visual, sonoro, pasoCiclos, fases);
-      efectos.aplicar(visual);
-      particulas.actualizar(visual, sonoro, pasoCiclos);
+      // Los cambios de estado se animan (≈ 1 s) aunque se salte de etapa: nada aparece de golpe.
+      const k = 1 - Math.exp(-paso * 3.5);
+      for (const [clave, v] of Object.entries(visual)) suave[clave] = clave in suave ? suave[clave] + (v - suave[clave]) * k : v;
+      efectos.aplicar(suave);
+      particulas.actualizar(suave, sonoro, pasoCiclos);
       animarCapas(this.modelo, paso);
       camara.actualizar(paso);
+      vista.classList.toggle('viajando', camara.viajando);
       apartarContexto(contexto, this.visor.distancia);
       if (e.vistaComparada) comparada.actualizar(pasoCiclos, e.capas);
       this.visor.dibujar();
@@ -310,9 +366,16 @@ export class Simulador {
       if (enPanel !== etapaEnPanel) {
         const etapa = ubicadas[(etapaEnPanel = enPanel)].etapa;
         infoEtapa.mostrar(etapa);
+        chipEtapa.textContent = etapa.nombre;
+        sintomas.mostrar(etapa);
         this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
       }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
+      if (DETENIDO.includes(this.reloj.estado) !== flotanteEnPausa) {
+        flotanteEnPausa = !flotanteEnPausa;
+        flotante.replaceChildren(icono(flotanteEnPausa ? 'reproducir' : 'pausar'));
+        flotante.setAttribute('aria-label', flotanteEnPausa ? 'Reproducir en pantalla completa' : 'Pausar en pantalla completa');
+      }
       const n = this.narracion;
       const segundos = n ? (n.audio ? this.reproductor.tiempoActual() : n.reloj.segundos()) : 0;
       if (n && !n.audio && segundos >= duracion(n.n)) this.narracion = null;
@@ -337,6 +400,8 @@ export class Simulador {
   }
 
   private reproducir() {
+    this.alReproducir?.();
+    this.alReproducir = undefined;
     this.reloj.reproducir();
     this.reproductor.reanudar();
     void this.mezclador?.reanudar();

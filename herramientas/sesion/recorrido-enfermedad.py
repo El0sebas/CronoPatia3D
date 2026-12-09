@@ -16,11 +16,13 @@ with sync_playwright() as p:
     pg = ctx.new_page(); err = []
     pg.on("pageerror", lambda e: err.append(str(e))); pg.on("console", lambda m: err.append(m.text) if m.type in ("error", "warning") and "GL Driver" not in m.text else None)
     pg.goto("http://localhost:5199/"); pg.wait_for_selector(".tarjeta"); pg.screenshot(path=E + "0-menu.png")
+    pg.evaluate("localStorage.setItem('cronopatia-guia-vista','1')")  # sin la guía de los controles
     pg.check("#modo-preguntas"); pg.click(".tarjeta:has-text('Aterosclerosis')")
     pg.wait_for_selector(".simulador, .pantalla-error", timeout=40000); pg.wait_for_timeout(2500)
     if pg.locator(".pantalla-error").count():
         print("ERROR DE CARGA:", pg.inner_text(".pantalla-error")); sys.exit(1)
     log(pg, "cargada"); pg.screenshot(path=E + "1-cuerpo.png")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(500)  # cierra la bienvenida
     pg.click("button[aria-label=Reproducir]")
     fin = time.time() + 400
     while time.time() < fin:

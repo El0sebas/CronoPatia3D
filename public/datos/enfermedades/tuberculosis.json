@@ -998,13 +998,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 4.88,
-          "texto": "Una persona con tuberculosis activa tose y los microbios quedan en el aire."
+          "hasta": 5.33,
+          "texto": "Una persona con tuberculosis activa tose, y los microbios quedan flotando en el aire."
         },
         {
-          "desde": 5.13,
-          "hasta": 10.82,
-          "texto": "Quien los respira puede infectarse: llegan hasta los alvéolos, en lo profundo del pulmón."
+          "desde": 5.58,
+          "hasta": 11.21,
+          "texto": "Quien los respira puede infectarse: llegan hasta los alvéolos, en lo más profundo del pulmón."
         }
       ],
       "camara": {
@@ -1029,14 +1029,14 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 5.4,
+          "hasta": 5.09,
           "texto": "En 2 a 8 semanas, el sistema inmunitario rodea a los microbios y los encierra.",
           "voz": "En dos a ocho semanas, el sistema inmunitario rodea a los microbios y los encierra."
         },
         {
-          "desde": 5.65,
-          "hasta": 10.18,
-          "texto": "Es la tuberculosis inactiva: no hay síntomas ni se contagia."
+          "desde": 5.34,
+          "hasta": 9.7,
+          "texto": "Es la tuberculosis inactiva: no hay síntomas y no se contagia."
         }
       ],
       "camara": {
@@ -1061,18 +1061,18 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.24,
+          "hasta": 3.08,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.49,
-          "hasta": 10.47,
+          "desde": 3.33,
+          "hasta": 10.05,
           "texto": "Si el sistema inmunitario ya no puede contener a los microbios, se multiplican: es la enfermedad activa."
         },
         {
-          "desde": 10.72,
-          "hasta": 14.4,
-          "texto": "Hay tos de semanas, fiebre y sudor por la noche."
+          "desde": 10.3,
+          "hasta": 14.56,
+          "texto": "Llegan la tos de semanas, la fiebre y el sudor por la noche."
         }
       ],
       "camara": {
@@ -1097,12 +1097,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.15,
+          "hasta": 5.92,
           "texto": "Puede ocurrir: una zona del pulmón se deshace y deja una cavidad llena de bacterias."
         },
         {
-          "desde": 6.4,
-          "hasta": 10.26,
+          "desde": 6.17,
+          "hasta": 9.85,
           "texto": "Al toser, salen al aire: la persona contagia más."
         }
       ],
@@ -1128,13 +1128,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 8.03,
+          "hasta": 7.66,
           "texto": "Puede ocurrir: por la sangre, los microbios llegan a otras partes del cuerpo, como el cerebro, los riñones o la columna."
         },
         {
-          "desde": 8.28,
-          "hasta": 12.19,
-          "texto": "Sin tratamiento, la tuberculosis activa puede ser mortal."
+          "desde": 7.91,
+          "hasta": 14.36,
+          "texto": "Por eso es tan importante el tratamiento: sin él, la tuberculosis activa puede ser mortal."
         }
       ],
       "camara": {
@@ -1305,5 +1305,70 @@
       "doi": "10.1016/S1473-3099(20)30148-1",
       "consultada": "2026-12-09"
     }
-  ]
+  ],
+  "presentacion": {
+    "queEs": "La tuberculosis la causa un microbio que pasa al aire cuando una persona enferma tose, habla o canta. Por lo general afecta los pulmones. A veces el cuerpo lo encierra y no enferma; si el microbio se multiplica, aparece la enfermedad activa.",
+    "paraImaginar": "Imagina que el cuerpo construye una pequeña cárcel alrededor del microbio. Mientras la cárcel aguanta, no pasa nada; si cede, el microbio se multiplica.",
+    "audio": "audio/tuberculosis/bienvenida.mp3",
+    "subtitulos": [
+      {
+        "desde": 0.0,
+        "hasta": 4.42,
+        "texto": "¡Hola! Hoy vas a viajar por dentro del pulmón para conocer la tuberculosis."
+      },
+      {
+        "desde": 4.67,
+        "hasta": 10.69,
+        "texto": "La causa un microbio que pasa al aire cuando una persona enferma tose, habla o canta."
+      },
+      {
+        "desde": 10.94,
+        "hasta": 16.74,
+        "texto": "A veces el cuerpo lo encierra y no enferma. Pero si se multiplica, aparece la enfermedad."
+      },
+      {
+        "desde": 16.99,
+        "hasta": 19.04,
+        "texto": "¿Listo? ¡Vamos a ver qué pasa!"
+      }
+    ],
+    "citas": [
+      {
+        "campo": "presentacion",
+        "fuente": "cdc-tb-activa",
+        "ubicacion": "Sección «Cómo se propaga»",
+        "fragmento": "Los microbios de la tuberculosis se propagan al aire cuando una persona con la enfermedad de tuberculosis activa de pulmón o garganta tose, habla o canta.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "cdc-tb-activa",
+        "ubicacion": "Sección inicial",
+        "fragmento": "La enfermedad de tuberculosis generalmente afecta los pulmones, pero también puede afectar otras partes del cuerpo, como el cerebro, los riñones o la columna vertebral.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "cdc-acerca-tb",
+        "ubicacion": "Sección inicial",
+        "fragmento": "Los microbios de la tuberculosis pueden vivir en el cuerpo sin enfermarlo.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "cdc-modulo-1",
+        "ubicacion": "p. 17, figura 1.4",
+        "fragmento": "The cells form a barrier shell that keeps the bacilli contained and under control (LTBI).",
+        "traduccion": "Las células forman una barrera que mantiene a los bacilos encerrados y bajo control (infección latente).",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "cdc-tb-activa",
+        "ubicacion": "Sección inicial",
+        "fragmento": "La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.",
+        "verificada": false
+      }
+    ]
+  }
 }

@@ -53,7 +53,7 @@ ffmpeg -i prueba.wav -codec:a libmp3lame -q:a 4 prueba.mp3
 
 Si descargas el modelo de otro sitio, comprueba que es el original: `md5sum modelos/*` debe dar `cb1966e0ff20ca3aa010f6c9a0ce296a` para el `.onnx` y `36882201922fabb409f18d284af3eddd` para el `.onnx.json` (los de `voices.json` de rhasspy/piper-samples).
 
-**Generar las narraciones** (`generar-voces.py`): lee cada narración de una enfermedad, pide a Piper cada segmento por separado (usa `voz`, la forma de pronunciarlo, o si no tiene, `texto`), los une con 0,25 s de silencio, escribe `desde` y `hasta` en el JSON y guarda el MP3. Después comprueba que el MP3 coincide con los subtítulos (± 250 ms) y que dura 30 s o menos; si no, avisa y termina con error.
+**Generar las narraciones** (`generar-voces.py`): lee cada narración de una enfermedad, pide a Piper cada segmento por separado (usa `voz`, la forma de pronunciarlo, o si no tiene, `texto`), los une con 0,25 s de silencio, escribe `desde` y `hasta` en el JSON y guarda el MP3. Después comprueba que el MP3 coincide con los subtítulos (± 250 ms) y que dura 30 s o menos; si no, avisa y termina con error. La voz es más alegre que la de Piper tal cual: algo más rápida (`length_scale` 0,9), con más variación de entonación (`noise_scale` 0,85, `noise_w_scale` 0,95) y un 7 % más aguda con `rubberband` (que no cambia la duración, así que los tiempos de los subtítulos no se mueven). Si la enfermedad tiene `presentacion` con subtítulos, también genera la voz de bienvenida (`audio/<id>/bienvenida.mp3`; con `--solo` su id es `bienvenida`).
 
 ```bash
 python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json public/audio/<id>/
@@ -88,7 +88,7 @@ blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend he
 
 Con la receta de prueba, las cinco capas pesan 1,25 MB con Draco (10,6 MB sin él).
 
-**Imagen de la tarjeta** (`imagen-tarjeta.py`, T-65): importa los GLB, pinta el tejido con los colores del proyecto y los nodos de `--lesion` en ámbar, ilumina igual para todas las enfermedades (con una luz de contra cian, como el contorno del resaltado) y renderiza con Cycles en la CPU un JPEG de 800 × 500 sobre el fondo `#0b1a33`.
+**Imagen de la tarjeta** (`imagen-tarjeta.py`, T-65): importa los GLB, pinta el tejido con los colores del proyecto y los nodos de `--lesion` en ámbar, ilumina igual para todas las enfermedades (con una luz de contra cian, como el contorno del resaltado) y renderiza con Cycles en la CPU un JPEG de 800 × 500 sobre el fondo `#0b1a33`. Después, `herramientas/sesion/aclarar-tarjetas.py` cambia ese fondo por el lavanda del diseño claro.
 
 ```bash
 blender -b -P herramientas/blender/imagen-tarjeta.py -- tarjeta.jpg organo.glb --lesion arteria_interventricular_anterior
@@ -141,6 +141,16 @@ La escena carga 20 copias del corazón de T-08 con los efectos de la calidad alt
 | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) | Qué se construye y con qué condiciones |
 | [`PLAN.md`](PLAN.md) | Cómo se construye técnicamente |
 | [`TASKS.md`](TASKS.md) | Las tareas, su estado y su evidencia |
+
+## Cómo se usa (interfaz)
+
+- **Inicio:** tres pasos de cómo funciona y una tarjeta por enfermedad.
+- **Bienvenida de cada enfermedad:** qué es en palabras sencillas (con su fuente), una imagen para entenderla, el camino de etapas que se va a ver y una voz de bienvenida. «¡Empezar el viaje!» arranca el reloj; Escape la cierra sin arrancar. El texto sale de `presentacion` en el JSON (`herramientas/sesion/presentaciones.py` lo escribe, con sus citas, y reescribe las narraciones en tono cercano sin cambiar ningún dato).
+- **Guía de los controles:** cuatro pasos con un foco sobre cada zona; sale sola la primera vez y luego con el botón **?**.
+- **Pantalla completa:** botón de la esquina del 3D o tecla **F**. Dentro quedan los subtítulos, las preguntas, la etapa actual y un botón flotante de reproducir y pausar.
+- **«Así se siente»:** al empezar cada etapa, una tarjeta animada sobre el 3D con lo que nota la persona (los síntomas citados de la etapa, con un icono cada uno).
+- **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; los cambios entre etapas se suavizan en vez de saltar.
+- **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en el inicio, la bienvenida y el simulador.
 
 ## Módulos
 

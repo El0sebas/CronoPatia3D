@@ -1091,13 +1091,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 2.48,
-          "texto": "Esta es una arteria coronaria sana."
+          "hasta": 3.09,
+          "texto": "Mira: esta es una arteria coronaria sana."
         },
         {
-          "desde": 2.73,
-          "hasta": 9.12,
-          "texto": "Su pared tiene tres capas, y la sangre pasa sin obstáculos llevando oxígeno al músculo del corazón."
+          "desde": 3.34,
+          "hasta": 9.25,
+          "texto": "Su pared tiene tres capas, y la sangre corre sin obstáculos llevando oxígeno al músculo del corazón."
         }
       ],
       "camara": {
@@ -1122,13 +1122,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 4.63,
-          "texto": "Aproximadamente en la segunda década aparecen las estrías grasas."
+          "hasta": 4.12,
+          "texto": "Hacia la segunda década de la vida aparecen las estrías grasas."
         },
         {
-          "desde": 4.88,
-          "hasta": 11.77,
-          "texto": "Grasas y células se acumulan en la capa interna de la arteria, la íntima. Todavía no producen síntomas."
+          "desde": 4.37,
+          "hasta": 11.66,
+          "texto": "Grasas y células se van juntando en la capa interna de la arteria, la íntima. Por ahora, la persona no siente nada."
         }
       ],
       "camara": {
@@ -1153,17 +1153,17 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.49,
+          "hasta": 6.1,
           "texto": "Desde la tercera década, en algunos puntos se forma una placa cubierta por una capa fibromuscular."
         },
         {
-          "desde": 6.74,
-          "hasta": 9.6,
-          "texto": "Con los años crece y estrecha la arteria."
+          "desde": 6.35,
+          "hasta": 9.22,
+          "texto": "Año tras año crece y estrecha la arteria."
         },
         {
-          "desde": 9.85,
-          "hasta": 20.04,
+          "desde": 9.47,
+          "hasta": 19.3,
           "texto": "Según el NHLBI, algunas personas no notan nada hasta que la placa causa un problema grave.",
           "voz": "Según el Instituto Nacional del Corazón, los Pulmones y la Sangre de Estados Unidos, algunas personas no notan nada hasta que la placa causa un problema grave."
         }
@@ -1190,19 +1190,19 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.22,
+          "hasta": 3.1,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.47,
-          "hasta": 9.64,
-          "texto": "La placa se rompe y sobre ella se forma un coágulo que bloquea la arteria."
+          "desde": 3.35,
+          "hasta": 9.18,
+          "texto": "¡Atención! La placa se rompe y encima se forma un coágulo que tapa la arteria."
         },
         {
-          "desde": 9.89,
-          "hasta": 16.22,
-          "texto": "El músculo deja de recibir oxígeno, y a los 10–15 minutos ya hay cambios en sus células.",
-          "voz": "El músculo deja de recibir oxígeno, y a los diez o quince minutos ya hay cambios en sus células."
+          "desde": 9.43,
+          "hasta": 15.24,
+          "texto": "El músculo se queda sin oxígeno, y a los 10–15 minutos ya hay cambios en sus células.",
+          "voz": "El músculo se queda sin oxígeno, y a los diez o quince minutos ya hay cambios en sus células."
         }
       ],
       "camara": {
@@ -1227,18 +1227,17 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.93,
-          "texto": "Puede ocurrir: si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir."
+          "hasta": 5.99,
+          "texto": "Puede ocurrir: si la sangre no vuelve a pasar rápido, el músculo del corazón empieza a morir."
         },
         {
-          "desde": 7.18,
-          "hasta": 8.86,
-          "texto": "Es el infarto de miocardio.",
-          "voz": "Es el infarto de miocardio."
+          "desde": 6.24,
+          "hasta": 7.87,
+          "texto": "Es el infarto de miocardio."
         },
         {
-          "desde": 9.11,
-          "hasta": 13.51,
+          "desde": 8.12,
+          "hasta": 12.39,
           "texto": "La lesión avanza durante varias horas. Por eso cada minuto cuenta."
         }
       ],
@@ -1264,14 +1263,14 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 8.63,
-          "texto": "Puede ocurrir tras un infarto: el músculo dañado se reemplaza poco a poco por una cicatriz, que se completa a los 2 o 3 meses.",
-          "voz": "Puede ocurrir tras un infarto: el músculo dañado se reemplaza poco a poco por una cicatriz, que se completa a los dos o tres meses."
+          "hasta": 8.23,
+          "texto": "Puede ocurrir tras un infarto: el músculo dañado se cambia poco a poco por una cicatriz, que se completa a los 2 o 3 meses.",
+          "voz": "Puede ocurrir tras un infarto: el músculo dañado se cambia poco a poco por una cicatriz, que se completa a los dos o tres meses."
         },
         {
-          "desde": 8.88,
-          "hasta": 13.85,
-          "texto": "Muchas personas retoman sus actividades normales en unas pocas semanas."
+          "desde": 8.48,
+          "hasta": 14.02,
+          "texto": "La buena noticia: muchas personas retoman sus actividades normales en unas pocas semanas."
         }
       ],
       "camara": {
@@ -1603,5 +1602,69 @@
       "doi": "10.1007/s00428-019-02662-1",
       "consultada": "2026-12-08"
     }
-  ]
+  ],
+  "presentacion": {
+    "queEs": "La aterosclerosis aparece cuando una sustancia pegajosa, la placa, hecha de grasa, colesterol, calcio y otras sustancias, se acumula por dentro de las arterias. Empieza a formarse en la infancia, empeora con la edad y muchas veces no se nota hasta causar un problema grave.",
+    "paraImaginar": "Imagina una manguera a la que, por dentro, se le pega barro poco a poco: el paso del agua se hace cada vez más estrecho.",
+    "audio": "audio/aterosclerosis-iam/bienvenida.mp3",
+    "subtitulos": [
+      {
+        "desde": 0.0,
+        "hasta": 4.46,
+        "texto": "¡Hola! Hoy vas a viajar por dentro del cuerpo para conocer la aterosclerosis."
+      },
+      {
+        "desde": 4.71,
+        "hasta": 10.92,
+        "texto": "Es una placa pegajosa, de grasa, colesterol y calcio, que se acumula por dentro de las arterias."
+      },
+      {
+        "desde": 11.17,
+        "hasta": 15.09,
+        "texto": "Empieza en la infancia y crece muy despacio, sin que se note."
+      },
+      {
+        "desde": 15.34,
+        "hasta": 17.46,
+        "texto": "¿Listo? ¡Vamos a ver qué pasa!"
+      }
+    ],
+    "citas": [
+      {
+        "campo": "presentacion",
+        "fuente": "nhlbi-aterosclerosis",
+        "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+        "fragmento": "La aterosclerosis es una enfermedad común que aparece cuando una sustancia pegajosa llamada placa se acumula en las arterias",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nhlbi-aterosclerosis",
+        "ubicacion": "Definición emergente del término «placa»",
+        "fragmento": "Sustancia compuesta de grasa, colesterol, calcio y otras sustancias que se acumula y endurece en las arterias",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nhlbi-aterosclerosis",
+        "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+        "fragmento": "La placa suele comenzar a formarse durante la infancia y empeora con la edad.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nhlbi-aterosclerosis",
+        "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+        "fragmento": "Cuando la placa se acumula, las arterias se estrechan.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "nhlbi-aterosclerosis-sintomas",
+        "ubicacion": "Sección inicial",
+        "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+        "verificada": false
+      }
+    ]
+  }
 }

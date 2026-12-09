@@ -984,13 +984,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 5.67,
-          "texto": "Las células de los músculos, la grasa y el hígado dejan de responder bien a la insulina."
+          "hasta": 6.12,
+          "texto": "Mira estas células de los músculos, la grasa y el hígado: dejan de responder bien a la insulina."
         },
         {
-          "desde": 5.92,
-          "hasta": 10.98,
-          "texto": "El páncreas compensa produciendo más insulina. Por lo general no hay síntomas."
+          "desde": 6.37,
+          "hasta": 11.28,
+          "texto": "El páncreas se esfuerza y produce más insulina. Por lo general no hay síntomas."
         }
       ],
       "camara": {
@@ -1015,13 +1015,14 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 7.01,
-          "texto": "Con el tiempo, el páncreas no puede mantener el ritmo y la glucosa en la sangre sube: es la prediabetes."
+          "hasta": 6.26,
+          "texto": "Con el tiempo, el páncreas ya no da abasto y la glucosa en la sangre sube: es la prediabetes."
         },
         {
-          "desde": 7.26,
-          "hasta": 10.86,
-          "texto": "Más de 8 de cada 10 personas que la tienen no lo saben."
+          "desde": 6.51,
+          "hasta": 10.7,
+          "texto": "¿Sabías que más de 8 de cada 10 personas que la tienen no lo saben?",
+          "voz": "¿Sabías que más de ocho de cada diez personas que la tienen no lo saben?"
         }
       ],
       "camara": {
@@ -1046,12 +1047,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 4.6,
-          "texto": "La glucosa queda demasiado alta: es la diabetes tipo 2."
+          "hasta": 4.74,
+          "texto": "Ahora la glucosa queda demasiado alta: es la diabetes tipo 2."
         },
         {
-          "desde": 4.85,
-          "hasta": 9.12,
+          "desde": 4.99,
+          "hasta": 8.91,
           "texto": "Los síntomas avanzan muy despacio y a veces ni se notan."
         }
       ],
@@ -1077,17 +1078,17 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.24,
+          "hasta": 3.02,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.49,
-          "hasta": 10.2,
-          "texto": "Si la glucosa sigue alta mucho tiempo, daña los vasos pequeños de la retina, en el fondo del ojo."
+          "desde": 3.27,
+          "hasta": 9.89,
+          "texto": "Si la glucosa sigue alta mucho tiempo, daña los vasos pequeñitos de la retina, en el fondo del ojo."
         },
         {
-          "desde": 10.45,
-          "hasta": 12.34,
+          "desde": 10.14,
+          "hasta": 11.95,
           "texto": "Al principio no hay síntomas."
         }
       ],
@@ -1113,12 +1114,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.76,
-          "texto": "Puede ocurrir: la glucosa alta daña también los vasos de los riñones, que filtran peor la sangre."
+          "hasta": 6.75,
+          "texto": "Puede ocurrir: la glucosa alta también daña los vasos de los riñones, que filtran peor la sangre."
         },
         {
-          "desde": 7.01,
-          "hasta": 9.79,
+          "desde": 7.0,
+          "hasta": 9.69,
           "texto": "La mayoría de las personas no tiene síntomas."
         }
       ],
@@ -1144,13 +1145,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.18,
+          "hasta": 2.88,
           "texto": "Puede ocurrir: se dañan los nervios de los pies."
         },
         {
-          "desde": 3.43,
-          "hasta": 9.28,
-          "texto": "Sin sensibilidad, una herida puede pasar inadvertida, infectarse y sanar mal."
+          "desde": 3.13,
+          "hasta": 9.35,
+          "texto": "Sin sensibilidad, una herida puede pasar sin que la persona la note, infectarse y sanar mal."
         }
       ],
       "camara": {
@@ -1394,6 +1395,99 @@
       "anio": 2018,
       "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-que-es",
+      "tipo": "cdc-nih",
+      "cita": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), NIH. ¿Qué es la diabetes?",
+      "anio": 2026,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es",
+      "consultada": "2026-12-09"
     }
-  ]
+  ],
+  "presentacion": {
+    "queEs": "La glucosa, el azúcar de la sangre, es la principal fuente de energía del cuerpo. En la diabetes tipo 2, las células no usan bien la insulina y la glucosa sube demasiado. Si sigue alta mucho tiempo, puede dañar ojos, riñones y nervios.",
+    "paraImaginar": "Imagina que la insulina es la llave que abre las células para que entre la glucosa. Si la cerradura falla, la glucosa se queda en la sangre.",
+    "audio": "audio/diabetes-2/bienvenida.mp3",
+    "subtitulos": [
+      {
+        "desde": 0.0,
+        "hasta": 4.67,
+        "texto": "¡Hola! Hoy vas a viajar por dentro del cuerpo para conocer la diabetes tipo 2."
+      },
+      {
+        "desde": 4.92,
+        "hasta": 9.63,
+        "texto": "La glucosa, el azúcar de la sangre, es la energía principal del cuerpo."
+      },
+      {
+        "desde": 9.88,
+        "hasta": 15.96,
+        "texto": "En la diabetes tipo 2, las células no usan bien la insulina, y la glucosa sube demasiado."
+      },
+      {
+        "desde": 16.21,
+        "hasta": 18.23,
+        "texto": "¿Listo? ¡Vamos a ver qué pasa!"
+      }
+    ],
+    "citas": [
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-que-es",
+        "ubicacion": "Sección «¿Qué es la diabetes?»",
+        "fragmento": "La glucosa es la principal fuente de energía del cuerpo.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-que-es",
+        "ubicacion": "Sección «¿Qué es la diabetes?»",
+        "fragmento": "La insulina es una hormona producida por el páncreas que ayuda a que la glucosa entre en las células",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-que-es",
+        "ubicacion": "Sección sobre los tipos de diabetes",
+        "fragmento": "Si tiene diabetes tipo 2, las células del cuerpo no usan la insulina correctamente.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-diabetes-2",
+        "ubicacion": "Sección «¿Qué es la diabetes tipo 2?»",
+        "fragmento": "La diabetes tipo 2, el tipo más común de diabetes, es una enfermedad que ocurre cuando el nivel de glucosa en la sangre, también llamado azúcar en la sangre, es demasiado alto.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-resistencia",
+        "ubicacion": "Sección «¿Qué causa la resistencia a la insulina y la prediabetes?»",
+        "fragmento": "Sin suficiente insulina, la glucosa adicional permanece en el torrente sanguíneo en lugar de entrar a las células.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-ojos",
+        "ubicacion": "Sección «¿Qué son las enfermedades diabéticas del ojo?»",
+        "fragmento": "Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-rinones",
+        "ubicacion": "Sección «¿Qué causa la enfermedad de los riñones causada por la diabetes?»",
+        "fragmento": "Un nivel alto de azúcar en la sangre, también conocida como glucosa en la sangre, puede dañar los vasos sanguíneos de los riñones.",
+        "verificada": false
+      },
+      {
+        "campo": "presentacion",
+        "fuente": "niddk-neuropatia",
+        "ubicacion": "Sección «¿Qué causa la neuropatía diabética?»",
+        "fragmento": "Con el tiempo, las concentraciones altas de glucosa en la sangre, o azúcar en la sangre, y de grasas en la sangre, pueden dañar los nervios.",
+        "verificada": false
+      }
+    ]
+  }
 }

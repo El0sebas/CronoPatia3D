@@ -125,3 +125,21 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 .narrador { display: flex; gap: 6px; align-items: center; }
 .narrador button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
 .narrador input { width: 90px; accent-color: var(--acento); }
+
+/* Ventana de pregunta (RF-14) */
+.pregunta {
+  position: absolute; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92%, 620px);
+  padding: 20px 24px; background: #0e2040f5; border: 2px solid var(--acento); border-radius: 14px; box-shadow: 0 10px 40px #0008;
+}
+.pregunta .ayuda { color: var(--tenue); font-size: 16px; }
+.pregunta .opciones { display: grid; gap: 8px; }
+.pregunta .opcion { text-align: left; padding: 10px 14px; }
+.pregunta .opcion.correcta { border-color: #5fd38d; background: #12432b; }
+.pregunta .opcion.correcta::after { content: ' ✓ correcta'; color: #8ff0b4; }
+.pregunta .opcion.incorrecta { border-color: #f08a6c; background: #4a1f17; }
+.pregunta .opcion.incorrecta::after { content: ' ✗ tu respuesta'; color: #ffb3a0; }
+.pregunta .opcion:disabled { opacity: 1; }
+.pregunta .acciones { margin-top: 12px; text-align: right; }
+.pregunta .acierto { color: #8ff0b4; }
+.pregunta .fallo { color: #ffd27a; }
+.pregunta .fuente-pregunta { font-size: 16px; color: var(--tenue); }

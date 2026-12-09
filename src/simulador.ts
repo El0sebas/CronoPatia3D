@@ -2,7 +2,7 @@
 // en el bucle por fotograma (PLAN §7.3).
 import * as THREE from 'three';
 import type { Cargado } from './carga';
-import type { EventoSonoro, IdNivel, Narracion } from './datos/tipos';
+import type { EventoSonoro, IdNivel, Narracion, Pregunta } from './datos/tipos';
 import type { AlmacenEstado, Estado } from './estado';
 import { EfectosAnimacion } from './escena/animaciones';
 import { aplicarCapas } from './escena/capas';
@@ -19,6 +19,7 @@ import { Visor } from './escena/visor';
 import { el } from './interfaz/dom';
 import { dibujarMedidor } from './interfaz/medidor';
 import { controlesNarrador } from './interfaz/narrador';
+import { ventanaPregunta } from './interfaz/pregunta';
 import { crearPanel } from './interfaz/panel';
 import { controlesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
@@ -27,7 +28,7 @@ import { datosMedidor } from './linea-tiempo/medidor';
 import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
 import { ListaPendientes, type ElementoPendiente } from './narrador/pendientes';
-import { etapaDelPanel } from './narrador/preguntas';
+import { etapaDelPanel, PreguntaAbierta } from './narrador/preguntas';
 import { duracion, Reproductor } from './narrador/reproductor';
 import { crearTemporizador, subtituloEn } from './narrador/subtitulos';
 import { Ambiente } from './sonido/ambiente';
@@ -45,7 +46,8 @@ export class Simulador {
   private quitar: (() => void)[] = [];
   private eventosDelCuadro: EventoSonoro[] = [];
   /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
-  private preguntaAbierta = false;
+  private preguntaAbierta: PreguntaAbierta | null = null;
+  private vista: HTMLElement;
   private camara: Camarografo;
   private reproductor: Reproductor;
   /** Narración en curso: con audio, o solo subtítulos con un reloj real (narrador apagado o audio que falla, RN-09). */
@@ -66,6 +68,7 @@ export class Simulador {
     const vista = el('section', { className: 'vista', 'aria-label': `Vista 3D: ${enfermedad.nombre}` });
     const lateral = el('aside', { className: 'lateral', 'aria-label': 'Opciones de la vista' });
     const panel = el('aside', { className: 'panel', 'aria-label': 'Información de la etapa' });
+    this.vista = vista;
     this.visor = new Visor(vista);
     for (const grupo of niveles.values()) this.modelo.add(grupo);
     this.visor.escena.add(this.modelo);
@@ -215,7 +218,7 @@ export class Simulador {
       // 5. Sonido.
       if (!pausaUsuario) this.ambiente?.actualizar(sonoro);
       // 6. Interfaz.
-      const enPanel = etapaDelPanel(indice, this.preguntaAbierta);
+      const enPanel = etapaDelPanel(indice, !!this.preguntaAbierta);
       if (enPanel !== etapaEnPanel) infoEtapa.mostrar(ubicadas[(etapaEnPanel = enPanel)].etapa);
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
       const n = this.narracion;
@@ -261,6 +264,19 @@ export class Simulador {
     });
   }
 
+  /** El reloj espera en la pregunta hasta "Continuar" u "Omitir" (RF-14, CA-23). */
+  private abrirPregunta(p: Pregunta) {
+    const abierta = new PreguntaAbierta(p, () => {
+      ventana.remove();
+      if (this.preguntaAbierta === abierta) this.preguntaAbierta = null;
+      this.reloj.continuar();
+      this.vista.focus();
+    });
+    const ventana = ventanaPregunta(abierta, this.cargado.datos.enfermedad.fuentes);
+    this.preguntaAbierta = abierta;
+    this.vista.append(ventana);
+  }
+
   /** "Saltar": se corta el audio y el reloj sigue (CP-04). */
   private saltarNarracion() {
     this.reproductor.detener();
@@ -274,6 +290,7 @@ export class Simulador {
     this.reproductor.detener(); // al saltar no suena nada intermedio (RN-08)
     this.mezclador?.narracion(false);
     this.narracion = null;
+    this.preguntaAbierta?.cerrar(); // tras irA el reloj ya no espera: cerrar no lo hace avanzar de más
     this.reloj.irA(t);
     this.pendientes.recalcular(this.reloj.tiempo);
     if (this.reloj.estado !== 'pausaUsuario') void this.mezclador?.reanudar();
@@ -282,8 +299,7 @@ export class Simulador {
   private alActivar(e: ElementoPendiente) {
     if (e.tipo === 'evento') this.eventosDelCuadro.push(e.evento);
     else if (e.tipo === 'narracion') this.narrar(e.narracion);
-    // shortcut: sin ventana de pregunta todavía, el reloj sigue al instante; llega en T-55.
-    else queueMicrotask(() => this.reloj.continuar());
+    else this.abrirPregunta(e.pregunta);
   }
 
   /** Cancela y libera todo al volver al menú o cambiar de enfermedad (RF-01). */

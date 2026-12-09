@@ -2,7 +2,7 @@
 // en el bucle por fotograma (PLAN §7.3).
 import * as THREE from 'three';
 import type { Cargado } from './carga';
-import type { EventoSonoro, IdNivel, Narracion, Nivel, Pregunta } from './datos/tipos';
+import type { Etapa, EventoSonoro, IdNivel, Narracion, Nivel, Pregunta } from './datos/tipos';
 
 const GIRO = Math.PI / 36; // 5° por pulsación de flecha
 const ACERCAMIENTO = 0.9;
@@ -25,6 +25,8 @@ import { conIcono, icono } from './interfaz/iconos';
 import { iniciarGuia } from './interfaz/guia';
 import { pantallaIntro } from './interfaz/intro';
 import { tarjetaSintomas } from './interfaz/sintomas';
+import { tarjetaFinal } from './interfaz/final';
+import { VozDiaria } from './narrador/voz-diaria';
 import { controlesLaterales } from './interfaz/lateral';
 import { dibujarMedidor, PUEDE_OCURRIR, TEXTO_NIVEL } from './interfaz/medidor';
 import { VELOCIDADES_VOZ, controlesNarrador, textoVelocidadVoz } from './interfaz/narrador';
@@ -70,6 +72,9 @@ export class Simulador {
   private reproductor: Reproductor;
   /** Narración en curso: con audio, o solo subtítulos con un reloj real (narrador apagado o audio que falla, RN-09). */
   private narracion: { n: Narracion; audio: boolean; reloj: ReturnType<typeof crearTemporizador> } | null = null;
+  /** Voz de la escena «En su día a día»; nunca a la vez que una narración. */
+  private vozDiaria = new VozDiaria();
+  private vozFinal: HTMLAudioElement | null = null;
 
   constructor(
     private cargado: Cargado,
@@ -114,7 +119,8 @@ export class Simulador {
     this.niveles = new Map(enfermedad.niveles.map((n) => [n.id, n]));
     camara.escucharUsuario(this.visor.renderizador.domElement);
     const catalogo = new Map(estructuras.estructuras.map((e) => [e.id, e]));
-    const etiqueta = activarSeleccion(this.visor.renderizador.domElement, this.visor.camara, () => this.modelo, () => catalogo);
+    let etapaVisible: Etapa | null = null;
+    const etiqueta = activarSeleccion(this.visor.renderizador.domElement, this.visor.camara, () => this.modelo, () => catalogo, () => etapaVisible, enfermedad.etapas);
     this.quitar.push(() => etiqueta.remove());
     const sinVista = nivelesNoDisponibles(enfermedad, cargado.modelos.fallidos);
     const avisoDeVista = crearAvisoDeVista(vista);
@@ -183,6 +189,13 @@ export class Simulador {
     this.quitar.push(this.estado.suscribir((e) => verComparar(e.vistaComparada)));
     const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
     const sintomas = tarjetaSintomas();
+    let nadaDicho = false;
+    let finalMostrado = false;
+    let giroTocado = false;
+    this.visor.controles.addEventListener('start', () => {
+      giroTocado = finalMostrado; // si el usuario mueve la cámara en el final, el giro se detiene
+      this.visor.controles.autoRotate = false;
+    });
     // En pantalla completa la línea de tiempo queda fuera: una barra flotante permite retroceder una etapa,
     // pausar o seguir, saltar a la siguiente, cambiar la velocidad de la voz y ver en qué momento va.
     const flotante = el('button', { type: 'button', className: 'principal', 'aria-label': 'Reproducir en pantalla completa', title: 'Reproducir (espacio)' }, icono('reproducir'));
@@ -270,6 +283,9 @@ export class Simulador {
     );
     const tiempo = controlesTiempo(linea, tiempoAcciones, narrador.controles);
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
+    // El final del viaje se muestra sobre el 3D, con los botones del final de la línea de tiempo.
+    const cierre = tarjetaFinal(enfermedad, tiempo.elemento.querySelector('.final') as HTMLElement);
+    vista.append(cierre.elemento);
     const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
     let etapaEnPanel = -1;
     vista.append(narrador.subtitulo);
@@ -432,12 +448,53 @@ export class Simulador {
       const enPanel = etapaDelPanel(indice, !!this.preguntaAbierta || this.pendientes.preguntaEn(this.reloj.tiempo));
       if (enPanel !== etapaEnPanel) {
         const etapa = ubicadas[(etapaEnPanel = enPanel)].etapa;
+        etapaVisible = etapa;
+        etiqueta.hidden = true; // la tarjeta de una parte hablaba de la etapa anterior
         infoEtapa.mostrar(etapa);
         chipEtapa.textContent = etapa.nombre;
         sintomas.mostrar(etapa);
+        // La voz de «En su día a día»; la de «la persona no nota nada» solo la primera vez.
+        const nada = etapa.nivelSintomas === 'ninguno';
+        this.vozDiaria.programar(nada && nadaDicho ? null : `${cargado.opcion.raiz}audio/${enfermedad.id}/dia-${etapa.id}.mp3`);
+        if (nada) nadaDicho = true;
         this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
       }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
+      const estadoAhora = this.estado.leer();
+      this.vozDiaria.actualizar(
+        paso,
+        estadoAhora.narradorActivo && !this.narracion && !this.preguntaAbierta && this.reloj.estado === 'reproduciendo' && !this.elemento.querySelector('.intro'),
+        this.reproductor.volumen,
+        this.reproductor.rapidez,
+        (d) => sintomas.mantener(d),
+      );
+      // Final del viaje: tarjeta de cierre, voz de despedida y la cámara que se aleja y gira despacio.
+      const terminado = this.reloj.estado === 'terminado';
+      if (terminado !== finalMostrado) {
+        finalMostrado = terminado;
+        if (terminado) {
+          cierre.mostrar();
+          etiqueta.hidden = true;
+          sintomas.ocultar();
+          this.camara.ir('cuerpo');
+          this.ponerNivel('cuerpo');
+          if (estadoAhora.narradorActivo) {
+            this.vozFinal = new Audio(`${cargado.opcion.raiz}audio/${enfermedad.id}/final.mp3`);
+            this.vozFinal.volume = this.reproductor.volumen;
+            this.vozFinal.playbackRate = this.reproductor.rapidez;
+            void this.vozFinal.play().catch(() => {});
+          }
+        } else {
+          cierre.ocultar();
+          this.vozFinal?.pause();
+          this.visor.controles.autoRotate = false;
+        }
+      }
+      // Cuando la cámara llega al cuerpo, gira sola hasta que el usuario la toque.
+      if (terminado && !this.camara.viajando && !this.visor.controles.autoRotate && !giroTocado) {
+        this.visor.controles.autoRotate = true;
+        this.visor.controles.autoRotateSpeed = 1.2;
+      }
       if (document.fullscreenElement) relojCompleta.textContent = tiempo.elemento.querySelector('.reloj-texto')?.textContent ?? '';
       if (DETENIDO.includes(this.reloj.estado) !== flotanteEnPausa) {
         flotanteEnPausa = !flotanteEnPausa;
@@ -491,7 +548,8 @@ export class Simulador {
     if (n.camara) {
       this.encuadreActual = n.id;
       this.ponerNivel(this.camara.nivel); // botones, capas y ambiente del nivel nuevo
-    } // botones, capas y ambiente del nivel nuevo
+    }
+    this.vozDiaria.detener();
     if (!audio) return;
     this.mezclador?.narracion(true);
     this.reproductor.reproducir(n, (fin) => {
@@ -553,6 +611,8 @@ export class Simulador {
   /** Cancela y libera todo al volver al menú o cambiar de enfermedad (RF-01). */
   destruir() {
     clearTimeout(this.viajeAlSaltar);
+    this.vozDiaria.detener();
+    this.vozFinal?.pause();
     this.visor.renderizador.setAnimationLoop(null);
     this.reproductor.detener();
     this.mezclador?.narracion(false);

@@ -363,7 +363,7 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 
 /* ───── «Así se siente»: lo que nota la persona en cada etapa ───── */
 .asi-se-siente {
-  position: absolute; right: 14px; top: 72px; z-index: 7; width: min(310px, 46%); max-height: calc(100% - 200px); overflow: hidden; padding: 12px 14px;
+  position: absolute; right: 14px; top: 72px; z-index: 7; width: min(320px, 46%); max-height: calc(100% - 150px); overflow: hidden; padding: 12px 14px;
   background: var(--papel); border: 3px solid var(--tinta); border-radius: 22px; box-shadow: var(--sombra-alta);
   transform: translateX(30px) rotate(2deg); opacity: 0; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.3s;
 }
@@ -551,3 +551,199 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
   .dibujo-arteria .placa { transform: none; }
   .vista::after { display: none; }
 }
+
+/* ───── «En su día a día»: escenas animadas de la tarjeta «Así se siente» ───── */
+.escena-dia { display: block; width: 100%; height: 118px; margin: 0 0 8px; background: var(--papel); border: 2px solid var(--tinta); border-radius: 14px; }
+.escena-dia .suelo { stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; }
+.escena-dia .pierna path, .escena-dia .giro > path { stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; fill: none; }
+.escena-dia .tronco { fill: var(--coral); stroke: var(--tinta); stroke-width: 2.5; }
+.escena-dia .cabeza circle:first-child { fill: #ffd9c7; stroke: var(--tinta); stroke-width: 2.5; }
+.escena-dia .ojo { fill: var(--tinta); }
+.escena-dia .boca { fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; }
+.escena-dia :is(.escalera, .remolino path, .lineas-carrera, .zigzag, .chispas, .sol path) { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.escena-dia .sol circle { fill: var(--sol); stroke: var(--tinta); stroke-width: 2.5; }
+.escena-dia :is(.cama, .almohada, .banco, .bascula, .bateria rect:not(.carga), .termometro rect:first-child) { fill: var(--papel); stroke: var(--tinta); stroke-width: 2.5; }
+.escena-dia .vaso path:first-child, .escena-dia .libro rect { fill: #fff; stroke: var(--tinta); stroke-width: 2; }
+.escena-dia .agua, .escena-dia .gotas path, .escena-dia .gota-icono, .escena-dia .lluvia { fill: #7fc8ff; stroke: #2a7fc4; stroke-width: 1.5; }
+.escena-dia .letras { stroke: var(--tinta); stroke-width: 1.6; }
+.escena-dia .soplo circle { fill: #fff; stroke: var(--tinta); stroke-width: 2; opacity: 0; }
+.escena-dia .pulso { fill: var(--coral); stroke: var(--tinta); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.escena-dia .mercurio { fill: var(--coral); transform-box: fill-box; transform-origin: bottom; }
+.escena-dia .luna { fill: var(--sol); stroke: var(--tinta); stroke-width: 2; }
+.escena-dia .nube path:first-child { fill: #fff; stroke: var(--tinta); stroke-width: 2.5; }
+.escena-dia .carga { fill: var(--menta); transform-box: fill-box; transform-origin: left; }
+.escena-dia text { font: 700 20px var(--titulos); fill: var(--tinta); }
+.escena-dia .numeros text { opacity: 0; }
+.escena-dia .duda { font-size: 28px; }
+
+/* Caminar: piernas y brazos alternos. */
+@keyframes pierna { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+@keyframes brazo { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+:is(.escena-normal, .escena-pies) .p1 { animation: pierna 0.5s ease-in-out infinite alternate; }
+:is(.escena-normal, .escena-pies) .p2 { animation: pierna 0.5s ease-in-out infinite alternate-reverse; }
+:is(.escena-normal, .escena-pies) .b1 { animation: brazo 0.5s ease-in-out infinite alternate; }
+:is(.escena-normal, .escena-pies) .b2 { animation: brazo 0.5s ease-in-out infinite alternate-reverse; }
+.escena-normal .cabeza { animation: asiente 1s ease-in-out infinite; }
+@keyframes asiente { 50% { transform: translateY(-2px); } }
+.escena-normal .sol { animation: girar-sol 8s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes girar-sol { to { transform: rotate(360deg); } }
+
+/* Pecho: corre, se detiene con la mano en el pecho y el pecho «late». Ciclo de 5 s. */
+@keyframes correr-parar-1 { 0%, 14%, 28%, 42% { transform: rotate(35deg); } 7%, 21%, 35%, 49% { transform: rotate(-35deg); } 55%, 100% { transform: rotate(0); } }
+@keyframes correr-parar-2 { 0%, 14%, 28%, 42% { transform: rotate(-35deg); } 7%, 21%, 35%, 49% { transform: rotate(35deg); } 55%, 100% { transform: rotate(0); } }
+@keyframes mano-pecho { 0%, 14%, 28%, 42% { transform: rotate(-40deg); } 7%, 21%, 35%, 49% { transform: rotate(40deg); } 58%, 100% { transform: rotate(-58deg); } }
+@keyframes encorvar { 0%, 50% { transform: rotate(10deg); } 60%, 100% { transform: rotate(18deg); } }
+@keyframes pulso { 0%, 56% { opacity: 0; transform: scale(0.5); } 62%, 74%, 86%, 98% { opacity: 1; transform: scale(1.3); } 68%, 80%, 92% { opacity: 0.8; transform: scale(0.9); } }
+@keyframes lineas { 0%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.escena-pecho .p1 { animation: correr-parar-1 5s linear infinite; }
+.escena-pecho .p2 { animation: correr-parar-2 5s linear infinite; }
+.escena-pecho .b1 { animation: mano-pecho 5s linear infinite; }
+.escena-pecho .b2 { animation: correr-parar-1 5s linear infinite; }
+.escena-pecho .superior { animation: encorvar 5s ease-in-out infinite; }
+.escena-pecho .pulso { animation: pulso 5s linear infinite; }
+.escena-pecho .lineas-carrera { animation: lineas 5s linear infinite; }
+
+/* Falta de aire: sube un escalón, se detiene inclinado y jadea. */
+@keyframes subir { 0% { transform: translate(-34px, 0); } 45%, 100% { transform: translate(14px, -12px); } }
+@keyframes inclinar { 0%, 45% { transform: rotate(0); } 55%, 100% { transform: rotate(24deg); } }
+@keyframes paso-subir-1 { 0%, 20% { transform: rotate(24deg); } 10%, 30% { transform: rotate(-24deg); } 45%, 100% { transform: rotate(0); } }
+@keyframes paso-subir-2 { 0%, 20% { transform: rotate(-24deg); } 10%, 30% { transform: rotate(24deg); } 45%, 100% { transform: rotate(0); } }
+@keyframes jadeo { 0%, 50% { opacity: 0; transform: translate(0, 0) scale(0.6); } 60%, 75%, 90% { opacity: 1; transform: translate(4px, -3px) scale(1); } 67%, 82%, 100% { opacity: 0; transform: translate(8px, -6px) scale(1.2); } }
+.escena-aire .mueve { animation: subir 5s ease-in-out infinite; }
+.escena-aire .superior { animation: inclinar 5s ease-in-out infinite; }
+.escena-aire .p1, .escena-aire .b2 { animation: paso-subir-1 5s linear infinite; }
+.escena-aire .p2, .escena-aire .b1 { animation: paso-subir-2 5s linear infinite; }
+.escena-aire .soplo circle { animation: jadeo 5s ease-out infinite; transform-box: fill-box; }
+
+/* Tos: se lleva la mano a la boca y el cuerpo se sacude. */
+@keyframes sacudida { 0%, 18%, 30%, 48%, 60%, 100% { transform: rotate(0); } 22%, 52% { transform: rotate(12deg); } 26%, 56% { transform: rotate(4deg); } }
+@keyframes mano-boca { 0%, 10% { transform: rotate(0); } 18%, 70% { transform: rotate(-150deg); } 80%, 100% { transform: rotate(0); } }
+@keyframes tosido { 0%, 20%, 50% { opacity: 0; transform: scale(0.4); } 24%, 54% { opacity: 1; transform: scale(1); } 34%, 64% { opacity: 0; transform: translate(10px, -4px) scale(1.3); } }
+.escena-tos .superior { animation: sacudida 3s ease-out infinite; }
+.escena-tos .b1 { animation: mano-boca 3s ease-in-out infinite; }
+.escena-tos .soplo circle { animation: tosido 3s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.escena-tos .soplo circle:nth-child(2) { animation-delay: 0.08s; }
+.escena-tos .soplo circle:nth-child(3) { animation-delay: 0.16s; }
+
+/* Fiebre: en la cama, de noche, con sudor y el termómetro que sube. */
+.escena-fiebre .mueve { transform: translate(4px, 2px) rotate(-90deg); }
+@keyframes caer { from { transform: translateY(0); opacity: 1; } to { transform: translateY(18px); opacity: 0; } }
+@keyframes subir-mercurio { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+.escena-fiebre .gotas path { animation: caer 1.4s ease-in infinite; }
+.escena-fiebre .gotas path:nth-child(2) { animation-delay: 0.7s; }
+.escena-fiebre .mercurio { animation: subir-mercurio 2.5s ease-in-out infinite alternate; }
+
+/* Sed: bebe una y otra vez y el vaso se vacía. */
+@keyframes beber { 0%, 15% { transform: rotate(-40deg); } 35%, 60% { transform: rotate(-150deg); } 80%, 100% { transform: rotate(-40deg); } }
+@keyframes vaciar { 0%, 30% { transform: scaleY(1); } 60%, 100% { transform: scaleY(0.2); } }
+.escena-sed .b1 { animation: beber 2.6s ease-in-out infinite; }
+.escena-sed .agua { animation: vaciar 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.escena-sed .gota-icono { animation: asiente 1.3s ease-in-out infinite; }
+
+/* Visión borrosa: lee y las letras se emborronan. */
+.escena-vista .b1 { transform: rotate(-80deg); }
+@keyframes borroso { 0%, 30% { filter: none; } 50%, 80% { filter: blur(1.6px); } 100% { filter: none; } }
+.escena-vista .libro { animation: borroso 3s ease-in-out infinite; }
+.escena-vista .duda { animation: asiente 1.5s ease-in-out infinite; }
+
+/* Pies: camina y le chispean los pies. */
+@keyframes chispa { 0%, 40% { opacity: 0; } 50%, 70% { opacity: 1; } 80%, 100% { opacity: 0; } }
+.escena-pies .chispas { stroke: var(--coral); animation: chispa 1s linear infinite; }
+
+/* Peso: sobre la báscula, el número baja. */
+.escena-peso .mueve { transform: translateY(-6px); }
+@keyframes numero { 0% { opacity: 0; } 5%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+.escena-peso .numeros text { animation: numero 4.5s linear infinite; }
+.escena-peso .numeros text:nth-child(2) { animation-delay: 1.5s; }
+.escena-peso .numeros text:nth-child(3) { animation-delay: 3s; }
+
+/* Cansancio: camina despacio, se detiene, agacha la cabeza y la batería se vacía. */
+@keyframes andar-lento-1 { 0%, 20% { transform: rotate(18deg); } 10%, 30% { transform: rotate(-18deg); } 40%, 100% { transform: rotate(0); } }
+@keyframes andar-lento-2 { 0%, 20% { transform: rotate(-18deg); } 10%, 30% { transform: rotate(18deg); } 40%, 100% { transform: rotate(0); } }
+@keyframes agachar { 0%, 40% { transform: rotate(0); } 55%, 100% { transform: rotate(22deg); } }
+@keyframes cansarse { 0%, 40% { transform: rotate(0); } 55%, 100% { transform: rotate(10deg); } }
+@keyframes descargar { from { transform: scaleX(1); fill: var(--menta); } to { transform: scaleX(0.15); fill: var(--coral); } }
+.escena-cansancio .p1, .escena-cansancio .b2 { animation: andar-lento-1 5s ease-in-out infinite; }
+.escena-cansancio .p2, .escena-cansancio .b1 { animation: andar-lento-2 5s ease-in-out infinite; }
+.escena-cansancio .cabeza { animation: agachar 5s ease-in-out infinite; }
+.escena-cansancio .superior { animation: cansarse 5s ease-in-out infinite; }
+.escena-cansancio .carga { animation: descargar 5s ease-in infinite; }
+
+/* Dolor de cabeza: manos a la cabeza y un remolino. */
+.escena-cabeza .b1 { transform: rotate(-165deg); }
+.escena-cabeza .b2 { transform: rotate(-175deg); }
+.escena-cabeza .remolino { animation: girar-sol 2s linear infinite; transform-box: fill-box; transform-origin: center; }
+.escena-cabeza .superior { animation: sacudida 3s ease-in-out infinite; }
+
+/* Espalda o huesos: encorvado, con la mano en la espalda baja. */
+.escena-espalda .superior { animation: inclinar-dolor 3s ease-in-out infinite; }
+@keyframes inclinar-dolor { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(30deg); } }
+.escena-espalda .b2 { transform: rotate(40deg); }
+.escena-espalda .zigzag { stroke: var(--coral); animation: chispa 1.2s linear infinite; }
+
+/* Ánimo: sentado, cabizbajo, con una nube que llueve. */
+.escena-animo .mueve { transform: translateY(14px); }
+.escena-animo .p1 { transform: rotate(-75deg); }
+.escena-animo .p2 { transform: rotate(-62deg); }
+.escena-animo .cabeza { transform: rotate(18deg); }
+.escena-animo .lluvia { stroke-dasharray: 3 4; animation: llover 0.8s linear infinite; }
+@keyframes llover { to { stroke-dashoffset: -14; } }
+
+/* Dolor general: se frota el brazo. */
+.escena-dolor .b1 { animation: frotar 0.8s ease-in-out infinite alternate; }
+@keyframes frotar { from { transform: rotate(-50deg); } to { transform: rotate(-70deg); } }
+.escena-dolor .chispas { stroke: var(--coral); animation: chispa 1s linear infinite; }
+
+/* ───── Tarjeta de una parte del cuerpo (clic) ───── */
+.tarjeta-parte {
+  position: absolute; z-index: 15; width: 320px; max-height: 70%; overflow: auto; padding: 12px 16px 12px;
+  background: var(--papel); border: 3px solid var(--tinta); border-radius: 18px; box-shadow: var(--sombra-alta);
+  animation: saltar-intro 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.tarjeta-parte[hidden] { display: none; }
+.tarjeta-parte h3 { margin: 0 34px 6px 0; font-size: 21px; }
+.tarjeta-parte p { margin: 0 0 8px; font-size: 16px; }
+.tarjeta-parte .ahora { padding: 8px 10px; border: 2px dashed var(--tinta); border-radius: 12px; background: var(--cielo); }
+.tarjeta-parte .ahora.afectada { border-style: solid; background: var(--sol-suave); }
+.cerrar-parte { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; font-size: 20px; box-shadow: 0 2px 0 var(--tinta); }
+
+/* ───── Cierre del viaje ───── */
+.cierre-viaje { position: absolute; inset: 0; z-index: 11; display: grid; place-items: end start; padding: 70px 16px 16px; background: linear-gradient(90deg, #eef1ffdd, transparent 55%); overflow: hidden; pointer-events: none; }
+.cierre-viaje .tarjeta-cierre { pointer-events: auto; }
+.cierre-viaje[hidden] { display: none; }
+.tarjeta-cierre {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 14px 22px 18px; text-align: center;
+  background: var(--papel); border: 3px solid var(--tinta); border-radius: 26px; box-shadow: var(--sombra-alta);
+  transform: scale(0.8); opacity: 0; transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.3s;
+}
+.cierre-viaje.activa .tarjeta-cierre { transform: none; opacity: 1; }
+.trofeo { flex-basis: 100%; max-width: 64px; margin: 0 auto; display: grid; place-items: center; width: 64px; height: 64px; background: var(--sol); border: 3px solid var(--tinta); border-radius: 50%; box-shadow: var(--sombra); }
+.trofeo .icono { width: 34px; height: 34px; }
+.cierre-viaje.activa .trofeo { animation: latido 1.4s ease-in-out infinite; }
+.resumen-cierre { flex-basis: 100%; order: 2; margin: 0; font-weight: 700; }
+.camino-final { flex-basis: 100%; order: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.camino-final li { display: flex; align-items: center; gap: 4px; padding: 2px 9px 2px 3px; font-size: 13px; font-weight: 700; background: var(--cielo); border: 2px solid var(--tinta); border-radius: 999px; opacity: 0.35; }
+.camino-final li.puede { border-style: dashed; }
+.camino-final .marca { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--papel); border: 2px solid var(--tinta); }
+.camino-final .marca .icono { width: 13px; height: 13px; }
+.cierre-viaje.activa .camino-final li { animation: encender 0.4s ease-out forwards; animation-delay: calc(0.5s + var(--i) * 0.28s); }
+@keyframes encender { to { opacity: 1; background: var(--menta-suave); } }
+.cierre-viaje.activa .camino-final .marca { animation: marcar 0.4s ease-out forwards; animation-delay: calc(0.5s + var(--i) * 0.28s); }
+@keyframes marcar { to { background: var(--sol); } }
+/* Los botones del final (vienen de la línea de tiempo) dentro de la tarjeta. */
+/* `display: contents` deja el título y los botones como piezas de la tarjeta: título arriba, botones al final. */
+.tarjeta-cierre .final:not([hidden]) { display: contents; }
+.tarjeta-cierre .final strong { flex-basis: 100%; order: 1; font-size: 24px; }
+.tarjeta-cierre .final button { font-size: 16px; padding-inline: 12px; }
+@media (max-width: 700px) { .cierre-viaje { place-items: end center; } }
+.tarjeta-cierre .final button { order: 4; }
+.tarjeta-cierre .final strong::before { content: none; }
+.confeti span {
+  position: absolute; top: -12px; left: var(--x); width: 10px; height: 14px; border: 2px solid var(--tinta); border-radius: 3px;
+  background: var(--coral); transform: rotate(var(--r)); opacity: 0;
+}
+.confeti span:nth-child(4n + 1) { background: var(--sol); }
+.confeti span:nth-child(4n + 2) { background: var(--menta); }
+.confeti span:nth-child(4n + 3) { background: var(--uva); }
+.cierre-viaje.activa .confeti span { animation: confeti 2.6s cubic-bezier(0.3, 0.6, 0.6, 1) var(--d) 2 forwards; }
+@keyframes confeti { 0% { opacity: 1; transform: translateY(0) rotate(var(--r)); } 100% { opacity: 0; transform: translateY(520px) rotate(calc(var(--r) + 540deg)); } }

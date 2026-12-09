@@ -187,7 +187,7 @@ CronoPatia3D/
 - **Entradas:** el estado completo y lo que el usuario hace con el ratón y el teclado.
 - **Procesamiento:**
   - Dibuja las pantallas (portada, menú, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
-  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`) y la tarjeta «Así se siente» (`sintomas.ts`); los iconos son SVG propios (`iconos.ts`).
+  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`), la tarjeta «Así se siente» (`sintomas.ts`) con la escena «En su día a día» (`vida-diaria.ts`, SVG y CSS propios) y la tarjeta de cierre (`final.ts`); los iconos son SVG propios (`iconos.ts`). La voz de «En su día a día» la lleva `narrador/voz-diaria.ts` (MP3 de `herramientas/voces/generar-vida-diaria.py`, misma voz Piper).
   - Ajustes es un cajón dentro del 3D (también en pantalla completa); el aviso de escala y el final flotan sobre el 3D.
   - Muestra el panel con el glosario: la primera aparición de cada término y sus variantes. Mientras hay una pregunta abierta, muestra la etapa anterior.
   - Muestra la ventana de pregunta, que retiene el foco.
@@ -311,7 +311,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - **Bienvenida:** ventana a pantalla completa sobre el simulador.
   - **Carga:** barra de progreso; a los 10 s, "La carga está tardando" con Cancelar.
   - **Simulador:**
-    - A la izquierda y lo más grande posible, el 3D (dividido si la vista comparada está activa), con el menú, los niveles, la etapa, "Comparar con sano", «Así se siente», los subtítulos de ≥ 28 px y, en la esquina, Ajustes, guía y pantalla completa.
+    - A la izquierda y lo más grande posible, el 3D (dividido si la vista comparada está activa), con el menú, los niveles, la etapa, "Comparar con sano", «Así se siente» (con la escena «En su día a día»), la tarjeta de una parte al hacer clic, la tarjeta de cierre al final, los subtítulos de ≥ 28 px y, en la esquina, Ajustes, guía y pantalla completa.
     - Abajo, la línea de tiempo con el cursor, el medidor de síntomas y el narrador.
     - A la derecha, el panel con el glosario (≥ 18 px).
     - Ajustes: cajón dentro del 3D con capas, vista comparada, modo preguntas, velocidad de la voz, volumen del ambiente, calidad y resaltado.

@@ -2024,7 +2024,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-71 Modelo de tejido y animaciones | IA (asistente) | Completada | evidencias/T-71: tejido.glb (124 KB con Draco) carga en Three.js con su clip 'latir', los morphs 'crecer' y 'romper' de la placa y 'crecer' del coágulo, y los 13 puntos del trayecto de la sangre; etapas-tejido.mp4 y .png muestran la arteria sana, la estría grasa, la placa que estrecha la luz, la ruptura con el coágulo, la zona del infarto en ámbar y la cicatriz |
 | T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Completada | evidencias/T-72: aterosclerosis se recorre completa en la versión de desarrollo sin errores (recorrido.txt y recorrido-aterosclerosis.mp4, 147 s): 6 narraciones con su encuadre (tejido y órgano), 5 preguntas, 2 cambios de escala con su aviso y el final; el panel ya no adelanta la etapa nueva en la pausa por cambio de fase. El video no lleva sonido (Chrome sin pantalla): el sonido lo revisa el responsable en T-74 y T-76 |
 | T-73 Voces de aterosclerosis | IA (asistente) | Completada | evidencias/T-73/salida.txt: los 6 MP3 de aterosclerosis (n1–n6, de 9,2 a 20,1 s, 625 KB en total) en public/audio/aterosclerosis-iam/ y los tiempos de sus subtítulos escritos en el JSON; el script no da avisos (coinciden con el audio ± 250 ms y ninguno pasa de 30 s) |
-| T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
+| T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Completada | Audios de aterosclerosis escuchados por el responsable (confirmado en el chat el 2026-12-09); lista en evidencias/T-74/audios-revisados.md |
 | T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
 | T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
 | T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Presentación): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 80 de 101
+- **Tareas completadas:** 81 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-85. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-74. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

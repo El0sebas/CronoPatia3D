@@ -33,7 +33,7 @@ import { crearPanel } from './interfaz/panel';
 import { activarTeclado } from './interfaz/teclado';
 import { controlesTiempo, type AccionesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
-import { construirLinea, deCursor, tramoEn } from './linea-tiempo/fases';
+import { aGlobal, construirLinea, deCursor, tramoEn } from './linea-tiempo/fases';
 import { datosMedidor } from './linea-tiempo/medidor';
 import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
@@ -60,6 +60,10 @@ export class Simulador {
   /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
   private preguntaAbierta: PreguntaAbierta | null = null;
   private alReproducir?: () => void;
+  /** Narraciones con encuadre, por su momento global: al saltar, la cámara viaja al lugar de ese momento. */
+  private encuadresNarrados: { momento: number; n: Narracion }[] = [];
+  private encuadreActual: string | null = null;
+  private viajeAlSaltar?: ReturnType<typeof setTimeout>;
   private vista: HTMLElement;
   private anunciador = crearAnunciador();
   private camara: Camarografo;
@@ -76,6 +80,10 @@ export class Simulador {
     const { enfermedad, estructuras } = cargado.datos;
     const { niveles, animaciones } = cargado.modelos;
     const linea = construirLinea(enfermedad.fases);
+    this.encuadresNarrados = enfermedad.narraciones
+      .filter((n) => n.camara)
+      .map((n) => ({ momento: aGlobal(linea, n.fase, n.momento), n }))
+      .sort((a, b) => a.momento - b.momento);
     const ubicadas = ubicarEtapas(enfermedad, linea);
 
     // Distribución de la pantalla (PLAN §9).
@@ -447,7 +455,10 @@ export class Simulador {
     const audio = this.estado.leer().narradorActivo;
     this.narracion = { n, audio, reloj };
     this.camara.irANarracion(n);
-    if (n.camara) this.ponerNivel(this.camara.nivel); // botones, capas y ambiente del nivel nuevo
+    if (n.camara) {
+      this.encuadreActual = n.id;
+      this.ponerNivel(this.camara.nivel); // botones, capas y ambiente del nivel nuevo
+    } // botones, capas y ambiente del nivel nuevo
     if (!audio) return;
     this.mezclador?.narracion(true);
     this.reproductor.reproducir(n, (fin) => {
@@ -488,6 +499,16 @@ export class Simulador {
     this.reloj.irA(t);
     this.pendientes.recalcular(this.reloj.tiempo);
     if (this.reloj.estado !== 'pausaUsuario') void this.mezclador?.reanudar();
+    // La cámara viaja (sin narrar) al lugar del último encuadre narrado hasta ese momento; si el lugar es otro,
+    // se aleja del actual y se acerca al nuevo. Espera a que se suelte el cursor para no saltar de lugar en lugar.
+    clearTimeout(this.viajeAlSaltar);
+    this.viajeAlSaltar = setTimeout(() => {
+      const destino = this.encuadresNarrados.filter((x) => x.momento <= this.reloj.tiempo + 1e-6).pop()?.n;
+      if (!destino || destino.id === this.encuadreActual) return;
+      this.encuadreActual = destino.id;
+      this.camara.irANarracion(destino);
+      this.ponerNivel(this.camara.nivel);
+    }, 250);
   }
 
   private alActivar(e: ElementoPendiente) {
@@ -498,6 +519,7 @@ export class Simulador {
 
   /** Cancela y libera todo al volver al menú o cambiar de enfermedad (RF-01). */
   destruir() {
+    clearTimeout(this.viajeAlSaltar);
     this.visor.renderizador.setAnimationLoop(null);
     this.reproductor.detener();
     this.mezclador?.narracion(false);

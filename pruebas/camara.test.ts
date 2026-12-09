@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { expect, test } from 'vitest';
 import type { Encuadre, Enfermedad, IdNivel, Narracion } from '../src/datos/tipos';
-import { Camarografo, DURACION_VIAJE, nivelDisponible, nivelSuperior } from '../src/escena/camara';
+import { Camarografo, DURACION_VIAJE, DURACION_VIAJE_LEJANO, nivelDisponible, nivelSuperior } from '../src/escena/camara';
 
 const grupo = () => new THREE.Group().add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()));
 const material = (g: THREE.Object3D) => (g.children[0] as THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>).material;
 
-function preparar(sinMovimiento = false) {
+function preparar() {
   const camara = new THREE.PerspectiveCamera();
   const controles = { target: new THREE.Vector3(), enabled: true };
   const grupos = new Map<IdNivel, THREE.Object3D>([['cuerpo', grupo()], ['organo', grupo()], ['tejido', grupo()]]);
@@ -16,7 +16,7 @@ function preparar(sinMovimiento = false) {
     ['tejido', { posicion: [0, 1, 1], objetivo: [0, 1, 0.5] }],
   ]);
   camara.position.set(0, 0, 10);
-  return { camara, controles, grupos, c: new Camarografo(camara, controles, grupos, encuadres, () => sinMovimiento) };
+  return { camara, controles, grupos, c: new Camarografo(camara, controles, grupos, encuadres) };
 }
 
 test('el viaje llega al encuadre en ≤ 1,5 s sin ocultar nada: todos los niveles están en el mismo mundo (CP-02, CA-08)', () => {
@@ -42,10 +42,32 @@ test('el viaje llega al encuadre en ≤ 1,5 s sin ocultar nada: todos los nivele
   expect(c.nivel).toBe('cuerpo');
 });
 
-test('sin animación si el sistema pide reducir movimiento', () => {
-  const { camara, c } = preparar(true);
+test('el viaje siempre es animado: no salta al destino aunque el sistema pida reducir movimiento', () => {
+  const { camara, c } = preparar();
   c.ir('tejido');
-  expect(camara.position.toArray()).toEqual([0, 1, 1]);
+  expect([camara.position.toArray(), c.viajando]).toEqual([[0, 0, 10], true]);
+});
+
+test('entre dos lugares lejanos la cámara se aleja hasta verlos a ambos y luego se acerca al segundo', () => {
+  const { camara, controles, c } = preparar();
+  const ojo: Encuadre = { posicion: [0, 1.6, 0.3], objetivo: [0, 1.6, 0] };
+  const pie: Encuadre = { posicion: [0, 0.05, 0.3], objetivo: [0, 0.05, 0] };
+  c.ir('organo', ojo);
+  c.actualizar(DURACION_VIAJE);
+  c.ir('organo', pie);
+  c.actualizar(DURACION_VIAJE_LEJANO / 2);
+  // A mitad de camino ve los dos lugares: 1,4 × 1,55 m de separación.
+  expect(camara.position.distanceTo(controles.target)).toBeCloseTo(1.4 * 1.55, 5);
+  c.actualizar(DURACION_VIAJE_LEJANO / 2 - 0.01);
+  expect(c.viajando).toBe(true);
+  c.actualizar(0.01);
+  expect([camara.position.toArray(), c.viajando]).toEqual([[0, 0.05, 0.3], false]);
+  // Del órgano al tejido (mismo lugar, más cerca) no se aleja: viaje directo de 1,5 s.
+  c.ir('organo');
+  c.actualizar(DURACION_VIAJE_LEJANO);
+  c.ir('tejido');
+  c.actualizar(DURACION_VIAJE);
+  expect(c.viajando).toBe(false);
 });
 
 test('"Volver" sube un nivel; si la etapa no tiene el nivel actual, se sube al más cercano disponible (RF-02)', () => {

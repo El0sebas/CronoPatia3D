@@ -326,7 +326,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Cada clic o tecla llama a una función del estado; la escena y la interfaz se actualizan en el siguiente fotograma.
   - Avisos siempre visibles: "Material educativo…", "Curso típico" y, en desarrollo, la franja "Contenido sin verificar".
   - Accesibilidad: foco siempre visible, región `aria-live` para la etapa, los subtítulos y las preguntas, y respeto por la reducción de movimiento.
-- **Estilo (RNF-06):** claro y tipo pegatina. Colores: tinta `#24204a`, cielo `#eef1ff`, papel `#ffffff`, coral `#ff5d73`, sol `#ffc93c`, menta `#2ec4a6` y uva `#6b48ff`; tinta sobre coral, sol y menta, y blanco solo sobre uva y tinta (contraste AA). Bordes de 2,5 px en tinta y sombra sólida de 4 px. Títulos en Fredoka y texto en Nunito, servidas desde `public/fuentes/`. Viajes de cámara de 1,5 s con un efecto de túnel de zum y transiciones suavizadas entre etapas.
+- **Estilo (RNF-06):** claro y tipo pegatina. Colores: tinta `#24204a`, cielo `#eef1ff`, papel `#ffffff`, coral `#ff5d73`, sol `#ffc93c`, menta `#2ec4a6` y uva `#6b48ff`; tinta sobre coral, sol y menta, y blanco solo sobre uva y tinta (contraste AA). Bordes de 2,5 px en tinta y sombra sólida de 4 px. Títulos en Fredoka y texto en Nunito, servidas desde `public/fuentes/`. Viajes de cámara de 1,5 s con un efecto de túnel de zum y transiciones suavizadas entre etapas. Entre lugares lejanos (los objetivos separados más de lo que muestra el encuadre más abierto) el viaje dura 2,4 s y la distancia sube a mitad de camino hasta ver los dos lugares (1,4 × su separación). Al saltar de etapa, la cámara viaja al encuadre de la última narración de ese momento, sin narrarla. Con «reducir movimiento» se apagan latidos, rebotes y el túnel; el viaje de cámara y el zum de la portada se mantienen (movimiento esencial, WCAG 2.3.3).
 
 ## 10. Fases de implementación
 
@@ -477,6 +477,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-08 | Subir directo a `main`, sin ramas por tarea ni PR | Es una sola persona; la evidencia va en el commit, en `evidencias/` y en `TASKS.md` | Sebastian Madrigal Torres |
 | 2026-12-09 | Diseño claro, portada, bienvenida, guía y «Así se siente» sin librerías nuevas (DOM, CSS y SVG propios) | Interfaz más amena pedida por el responsable (spec 1.2) sin agregar dependencias | Sebastian Madrigal Torres |
 | 2026-12-09 | Voz alegre con parámetros de Piper y el filtro `rubberband` de ffmpeg | Sube el tono sin cambiar la duración: los subtítulos siguen a ± 250 ms (CA-05) | Sebastian Madrigal Torres |
+| 2026-12-09 | Viajes de cámara siempre animados, alejándose entre lugares lejanos | El responsable vio que el cambio de lugar parecía un corte; el viaje explica dónde está cada parte, por eso se mantiene con «reducir movimiento» | Sebastian Madrigal Torres |
 | 2026-12-09 | Ajustes en un cajón dentro del 3D y avisos flotantes | Más espacio para el 3D a 1280×720 y sin saltos de la pantalla | Sebastian Madrigal Torres |
 | 2026-12-09 | Listas de verificación con un script que solo aplica lo que marca el responsable | Facilita RN-12 sin que la IA marque citas | Sebastian Madrigal Torres |
 

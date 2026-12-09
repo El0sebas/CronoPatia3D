@@ -435,11 +435,21 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
   position: relative; aspect-ratio: 16 / 11; overflow: hidden; border: 2.5px solid var(--tinta); border-radius: 20px;
   background: radial-gradient(circle at 50% 45%, #fbfaff, #dfe2ff 75%);
 }
-.escena-demo { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(0.55); transition: opacity 0.7s, transform 1.1s cubic-bezier(0.6, 0, 0.3, 1); }
-.escena-demo.activa { opacity: 1; transform: scale(1); }
-/* La escena que se va crece y se desvanece: se siente como entrar con la cámara. */
-.escena-demo.activa ~ .escena-demo:not(.activa) { transform: scale(0.55); }
-.escena-demo:has(~ .escena-demo.activa) { transform: scale(2.4); }
+.escena-demo { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+/* Puntos del zum: el corazón en el cuerpo (e1), la arteria en el corazón (e2). Cada escena nace del punto de la anterior. */
+.escena-demo.e1 { --salida: 52% 39%; --entrada: 50% 50%; }
+.escena-demo.e2 { --entrada: 52% 39%; --salida: 56% 58%; }
+.escena-demo.e3 { --entrada: 56% 58%; --salida: 50% 50%; }
+/* Entra: crece desde el punto con frenado suave, cuando la anterior ya va acercándose. */
+.escena-demo.activa { opacity: 1; transform: none; transform-origin: var(--entrada); transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.5s ease 0.45s; }
+/* Sale hacia adelante: la cámara «entra» acelerando hacia el punto y la escena se desvanece al final. */
+.escena-demo.pasada { transform: scale(6); transform-origin: var(--salida); transition: transform 1.5s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.6s ease 0.8s; }
+/* Sale hacia atrás (al volver a empezar): se aleja y se encoge en su punto. */
+.escena-demo.futura { transform: scale(0.18); transform-origin: var(--entrada); transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 0.5s; }
+.escena-demo img { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+.en-pausa .escena-demo *, .en-pausa .escena-demo img { animation-play-state: paused !important; }
+.pausa-demo { width: 34px; height: 34px; padding: 0; flex: none; background: var(--coral); box-shadow: 0 2px 0 var(--tinta); }
+.pausa-demo .icono { width: 16px; height: 16px; }
 .escena-demo img { width: 100%; height: 100%; object-fit: cover; animation: latido-organo 1.1s ease-in-out infinite; }
 @keyframes latido-organo { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.04); } 24% { transform: scale(0.99); } }
 .dibujo-cuerpo, .dibujo-arteria { width: 92%; height: 92%; }
@@ -457,7 +467,6 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 .dibujo-arteria .globulos circle:nth-child(3) { animation-delay: -1.6s; }
 @keyframes globulo { from { transform: translateX(-20px); } to { transform: translateX(260px); } }
 .tiempo-demo { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-.tiempo-demo .icono { width: 30px; height: 30px; padding: 6px; background: var(--coral); border: 2px solid var(--tinta); border-radius: 50%; }
 .barra-demo { flex: 1; height: 12px; background: var(--cielo); border: 2px solid var(--tinta); border-radius: 999px; overflow: hidden; }
 .barra-demo span { display: block; width: 0; height: 100%; background: var(--coral); transition: width 0.16s linear; }
 .anios-demo { min-width: 76px; padding: 1px 10px; font: 600 17px var(--titulos); text-align: center; background: var(--sol-suave); border: 2px solid var(--tinta); border-radius: 10px; }
@@ -523,7 +532,12 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
   .niveles-portada { flex-direction: column; gap: 22px; }
   .niveles-portada li:not(:last-child)::after { display: none; }
 }
+/* Con «reducir movimiento» se apagan latidos y rebotes, pero se mantienen el zum de la portada y el viaje de la
+   cámara: muestran a dónde se va dentro del cuerpo. El túnel del viaje sí se quita. */
 @media (prefers-reduced-motion: reduce) {
-  .escena-demo { transition: none; }
+  .escena-demo.activa { transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.5s ease 0.45s !important; }
+  .escena-demo.pasada { transition: transform 1.5s cubic-bezier(0.55, 0, 0.75, 0.2), opacity 0.6s ease 0.8s !important; }
+  .escena-demo.futura { transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 0.5s !important; }
   .dibujo-arteria .placa { transform: none; }
+  .vista::after { display: none; }
 }

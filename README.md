@@ -166,7 +166,7 @@ Revisa el cambio con `git diff` y súbelo en un commit tuyo (RN-12: la IA nunca 
 - **Más espacio para el 3D:** las opciones (capas, ambiente, calidad) están en el cajón **Ajustes** de la esquina del 3D; «Comparar con sano» va como botón sobre el 3D. El cambio de escala y el final del viaje salen como avisos flotantes, sin mover la pantalla.
 - **Pantalla completa:** botón de la esquina del 3D o tecla **F**. Dentro quedan los subtítulos, las preguntas, la etapa actual y un botón flotante de reproducir y pausar.
 - **«Así se siente»:** al empezar cada etapa, una tarjeta animada sobre el 3D con lo que nota la persona (los síntomas citados de la etapa, con un icono cada uno).
-- **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; los cambios entre etapas se suavizan en vez de saltar.
+- **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; entre lugares lejanos (del ojo al pie) la cámara se aleja hasta ver los dos y se acerca al segundo (2,4 s). Al saltar a otra etapa, la cámara viaja al lugar de esa etapa. Los cambios entre etapas se suavizan en vez de saltar. La portada hace el mismo zum: del cuerpo al corazón y del corazón a la arteria, y se puede pausar.
 - **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en la portada, el menú, la bienvenida, el simulador y Ajustes.
 
 ## Módulos

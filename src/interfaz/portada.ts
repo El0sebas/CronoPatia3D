@@ -47,42 +47,63 @@ const NIVELES: [string, string][] = [
   ['Tejido', 'Y entras hasta ver qué pasa por dentro.'],
 ];
 
-/** Visor animado de la portada: recorre cuerpo → órgano → tejido mientras pasan los años en una línea de tiempo. */
+/**
+ * Visor animado de la portada: recorre cuerpo → órgano → tejido mientras pasan los años en una línea de tiempo.
+ * Cada cambio es un zum hacia el lugar: la escena que se va crece hacia su punto de interés (el corazón, luego la
+ * arteria) y la siguiente nace de ese mismo punto. Al volver a empezar, el zum va al revés (se aleja).
+ * Se puede pausar (WCAG 2.2.2); el zum se mantiene aunque el sistema pida reducir movimiento, sin los latidos.
+ */
 function visorDemo(imagenOrgano?: string) {
   const escenas = [
-    el('div', { className: 'escena-demo activa' }, svg(CUERPO, 'dibujo-cuerpo')),
-    el('div', { className: 'escena-demo' }, imagenOrgano ? el('img', { src: imagenOrgano, alt: '' }) : svg(CUERPO, 'dibujo-cuerpo')),
-    el('div', { className: 'escena-demo' }, svg(ARTERIA, 'dibujo-arteria')),
+    el('div', { className: 'escena-demo e1 activa' }, svg(CUERPO, 'dibujo-cuerpo')),
+    el('div', { className: 'escena-demo e2 futura' }, imagenOrgano ? el('img', { src: imagenOrgano, alt: '' }) : svg(CUERPO, 'dibujo-cuerpo')),
+    el('div', { className: 'escena-demo e3 futura' }, svg(ARTERIA, 'dibujo-arteria')),
   ];
   const pastillas = NIVELES.map(([n], i) => el('span', { className: i ? '' : 'activa' }, n));
   const pie = el('p', { className: 'pie-demo' }, NIVELES[0][1]);
   const anios = el('span', { className: 'anios-demo' }, 'Año 0');
   const barra = el('span', { className: 'barra-demo' }, el('span', {}));
+  const pausa = el('button', { type: 'button', className: 'pausa-demo', 'aria-label': 'Pausar la animación', title: 'Pausar la animación' }, icono('pausar'));
   const elemento = el(
     'div',
-    { className: 'visor-demo', role: 'img', 'aria-label': 'Animación: la vista pasa del cuerpo entero al corazón y luego al interior de una arteria, mientras avanzan los años.' },
-    el('div', { className: 'pastillas-demo' }, ...pastillas),
-    el('div', { className: 'escenario-demo' }, ...escenas),
-    el('div', { className: 'tiempo-demo' }, icono('reproducir'), barra, anios),
+    { className: 'visor-demo' },
+    el('div', { className: 'pastillas-demo', 'aria-hidden': 'true' }, ...pastillas),
+    el(
+      'div',
+      { className: 'escenario-demo', role: 'img', 'aria-label': 'Animación: la vista se acerca del cuerpo entero al corazón y luego al interior de una arteria, mientras avanzan los años.' },
+      ...escenas,
+    ),
+    el('div', { className: 'tiempo-demo' }, pausa, barra, anios),
     pie,
   );
   let i = 0;
   let anio = 0;
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pausado = false;
+  pausa.onclick = () => {
+    pausado = !pausado;
+    pausa.replaceChildren(icono(pausado ? 'reproducir' : 'pausar'));
+    pausa.setAttribute('aria-label', pausado ? 'Seguir la animación' : 'Pausar la animación');
+    pausa.title = pausa.getAttribute('aria-label')!;
+    elemento.classList.toggle('en-pausa', pausado);
+  };
   const reloj = setInterval(() => {
     if (!elemento.isConnected) return clearInterval(reloj);
+    if (pausado) return;
     anio = (anio + 1) % 61;
     anios.textContent = `Año ${anio}`;
     (barra.firstChild as HTMLElement).style.width = `${(anio / 60) * 100}%`;
     const nuevo = Math.min(Math.floor(anio / 20), 2);
     if (nuevo === i) return;
-    escenas[i].classList.remove('activa');
-    pastillas[i].classList.remove('activa');
     i = nuevo;
-    escenas[i].classList.add('activa');
-    pastillas[i].classList.add('activa');
+    // Las de antes quedan «atrás» (crecidas hacia su punto), las de después «adelante» (pequeñas en su origen).
+    escenas.forEach((e, k) => {
+      e.classList.toggle('pasada', k < i);
+      e.classList.toggle('activa', k === i);
+      e.classList.toggle('futura', k > i);
+    });
+    pastillas.forEach((p, k) => p.classList.toggle('activa', k === i));
     pie.textContent = NIVELES[i][1];
-  }, quieto ? 1e9 : 160);
+  }, 160);
   return elemento;
 }
 

@@ -1,7 +1,8 @@
 import { leerJson as leer } from './leer-json';
 import { describe, expect, test } from 'vitest';
 import { cargarEnfermedad, cargarIndice, type EnfermedadCargada } from '../src/datos/cargador';
-import { validarEnfermedad } from '../src/datos/validar';
+import { validarCatalogos, validarEnfermedad } from '../src/datos/validar';
+import type { CatalogoEstructuras, Glosario } from '../src/datos/tipos';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -14,6 +15,20 @@ describe('datos reales (T-18)', () => {
       const datos = await cargarEnfermedad('public/datos/', entrada, leer);
       expect(validarEnfermedad(datos, 'presentacion'), entrada.id).toEqual([]);
     }
+  });
+
+  test('los catálogos comunes de la app pasan el validador en desarrollo (campos, ids, citas y límites)', async () => {
+    const estructuras = (await leer('public/datos/estructuras.json')) as CatalogoEstructuras;
+    const glosario = ((await leer('public/datos/glosario.json').catch(() => null)) ?? { fuentes: [], terminos: [] }) as Glosario;
+    expect(validarCatalogos(estructuras, glosario, 'desarrollo')).toEqual([]);
+  });
+
+  test('la revisión de catálogos rechaza una estructura sin cita o con id con tilde', () => {
+    const roto = structuredClone(estructuras) as unknown as CatalogoEstructuras;
+    roto.estructuras[0].citas = [];
+    roto.estructuras[1].id = 'nodo_ñ';
+    const problemas = validarCatalogos(roto, glosario as unknown as Glosario, 'desarrollo');
+    expect(problemas.map((p) => p.detalle)).toEqual(expect.arrayContaining(['falta una cita para descripcion', 'solo minúsculas, números, _ y -, sin tildes ni ñ']));
   });
 
   test('el validador completo acepta el ejemplo en desarrollo y rechaza una copia rota', () => {

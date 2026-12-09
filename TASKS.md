@@ -2016,7 +2016,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-63 Script de Blender: recorte y renombrado | IA (asistente) | Completada | evidencias/T-63/lista-nodos.txt y corazon-renombrado.png: el GLB de prueba tiene los 7 nodos renombrados al español sin tildes (ventriculo_izquierdo, arteria_coronaria_derecha…) con nombreOriginal y capa en sus extras, y carga en Three.js sin errores |
 | T-64 Script de Blender: capas y exportación | IA (asistente) | Pendiente | — |
 | T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
-| T-66 Estructuras de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-66 Estructuras de aterosclerosis | IA (asistente) | Completada | evidencias/T-66: 12 estructuras en public/datos/estructuras.json (9 de Z-Anatomy, cuyos nombres existen y se exportan renombradas, y 3 capas de la pared arterial del modelo propio), cada una con descripción ≤ 30 palabras y cita con ubicación, fragmento y traducción; el catálogo pasa el validador en desarrollo; ninguna cita marcada como verificada |
 | T-67 Contenido médico de aterosclerosis | IA (asistente) | Pendiente | — |
 | T-68 Guion de aterosclerosis | IA (asistente) | Pendiente | — |
 | T-69 Preguntas y glosario de aterosclerosis | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 63 de 101
+- **Tareas completadas:** 64 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-63. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-66. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

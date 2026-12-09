@@ -1,0 +1,285 @@
+{
+  "fuentes": [
+    {
+      "id": "nhlbi-flujo-sanguineo",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), Institutos Nacionales de Salud de EE. UU. Cómo funciona el corazón: cómo fluye la sangre por el corazón. Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/corazon/flujo-sanguineo",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "seer-estructura-corazon",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), Institutos Nacionales de Salud de EE. UU. SEER Training Modules: Structure of the Heart (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "seer-circulacion",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), Institutos Nacionales de Salud de EE. UU. SEER Training Modules: Circulatory Pathways (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/pathways.html",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "seer-vasos",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), Institutos Nacionales de Salud de EE. UU. SEER Training Modules: Classification & Structure of Blood Vessels (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
+      "consultada": "2026-12-08"
+    }
+  ],
+  "estructuras": [
+    {
+      "id": "arteria_coronaria_izquierda",
+      "nombreOriginal": "Left coronary artery",
+      "nombre": "Arteria coronaria izquierda",
+      "capa": "vasos",
+      "descripcion": "Arteria que lleva sangre al lado izquierdo del corazón: la aurícula y el ventrículo izquierdos y el tabique entre los ventrículos.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
+          "fragmento": "La arteria coronaria izquierda suministra sangre al lado izquierdo del corazón, incluidos la aurícula y el ventrículo izquierdos y el tabique entre los ventrículos.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "arteria_interventricular_anterior",
+      "nombreOriginal": "Anterior interventricular artery",
+      "nombre": "Arteria descendente anterior izquierda",
+      "capa": "vasos",
+      "descripcion": "Rama de la arteria coronaria izquierda que lleva sangre a partes de los ventrículos derecho e izquierdo.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
+          "fragmento": "La arteria descendente anterior izquierda también se ramifica desde la arteria coronaria izquierda y suministra sangre a partes de los ventrículos derecho e izquierdo",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "arteria_circunfleja",
+      "nombreOriginal": "Circumflex artery of heart",
+      "nombre": "Arteria circunfleja",
+      "capa": "vasos",
+      "descripcion": "Rama de la arteria coronaria izquierda que lleva sangre a parte del ventrículo izquierdo.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
+          "fragmento": "La arteria circunfleja se ramifica desde la arteria coronaria izquierda e irriga sangre a parte del ventrículo izquierdo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "arteria_coronaria_derecha",
+      "nombreOriginal": "Right coronary artery",
+      "nombre": "Arteria coronaria derecha",
+      "capa": "vasos",
+      "descripcion": "Arteria que lleva sangre a la aurícula derecha y a partes de los dos ventrículos.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
+          "fragmento": "La arteria coronaria derecha suministra sangre a la aurícula derecha y a partes de los dos ventrículos.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "aorta_ascendente",
+      "nombreOriginal": "Ascending aorta",
+      "nombre": "Aorta ascendente",
+      "capa": "vasos",
+      "descripcion": "Parte de la aorta, la gran arteria por la que la sangre sale del corazón hacia el resto del cuerpo. De ella nacen las arterias coronarias.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección sobre cómo fluye la sangre por el corazón",
+          "fragmento": "Cuando la sangre sale del corazón hacia el resto del cuerpo, lo hace a través de una arteria de gran tamaño llamada aorta.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-circulacion",
+          "ubicacion": "Sección «Systemic Circuit»",
+          "fragmento": "The coronary arteries are the only vessels that branch from the ascending aorta.",
+          "traduccion": "Las arterias coronarias son los únicos vasos que se ramifican desde la aorta ascendente.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "ventriculo_izquierdo",
+      "nombreOriginal": "Left ventricle",
+      "nombre": "Ventrículo izquierdo",
+      "capa": "organos",
+      "descripcion": "Cámara de pared gruesa que bombea con fuerza la sangre fuera del corazón hacia los tejidos de todo el cuerpo.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The two ventricles are thick-walled chambers that forcefully pump blood out of the heart.",
+          "traduccion": "Los dos ventrículos son cámaras de pared gruesa que bombean con fuerza la sangre fuera del corazón.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-circulacion",
+          "ubicacion": "Sección «Systemic Circuit»",
+          "fragmento": "The left ventricle is the pump for the systemic circuit, which provides the blood supply for the tissue cells of the body.",
+          "traduccion": "El ventrículo izquierdo es la bomba del circuito sistémico, que lleva sangre a las células de los tejidos del cuerpo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "ventriculo_derecho",
+      "nombreOriginal": "Right ventricle",
+      "nombre": "Ventrículo derecho",
+      "capa": "organos",
+      "descripcion": "Cámara de pared gruesa que bombea la sangre fuera del corazón hacia los pulmones.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The two ventricles are thick-walled chambers that forcefully pump blood out of the heart.",
+          "traduccion": "Los dos ventrículos son cámaras de pared gruesa que bombean con fuerza la sangre fuera del corazón.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-circulacion",
+          "ubicacion": "Sección «Pulmonary Circuit»",
+          "fragmento": "The pump for the pulmonary circuit, which circulates blood through the lungs, is the right ventricle.",
+          "traduccion": "La bomba del circuito pulmonar, que hace circular la sangre por los pulmones, es el ventrículo derecho.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "auricula_izquierda",
+      "nombreOriginal": "Left atrium",
+      "nombre": "Aurícula izquierda",
+      "capa": "organos",
+      "descripcion": "Cámara de pared delgada que recibe la sangre rica en oxígeno de las venas pulmonares.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The two atria are thin-walled chambers that receive blood from the veins.",
+          "traduccion": "Las dos aurículas son cámaras de pared delgada que reciben la sangre de las venas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The right atrium receives deoxygenated blood from systemic veins; the left atrium receives oxygenated blood from the pulmonary veins.",
+          "traduccion": "La aurícula derecha recibe sangre desoxigenada de las venas sistémicas; la aurícula izquierda recibe sangre oxigenada de las venas pulmonares.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "auricula_derecha",
+      "nombreOriginal": "Right atrium",
+      "nombre": "Aurícula derecha",
+      "capa": "organos",
+      "descripcion": "Cámara de pared delgada que recibe la sangre pobre en oxígeno que vuelve de los tejidos del cuerpo por las venas.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The two atria are thin-walled chambers that receive blood from the veins.",
+          "traduccion": "Las dos aurículas son cámaras de pared delgada que reciben la sangre de las venas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-estructura-corazon",
+          "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
+          "fragmento": "The right atrium receives deoxygenated blood from systemic veins; the left atrium receives oxygenated blood from the pulmonary veins.",
+          "traduccion": "La aurícula derecha recibe sangre desoxigenada de las venas sistémicas; la aurícula izquierda recibe sangre oxigenada de las venas pulmonares.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-circulacion",
+          "ubicacion": "Sección «Systemic Circuit»",
+          "fragmento": "From the tissue capillaries, the deoxygenated blood returns through a system of veins to the right atrium of the heart.",
+          "traduccion": "Desde los capilares de los tejidos, la sangre desoxigenada vuelve por un sistema de venas a la aurícula derecha del corazón.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "intima_arterial",
+      "nombreOriginal": "modelo propio: nivel tejido",
+      "nombre": "Túnica íntima",
+      "capa": "vasos",
+      "descripcion": "Capa más interna de la pared de una arteria: una sola capa de células planas sobre una membrana de tejido conectivo con fibras elásticas.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-vasos",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "The innermost layer, the tunica intima (also called tunica interna), is simple squamous epithelium surrounded by a connective tissue basement membrane with elastic fibers.",
+          "traduccion": "La capa más interna, la túnica íntima (también llamada túnica interna), es un epitelio plano simple rodeado por una membrana basal de tejido conectivo con fibras elásticas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "media_arterial",
+      "nombreOriginal": "modelo propio: nivel tejido",
+      "nombre": "Túnica media",
+      "capa": "vasos",
+      "descripcion": "Capa intermedia de la pared arterial, sobre todo de músculo liso; suele ser la más gruesa. Sostiene el vaso y cambia su diámetro para regular flujo y presión.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-vasos",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "The middle layer, the tunica media, is primarily smooth muscle and is usually the thickest layer. It not only provides support for the vessel but also changes vessel diameter to regulate blood flow and blood pressure.",
+          "traduccion": "La capa del medio, la túnica media, es sobre todo músculo liso y suele ser la más gruesa. No solo sostiene el vaso, también cambia su diámetro para regular el flujo y la presión de la sangre.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "adventicia_arterial",
+      "nombreOriginal": "modelo propio: nivel tejido",
+      "nombre": "Túnica adventicia",
+      "capa": "vasos",
+      "descripcion": "Capa más externa de la pared arterial, de tejido conectivo con fibras elásticas y de colágeno; une el vaso a los tejidos que lo rodean.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-vasos",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "The outermost layer, which attaches the vessel to the surrounding tissue, is the tunica externa or tunica adventitia. This layer is connective tissue with varying amounts of elastic and collagenous fibers.",
+          "traduccion": "La capa más externa, que une el vaso al tejido que lo rodea, es la túnica externa o túnica adventicia. Es tejido conectivo con cantidades variables de fibras elásticas y de colágeno.",
+          "verificada": false
+        }
+      ]
+    }
+  ]
+}

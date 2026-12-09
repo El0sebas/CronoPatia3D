@@ -1,5 +1,5 @@
 import type { EnfermedadCargada } from './cargador';
-import type { CampoMedico, Cita, Fuente } from './tipos';
+import type { CampoMedico, CatalogoEstructuras, Cita, Fuente, Glosario } from './tipos';
 
 /** Un problema en los datos: qué elemento, qué regla y el detalle (spec §13). */
 export interface ProblemaDatos {
@@ -258,6 +258,22 @@ export function revisarLimites({ enfermedad: e, estructuras, glosario }: Enferme
   }
   if (e.diagnostico.hasta <= e.diagnostico.desde) mal('Diagnóstico', 'debe ser un rango, no un momento exacto (RN-14)');
   return problemas;
+}
+
+/**
+ * Los catálogos comunes por sí solos (spec §16, paso 3): campos, ids sin tildes, citas y límites de estructuras
+ * y términos. Así se validan antes de que una enfermedad del índice los use.
+ */
+export function validarCatalogos(estructuras: CatalogoEstructuras, glosario: Glosario, version: Version): ProblemaDatos[] {
+  const vacia = { diagnostico: { citas: [{ campo: 'diagnostico', fuente: '-', ubicacion: '-', fragmento: '-', verificada: true }] }, etapas: [], preguntas: [], fuentes: [] };
+  const datos = { enfermedad: vacia, estructuras, glosario } as unknown as EnfermedadCargada;
+  const campos = revisarCampos(datos).filter((p) => !p.elemento.startsWith('Enfermedad') && !p.elemento.startsWith('Diagnóstico'));
+  if (campos.length) return campos;
+  const ids = [...estructuras.estructuras, ...glosario.terminos].map((x) => x.id);
+  const malId = ids.filter((id) => !/^[a-z0-9_-]+$/.test(id)).map((id) => ({ elemento: id, regla: 'id', detalle: 'solo minúsculas, números, _ y -, sin tildes ni ñ' }));
+  const repetidos = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))].map((id) => ({ elemento: id, regla: 'id', detalle: 'id repetido' }));
+  const limites = revisarLimites({ ...datos, enfermedad: { ...vacia, narraciones: [], diagnostico: { desde: 0, hasta: 1 } } } as unknown as EnfermedadCargada);
+  return [...malId, ...repetidos, ...revisarCitas(datos, version).filter((p) => p.elemento !== 'Diagnóstico'), ...limites];
 }
 
 /** Todas las revisiones juntas. Si faltan campos, las demás no se ejecutan para no fallar con datos incompletos. */

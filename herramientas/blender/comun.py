@@ -13,6 +13,7 @@ import bpy
 ID_VALIDO = re.compile(r"^[a-z0-9_]+$")  # español sin tildes ni ñ (constitución §5)
 CAPAS = {"piel", "musculos", "esqueleto", "organos", "vasos"}
 ESCENA = "cronopatia"
+PROPIO = "modelo propio"  # nombreOriginal de las estructuras que no salen de Z-Anatomy
 
 
 def argumentos() -> list[str]:
@@ -28,6 +29,8 @@ def leer_lista(ruta: str) -> list[dict]:
     """Estructuras a conservar: una lista o un catálogo `{"estructuras": [...]}` con `id` y `nombreOriginal`."""
     datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
     lista = datos["estructuras"] if isinstance(datos, dict) else datos
+    # Las del nivel tejido las modela el proyecto (T-71): no están en Z-Anatomy.
+    lista = [e for e in lista if not e.get("nombreOriginal", "").startswith(PROPIO)]
     errores = []
     for e in lista:
         if not ID_VALIDO.match(e.get("id", "")):

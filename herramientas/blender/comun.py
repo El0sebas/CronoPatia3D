@@ -93,9 +93,10 @@ def exportar(salida: str, objetos: list[bpy.types.Object], draco: bool) -> None:
     if draco and not draco_disponible():
         sys.exit("Este Blender no trae Draco (el módulo bpy de pip no lo incluye): usa la aplicación completa de Blender 5.2 LTS")
     escena = bpy.data.scenes[ESCENA]
+    capa_vista = escena.view_layers[0]
     for o in escena.objects:
-        o.select_set(o in objetos)
-    with bpy.context.temp_override(scene=escena, view_layer=escena.view_layers[0]):
+        o.select_set(o in objetos, view_layer=capa_vista)
+    with bpy.context.temp_override(scene=escena, view_layer=capa_vista):
         bpy.ops.export_scene.gltf(
             filepath=str(salida),
             export_format="GLB",

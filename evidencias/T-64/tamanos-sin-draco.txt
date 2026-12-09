@@ -1,0 +1,2 @@
+/tmp/cuerpo-prueba/cuerpo-piel.glb: 0.62 MB · 1 nodos · 17060 vértices · 37 s
+    piel                       17060 vértices

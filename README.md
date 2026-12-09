@@ -124,6 +124,10 @@ blender -b -P herramientas/blender/organo-tuberculosis.py -- Z-Anatomy/Startup.b
 python3 herramientas/sesion/efectos-tuberculosis.py public/datos/enfermedades/tuberculosis.json encuadres.json
 ```
 
+### Medir los fps de cada enfermedad (T-88)
+
+En el portátil de la presentación, con `npm run dev`: abre las herramientas del navegador (F12), pulsa `Ctrl+Shift+P`, escribe **«Show frame rate»** y actívalo. Elige la enfermedad y reproduce 60 s en calidad alta. Repite con la vista sano vs. enfermo en calidad básica, y anota el mínimo de fps (criterio: ≥ 30). Los pasos detallados están en `evidencias/T-88/adelanto.md`.
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

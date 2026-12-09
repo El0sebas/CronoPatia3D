@@ -179,8 +179,8 @@ body:has(.franja-desarrollo) .simulador { height: calc(100vh - 24px); }
 .tiempo .botones > button.principal { min-width: 150px; font-size: 19px; }
 .reloj-texto { font: 600 18px var(--titulos); padding: 4px 12px; background: var(--sol-suave); border: 2px solid var(--tinta); border-radius: 12px; }
 .velocidad { font-weight: 700; }
-.curso-tipico { position: absolute; right: 0; top: -2px; color: var(--tenue); font-size: 15px; font-weight: 700; }
-.cursor { position: relative; margin-top: 8px; }
+.curso-tipico { position: absolute; right: 0; top: -22px; color: var(--tenue); font-size: 15px; font-weight: 700; }
+.cursor { position: relative; margin-top: 26px; }
 .cursor input[type='range'] { width: 100%; accent-color: var(--coral); margin: 0; height: 22px; }
 .tramos { display: flex; font-size: 14px; color: var(--tenue); font-weight: 700; }
 .tramos span { flex: 1; border-left: 2px solid var(--tinta); padding-left: 6px; }

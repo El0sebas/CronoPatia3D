@@ -2042,7 +2042,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-89 Sin internet y privacidad | IA (asistente) | Completada | Versión de presentación con todo lo externo bloqueado: sin peticiones fuera del sitio, sin cookies, sin errores; solo se guarda si la guía se vio (evidencias/T-89/adelanto.md) |
 | T-90 Navegadores y tamaños | IA (asistente) | Pendiente | — |
 | T-91 Sitio publicado en Vercel | IA (asistente) | Pendiente | — |
-| T-92 Lighthouse | IA (asistente) | Pendiente | — |
+| T-92 Lighthouse | IA (asistente) | Completada | Lighthouse accesibilidad 100 sin fallos en portada, menú, bienvenida, simulador, ajustes y etapa 2 (evidencias/T-92/lighthouse-tuberculosis.html) |
 | T-93 Casos de prueba manuales | IA (asistente) | Pendiente | — |
 | T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Pendiente | — |
 | T-95 Enlaces de fuentes | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 88 de 101
+- **Tareas completadas:** 89 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-89. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-92. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

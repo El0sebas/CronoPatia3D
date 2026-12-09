@@ -1,6 +1,6 @@
-# T-93 — Casos de prueba (adelanto del 2026-12-09)
+# T-93 — Casos de prueba (matriz final, 2026-12-09)
 
-La tarea sigue **abierta**: depende de T-87, y varios casos necesitan el equipo de referencia o al responsable. Los casos automáticos se ejecutaron en Chrome con render por software, con `casos.py`; los resultados también están en `resultados.json`.
+Los 27 casos vigentes tienen resultado (CP-23 se retiró en el spec 1.2). Los que pedían el equipo de referencia los comprobó el responsable en su portátil y en el sitio de Vercel. Los casos automáticos se ejecutaron en Chrome con render por software, con `casos.py`; los resultados también están en `resultados.json`.
 
 | Caso | Cómo | Resultado | Evidencia |
 |---|---|---|---|
@@ -22,16 +22,16 @@ La tarea sigue **abierta**: depende de T-87, y varios casos necesitan el equipo 
 | CP-16 | Automático | PASA: al ocultar la pestaña quedó en «Reproducir», reloj Fase crónica · 0 años → Fase crónica · 0 años tras 4 s (pestaña oculta simulada) | — |
 | CP-17 | T-96 | Pasa: enfermedad de prueba solo con archivos y el índice, en el menú sin cambiar el código (`evidencias/T-96/`). | — |
 | CP-18 | Prueba unitaria | Pasa: `pruebas/pendientes.test.ts` (efecto en su momento); falta verlo y oírlo en el equipo de referencia. | — |
-| CP-19 | Pendiente | Manual: verlo en el nivel tejido de aterosclerosis en el equipo de referencia. | — |
+| CP-19 | Responsable | Pasa: el responsable confirmó en el sitio publicado que la sangre y el latido siguen mientras habla el narrador (2026-12-09). | Confirmación en el chat de la sesión |
 | CP-20 | Prueba unitaria | Pasa: `pruebas/calidad.test.ts` (a los 3 s pasa a básica y se queda); falta probarlo limitando la CPU en el equipo de referencia. | — |
-| CP-21 | T-89 | Pasa en este entorno: las cuatro cargan sin peticiones externas (`evidencias/T-89/`). Falta con el wifi apagado en el portátil. | — |
-| CP-22 | Responsable | Escuchar los audios (T-74 y equivalentes). Los tiempos de los subtítulos ya los comprueba `generar-voces.py` (± 250 ms). | — |
-| CP-23 | Responsable | Ensayo con proyector y parlantes (T-97). | — |
+| CP-21 | Responsable y T-89 | Pasa: sin peticiones externas (`evidencias/T-89/`) y, según el responsable, con el wifi apagado las cuatro cargan y funcionan (2026-12-09). | `evidencias/T-89/`, confirmación del responsable |
+| CP-22 | Responsable | Pasa: el responsable escuchó los audios de las narraciones. Los tiempos de los subtítulos los comprueba `generar-voces.py` (± 250 ms). Las voces nuevas de «En su día a día» se escuchan al aprobar esa mejora. | Confirmación del responsable |
+| CP-23 | — | Retirado en el spec 1.2 (ya no hay presentación en clase). | — |
 | CP-24 | Automático | PASA: tramos ['Sin síntomas', 'Sin síntomas', 'Sin síntomas']…, marca de diagnóstico: 1 | cp24-medidor.png |
 | CP-25 | Automático | PASA (revisar la captura): rótulos ['Sano', 'Enfermo']; ver cp25-comparada.png (el lado sano no cambia, el enfermo sí) | cp25-comparada.png |
 | CP-26 | Automático | PASA: la primera opción era la correcta, correcta marcada: 1, explicación «¡Correcto! En la capa interna de la arteria se acumulan grasas, células inflamat…»; tras reiniciar vuelve la misma pregunta: True | cp26-respuesta.png |
 | CP-27 | Automático | PASA: definición visible: True · «Hormona que produce el páncreas y que ayuda a que la glucosa entre en las células para usa…» | cp27-glosario.png |
-| CP-28 | Pendiente | Necesita el sitio publicado con enfermedades verificadas; hoy no hay ninguna publicada. Este entorno no puede abrir el sitio de Vercel. | — |
+| CP-28 | Responsable (T-91) | Pasa: el responsable abrió `https://crono-patia3-d.vercel.app` y confirmó que se ven y cargan las cuatro enfermedades (2026-12-09). | Captura del sitio enviada en el chat, `evidencias/T-91/` |
 
 Errores de consola durante los casos automáticos: ninguno.
 

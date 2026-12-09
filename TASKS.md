@@ -2003,7 +2003,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 | T-89 Sin internet y privacidad | IA (asistente) | Completada | Versión publicada con todo lo externo bloqueado: sin peticiones fuera del sitio, sin cookies, sin errores; solo se guarda si la guía se vio (evidencias/T-89/adelanto.md) |
 | T-91 Sitio publicado en Vercel | IA (asistente) | Completada | evidencias/T-91/resultado.md: el responsable confirmó el sitio en Vercel con las cuatro enfermedades |
 | T-92 Lighthouse | IA (asistente) | Completada | Lighthouse accesibilidad 100 sin fallos en portada, menú, bienvenida, simulador, ajustes y etapa 2 (evidencias/T-92/lighthouse-tuberculosis.html) |
-| T-93 Casos de prueba manuales | IA (asistente) | Pendiente | — |
+| T-93 Casos de prueba manuales | IA (asistente) | Completada | evidencias/T-93/adelanto.md: matriz con los 27 casos vigentes (CP-23 retirado) |
 | T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Completada | git log -G'"verificada": true' -- public/datos: el único commit que marca citas verificadas es bd5db96 del responsable (El0sebas); cerrada a pedido del responsable el 2026-12-09 |
 | T-95 Enlaces de fuentes | IA (asistente) | Completada | evidencias/T-95/resultado.md: el responsable confirmó que los enlaces abren |
 | T-96 Ruta de nuevas enfermedades | IA (asistente) | Completada | Enfermedad de prueba desde la plantilla en copia temporal: pasa el validador, aparece en el menú y carga con vite build y vite preview sin cambiar el código; no se subió (evidencias/T-96/) |
@@ -2026,7 +2026,7 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 97 de 99
+- **Tareas completadas:** 98 de 99
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-95. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-93. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

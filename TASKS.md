@@ -2039,7 +2039,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Tuberculosis: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 84 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,2 s) |
 | T-87 Pruebas automáticas | IA (asistente) | Completada | vitest run: 31 archivos y 121 pruebas pasan, incluida la de datos reales en modo presentación con las 4 enfermedades; 430 citas verificadas (evidencias/T-87/adelanto.md) |
 | T-88 Rendimiento por enfermedad | IA (asistente) | Pendiente | — |
-| T-89 Sin internet y privacidad | IA (asistente) | Pendiente | — |
+| T-89 Sin internet y privacidad | IA (asistente) | Completada | Versión de presentación con todo lo externo bloqueado: sin peticiones fuera del sitio, sin cookies, sin errores; solo se guarda si la guía se vio (evidencias/T-89/adelanto.md) |
 | T-90 Navegadores y tamaños | IA (asistente) | Pendiente | — |
 | T-91 Sitio publicado en Vercel | IA (asistente) | Pendiente | — |
 | T-92 Lighthouse | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 87 de 101
+- **Tareas completadas:** 88 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-87. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-89. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

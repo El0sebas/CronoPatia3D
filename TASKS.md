@@ -2012,7 +2012,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-59 Avisos permanentes | IA (asistente) | Completada | evidencias/T-59: en desarrollo la franja 'Contenido sin verificar' se ve en inicio y simulador (sin tapar nada); en la compilación de presentación no existe (0 archivos en dist) y la misma enfermedad con citas sin verificar no carga (24 problemas); 'Material educativo…' y 'Curso típico' siempre visibles (CP-08) |
 | T-60 Pantalla de créditos | IA (asistente) | Completada | evidencias/T-60: los 5 recursos de creditos.json aparecen con autor, licencia, enlace y cambios (comprobado uno por uno contra el archivo); el foco empieza en 'Volver al menú' y Enter vuelve al inicio (CA-13) |
 | T-61 Integración completa | IA (asistente) | Completada | evidencias/T-61/recorrido-completo.mp4 y recorrido.txt: la enfermedad de ejemplo se recorre de principio a fin con voz y preguntas (n1, pregunta p1, cambio de escala, n2 con encuadre en tejido, final) sin errores; CP-16: con la pestaña oculta 5 s queda en pausa sin avanzar; CP-15: cambiar de enfermedad con una pregunta abierta la cierra y carga desde cero con un solo lienzo |
-| T-62 Script de voces | IA (asistente) | Pendiente | — |
+| T-62 Script de voces | IA (asistente) | Completada | evidencias/T-62: con la narración de ejemplo, n1.mp3 (5,51 s; segmentos 0,00–3,34 y 3,59–5,45) y n2.mp3 (4,88 s) coinciden con los tiempos escritos en el JSON; ffmpeg encuentra el silencio entre segmentos donde dice el JSON, y la comprobación avisa si un corte o el final no coinciden |
 | T-63 Script de Blender: recorte y renombrado | IA (asistente) | Pendiente | — |
 | T-64 Script de Blender: capas y exportación | IA (asistente) | Pendiente | — |
 | T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 61 de 101
+- **Tareas completadas:** 62 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-61. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-62. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

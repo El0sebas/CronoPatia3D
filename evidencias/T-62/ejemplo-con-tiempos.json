@@ -1,0 +1,541 @@
+{
+  "id": "ejemplo",
+  "nombre": "Enfermedad de ejemplo [EJEMPLO — no es contenido médico]",
+  "estructuras": [
+    "nodo_a",
+    "nodo_b"
+  ],
+  "diagnostico": {
+    "fase": "aguda",
+    "desde": 0,
+    "hasta": 2,
+    "citas": [
+      {
+        "campo": "diagnostico",
+        "fuente": "fuente-ejemplo",
+        "ubicacion": "sección 1",
+        "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+        "verificada": false
+      }
+    ]
+  },
+  "niveles": [
+    {
+      "id": "cuerpo",
+      "modelos": [
+        "modelo-ejemplo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          0,
+          6
+        ],
+        "objetivo": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "organos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "respiracion"
+      ]
+    },
+    {
+      "id": "tejido",
+      "modelos": [
+        "modelo-ejemplo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          0,
+          3
+        ],
+        "objetivo": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "organos",
+        "vasos"
+      ],
+      "etapas": [
+        "e2",
+        "e3"
+      ],
+      "ambiente": [
+        "latido",
+        "flujo",
+        "zumbido"
+      ]
+    }
+  ],
+  "efectos": [
+    {
+      "clave": "crecer",
+      "nodo": "nodo_a",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "aparecer",
+      "nodo": "nodo_b",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "lesion",
+      "nodo": "nodo_a",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "agrandar",
+      "nodo": "nodo_b",
+      "tipo": "escala",
+      "parametros": {
+        "max": 1.5
+      }
+    },
+    {
+      "clave": "latido",
+      "nodo": "nodo_b",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": "latido.ritmo",
+      "parametros": {
+        "clip": "latir"
+      }
+    },
+    {
+      "clave": "sangre",
+      "nodo": "camino",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "camino",
+        "color": "#c0392b",
+        "cantidadMax": 200,
+        "velocidad": "flujo.intensidad"
+      }
+    },
+    {
+      "clave": "girar",
+      "nodo": "nodo_a",
+      "tipo": "animacion",
+      "parametros": {
+        "clip": "girar"
+      }
+    }
+  ],
+  "sonidos": [
+    {
+      "id": "latido",
+      "tipo": "latido",
+      "parametros": {
+        "ritmo": 70,
+        "volumen": 0.6
+      }
+    },
+    {
+      "id": "flujo",
+      "tipo": "flujo",
+      "parametros": {
+        "intensidad": 0.5,
+        "volumen": 0.4
+      }
+    },
+    {
+      "id": "respiracion",
+      "tipo": "respiracion",
+      "parametros": {
+        "ritmo": 14,
+        "volumen": 0.3
+      }
+    },
+    {
+      "id": "impacto",
+      "tipo": "impacto",
+      "parametros": {
+        "intensidad": 0.8
+      }
+    },
+    {
+      "id": "zumbido",
+      "tipo": "zumbido",
+      "parametros": {
+        "tono": 80,
+        "volumen": 0.2
+      }
+    }
+  ],
+  "fases": [
+    {
+      "id": "cronica",
+      "nombre": "Fase crónica",
+      "unidad": "anio",
+      "duracion": 40,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        },
+        {
+          "valor": 5,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "aguda",
+      "nombre": "Fase aguda",
+      "unidad": "hora",
+      "duracion": 6,
+      "velocidades": [
+        {
+          "valor": 10,
+          "unidad": "segundo"
+        },
+        {
+          "valor": 1,
+          "unidad": "minuto"
+        },
+        {
+          "valor": 1,
+          "unidad": "hora"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "minuto"
+      }
+    }
+  ],
+  "etapas": [
+    {
+      "id": "e1",
+      "fase": "cronica",
+      "inicio": 0,
+      "fin": 20,
+      "nombre": "Etapa e1 [EJEMPLO — no es contenido médico]",
+      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e1.",
+      "rango": "10–20 años (ficticio)",
+      "sintomas": [
+        "Síntoma ficticio de e1"
+      ],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [],
+      "estadoVisual": {
+        "crecer": 0,
+        "aparecer": 0,
+        "lesion": 0,
+        "agrandar": 0,
+        "girar": 0
+      },
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "fase": "cronica",
+      "inicio": 20,
+      "fin": 40,
+      "nombre": "Etapa e2 [EJEMPLO — no es contenido médico]",
+      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e2: aparece una lesión ficticia.",
+      "rango": "10–20 años (ficticio)",
+      "sintomas": [
+        "Síntoma ficticio de e2"
+      ],
+      "nivelSintomas": "leves",
+      "condicional": false,
+      "estructuras": [
+        "nodo_a"
+      ],
+      "estadoVisual": {
+        "crecer": 0.6,
+        "aparecer": 1,
+        "lesion": 0.5,
+        "agrandar": 0.3,
+        "girar": 0.5
+      },
+      "estadoSonoro": {
+        "flujo.intensidad": 0.4
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "fase": "aguda",
+      "inicio": 0,
+      "fin": 6,
+      "nombre": "Etapa e3 [EJEMPLO — no es contenido médico]",
+      "descripcion": "[EJEMPLO — no es contenido médico] Descripción inventada de la etapa e3: las lesiones ficticias crecen.",
+      "rango": "10–20 años (ficticio)",
+      "sintomas": [
+        "Síntoma ficticio de e3"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "nodo_a"
+      ],
+      "estadoVisual": {
+        "crecer": 1,
+        "aparecer": 1,
+        "lesion": 1,
+        "agrandar": 1,
+        "sangre": 0.3,
+        "girar": 1
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 130,
+        "flujo.intensidad": 0.1
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    }
+  ],
+  "narraciones": [
+    {
+      "id": "n1",
+      "fase": "cronica",
+      "momento": 0,
+      "audio": "n1.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.34,
+          "texto": "[EJEMPLO — no es contenido médico] Primera narración."
+        },
+        {
+          "desde": 3.59,
+          "hasta": 5.45,
+          "texto": "Dura de 10 a 20 años.",
+          "voz": "Dura de diez a veinte años."
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "fase": "aguda",
+      "momento": 0,
+      "audio": "n2.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 4.83,
+          "texto": "[EJEMPLO — no es contenido médico] En algunas personas ocurre la crisis."
+        }
+      ],
+      "camara": {
+        "nivel": "tejido",
+        "posicion": [
+          0,
+          1,
+          3
+        ],
+        "objetivo": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "p1",
+      "etapa": "e2",
+      "enunciado": "[EJEMPLO — no es contenido médico] ¿Qué crees que pasará?",
+      "opciones": [
+        "Crece",
+        "Desaparece",
+        "Nada"
+      ],
+      "correcta": 0,
+      "explicacion": "[EJEMPLO — no es contenido médico] En el ejemplo, crece.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "fuente-ejemplo",
+          "ubicacion": "sección 1",
+          "fragmento": "[EJEMPLO — no es contenido médico] Texto inventado para pruebas.",
+          "verificada": false
+        }
+      ]
+    }
+  ],
+  "eventosSonoros": [
+    {
+      "fase": "aguda",
+      "momento": 1,
+      "sonido": "impacto"
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "fuente-ejemplo",
+      "tipo": "libro",
+      "cita": "[EJEMPLO — no es contenido médico] Fuente inventada para pruebas",
+      "anio": 2025,
+      "url": "https://example.org/ejemplo",
+      "consultada": "2026-12-08"
+    }
+  ]
+}

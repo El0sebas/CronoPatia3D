@@ -51,7 +51,14 @@ echo "Prueba de la voz del narrador." | python3 -m piper -m modelos/es_MX-claude
 ffmpeg -i prueba.wav -codec:a libmp3lame -q:a 4 prueba.mp3
 ```
 
-El script que genera todas las narraciones llega en T-62.
+Si descargas el modelo de otro sitio, comprueba que es el original: `md5sum modelos/*` debe dar `cb1966e0ff20ca3aa010f6c9a0ce296a` para el `.onnx` y `36882201922fabb409f18d284af3eddd` para el `.onnx.json` (los de `voices.json` de rhasspy/piper-samples).
+
+**Generar las narraciones** (`generar-voces.py`): lee cada narración de una enfermedad, pide a Piper cada segmento por separado (usa `voz`, la forma de pronunciarlo, o si no tiene, `texto`), los une con 0,25 s de silencio, escribe `desde` y `hasta` en el JSON y guarda el MP3. Después comprueba que el MP3 coincide con los subtítulos (± 250 ms) y que dura 30 s o menos; si no, avisa y termina con error.
+
+```bash
+python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json public/audio/<id>/
+python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json public/audio/<id>/ --solo n3   # solo una
+```
 
 ### Modelos (`herramientas/blender/`)
 

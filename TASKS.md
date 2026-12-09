@@ -2036,7 +2036,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-83 Diabetes tipo 2: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Diabetes tipo 2: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 103 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,6 s) |
 | T-84 Tuberculosis: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 116 passed (116)  — tuberculosis.json pasa el validador en desarrollo (pruebas/datos-reales) |
 | T-85 Tuberculosis: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-85/recorrido-tuberculosis.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas |
-| T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
+| T-86 Tuberculosis: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Completada | Tuberculosis: audios escuchados y aprobados por el responsable (evidencias/T-74/audios-revisados.md), 84 citas verificadas en su commit bd5db96; carga en la versión de presentación (2,2 s) |
 | T-87 Pruebas automáticas | IA (asistente) | Pendiente | — |
 | T-88 Rendimiento por enfermedad | IA (asistente) | Pendiente | — |
 | T-89 Sin internet y privacidad | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 85 de 101
+- **Tareas completadas:** 86 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-83. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-86. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

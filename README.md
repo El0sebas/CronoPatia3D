@@ -72,6 +72,14 @@ blender -b -P herramientas/blender/prueba-z-anatomy.py -- Z-Anatomy/Startup.blen
 
 La prueba exporta el corazón y las arterias coronarias (2,3 MB sin comprimir, 252 KB con Draco).
 
+Los scripts también corren con el módulo `bpy` 5.2 de pip (`python script.py …`, sin `blender -b -P` ni `--`), salvo la compresión Draco, que solo trae la aplicación completa. `comun.py` reúne lo que comparten.
+
+**Recortar y renombrar** (`recortar-renombrar.py`, T-63): copia a una escena aparte solo las estructuras de una lista (`listas/*.json`, o el catálogo `public/datos/estructuras.json`), las convierte en malla (los vasos de Z-Anatomy son curvas), les pone su `id` en español sin tildes y guarda el nombre de Z-Anatomy en `nombreOriginal` (sale en los `extras` del glTF).
+
+```bash
+blender -b -P herramientas/blender/recortar-renombrar.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/prueba-corazon.json corazon.glb --draco
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

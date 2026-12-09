@@ -1,0 +1,8 @@
+GLB: evidencias/T-63/corazon-renombrado.glb (2304 KB)
+  arteria_circunfleja              ← Circumflex artery of heart     capa vasos
+  arteria_coronaria_derecha        ← Right coronary artery          capa vasos
+  arteria_coronaria_izquierda      ← Left coronary artery           capa vasos
+  auricula_derecha                 ← Right atrium                   capa organos
+  auricula_izquierda               ← Left atrium                    capa organos
+  ventriculo_derecho               ← Right ventricle                capa organos
+  ventriculo_izquierdo             ← Left ventricle                 capa organos

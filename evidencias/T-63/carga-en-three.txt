@@ -1,0 +1,12 @@
+tamaño (m): [0.119, 0.108, 0.113]
+mallas:
+   arteria_circunfleja (8970 vértices)
+   arteria_coronaria_derecha (14846 vértices)
+   arteria_coronaria_izquierda (325 vértices)
+   auricula_derecha (11458 vértices)
+   auricula_izquierda (2607 vértices)
+   ventriculo_derecho (11328 vértices)
+   ventriculo_izquierdo (11306 vértices)
+extras: ['arteria_circunfleja:{"name":"arteria_circunfleja","nombreOriginal":"Circumflex artery of heart","capa":"vasos"}', 'arteria_coronaria_derecha:{"name":"arteria_coronaria_derecha","nombreOriginal":"Right coronary artery","capa":"vasos"}', 'arteria_coronaria_izquierda:{"name":"arteria_coronaria_izquierda","nombreOriginal":"Left coronary artery","capa":"vasos"}', 'auricula_derecha:{"name":"auricula_derecha","nombreOriginal":"Right atrium","capa":"organos"}', 'auricula_izquierda:{"name":"auricula_izquierda","nombreOriginal":"Left atrium","capa":"organos"}', 'ventriculo_derecho:{"name":"ventriculo_derecho","nombreOriginal":"Right ventricle","capa":"organos"}', 'ventriculo_izquierdo:{"name":"ventriculo_izquierdo","nombreOriginal":"Left ventricle","capa":"organos"}']
+clips: []
+errores: ninguno

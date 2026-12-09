@@ -1,0 +1,9 @@
+[
+  { "id": "ventriculo_izquierdo", "nombreOriginal": "Left ventricle", "capa": "organos" },
+  { "id": "ventriculo_derecho", "nombreOriginal": "Right ventricle", "capa": "organos" },
+  { "id": "auricula_izquierda", "nombreOriginal": "Left atrium", "capa": "organos" },
+  { "id": "auricula_derecha", "nombreOriginal": "Right atrium", "capa": "organos" },
+  { "id": "arteria_coronaria_izquierda", "nombreOriginal": "Left coronary artery", "capa": "vasos" },
+  { "id": "arteria_coronaria_derecha", "nombreOriginal": "Right coronary artery", "capa": "vasos" },
+  { "id": "arteria_circunfleja", "nombreOriginal": "Circumflex artery of heart", "capa": "vasos" }
+]

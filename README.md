@@ -216,7 +216,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 
 Al 2026-12-09:
 
-- **Nada publicado todavía en Vercel.** Ninguna cita está verificada. El modo presentación revisa también los catálogos comunes, así que ninguna enfermedad aparece en el sitio hasta que el responsable verifique `verificacion/citas-catalogos.md` y las listas de cada enfermedad (T-75, T-80, T-83 y T-86). Por ahora solo se ven en `npm run dev`, con la franja de aviso.
+- **Publicación:** el responsable verificó las 430 citas (commit `bd5db96` del 2026-12-09), y las cuatro enfermedades pasaron al índice publicado (`public/datos/indice.json`). `pruebas/en-preparacion.json` queda vacío para las próximas enfermedades.
 - **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
 - **Probado solo en Chrome y con render por software.** Faltan Edge y Firefox (T-90) y medir los fps con el diseño nuevo en el equipo de referencia (T-88). Las cargas de 2,3–2,8 s se midieron en este entorno, no en el portátil.
 - **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo después de escuchar (T-74 y equivalentes). Los audios se regeneraron con la voz alegre y hay que escucharlos de nuevo.

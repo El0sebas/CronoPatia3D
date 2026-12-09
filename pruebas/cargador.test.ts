@@ -1,6 +1,6 @@
 import { leerJson as leerDisco } from './leer-json';
 import { describe, expect, test } from 'vitest';
-import { cargarEnfermedad, cargarIndice, ErrorDeCarga, type Leer } from '../src/datos/cargador';
+import { cargarCreditos, cargarEnfermedad, cargarIndice, ErrorDeCarga, type Leer } from '../src/datos/cargador';
 
 const BASE = 'pruebas/ejemplo/';
 
@@ -27,5 +27,12 @@ describe('cargador (T-12)', () => {
     const error = await cargarIndice(BASE, leerRoto).catch((e) => e);
     expect(error).toBeInstanceOf(ErrorDeCarga);
     expect(error.message).toContain('pruebas/ejemplo/indice.json');
+  });
+
+  test('los créditos de la app tienen cada recurso con autor, licencia y enlace (RF-09); uno incompleto es un error', async () => {
+    const recursos = await cargarCreditos('public/datos/', leerDisco);
+    expect(recursos.map((r) => r.id)).toEqual(expect.arrayContaining(['z-anatomy', 'bodyparts3d', 'voz-piper', 'three', 'draco']));
+    const sinLicencia: Leer = async () => ({ recursos: [{ id: 'x', nombre: 'X', autor: 'A', licencia: '', enlace: 'https://x', cambios: '' }] });
+    await expect(cargarCreditos('/datos/', sinLicencia)).rejects.toThrow(/"X" necesita nombre, autor, licencia y enlace/);
   });
 });

@@ -2010,7 +2010,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-57 Teclado y pantalla completa | IA (asistente) | Completada | evidencias/T-57/solo-teclado.mp4 y recorrido.txt: desde el menú (Tab + Enter) se usan todas las teclas de spec §10 sin ratón: Espacio, Inicio, RePág/AvPág, [ ], 1/2/3, Esc, flechas y +/− en el 3D, N, S, R, H, A, Q, V, P y F (pantalla completa); 25 paradas de Tab, todas con marco de foco (CA-07) |
 | T-58 Accesibilidad | IA (asistente) | Completada | evidencias/T-58: Lighthouse 100 en accesibilidad, sin fallos, en inicio, simulador y etapa 2 (lighthouse.html); la región aria-live anuncia etapa y pregunta; lienzo con aria-label; texto del panel ≥ 18 px; con reducir movimiento la cámara llega al instante |
 | T-59 Avisos permanentes | IA (asistente) | Completada | evidencias/T-59: en desarrollo la franja 'Contenido sin verificar' se ve en inicio y simulador (sin tapar nada); en la compilación de presentación no existe (0 archivos en dist) y la misma enfermedad con citas sin verificar no carga (24 problemas); 'Material educativo…' y 'Curso típico' siempre visibles (CP-08) |
-| T-60 Pantalla de créditos | IA (asistente) | Pendiente | — |
+| T-60 Pantalla de créditos | IA (asistente) | Completada | evidencias/T-60: los 5 recursos de creditos.json aparecen con autor, licencia, enlace y cambios (comprobado uno por uno contra el archivo); el foco empieza en 'Volver al menú' y Enter vuelve al inicio (CA-13) |
 | T-61 Integración completa | IA (asistente) | Pendiente | — |
 | T-62 Script de voces | IA (asistente) | Pendiente | — |
 | T-63 Script de Blender: recorte y renombrado | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 59 de 101
+- **Tareas completadas:** 60 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-59. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-60. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

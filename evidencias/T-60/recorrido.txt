@@ -1,0 +1,8 @@
+✓ Z-Anatomy - The libre 3D atlas of anatomy · Gauthier Kervyn · CC BY-SA 4.0
+✓ BodyParts3D - The Database Center for Life Science · Kousaku Okubo, The Database Center for Life Science · CC BY-SA 2.1 JP
+✓ Voz es_MX-claude-high de Piper · HirCoir (Piper-TTS-Spanish) · Apache-2.0
+✓ Three.js · three.js authors · MIT
+✓ Decodificador Draco (variante glTF) · Google · Apache-2.0
+5 de 5 recursos en pantalla; foco en: ← Volver al menú
+Enter en 'Volver al menú' vuelve al inicio: True
+errores: ninguno

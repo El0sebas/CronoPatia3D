@@ -45,6 +45,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 .inicio .opciones { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .inicio .vacio { color: var(--tenue); }
 
+/* Créditos (RF-09) */
+.creditos { max-width: 900px; margin: 0 auto; padding: 32px 24px 96px; }
+.creditos .lema { color: var(--tenue); }
+.lista-creditos { display: grid; gap: 14px; margin: 20px 0; padding: 0; list-style: none; }
+.lista-creditos li { padding: 14px 18px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; }
+.lista-creditos h2 { font-size: 20px; margin-bottom: 6px; }
+.lista-creditos dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; font-size: 16px; }
+.lista-creditos dt { color: var(--tenue); }
+.lista-creditos dd { margin: 0; overflow-wrap: anywhere; }
+
 /* Avisos permanentes (RN-05) */
 .aviso-educativo {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 6px 16px; text-align: center; font-size: 16px;

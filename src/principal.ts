@@ -1,11 +1,12 @@
 // Arranque de la app (PLAN §7.1). El bucle por fotograma vive en el simulador (T-61).
 import { cargarTodo, ErrorDeValidacion, type Cargado } from './carga';
-import { cargarIndice } from './datos/cargador';
+import { cargarCreditos, cargarIndice } from './datos/cargador';
 import { crearEstado } from './estado';
 import './interfaz/estilos.css';
 import { avisosPermanentes, franjaDesarrollo } from './interfaz/avisos';
 import { el } from './interfaz/dom';
 import { pantallaCarga, pantallaError } from './interfaz/carga';
+import { pantallaCreditos } from './interfaz/creditos';
 import { pantallaInicio, type Opcion } from './interfaz/inicio';
 import { Simulador } from './simulador';
 import { activarConGesto, crearMezclador } from './sonido/mezclador';
@@ -36,9 +37,17 @@ async function mostrarInicio() {
       modoPreguntas: estado.leer().modoPreguntas,
       alCambiarModoPreguntas: (modoPreguntas) => estado.cambiar({ modoPreguntas }),
       alElegir: (opcion) => void elegir(opcion),
-      alCreditos: () => console.info('créditos'), // T-60
+      alCreditos: () => void mostrarCreditos(),
     }),
   );
+}
+
+async function mostrarCreditos() {
+  try {
+    app.replaceChildren(pantallaCreditos(await cargarCreditos('/datos/'), () => void mostrarInicio()));
+  } catch (error) {
+    app.replaceChildren(pantallaError((error as Error).message, [], () => void mostrarInicio()));
+  }
 }
 
 /** Cada elección cancela la anterior (RF-01): solo la última puede mostrarse. */

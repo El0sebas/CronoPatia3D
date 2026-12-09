@@ -1,4 +1,4 @@
-import type { CatalogoEstructuras, Enfermedad, EntradaIndice, Glosario } from './tipos';
+import type { CatalogoEstructuras, Enfermedad, EntradaIndice, Glosario, Recurso } from './tipos';
 
 /** Lee un JSON por su ruta. En la app usa fetch; en las pruebas, el disco. */
 export type Leer = (ruta: string) => Promise<unknown>;
@@ -29,6 +29,20 @@ async function leerOFallar<T>(leer: Leer, ruta: string): Promise<T> {
 /** `base` es la carpeta de datos con barra final, p. ej. "/datos/". */
 export function cargarIndice(base: string, leer: Leer = leerConFetch): Promise<EntradaIndice[]> {
   return leerOFallar(leer, base + 'indice.json');
+}
+
+/** Recursos de terceros para la pantalla de créditos (RF-09); uno sin autor, licencia o enlace es un error. */
+export async function cargarCreditos(base: string, leer: Leer = leerConFetch): Promise<Recurso[]> {
+  let datos: { recursos?: Recurso[] };
+  try {
+    datos = (await leer(base + 'creditos.json')) as { recursos?: Recurso[] };
+  } catch (error) {
+    throw new ErrorDeCarga(`No se pudieron cargar los créditos: ${base}creditos.json (${(error as Error).message})`);
+  }
+  const recursos = datos.recursos ?? [];
+  const incompleto = recursos.find((r) => !r.nombre || !r.autor || !r.licencia || !r.enlace);
+  if (incompleto) throw new ErrorDeCarga(`Créditos incompletos: "${incompleto.nombre || incompleto.id}" necesita nombre, autor, licencia y enlace`);
+  return recursos;
 }
 
 export async function cargarEnfermedad(

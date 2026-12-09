@@ -9,6 +9,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import type { Calidad } from './calidad';
+import { crearLuces, Escenario } from './escenario';
 import { COLOR_RESALTE } from './resaltado';
 
 export const COLOR_FONDO = '#0b1a33'; // azul oscuro (RNF-06)
@@ -29,6 +30,11 @@ export class Visor {
   private dibujo: RenderPass;
   /** Vista comparada (RF-13): a la izquierda esta escena ("Sano"), a la derecha la principal. */
   private comparada: THREE.Scene | null = null;
+  /** Luces que acompañan a la cámara (una copia para la escena "Sano") y el fondo con su polvo flotante. */
+  private luces = crearLuces();
+  private lucesSana = crearLuces();
+  private escenario = new Escenario();
+  private distanciaAjustada = 0;
   private rotulos: HTMLElement[];
 
   constructor(contenedor: HTMLElement) {
@@ -45,6 +51,9 @@ export class Visor {
     const extra = Math.sqrt(menor / 6.25) - menor;
     this.escena.background = fondo.addScalar(extra);
     this.crearEntorno();
+    this.escena.environmentIntensity = 0.55; // el entorno solo rellena: el carácter lo dan las luces de color
+    this.escena.fog = new THREE.FogExp2(COLOR_FONDO, 0);
+    this.escena.add(this.luces, this.escenario.grupo);
     // La luz de entorno es una textura dibujada en la GPU: se pierde con el contexto y hay que rehacerla.
     this.renderizador.domElement.addEventListener('webglcontextrestored', () => this.crearEntorno());
 
@@ -57,8 +66,8 @@ export class Visor {
     this.composicion.addPass(this.dibujo);
     this.oclusion = new GTAOPass(this.escena, this.camara);
     this.desenfoque = new BokehPass(this.escena, this.camara, { aperture: 0.002, maxblur: 0.006 });
-    // Suave y solo sobre los reflejos (luz > 1,5): con umbral bajo, el tejido iluminado vela todo el fondo.
-    this.brillo = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.15, 0.2, 1.5);
+    // Sobre los bordes luminosos y los reflejos (luz > 0,85); el fondo, muy oscuro, no llega a brillar.
+    this.brillo = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.55, 0.85);
     for (const paso of [this.oclusion, this.desenfoque, this.brillo]) this.composicion.addPass(paso);
     this.contorno = new OutlinePass(new THREE.Vector2(1, 1), this.escena, this.camara);
     this.contorno.visibleEdgeColor.set(COLOR_RESALTE);
@@ -107,6 +116,8 @@ export class Visor {
     if (sana) {
       sana.background = this.escena.background;
       sana.environment = this.escena.environment;
+      sana.environmentIntensity = this.escena.environmentIntensity;
+      sana.add(this.lucesSana);
     }
     for (const r of this.rotulos) r.hidden = !sana;
     this.ajustar();
@@ -118,8 +129,35 @@ export class Visor {
     this.desenfoque.enabled = calidad === 'alta' && tejido;
   }
 
+  /**
+   * Los planos de la cámara, la niebla, la oclusión ambiental y el escenario dependen de la distancia al
+   * objetivo: así se ve bien tanto el cuerpo entero (metros) como una arteria (milímetros).
+   */
+  /** Distancia de la cámara a lo que mira (m). */
+  get distancia() {
+    return Math.max(this.camara.position.distanceTo(this.controles.target), 1e-5);
+  }
+
+  private ajustarEscala() {
+    const d = this.distancia;
+    if (Math.abs(d - this.distanciaAjustada) > this.distanciaAjustada * 0.03) {
+      this.distanciaAjustada = d;
+      this.camara.near = THREE.MathUtils.clamp(d * 0.004, 0.00003, 0.05);
+      this.camara.far = Math.max(d * 150, 3);
+      this.camara.updateProjectionMatrix();
+      (this.escena.fog as THREE.FogExp2).density = 0.16 / d;
+      this.oclusion.updateGtaoMaterial({ radius: d * 0.06 });
+    }
+    for (const rig of [this.luces, this.lucesSana]) {
+      rig.position.copy(this.camara.position);
+      rig.quaternion.copy(this.camara.quaternion);
+    }
+    this.escenario.actualizar(this.camara, d, this.camara.far, performance.now() / 1000);
+  }
+
   dibujar() {
     this.controles.update();
+    this.ajustarEscala();
     // Enfoca lo que la cámara mira.
     (this.desenfoque.uniforms as Record<string, THREE.IUniform>).focus.value = this.camara.position.distanceTo(this.controles.target);
     if (!this.comparada) return this.composicion.render();

@@ -4,6 +4,7 @@ import { estadoInicial } from '../linea-tiempo/etapas';
 import { EfectosAnimacion } from './animaciones';
 import { aplicarCapas } from './capas';
 import { EfectosSimples } from './efectos';
+import { vestir } from './apariencia';
 import { materialesPropios } from './modelos';
 import { Particulas } from './particulas';
 
@@ -30,6 +31,7 @@ export class VistaComparada {
     for (const [id, enfermo] of niveles) {
       const sano = enfermo.clone();
       materialesPropios(sano);
+      vestir(sano);
       this.escena.add(sano);
       this.lados.push({
         enfermo,

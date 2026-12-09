@@ -1,0 +1,23 @@
+[  6.9 s] cargada: Fase crónica · 0 años · Reproducir · nivel Cuerpo · panel «Arteria sana»
+[  9.1 s] cambio: Fase crónica · 0 años · Pausar · nivel Tejido · panel «Arteria sana» · «Esta es una arteria coronaria sana.»
+[ 18.7 s] cambio: Fase crónica · 0,1 años · Pausar · nivel Tejido · panel «Arteria sana»
+[ 25.7 s] cambio: Fase crónica · 10 años · Pausar · nivel Tejido · panel «Arteria sana» · PREGUNTA «¿Qué crees que empieza a acumularse en la pared de la arteria?»
+[ 31.6 s] cambio: Fase crónica · 10 años · Pausar · nivel Tejido · panel «Estría grasa» · «Aproximadamente en la segunda década aparecen las estrías gr»
+[ 43.5 s] cambio: Fase crónica · 11 años · Pausar · nivel Tejido · panel «Estría grasa»
+[ 49.5 s] cambio: Fase crónica · 20 años · Pausar · nivel Tejido · panel «Estría grasa» · PREGUNTA «La placa crece y estrecha la arteria durante años. ¿Qué crees que nota la persona?»
+[ 55.2 s] cambio: Fase crónica · 20 años · Pausar · nivel Tejido · panel «Placa» · «Desde la tercera década, en algunos puntos se forma una plac»
+[ 75.4 s] cambio: Fase crónica · 21 años · Pausar · nivel Tejido · panel «Placa»
+[ 96.5 s] cambio: Fase aguda · 0 minutos · Reproducir · nivel Tejido · panel «Placa» · aviso «Cambio de escala: ahora 1 s = 10 minutos»
+[103.2 s] cambio: Fase aguda · 0 minutos · Pausar · nivel Tejido · panel «Placa» · PREGUNTA «¿Qué crees que pasa si la placa se rompe?»
+[109.1 s] cambio: Fase aguda · 0 minutos · Pausar · nivel Tejido · panel «Ruptura de la placa y coágulo» · «Puede ocurrir; no sucede en todas las personas.»
+[125.3 s] cambio: Fase aguda · 2 minutos · Pausar · nivel Tejido · panel «Ruptura de la placa y coágulo»
+[128.3 s] cambio: Fase aguda · 15 minutos · Pausar · nivel Tejido · panel «Ruptura de la placa y coágulo» · PREGUNTA «La arteria sigue bloqueada. ¿Qué crees que le pasa al músculo del corazón?»
+[134.6 s] cambio: Fase aguda · 15 minutos · Pausar · nivel Órgano · panel «Infarto de miocardio» · «Puede ocurrir: si el flujo de sangre no se restablece con ra»
+[147.9 s] cambio: Fase aguda · 21 minutos · Pausar · nivel Órgano · panel «Infarto de miocardio»
+[172.7 s] cambio: Recuperación · 0 semanas · Reproducir · nivel Órgano · panel «Infarto de miocardio» · aviso «Cambio de escala: ahora 1 s = 1 semana»
+[180.9 s] cambio: Recuperación · 0 semanas · Pausar · nivel Órgano · panel «Infarto de miocardio» · PREGUNTA «¿Qué crees que ocupa el lugar del músculo dañado?»
+[187.9 s] cambio: Recuperación · 0 semanas · Pausar · nivel Tejido · panel «Cicatriz» · «Puede ocurrir tras un infarto: el músculo dañado se reemplaz»
+[201.7 s] cambio: Recuperación · 0,2 semanas · Pausar · nivel Tejido · panel «Cicatriz»
+[239.3 s] cambio: Recuperación · 12 semanas · Reproducir · nivel Tejido · panel «Cicatriz» · FIN
+[241.4 s] terminó: Recuperación · 12 semanas · Reproducir · nivel Tejido · panel «Cicatriz» · FIN
+errores: ninguno

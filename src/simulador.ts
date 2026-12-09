@@ -8,7 +8,7 @@ const GIRO = Math.PI / 36; // 5° por pulsación de flecha
 const ACERCAMIENTO = 0.9;
 import type { AlmacenEstado, Estado } from './estado';
 import { EfectosAnimacion } from './escena/animaciones';
-import { aplicarCapas, capasAlEntrar } from './escena/capas';
+import { animarCapas, aplicarCapas, apartarContexto, capasAlEntrar, materialesDeContexto } from './escena/capas';
 import { Camarografo, nivelDisponible } from './escena/camara';
 import { VigilanteFps } from './escena/calidad';
 import { VistaComparada } from './escena/comparada';
@@ -85,6 +85,7 @@ export class Simulador {
     const efectos = new EfectosSimples(this.modelo, enfermedad.efectos);
     const ciclos = [...niveles].map(([id, g]) => new EfectosAnimacion(g, animaciones.get(id) ?? [], enfermedad.efectos));
     const particulas = new Particulas(this.modelo, enfermedad.efectos);
+    const contexto = materialesDeContexto(this.modelo);
     const encuadres = new Map(enfermedad.niveles.map((n) => [n.id, n.camara]));
     const camara = (this.camara = new Camarografo(this.visor.camara, this.visor.controles, niveles, encuadres));
     this.reproductor = new Reproductor(cargado.opcion.raiz);
@@ -232,10 +233,12 @@ export class Simulador {
 
     // Cambios del estado que tocan la escena o el sonido.
     let etapaMostrada = -1;
+    let capasPuestas = false; // la primera vez, las capas se ponen de golpe; después aparecen y desaparecen poco a poco
     const aplicarVista = (e: Readonly<Estado>) => {
       const etapa = etapaEn(ubicadas, this.reloj.tiempo).ubicada.etapa;
       const resaltadas = new Set(etapa.estructuras);
-      aplicarCapas(this.modelo, e.capas, resaltadas);
+      aplicarCapas(this.modelo, e.capas, resaltadas, capasPuestas);
+      capasPuestas = true;
       this.visor.contorno.selectedObjects = resaltar(this.modelo, resaltadas, e.resaltado);
       this.visor.ponerCalidad(e.vistaComparada ? 'basica' : e.calidad, camara.nivel === 'tejido');
       this.visor.ponerComparada(e.vistaComparada ? comparada.escena : null);
@@ -295,7 +298,9 @@ export class Simulador {
       for (const c of ciclos) c.actualizar(visual, sonoro, pasoCiclos, fases);
       efectos.aplicar(visual);
       particulas.actualizar(visual, sonoro, pasoCiclos);
+      animarCapas(this.modelo, paso);
       camara.actualizar(paso);
+      apartarContexto(contexto, this.visor.distancia);
       if (e.vistaComparada) comparada.actualizar(pasoCiclos, e.capas);
       this.visor.dibujar();
       // 5. Sonido.

@@ -3,6 +3,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Capa, Enfermedad, Estructura, IdNivel } from '../datos/tipos';
 import type { ProblemaDatos } from '../datos/validar';
+import { vestir } from './apariencia';
 
 export interface ModelosCargados {
   /** Un grupo por nivel, con todos sus modelos. */
@@ -33,7 +34,10 @@ export function materialesPropios(raiz: THREE.Object3D) {
   });
 }
 
-/** Carga los GLB de cada nivel. Un archivo repetido se descarga una vez y se clona. */
+/**
+ * Carga los GLB de cada nivel. Todos los niveles comparten el mundo (el corazón está dentro del cuerpo), así
+ * que un archivo que nombran varios niveles se descarga una vez y aparece una sola vez, en el primero.
+ */
 export async function cargarModelos(
   enfermedad: Enfermedad,
   base: string,
@@ -56,15 +60,20 @@ export async function cargarModelos(
   );
   const niveles = new Map<IdNivel, THREE.Group>();
   const animaciones = new Map<IdNivel, THREE.AnimationClip[]>();
+  const puestos = new Set<string>();
   for (const nivel of enfermedad.niveles) {
     const grupo = new THREE.Group();
     grupo.name = nivel.id;
     for (const archivo of nivel.modelos) {
       const cargado = cargados.get(archivo);
-      if (!cargado) continue;
+      if (!cargado || puestos.has(archivo)) continue;
+      puestos.add(archivo);
       const copia = cargado.scene.clone();
       asignarCapas(copia, archivo, catalogo);
       materialesPropios(copia);
+      vestir(copia);
+      // El cuerpo es el contexto de los demás niveles: de cerca se atenúa (capas.ts, apartarContexto).
+      if (nivel.id === 'cuerpo') copia.traverse((o) => (o.userData.contexto = true));
       grupo.add(copia);
       animaciones.set(nivel.id, [...(animaciones.get(nivel.id) ?? []), ...cargado.animations]);
     }

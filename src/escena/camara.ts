@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import type { Encuadre, Enfermedad, IdNivel, Narracion } from '../datos/tipos';
-import { actualizarOpacidad, materiales } from './capas';
 
 const ORDEN: IdNivel[] = ['cuerpo', 'organo', 'tejido'];
 export const DURACION_VIAJE = 1.2; // s, dentro del máximo de 1,5 s (CA-08)
@@ -19,29 +18,23 @@ export function nivelDisponible(enfermedad: Enfermedad, actual: IdNivel, etapa: 
 
 const suave = (x: number) => x * x * (3 - 2 * x);
 
-function fundir(grupo: THREE.Object3D, opacidad: number) {
-  grupo.visible = opacidad > 0;
-  grupo.traverse((o) => {
-    for (const m of materiales(o)) {
-      m.userData.opacidadNivel = opacidad;
-      actualizarOpacidad(m);
-    }
-  });
-}
-
-/** Lleva la cámara al encuadre de cada nivel y funde un modelo en el otro (RF-02, CP-02). */
+/**
+ * Lleva la cámara al encuadre de cada nivel (RF-02, CP-02). Todos los niveles están en el mismo mundo —el
+ * corazón dentro del cuerpo y la arteria sobre el corazón—, así que nada se oculta: la cámara se acerca.
+ * La distancia al objetivo cambia en escala logarítmica, para pasar de metros a centímetros sin saltos.
+ */
 export class Camarografo {
   nivel: IdNivel = 'cuerpo';
-  private viaje: { desde: Encuadre; hacia: Encuadre; anterior: IdNivel; t: number } | null = null;
+  private viaje: { desde: Encuadre; hacia: Encuadre; t: number } | null = null;
 
   constructor(
     private camara: THREE.Camera,
     private controles: { target: THREE.Vector3; enabled: boolean; minDistance?: number; maxDistance?: number },
-    private grupos: Map<IdNivel, THREE.Object3D>,
+    grupos: Map<IdNivel, THREE.Object3D>,
     private encuadres: Map<IdNivel, Encuadre>,
     private sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   ) {
-    for (const [id, grupo] of grupos) fundir(grupo, id === this.nivel ? 1 : 0);
+    for (const grupo of grupos.values()) grupo.visible = true;
   }
 
   get viajando() {
@@ -52,7 +45,7 @@ export class Camarografo {
   ir(nivel: IdNivel, encuadre = this.encuadres.get(nivel)) {
     if (!encuadre) return;
     const desde = { posicion: this.camara.position.toArray(), objetivo: this.controles.target.toArray() } as Encuadre;
-    this.viaje = { desde, hacia: encuadre, anterior: this.nivel, t: 0 };
+    this.viaje = { desde, hacia: encuadre, t: 0 };
     this.nivel = nivel;
     this.controles.enabled = false;
     this.actualizar(this.sinMovimiento() ? DURACION_VIAJE : 0);
@@ -70,15 +63,10 @@ export class Camarografo {
     if (narracion.camara) this.ir(narracion.camara.nivel, narracion.camara);
   }
 
-  /** El usuario toma la cámara: el viaje se corta donde está y el nivel nuevo queda del todo visible. */
+  /** El usuario toma la cámara: el viaje se corta donde está. */
   cancelar() {
-    const v = this.viaje;
-    if (!v) return;
+    if (!this.viaje) return;
     this.viaje = null;
-    if (v.anterior !== this.nivel) {
-      fundir(this.grupos.get(v.anterior)!, 0);
-      fundir(this.grupos.get(this.nivel)!, 1);
-    }
     this.controles.enabled = true;
   }
 
@@ -116,17 +104,23 @@ export class Camarografo {
     const v = this.viaje;
     if (!v) return;
     v.t = Math.min(v.t + pasoReal / DURACION_VIAJE, 1);
-    const f = suave(v.t);
-    this.camara.position.fromArray(v.desde.posicion).lerp(new THREE.Vector3(...v.hacia.posicion), f);
-    this.controles.target.fromArray(v.desde.objetivo).lerp(new THREE.Vector3(...v.hacia.objetivo), f);
-    this.camara.lookAt(this.controles.target);
-    if (v.anterior !== this.nivel) {
-      fundir(this.grupos.get(v.anterior)!, 1 - f);
-      fundir(this.grupos.get(this.nivel)!, f);
-    }
     if (v.t === 1) {
+      this.camara.position.fromArray(v.hacia.posicion);
+      this.controles.target.fromArray(v.hacia.objetivo);
+      this.camara.lookAt(this.controles.target);
       this.viaje = null;
       this.controles.enabled = true;
+      return;
     }
+    const f = suave(v.t);
+    const objetivo = new THREE.Vector3().fromArray(v.desde.objetivo).lerp(new THREE.Vector3(...v.hacia.objetivo), f);
+    const ida = new THREE.Vector3().fromArray(v.desde.posicion).sub(new THREE.Vector3(...v.desde.objetivo));
+    const vuelta = new THREE.Vector3().fromArray(v.hacia.posicion).sub(new THREE.Vector3(...v.hacia.objetivo));
+    const distancia = Math.exp(THREE.MathUtils.lerp(Math.log(ida.length() || 1e-6), Math.log(vuelta.length() || 1e-6), f));
+    const direccion = ida.normalize().lerp(vuelta.normalize(), f).normalize();
+    this.controles.target.copy(objetivo);
+    this.camara.position.copy(objetivo).addScaledVector(direccion, distancia);
+    this.camara.lookAt(objetivo);
   }
+
 }

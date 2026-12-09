@@ -1,14 +1,29 @@
 {
-  "piel": [{ "id": "piel", "envolvente": ["4: Muscular system", "1: Skeletal system"], "voxel": 0.008, "proporcion": 0.5 }],
-  "musculos": [{ "id": "musculos", "colecciones": ["4: Muscular system"], "proporcion": 0.08 }],
-  "esqueleto": [{ "id": "esqueleto", "colecciones": ["1: Skeletal system"], "proporcion": 0.25 }],
+  "piel": [
+    {"id": "piel", "envolvente": ["4: Muscular system", "1: Skeletal system"], "voxel": 0.008, "proporcion": 0.5}
+  ],
+  "musculos": [
+    {"id": "musculos", "colecciones": ["4: Muscular system"], "proporcion": 0.08}
+  ],
+  "esqueleto": [
+    {"id": "esqueleto", "colecciones": ["1: Skeletal system"], "proporcion": 0.25}
+  ],
   "organos": [
-    { "id": "corazon", "nombresOriginales": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"], "proporcion": 0.5 },
-    { "id": "pulmon_izquierdo", "nombresOriginales": ["Superior lobe of left lung", "Inferior lobe of left lung"] },
-    { "id": "pulmon_derecho", "nombresOriginales": ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"] }
+    {"id": "pulmon_izquierdo", "nombresOriginales": ["Superior lobe of left lung", "Inferior lobe of left lung"]},
+    {"id": "pulmon_derecho", "nombresOriginales": ["Superior lobe of right lung", "Middle lobe of right lung", "Inferior lobe of right lung"]},
+    {"id": "higado", "nombresOriginales": ["Liver", "Gallbladder"]},
+    {"id": "estomago", "nombresOriginales": ["Stomach"]},
+    {"id": "bazo", "nombresOriginales": ["Spleen"]},
+    {"id": "pancreas", "nombresOriginales": ["Pancreas"]},
+    {"id": "rinones", "nombresOriginales": ["Kidney.l", "Kidney.r"]},
+    {"id": "intestinos", "nombresOriginales": ["Duodenum", "Jejunum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon"]},
+    {"id": "vejiga", "nombresOriginales": ["Urinary bladder"]},
+    {"id": "traquea", "nombresOriginales": ["Trachea"]}
   ],
   "vasos": [
-    { "id": "aorta", "nombresOriginales": ["Ascending aorta", "Aortic arch", "Thoracic aorta", "Abdominal aorta"] },
-    { "id": "coronarias", "nombresOriginales": ["Left coronary artery", "Anterior interventricular artery", "Circumflex artery of heart", "Right coronary artery"] }
+    {"id": "aorta", "nombresOriginales": ["Aortic arch", "Thoracic aorta", "Abdominal aorta"]},
+    {"id": "arterias_cuello", "nombresOriginales": ["Brachiocephalic trunk", "Left common carotid artery", "Right common carotid artery"]},
+    {"id": "arterias_piernas", "nombresOriginales": ["Common iliac artery.l", "Common iliac artery.r", "Femoral artery.l", "Femoral artery.r"]},
+    {"id": "venas_cavas", "nombresOriginales": ["Superior vena cava", "Inferior vena cava (thoracic part)", "Inferior vena cava (abdominal part)"]}
   ]
 }

@@ -1,15 +1,30 @@
-/* Estilo común (RNF-03, RNF-06): fondo azul oscuro, texto claro con contraste AA, acento cian. */
+/*
+ * Estilo común (RNF-03, RNF-06): fondo azul noche con resplandores cian y magenta (los mismos de la escena 3D),
+ * paneles de vidrio, texto claro con contraste AA y acento cian.
+ */
 :root {
-  --fondo: #0b1a33;
+  --fondo: #071226;
   --superficie: #12274a;
-  --borde: #2b4a7a;
+  --vidrio: #0c1d3bd9;
+  --vidrio-claro: #16305acc;
+  --borde: #2e5285;
+  --borde-vidrio: #5ee7ff33;
   --texto: #f2f6fc;
-  --tenue: #b8c7de;
+  --tenue: #bccbe2;
   --acento: #4dd0e1;
+  --acento-vivo: #5ee7ff;
+  --magenta: #ff7aa8;
   --ambar: #f5b942;
+  --sombra: 0 12px 36px #00040f99;
+  --degradado-acento: linear-gradient(135deg, #5ee7ff, #7b8cff 55%, #ff7aa8);
   font: 18px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   color: var(--texto);
-  background: var(--fondo);
+  background:
+    radial-gradient(1200px 700px at 12% -10%, #1c4f8a55, transparent 60%),
+    radial-gradient(900px 600px at 105% 15%, #ff7aa826, transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, #5ee7ff1f, transparent 60%),
+    var(--fondo);
+  background-attachment: fixed;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; }
@@ -17,10 +32,17 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
 a { color: var(--acento); }
 button, select, input { font: inherit; color: inherit; }
 button {
-  background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 14px; cursor: pointer;
+  background: linear-gradient(180deg, #1b3864, #132a4d); border: 1px solid var(--borde); border-radius: 10px; padding: 6px 14px; cursor: pointer;
+  box-shadow: inset 0 1px 0 #ffffff14, 0 2px 8px #0006; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s, background 0.15s;
 }
-button:hover:not(:disabled) { border-color: var(--acento); }
+button:hover:not(:disabled) { border-color: var(--acento-vivo); box-shadow: inset 0 1px 0 #ffffff1f, 0 0 0 1px #5ee7ff55, 0 0 18px #5ee7ff40; }
+button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { opacity: 0.45; cursor: default; }
+/* Lo que está activo (nivel, narrador): vidrio cian que brilla. */
+button[aria-pressed='true'] {
+  border-color: var(--acento-vivo); background: linear-gradient(180deg, #1f5a86, #17406b);
+  box-shadow: inset 0 1px 0 #ffffff26, 0 0 0 1px #5ee7ff66, 0 0 22px #5ee7ff55;
+}
 /* Foco siempre visible (RNF-03). */
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 /* El lienzo llena la vista (overflow: hidden): su marco de foco va por dentro. */
@@ -29,27 +51,44 @@ button:disabled { opacity: 0.45; cursor: default; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* Inicio */
-.inicio { max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px; }
-.inicio h1 { font-size: 40px; }
-.inicio h1 span { color: var(--acento); }
-.inicio .lema { color: var(--tenue); margin-bottom: 24px; }
-.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin: 24px 0; padding: 0; list-style: none; }
-.tarjeta {
-  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; overflow: hidden;
-  background: var(--superficie); border: 2px solid var(--borde); border-radius: 14px; transition: transform 0.15s, border-color 0.15s;
+.inicio { position: relative; max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; }
+/* Un pulso de luz detrás del título, como un latido. */
+.inicio::before {
+  content: ''; position: absolute; z-index: -1; top: -40px; left: -80px; width: 520px; height: 320px; pointer-events: none;
+  background: radial-gradient(closest-side, #5ee7ff33, #7b8cff1a 55%, transparent); filter: blur(8px); animation: latido-luz 4s ease-in-out infinite;
 }
-.tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-3px); border-color: var(--acento); }
-.tarjeta img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #08142a; }
-.tarjeta strong { display: block; padding: 12px 14px 4px; font-size: 20px; }
-.tarjeta span { display: block; padding: 0 14px 14px; color: var(--tenue); font-size: 16px; }
-.inicio .opciones { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+@keyframes latido-luz { 0%, 100% { opacity: 0.65; transform: scale(1); } 12% { opacity: 1; transform: scale(1.06); } 24% { opacity: 0.8; transform: scale(1.01); } }
+.inicio h1 { font-size: 52px; letter-spacing: -0.02em; }
+.inicio h1 span { background: var(--degradado-acento); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.inicio .lema { color: var(--tenue); margin-bottom: 28px; font-size: 20px; max-width: 46ch; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin: 28px 0; padding: 0; list-style: none; }
+.tarjeta {
+  position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; overflow: hidden;
+  background: linear-gradient(180deg, #14305acc, #0c1d3bf0); border: 1px solid var(--borde); border-radius: 18px; box-shadow: var(--sombra);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.tarjeta:hover, .tarjeta:focus-visible {
+  transform: translateY(-5px); border-color: var(--acento-vivo); box-shadow: var(--sombra), 0 0 0 1px #5ee7ff66, 0 0 34px #5ee7ff40;
+}
+.tarjeta img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.4s;
+  background: radial-gradient(circle at 50% 45%, #1c4f8a, #0b1a33 70%);
+}
+.tarjeta:hover img, .tarjeta:focus-visible img { transform: scale(1.05); }
+.tarjeta strong { display: block; padding: 14px 16px 4px; font-size: 20px; }
+.tarjeta span { display: block; padding: 0 16px 16px; color: var(--tenue); font-size: 16px; }
+.inicio .opciones {
+  display: flex; gap: 24px; align-items: center; flex-wrap: wrap; padding: 12px 18px; width: fit-content; max-width: 100%;
+  background: var(--vidrio); border: 1px solid var(--borde-vidrio); border-radius: 14px; backdrop-filter: blur(10px);
+}
+.inicio .opciones input { width: 18px; height: 18px; accent-color: var(--acento); vertical-align: -3px; }
 .inicio .vacio { color: var(--tenue); }
 
 /* Créditos (RF-09) */
 .creditos { max-width: 900px; margin: 0 auto; padding: 32px 24px 96px; }
 .creditos .lema { color: var(--tenue); }
 .lista-creditos { display: grid; gap: 14px; margin: 20px 0; padding: 0; list-style: none; }
-.lista-creditos li { padding: 14px 18px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; }
+.lista-creditos li { padding: 14px 18px; background: var(--vidrio); border: 1px solid var(--borde-vidrio); border-radius: 14px; box-shadow: var(--sombra); }
 .lista-creditos h2 { font-size: 20px; margin-bottom: 6px; }
 .lista-creditos dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0; font-size: 16px; }
 .lista-creditos dt { color: var(--tenue); }
@@ -58,7 +97,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 /* Avisos permanentes (RN-05) */
 .aviso-educativo {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 6px 16px; text-align: center; font-size: 16px;
-  background: #08142aee; border-top: 1px solid var(--borde);
+  background: #060f20f2; border-top: 1px solid var(--borde-vidrio); backdrop-filter: blur(8px);
 }
 .franja-desarrollo {
   position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 2px 12px; text-align: center; font: 600 14px system-ui;
@@ -79,28 +118,42 @@ body:has(.franja-desarrollo) .simulador { height: calc(100vh - 24px); }
 .pantalla-error ul { max-height: 50vh; overflow: auto; background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 12px 12px 32px; }
 .pantalla-error li { margin: 4px 0; }
 
-/* Simulador: lateral a la izquierda, 3D al centro, panel a la derecha y tiempo abajo (PLAN §9). */
+/*
+ * Simulador: lateral a la izquierda, 3D al centro, panel a la derecha y tiempo abajo (PLAN §9), como tarjetas
+ * de vidrio separadas sobre el fondo; la vista 3D es una ventana con borde de luz.
+ */
 .simulador {
-  display: grid; height: 100vh; padding-bottom: 38px;
+  display: grid; height: 100vh; padding: 10px 10px 48px; gap: 10px;
   grid-template: 'lateral vista panel' 1fr 'tiempo tiempo tiempo' auto / 220px 1fr 340px;
 }
-.lateral { grid-area: lateral; padding: 12px; overflow: auto; background: #0e2040; border-right: 1px solid var(--borde); }
-.vista { grid-area: vista; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.panel { grid-area: panel; padding: 16px; overflow: auto; background: #0e2040; border-left: 1px solid var(--borde); font-size: 18px; }
-.tiempo { grid-area: tiempo; padding: 8px 16px; background: #0e2040; border-top: 1px solid var(--borde); }
+.lateral, .panel, .tiempo {
+  background: var(--vidrio); border: 1px solid var(--borde-vidrio); border-radius: 16px; box-shadow: var(--sombra); backdrop-filter: blur(12px);
+}
+.lateral { grid-area: lateral; padding: 12px; overflow: auto; }
+.vista {
+  grid-area: vista; position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 18px;
+  background: radial-gradient(circle at 50% 40%, #1c4f8a, #03070f 75%);
+  box-shadow: 0 0 0 1px #5ee7ff40, 0 0 30px #5ee7ff26, var(--sombra);
+}
+.panel { grid-area: panel; padding: 18px; overflow: auto; font-size: 18px; }
+.tiempo { grid-area: tiempo; padding: 10px 16px; }
 .tiempo .botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .reloj-texto { font-weight: 600; min-width: 220px; }
 .curso-tipico { margin-left: auto; color: var(--tenue); font-size: 16px; }
 .cursor { position: relative; margin-top: 6px; }
-.cursor input[type='range'] { width: 100%; accent-color: var(--acento); margin: 0; }
+.cursor input[type='range'] { width: 100%; accent-color: var(--acento-vivo); margin: 0; }
 .tramos { display: flex; font-size: 14px; color: var(--tenue); }
 .tramos span { flex: 1; border-left: 2px solid var(--borde); padding-left: 6px; }
-.aviso-escala, .final { margin: 6px 0 0; padding: 6px 12px; border-radius: 8px; background: #3a2c06; border: 1px solid var(--ambar); }
+.aviso-escala, .final { margin: 6px 0 0; padding: 6px 12px; border-radius: 10px; background: linear-gradient(90deg, #3a2c06, #2b2108); border: 1px solid var(--ambar); box-shadow: 0 0 18px #f5b94226; }
 .final button { margin-left: 8px; }
-.niveles { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
-.niveles button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
-.menu { position: absolute; top: 12px; left: 12px; z-index: 5; }
-select { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 4px 8px; }
+.niveles {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; z-index: 5; padding: 4px;
+  background: #0a1a36b3; border: 1px solid var(--borde-vidrio); border-radius: 14px; backdrop-filter: blur(10px); box-shadow: var(--sombra);
+}
+.niveles button { white-space: nowrap; border-color: transparent; background: transparent; box-shadow: none; }
+.niveles button[aria-pressed='true'] { border-color: var(--acento-vivo); background: linear-gradient(180deg, #1f5a86, #17406b); box-shadow: 0 0 18px #5ee7ff55; }
+.menu { position: absolute; top: 12px; left: 12px; z-index: 5; background: #0a1a36b3; backdrop-filter: blur(10px); }
+select { background: #132a4d; border: 1px solid var(--borde); border-radius: 10px; padding: 4px 8px; }
 
 /* Medidor de síntomas (RF-12): texto oscuro sobre colores claros para contraste AA. */
 .medidor { position: relative; height: 52px; margin-top: 2px; }
@@ -119,7 +172,7 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 .marca-diagnostico span { position: absolute; bottom: 100%; left: 0; transform: translateY(18px); padding: 0 4px; font: 600 13px system-ui; color: var(--acento); white-space: nowrap; }
 
 /* Panel de la etapa (RF-08) y glosario (RF-15): ≥ 18 px. */
-.panel h2 { font-size: 24px; }
+.panel h2 { font-size: 26px; padding-bottom: 8px; border-bottom: 2px solid transparent; border-image: var(--degradado-acento) 1; }
 .panel h3 { font-size: 18px; margin-top: 1.2em; color: var(--tenue); }
 .panel dt { font-weight: 700; margin-top: 0.6em; }
 .panel dd { margin: 0; }
@@ -138,14 +191,14 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 /* Narrador: subtítulos ≥ 28 px sobre el 3D (RNF-03). */
 .subtitulo {
   position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 6; width: min(90%, 900px); margin: 0;
-  padding: 8px 16px; text-align: center; font: 600 28px/1.3 system-ui, sans-serif; background: #08142ae6; border-radius: 10px;
+  padding: 8px 16px; text-align: center; font: 600 28px/1.3 system-ui, sans-serif; background: #060f20e6; border-radius: 14px;
+  border: 1px solid var(--borde-vidrio); box-shadow: var(--sombra); backdrop-filter: blur(8px);
 }
 .narrador { display: flex; gap: 6px; align-items: center; }
-.narrador button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
 .narrador input { width: 90px; accent-color: var(--acento); }
 
 /* Controles laterales (T-56) */
-.controles-laterales fieldset { min-width: 0; margin: 0 0 12px; padding: 6px 10px 10px; border: 1px solid var(--borde); border-radius: 10px; }
+.controles-laterales fieldset { min-width: 0; margin: 0 0 12px; padding: 6px 10px 10px; border: 1px solid var(--borde-vidrio); border-radius: 12px; background: #ffffff06; }
 .controles-laterales legend { padding: 0 4px; font-weight: 600; font-size: 16px; color: var(--tenue); }
 .controles-laterales .casilla { display: flex; gap: 6px; align-items: center; padding: 2px 0; font-size: 16px; cursor: pointer; }
 .controles-laterales input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--acento); }
@@ -157,7 +210,8 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 /* Ventana de pregunta (RF-14) */
 .pregunta {
   position: absolute; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92%, 620px);
-  max-height: calc(100% - 24px); overflow: auto; padding: 16px 22px; background: #0e2040f5; border: 2px solid var(--acento); border-radius: 14px; box-shadow: 0 10px 40px #0008;
+  max-height: calc(100% - 24px); overflow: auto; padding: 16px 22px; background: #0c1d3bf5; border: 2px solid var(--acento-vivo); border-radius: 18px;
+  box-shadow: 0 10px 40px #0008, 0 0 40px #5ee7ff33; backdrop-filter: blur(12px);
 }
 .pregunta h2 { margin: 0 0 4px; font-size: 24px; }
 .pregunta .ayuda { color: var(--tenue); font-size: 16px; margin: 4px 0 10px; }

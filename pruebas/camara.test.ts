@@ -19,18 +19,19 @@ function preparar(sinMovimiento = false) {
   return { camara, controles, grupos, c: new Camarografo(camara, controles, grupos, encuadres, () => sinMovimiento) };
 }
 
-test('el viaje llega al encuadre en ≤ 1,5 s fundiendo un modelo en el otro (CP-02, CA-08)', () => {
+test('el viaje llega al encuadre en ≤ 1,5 s sin ocultar nada: todos los niveles están en el mismo mundo (CP-02, CA-08)', () => {
   const { camara, controles, grupos, c } = preparar();
   expect(DURACION_VIAJE).toBeLessThanOrEqual(1.5);
   c.ir('organo');
   expect(controles.enabled).toBe(false);
   c.actualizar(DURACION_VIAJE / 2);
-  expect(material(grupos.get('cuerpo')!).opacity).toBeCloseTo(0.5);
-  expect(material(grupos.get('organo')!).opacity).toBeCloseTo(0.5);
+  // A mitad de camino la distancia al objetivo es la media geométrica: 10 m → 3 m pasa por √30 m.
+  expect(camara.position.distanceTo(controles.target)).toBeCloseTo(Math.sqrt(30), 5);
+  expect([material(grupos.get('cuerpo')!).opacity, material(grupos.get('organo')!).opacity]).toEqual([1, 1]);
   c.actualizar(DURACION_VIAJE / 2);
   expect(camara.position.toArray()).toEqual([0, 1, 3]);
   expect(controles.target.toArray()).toEqual([0, 1, 0]);
-  expect([grupos.get('cuerpo')!.visible, grupos.get('organo')!.visible, controles.enabled, c.viajando]).toEqual([false, true, true, false]);
+  expect([grupos.get('cuerpo')!.visible, grupos.get('organo')!.visible, controles.enabled, c.viajando]).toEqual([true, true, true, false]);
   c.volver();
   c.actualizar(DURACION_VIAJE);
   expect(c.nivel).toBe('cuerpo');
@@ -65,7 +66,7 @@ test('la narración lleva a su nivel y encuadre; si el usuario toca, recupera el
   c.actualizar(DURACION_VIAJE / 4);
   lienzo.dispatchEvent(new Event('pointerdown'));
   expect([c.viajando, controles.enabled, c.nivel]).toEqual([false, true, 'tejido']);
-  expect([grupos.get('cuerpo')!.visible, grupos.get('tejido')!.visible]).toEqual([false, true]);
+  expect([grupos.get('cuerpo')!.visible, grupos.get('tejido')!.visible]).toEqual([true, true]);
   const dondeQuedo = camara.position.toArray();
   c.actualizar(1); // ya no se mueve sola
   expect(camara.position.toArray()).toEqual(dondeQuedo);

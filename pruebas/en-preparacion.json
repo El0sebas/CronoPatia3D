@@ -12,5 +12,12 @@
     "resumen": "Cómo unas células del bronquio cambian durante años hasta formar un tumor y cómo, en meses, puede diseminarse a otros órganos.",
     "imagen": "modelos/cancer-pulmon/tarjeta.jpg",
     "archivo": "enfermedades/cancer-pulmon.json"
+  },
+  {
+    "id": "diabetes-2",
+    "nombre": "Diabetes tipo 2",
+    "resumen": "Cómo la glucosa sube poco a poco durante años y, si sigue alta, cómo puede dañar los ojos, los riñones y los nervios.",
+    "imagen": "modelos/diabetes-2/tarjeta.jpg",
+    "archivo": "enfermedades/diabetes-2.json"
   }
 ]

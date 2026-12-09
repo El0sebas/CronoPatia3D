@@ -36,3 +36,13 @@ test('la densidad sigue al estado y la velocidad al sonido (T-38)', () => {
   expect(x).toBeGreaterThan(0.5); // la primera partícula avanzó un cuarto del trayecto (≈ 0,75, más su desvío)
   expect(x).toBeLessThan(1);
 });
+
+test('el radio es 1/120 del trayecto y "tamano" lo escala', () => {
+  const radio = (efecto: Efecto) => {
+    const { malla } = new Particulas(escena(), [efecto]).sistemas[0];
+    malla.geometry.computeBoundingSphere();
+    return malla.geometry.boundingSphere!.radius;
+  };
+  expect(radio(sangre)).toBeCloseTo(3 / 120, 3);
+  expect(radio({ ...sangre, parametros: { ...sangre.parametros, tamano: 0.5 } })).toBeCloseTo(1.5 / 120, 3);
+});

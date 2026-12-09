@@ -109,6 +109,14 @@ blender -b -P herramientas/blender/organo-cancer-pulmon.py -- Z-Anatomy/Startup.
 python3 herramientas/sesion/efectos-cancer-pulmon.py public/datos/enfermedades/cancer-pulmon.json encuadres.json
 ```
 
+**Diabetes tipo 2** (mínimo aceptable, sin tejido): `listas/cuerpo-diabetes-2.json` arma el cuerpo sin el páncreas, los riñones ni los huesos de los pies; `organo-diabetes-2.py` los pone en `organo.glb` (con las retinas y los nervios de las piernas) para que de cerca no se atenúen, junto con la úlcera del pie y el camino de la glucosa por la aorta. `efectos-diabetes-2.py` pasa modelos, efectos y encuadres al JSON. Las partículas aceptan `tamano` para trayectos largos que se miran de cerca.
+
+```bash
+blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/cuerpo-diabetes-2.json public/modelos/diabetes-2 --draco
+blender -b -P herramientas/blender/organo-diabetes-2.py -- Z-Anatomy/Startup.blend organo.glb encuadres.json
+python3 herramientas/sesion/efectos-diabetes-2.py public/datos/enfermedades/diabetes-2.json encuadres.json
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

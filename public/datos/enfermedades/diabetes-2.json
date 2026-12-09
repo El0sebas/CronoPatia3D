@@ -52,12 +52,41 @@
         "posicion": [
           0,
           1.0,
-          2.6
+          2.7
         ],
         "objetivo": [
           0,
-          0.98,
+          0.95,
           0
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "esqueleto",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido",
+        "respiracion"
+      ]
+    },
+    {
+      "id": "organo",
+      "modelos": [
+        "modelos/diabetes-2/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0.0824,
+          1.1824,
+          0.3294
+        ],
+        "objetivo": [
+          0.0062,
+          1.1215,
+          0.0247
         ]
       },
       "capasIniciales": [
@@ -70,36 +99,63 @@
       "ambiente": [
         "latido"
       ]
-    },
-    {
-      "id": "organo",
-      "modelos": [
-        "modelos/diabetes-2/organo.glb"
-      ],
-      "camara": {
-        "posicion": [
-          0.1,
-          1.1,
-          0.45
-        ],
-        "objetivo": [
-          0.02,
-          1.08,
-          0
-        ]
-      },
-      "capasIniciales": [
-        "piel",
-        "organos",
-        "vasos"
-      ],
-      "etapas": [],
-      "ambiente": [
-        "latido"
-      ]
     }
   ],
-  "efectos": [],
+  "efectos": [
+    {
+      "clave": "pancreas_esfuerzo",
+      "nodo": "pancreas",
+      "tipo": "color",
+      "parametros": {
+        "color": "#ff9f43"
+      }
+    },
+    {
+      "clave": "glucosa",
+      "nodo": "glucosa",
+      "tipo": "particulas",
+      "inicial": 0.15,
+      "parametros": {
+        "camino": "glucosa",
+        "color": "#fff3b0",
+        "cantidadMax": 120,
+        "velocidad": 0.04,
+        "tamano": 0.18
+      }
+    },
+    {
+      "clave": "retina",
+      "nodo": "retinas",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8b1e2d"
+      }
+    },
+    {
+      "clave": "rinones",
+      "nodo": "rinones",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8c7a99"
+      }
+    },
+    {
+      "clave": "nervios",
+      "nodo": "nervios_ciaticos",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "ulcera",
+      "nodo": "ulcera",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    }
+  ],
   "sonidos": [
     {
       "id": "latido",
@@ -179,7 +235,14 @@
       "estructuras": [
         "pancreas"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.7,
+        "glucosa": 0.2,
+        "retina": 0,
+        "rinones": 0,
+        "nervios": 0,
+        "ulcera": 0
+      },
       "estadoSonoro": {
         "latido.ritmo": 70,
         "respiracion.ritmo": 14
@@ -271,7 +334,14 @@
       "estructuras": [
         "pancreas"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 1,
+        "glucosa": 0.45,
+        "retina": 0,
+        "rinones": 0,
+        "nervios": 0,
+        "ulcera": 0
+      },
       "estadoSonoro": {
         "latido.ritmo": 70,
         "respiracion.ritmo": 14
@@ -368,7 +438,14 @@
       "estructuras": [
         "pancreas"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.6,
+        "glucosa": 0.85,
+        "retina": 0,
+        "rinones": 0,
+        "nervios": 0,
+        "ulcera": 0
+      },
       "estadoSonoro": {
         "latido.ritmo": 74,
         "respiracion.ritmo": 14
@@ -498,7 +575,14 @@
       "estructuras": [
         "retinas"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.6,
+        "glucosa": 0.9,
+        "retina": 1,
+        "rinones": 0,
+        "nervios": 0,
+        "ulcera": 0
+      },
       "estadoSonoro": {
         "latido.ritmo": 74,
         "respiracion.ritmo": 14
@@ -637,7 +721,14 @@
       "estructuras": [
         "rinones"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.6,
+        "glucosa": 0.9,
+        "retina": 1,
+        "rinones": 1,
+        "nervios": 0,
+        "ulcera": 0
+      },
       "estadoSonoro": {
         "latido.ritmo": 76,
         "respiracion.ritmo": 15
@@ -742,7 +833,14 @@
         "pies",
         "arterias_piernas"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.6,
+        "glucosa": 0.9,
+        "retina": 1,
+        "rinones": 1,
+        "nervios": 1,
+        "ulcera": 1
+      },
       "estadoSonoro": {
         "latido.ritmo": 78,
         "respiracion.ritmo": 15
@@ -886,15 +984,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.8,
+          "hasta": 5.67,
           "texto": "Las células de los músculos, la grasa y el hígado dejan de responder bien a la insulina."
         },
         {
-          "desde": 7.05,
-          "hasta": 11.85,
+          "desde": 5.92,
+          "hasta": 10.98,
           "texto": "El páncreas compensa produciendo más insulina. Por lo general no hay síntomas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.0586,
+          1.1634,
+          0.2342
+        ],
+        "objetivo": [
+          0.0062,
+          1.1215,
+          0.0247
+        ]
+      }
     },
     {
       "id": "n2",
@@ -904,15 +1015,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 8.0,
+          "hasta": 7.01,
           "texto": "Con el tiempo, el páncreas no puede mantener el ritmo y la glucosa en la sangre sube: es la prediabetes."
         },
         {
-          "desde": 8.25,
-          "hasta": 13.45,
+          "desde": 7.26,
+          "hasta": 10.86,
           "texto": "Más de 8 de cada 10 personas que la tienen no lo saben."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.0586,
+          1.1634,
+          0.2342
+        ],
+        "objetivo": [
+          0.0062,
+          1.1215,
+          0.0247
+        ]
+      }
     },
     {
       "id": "n3",
@@ -922,15 +1046,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 4.0,
+          "hasta": 4.6,
           "texto": "La glucosa queda demasiado alta: es la diabetes tipo 2."
         },
         {
-          "desde": 4.25,
-          "hasta": 8.65,
+          "desde": 4.85,
+          "hasta": 9.12,
           "texto": "Los síntomas avanzan muy despacio y a veces ni se notan."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0.0,
+          1.2607,
+          1.6
+        ],
+        "objetivo": [
+          0.0,
+          1.2607,
+          -0.0
+        ]
+      }
     },
     {
       "id": "n4",
@@ -940,20 +1077,33 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.2,
+          "hasta": 3.24,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.45,
-          "hasta": 11.05,
+          "desde": 3.49,
+          "hasta": 10.2,
           "texto": "Si la glucosa sigue alta mucho tiempo, daña los vasos pequeños de la retina, en el fondo del ojo."
         },
         {
-          "desde": 11.3,
-          "hasta": 13.3,
+          "desde": 10.45,
+          "hasta": 12.34,
           "texto": "Al principio no hay síntomas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.0535,
+          1.5939,
+          0.1268
+        ],
+        "objetivo": [
+          0.0304,
+          1.5906,
+          0.0608
+        ]
+      }
     },
     {
       "id": "n5",
@@ -963,15 +1113,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.8,
+          "hasta": 6.76,
           "texto": "Puede ocurrir: la glucosa alta daña también los vasos de los riñones, que filtran peor la sangre."
         },
         {
-          "desde": 7.05,
-          "hasta": 10.25,
+          "desde": 7.01,
+          "hasta": 9.79,
           "texto": "La mayoría de las personas no tiene síntomas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.0092,
+          1.1545,
+          -0.3486
+        ],
+        "objetivo": [
+          0.0092,
+          1.1041,
+          -0.0123
+        ]
+      }
     },
     {
       "id": "n6",
@@ -981,15 +1144,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.6,
+          "hasta": 3.18,
           "texto": "Puede ocurrir: se dañan los nervios de los pies."
         },
         {
-          "desde": 3.85,
-          "hasta": 8.25,
+          "desde": 3.43,
+          "hasta": 9.28,
           "texto": "Sin sensibilidad, una herida puede pasar inadvertida, infectarse y sanar mal."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.1381,
+          -0.0805,
+          0.2385
+        ],
+        "objetivo": [
+          0.0697,
+          0.0074,
+          0.0724
+        ]
+      }
     }
   ],
   "preguntas": [

@@ -1,0 +1,20 @@
+[  8.1 s] cargada: Antes de la diabetes · 0 años · Reproducir · nivel Cuerpo · panel «Resistencia a la insulina»
+[ 11.6 s] cambio: Antes de la diabetes · 0 años · Pausar · nivel Órgano · panel «Resistencia a la insulina» · «Las células de los músculos, la grasa y el hígado dejan de r»
+[ 23.6 s] cambio: Antes de la diabetes · 0,2 años · Pausar · nivel Órgano · panel «Resistencia a la insulina»
+[ 41.5 s] cambio: Antes de la diabetes · 4 años · Pausar · nivel Órgano · panel «Resistencia a la insulina» · PREGUNTA «La glucosa empieza a subir un poco. ¿Qué crees que nota la persona?»
+[ 48.4 s] cambio: Antes de la diabetes · 4 años · Pausar · nivel Órgano · panel «Prediabetes» · «Con el tiempo, el páncreas no puede mantener el ritmo y la g»
+[ 59.3 s] cambio: Antes de la diabetes · 4,1 años · Pausar · nivel Órgano · panel «Prediabetes»
+[ 85.9 s] cambio: Con diabetes · 0 años · Reproducir · nivel Órgano · panel «Diabetes tipo 2» · aviso «Cambio de escala: ahora 1 s = 1 año»
+[ 93.5 s] cambio: Con diabetes · 0 años · Pausar · nivel Cuerpo · panel «Diabetes tipo 2» · «La glucosa queda demasiado alta: es la diabetes tipo 2.»
+[101.6 s] cambio: Con diabetes · 0,2 años · Pausar · nivel Cuerpo · panel «Diabetes tipo 2»
+[113.1 s] cambio: Con diabetes · 8 años · Pausar · nivel Cuerpo · panel «Diabetes tipo 2» · PREGUNTA «Si la glucosa sigue alta durante años, ¿qué crees que se daña en los ojos?»
+[118.3 s] cambio: Con diabetes · 8 años · Pausar · nivel Órgano · panel «Daño en los ojos» · «Puede ocurrir; no sucede en todas las personas.»
+[131.5 s] cambio: Con diabetes · 8,2 años · Pausar · nivel Órgano · panel «Daño en los ojos»
+[150.3 s] cambio: Con diabetes · 13 años · Pausar · nivel Órgano · panel «Daño en los riñones» · «Puede ocurrir: la glucosa alta daña también los vasos de los»
+[159.9 s] cambio: Con diabetes · 13 años · Pausar · nivel Órgano · panel «Daño en los riñones»
+[172.4 s] cambio: Con diabetes · 19 años · Pausar · nivel Órgano · panel «Daño en los riñones» · PREGUNTA «Si los nervios de los pies pierden sensibilidad, ¿qué crees que puede pasar con una herida?»
+[179.3 s] cambio: Con diabetes · 19 años · Pausar · nivel Órgano · panel «Daño en los nervios y los pies» · «Puede ocurrir: se dañan los nervios de los pies.»
+[188.1 s] cambio: Con diabetes · 19 años · Pausar · nivel Órgano · panel «Daño en los nervios y los pies»
+[193.8 s] cambio: Con diabetes · 25 años · Reproducir · nivel Órgano · panel «Daño en los nervios y los pies» · FIN
+[194.4 s] terminó: Con diabetes · 25 años · Reproducir · nivel Órgano · panel «Daño en los nervios y los pies» · FIN
+errores: ninguno

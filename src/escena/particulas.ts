@@ -23,6 +23,8 @@ export function puntosDelCamino(primero: THREE.Object3D, camino: string) {
 /**
  * Partículas que recorren un trayecto (spec §8): el valor del efecto es la densidad (0–1 de `cantidadMax`)
  * y `velocidad` son vueltas por segundo, un número o un parámetro de sonido como "flujo.intensidad".
+ * El radio de cada partícula es 1/120 del largo del trayecto; `tamano` (opcional) lo multiplica, para
+ * trayectos largos que se miran de cerca (p. ej. la glucosa por la aorta hasta el pie).
  */
 export class Particulas {
   readonly sistemas: Sistema[] = [];
@@ -38,7 +40,7 @@ export class Particulas {
         const puntos = puntosDelCamino(primero, camino);
         if (puntos.length < 2) continue;
         const curva = new THREE.CatmullRomCurve3(puntos);
-        const radio = curva.getLength() / 120;
+        const radio = (curva.getLength() / 120) * (Number(p.tamano) || 1);
         const maximo = Number(p.cantidadMax);
         const malla = new THREE.InstancedMesh(
           new THREE.SphereGeometry(radio, 8, 6),

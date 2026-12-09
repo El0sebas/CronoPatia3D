@@ -24,13 +24,16 @@ const TINTE: [RegExp, string][] = [
   [/^rinones/, '#b4505a'],
   [/^estomago/, '#f0a49a'],
   [/^intestinos/, '#f3b39b'],
-  [/^pancreas/, '#f2c58f'],
   [/^vejiga/, '#f5c9a8'],
   [/^venas/, '#4f7fe0'],
   [/^(cerebro|cerebelo)/, '#e9b9c4'],
   [/^ganglios/, '#b9e08a'],
+  [/^nervios/, '#f3e3a1'],
+  [/^retinas/, '#ff8a7a'],
+  [/^pancreas/, '#f2c58f'],
   [/^(traquea|bronquio)/, '#f1d9d4'],
   [/^(tumor|met_)/, '#f2d27a'],
+  [/^ulcera/, '#b3261e'],
 ];
 
 /** Agrega al material un brillo en los bordes (efecto Fresnel) que no toca su color emisivo de resaltado. */

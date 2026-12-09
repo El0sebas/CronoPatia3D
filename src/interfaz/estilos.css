@@ -109,14 +109,14 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 .panel dd { margin: 0; }
 .panel dd.sintoma::before { content: '• '; color: var(--acento); }
 .puede-ocurrir { padding: 6px 10px; border: 2px dashed var(--ambar); border-radius: 8px; color: var(--ambar); font-weight: 600; }
-.fuentes { padding-left: 20px; font-size: 16px; color: var(--tenue); }
+.fuentes { padding-left: 20px; font-size: 18px; color: var(--tenue); }
 .fuentes .campos { font-style: italic; }
 .termino { position: relative; text-decoration: underline dotted var(--acento) 2px; text-underline-offset: 3px; cursor: help; }
 .definicion {
   display: none; position: absolute; z-index: 20; left: 0; top: 100%; width: 260px; margin-top: 6px; padding: 8px 10px;
-  background: #08142a; border: 1px solid var(--acento); border-radius: 8px; font-size: 16px; font-weight: 400; color: var(--texto);
+  background: #08142a; border: 1px solid var(--acento); border-radius: 8px; font-size: 18px; font-weight: 400; color: var(--texto);
 }
-.definicion small { display: block; margin-top: 4px; color: var(--tenue); }
+.definicion small { display: block; margin-top: 4px; font-size: 1em; color: var(--tenue); }
 .termino:hover .definicion, .termino:focus .definicion { display: block; }
 
 /* Narrador: subtítulos ≥ 28 px sobre el 3D (RNF-03). */

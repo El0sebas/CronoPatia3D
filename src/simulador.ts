@@ -19,9 +19,10 @@ import { Particulas } from './escena/particulas';
 import { resaltar } from './escena/resaltado';
 import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
+import { crearAnunciador } from './interfaz/anunciador';
 import { el } from './interfaz/dom';
 import { controlesLaterales } from './interfaz/lateral';
-import { dibujarMedidor } from './interfaz/medidor';
+import { dibujarMedidor, PUEDE_OCURRIR, TEXTO_NIVEL } from './interfaz/medidor';
 import { controlesNarrador } from './interfaz/narrador';
 import { ventanaPregunta } from './interfaz/pregunta';
 import { crearPanel } from './interfaz/panel';
@@ -53,6 +54,7 @@ export class Simulador {
   /** Hay una pregunta abierta: el panel muestra la etapa anterior para no adelantar la respuesta (RF-14). */
   private preguntaAbierta: PreguntaAbierta | null = null;
   private vista: HTMLElement;
+  private anunciador = crearAnunciador();
   private camara: Camarografo;
   private reproductor: Reproductor;
   /** Narración en curso: con audio, o solo subtítulos con un reloj real (narrador apagado o audio que falla, RN-09). */
@@ -173,6 +175,9 @@ export class Simulador {
     // Mapa de teclas (spec §10, CA-07). El lienzo recibe el foco para que las flechas giren la cámara.
     const lienzo = this.visor.renderizador.domElement;
     lienzo.tabIndex = 0;
+    // "application": el lector de pantalla deja pasar las flechas, que giran la cámara (RNF-03).
+    lienzo.setAttribute('role', 'application');
+    lienzo.setAttribute('aria-roledescription', 'vista 3D');
     const cambiarVelocidad = (paso: number) => {
       const lista = tramoEn(linea, this.reloj.tiempo).fase.velocidades;
       const v = this.reloj.velocidad;
@@ -221,7 +226,7 @@ export class Simulador {
     const laterales = controlesLaterales(this.estado);
     lateral.append(laterales.elemento);
     this.quitar.push(laterales.quitar);
-    this.elemento = el('div', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento);
+    this.elemento = el('main', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento, this.anunciador.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.
     let etapaMostrada = -1;
@@ -236,6 +241,10 @@ export class Simulador {
       this.mezclador?.ponerAmbiente(e.volumenAmbiente, e.ambienteSilenciado);
       for (const [i, b] of botonesNivel.entries()) b.setAttribute('aria-pressed', String(enfermedad.niveles[i].id === camara.nivel));
       volver.disabled = camara.nivel === 'cuerpo';
+      lienzo.setAttribute(
+        'aria-label',
+        `${enfermedad.nombre}, nivel ${NOMBRES_NIVEL[camara.nivel].toLowerCase()}. Flechas para girar; + y − para acercar.`,
+      );
       avisoDeVista(sinVista.get(camara.nivel));
     };
     this.quitar.push(
@@ -284,7 +293,11 @@ export class Simulador {
       if (!pausaUsuario) this.ambiente?.actualizar(sonoro);
       // 6. Interfaz.
       const enPanel = etapaDelPanel(indice, !!this.preguntaAbierta);
-      if (enPanel !== etapaEnPanel) infoEtapa.mostrar(ubicadas[(etapaEnPanel = enPanel)].etapa);
+      if (enPanel !== etapaEnPanel) {
+        const etapa = ubicadas[(etapaEnPanel = enPanel)].etapa;
+        infoEtapa.mostrar(etapa);
+        this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
+      }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
       const n = this.narracion;
       const segundos = n ? (n.audio ? this.reproductor.tiempoActual() : n.reloj.segundos()) : 0;
@@ -340,6 +353,7 @@ export class Simulador {
     const ventana = ventanaPregunta(abierta, this.cargado.datos.enfermedad.fuentes);
     this.preguntaAbierta = abierta;
     this.vista.append(ventana);
+    this.anunciador.anunciar(`Pregunta de predicción: ${p.enunciado}`);
   }
 
   /** "Saltar": se corta el audio y el reloj sigue (CP-04). */

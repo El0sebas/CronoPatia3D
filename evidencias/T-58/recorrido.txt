@@ -1,0 +1,9 @@
+lienzo: application | Enfermedad de ejemplo [EJEMPLO — no es contenido médico], nivel cuerpo. Flechas para girar; + y − para acercar.
+anuncio al cargar: Etapa: Etapa e1 [EJEMPLO — no es contenido médico]. Sin síntomas: la persona no nota nada.
+anuncio tras AvPág: Etapa: Etapa e2 [EJEMPLO — no es contenido médico]. Síntomas leves.
+anuncio con la pregunta: Pregunta de predicción: [EJEMPLO — no es contenido médico] ¿Qué crees que pasará? | panel: Etapa e1 [EJEMPLO — no es contenido médico]
+anuncio tras omitir: Etapa: Etapa e2 [EJEMPLO — no es contenido médico]. Síntomas leves.
+subtítulos: aria-live = polite
+texto del panel: mínimo 18 px
+errores: ninguno
+reducir movimiento: a los 120 ms ya en Tejido

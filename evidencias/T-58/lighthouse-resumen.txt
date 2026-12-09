@@ -1,0 +1,3 @@
+Inicio: accesibilidad 100 | fallos: ninguno
+Simulador: accesibilidad 100 | fallos: ninguno
+Simulador, etapa 2: accesibilidad 100 | fallos: ninguno

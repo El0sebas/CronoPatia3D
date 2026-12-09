@@ -2025,7 +2025,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Completada | evidencias/T-72: aterosclerosis se recorre completa en la versión de desarrollo sin errores (recorrido.txt y recorrido-aterosclerosis.mp4, 147 s): 6 narraciones con su encuadre (tejido y órgano), 5 preguntas, 2 cambios de escala con su aviso y el final; el panel ya no adelanta la etapa nueva en la pausa por cambio de fase. El video no lleva sonido (Chrome sin pantalla): el sonido lo revisa el responsable en T-74 y T-76 |
 | T-73 Voces de aterosclerosis | IA (asistente) | Completada | evidencias/T-73/salida.txt: los 6 MP3 de aterosclerosis (n1–n6, de 9,2 a 20,1 s, 625 KB en total) en public/audio/aterosclerosis-iam/ y los tiempos de sus subtítulos escritos en el JSON; el script no da avisos (coinciden con el audio ± 250 ms y ninguno pasa de 30 s) |
 | T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Completada | Audios de aterosclerosis escuchados por el responsable (confirmado en el chat el 2026-12-09); lista en evidencias/T-74/audios-revisados.md |
-| T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
+| T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Completada | Citas de aterosclerosis, estructuras y glosario verificadas por el responsable en su commit bd5db96; la enfermedad carga en la versión de presentación (vite preview, 3,0 s) |
 | T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
 | T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Presentación): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
 | T-78 Cáncer de pulmón: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — cancer-pulmon.json pasa el validador en desarrollo (pruebas/datos-reales) |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 81 de 101
+- **Tareas completadas:** 82 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-74. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-75. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

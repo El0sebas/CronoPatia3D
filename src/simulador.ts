@@ -2,13 +2,13 @@
 // en el bucle por fotograma (PLAN §7.3).
 import * as THREE from 'three';
 import type { Cargado } from './carga';
-import type { EventoSonoro, IdNivel, Narracion, Pregunta } from './datos/tipos';
+import type { EventoSonoro, IdNivel, Narracion, Nivel, Pregunta } from './datos/tipos';
 
 const GIRO = Math.PI / 36; // 5° por pulsación de flecha
 const ACERCAMIENTO = 0.9;
 import type { AlmacenEstado, Estado } from './estado';
 import { EfectosAnimacion } from './escena/animaciones';
-import { aplicarCapas } from './escena/capas';
+import { aplicarCapas, capasAlEntrar } from './escena/capas';
 import { Camarografo, nivelDisponible } from './escena/camara';
 import { VigilanteFps } from './escena/calidad';
 import { VistaComparada } from './escena/comparada';
@@ -94,6 +94,7 @@ export class Simulador {
     this.visor.camara.position.fromArray(inicial.posicion);
     this.visor.controles.target.fromArray(inicial.objetivo);
     camara.nivel = enfermedad.niveles.find((n) => n.id === 'cuerpo')?.id ?? enfermedad.niveles[0].id;
+    this.niveles = new Map(enfermedad.niveles.map((n) => [n.id, n]));
     camara.escucharUsuario(this.visor.renderizador.domElement);
     const catalogo = new Map(estructuras.estructuras.map((e) => [e.id, e]));
     const etiqueta = activarSeleccion(this.visor.renderizador.domElement, this.visor.camara, () => this.modelo, () => catalogo);
@@ -117,16 +118,18 @@ export class Simulador {
       return b;
     });
     const volver = el('button', { type: 'button' }, '↑ Volver');
-    volver.onclick = () => {
+    const volverNivel = () => {
+      if (volver.disabled) return;
       camara.volver();
-      this.estado.cambiar({ nivel: camara.nivel });
+      this.ponerNivel(camara.nivel);
     };
+    volver.onclick = volverNivel;
     const menu = el('button', { type: 'button', className: 'menu' }, '← Menú');
     menu.onclick = alVolverAlMenu;
     vista.append(menu, el('div', { className: 'niveles', role: 'group', 'aria-label': 'Nivel' }, ...botonesNivel, volver));
     const irANivel = (id: IdNivel) => {
       camara.ir(id);
-      this.estado.cambiar({ nivel: id });
+      this.ponerNivel(id);
     };
 
     const tiempoAcciones: AccionesTiempo = {
@@ -144,10 +147,6 @@ export class Simulador {
       cambiarVelocidad: (v) => this.reloj.cambiarVelocidad(v),
       volverAlMenu: alVolverAlMenu,
     };
-    const tiempo = controlesTiempo(linea, tiempoAcciones);
-    dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
-    const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
-    let etapaEnPanel = -1;
     const activarNarrador = (activo: boolean) => {
       if (!activo) this.saltarNarracion();
       this.estado.cambiar({ narradorActivo: activo });
@@ -170,8 +169,11 @@ export class Simulador {
       },
       { activo: this.estado.leer().narradorActivo, volumen: this.estado.leer().volumenNarrador },
     );
+    const tiempo = controlesTiempo(linea, tiempoAcciones, narrador.controles);
+    dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
+    const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
+    let etapaEnPanel = -1;
     vista.append(narrador.subtitulo);
-    tiempo.elemento.querySelector('.botones')!.insertBefore(narrador.controles, tiempo.elemento.querySelector('.curso-tipico'));
     // Mapa de teclas (spec §10, CA-07). El lienzo recibe el foco para que las flechas giren la cámara.
     const lienzo = this.visor.renderizador.domElement;
     lienzo.tabIndex = 0;
@@ -201,7 +203,7 @@ export class Simulador {
         nivel1: nivelN(0),
         nivel2: nivelN(1),
         nivel3: nivelN(2),
-        volver: () => volver.click(),
+        volver: volverNivel,
         girarIzquierda: () => camara.girar(-GIRO, 0),
         girarDerecha: () => camara.girar(GIRO, 0),
         girarArriba: () => camara.girar(0, GIRO),
@@ -254,7 +256,14 @@ export class Simulador {
         aplicarVista(e);
       }),
     );
-    this.estado.cambiar({ nivel: camara.nivel });
+    this.ponerNivel(camara.nivel, true);
+
+    // La pestaña oculta pausa como el usuario (spec §9, CP-16): al volver no se saltó nada.
+    const alOcultar = () => {
+      if (document.hidden) this.pausar();
+    };
+    document.addEventListener('visibilitychange', alOcultar);
+    this.quitar.push(() => document.removeEventListener('visibilitychange', alOcultar));
 
     // Bucle por fotograma (PLAN §7.3).
     const vigilante = new VigilanteFps();
@@ -313,6 +322,15 @@ export class Simulador {
     });
   }
 
+  private niveles = new Map<IdNivel, Nivel>();
+
+  /** Cambia el nivel del estado; al entrar en otro nivel se ven sus capas iniciales (spec §7). */
+  private ponerNivel(nivel: IdNivel, primeraVez = false) {
+    const entra = primeraVez || nivel !== this.estado.leer().nivel;
+    const capas = this.niveles.get(nivel)?.capasIniciales;
+    this.estado.cambiar(entra && capas ? { nivel, capas: capasAlEntrar(capas) } : { nivel });
+  }
+
   private reproducir() {
     this.reloj.reproducir();
     this.reproductor.reanudar();
@@ -332,7 +350,7 @@ export class Simulador {
     const audio = this.estado.leer().narradorActivo;
     this.narracion = { n, audio, reloj };
     this.camara.irANarracion(n);
-    if (n.camara) this.estado.cambiar({ nivel: this.camara.nivel }); // botones de nivel y ambiente del nivel nuevo
+    if (n.camara) this.ponerNivel(this.camara.nivel); // botones, capas y ambiente del nivel nuevo
     if (!audio) return;
     this.mezclador?.narracion(true);
     this.reproductor.reproducir(n, (fin) => {
@@ -386,6 +404,7 @@ export class Simulador {
     this.visor.renderizador.setAnimationLoop(null);
     this.reproductor.detener();
     this.mezclador?.narracion(false);
+    void this.mezclador?.reanudar(); // si quedó en pausa del usuario, la siguiente enfermedad empieza con su ambiente
     for (const q of this.quitar) q();
     for (const g of this.cargado.modelos.niveles.values()) liberar(g);
     this.ambiente?.liberar();

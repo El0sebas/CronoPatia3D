@@ -5,6 +5,10 @@ import type { Capa } from '../datos/tipos';
 const ORDEN: Capa[] = ['piel', 'musculos', 'esqueleto', 'organos', 'vasos'];
 export const OPACIDAD_TAPA = 0.3;
 
+/** Capas visibles al entrar en un nivel (spec §7, entidad Nivel): las que pide la enfermedad; el resto, ocultas. */
+export const capasAlEntrar = (iniciales: readonly Capa[]): Record<Capa, boolean> =>
+  Object.fromEntries(ORDEN.map((c) => [c, iniciales.includes(c)])) as Record<Capa, boolean>;
+
 /** La opacidad final combina la de la capa, la del efecto `opacidad` (T-36) y el fundido entre niveles (T-35). */
 export function actualizarOpacidad(material: THREE.Material) {
   const u = material.userData;

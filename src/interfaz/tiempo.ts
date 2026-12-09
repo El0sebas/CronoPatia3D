@@ -23,7 +23,8 @@ export interface VistaTiempo {
 const mismaVelocidad = (a: Velocidad, b: Velocidad) => a.valor === b.valor && a.unidad === b.unidad;
 
 /** Reproducir, pausar, reiniciar, etapas, cursor por tramos y velocidad (RF-04, RF-05, RN-04). */
-export function controlesTiempo(linea: Linea, a: AccionesTiempo) {
+/** `extra` va en la fila de botones, antes de "Curso típico" (los controles del narrador). */
+export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLElement) {
   const boton = (texto: string, accion: () => void, etiqueta = texto) => {
     const b = el('button', { type: 'button', 'aria-label': etiqueta }, texto);
     b.onclick = accion;
@@ -72,6 +73,7 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo) {
       boton('Etapa ▶', a.etapaSiguiente, 'Etapa siguiente'),
       reloj,
       el('label', { className: 'velocidad' }, 'Velocidad ', velocidad),
+      extra,
       el('span', { className: 'curso-tipico' }, 'Curso típico: los tiempos varían entre personas'),
     ),
     el('div', { className: 'cursor' }, rotulos, cursor, medidor),

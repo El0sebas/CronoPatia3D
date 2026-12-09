@@ -1,0 +1,17 @@
+[  4.8 s] cargada: Fase crónica · 0 años · Reproducir · nivel Cuerpo (piel,organos) · panel Etapa e1
+[  6.9 s] narración n1 (el reloj espera): Fase crónica · 0 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e1 · subtítulo «[EJEMPLO — no es contenido médico] Primera na»
+[ 10.7 s] terminó n1: Fase crónica · 0 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e1
+[ 16.0 s] pregunta p1 (panel en la etapa anterior): Fase crónica · 20 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e1 · PREGUNTA
+[ 18.3 s] respondida y Continuar: Fase crónica · 22 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e2
+[ 21.9 s] fin de la fase crónica: Fase aguda · 0 horas · Reproducir · nivel Cuerpo (piel,organos) · panel Etapa e3 · aviso «Cambio de escala: ahora 1 s = 1 minuto»
+[ 24.3 s] narración n2 con encuadre en tejido: Fase aguda · 0 horas · Pausar · nivel Tejido (organos,vasos) · panel Etapa e3 · subtítulo «[EJEMPLO — no es contenido médico] En algunas»
+[ 25.9 s] terminó n2, a 1 h/s: Fase aguda · 0 horas · Pausar · nivel Tejido (organos,vasos) · panel Etapa e3
+[ 33.6 s] final: Fase aguda · 6 horas · Reproducir · nivel Tejido (organos,vasos) · panel Etapa e3 · FIN
+[ 37.2 s] reproduciendo antes de ocultar: Fase crónica · 1,6 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e1 · subtítulo «[EJEMPLO — no es contenido médico] Primera na»
+visibilidad de la pestaña: visible (si no es hidden, se simula el evento visibilitychange)
+[ 44.5 s] tras 5 s oculta: Fase crónica · 2,1 años · Reproducir · nivel Cuerpo (piel,organos) · panel Etapa e1
+CP-16: al ocultar Fase crónica · 2,1 años; 5 s después Fase crónica · 2,1 años; al volver Fase crónica · 2,1 años | en pausa: True | no avanzó: True
+[ 49.3 s] pregunta abierta antes de cambiar: Fase crónica · 20 años · Pausar · nivel Cuerpo (piel,organos) · panel Etapa e1 · subtítulo «Dura de 10 a 20 años.» · PREGUNTA
+[ 52.5 s] CP-15: la enfermedad cargada de nuevo: Fase crónica · 0 años · Reproducir · nivel Cuerpo (piel,organos) · panel Etapa e1
+CP-15: sin pregunta: True | desde cero: True | detenido: True | un solo lienzo: True
+errores: ninguno

@@ -1,4 +1,5 @@
-// Arranque de la app (PLAN §7.1). El bucle por fotograma vive en el simulador (T-61).
+// Arranque de la app (PLAN §7.1). El bucle por fotograma (PLAN §7.3) lo corre el simulador de la enfermedad
+// cargada, que existe solo mientras se usa: al volver al menú o cambiar de enfermedad se destruye con todo lo suyo.
 import { cargarTodo, ErrorDeValidacion, type Cargado } from './carga';
 import { cargarCreditos, cargarIndice } from './datos/cargador';
 import { crearEstado } from './estado';
@@ -28,6 +29,7 @@ let simulador: Simulador | null = null;
 async function mostrarInicio() {
   simulador?.destruir();
   simulador = null;
+  estado.cambiar({ enfermedadId: null });
   const listas = await Promise.all(
     FUENTES.map((f) => cargarIndice(f.datos).then((lista) => lista.map((entrada): Opcion => ({ entrada, ...f })), () => [])),
   );
@@ -77,6 +79,7 @@ async function elegir(opcion: Opcion) {
 }
 
 function mostrarSimulador(cargado: Cargado) {
+  estado.cambiar({ enfermedadId: cargado.datos.enfermedad.id });
   simulador = new Simulador(cargado, estado, mezclador, () => void mostrarInicio());
   app.replaceChildren(simulador.elemento);
 }

@@ -80,3 +80,20 @@ test('sin interrupción llega al encuadre de la narración y se queda ahí', () 
   c.actualizar(5);
   expect(camara.position.toArray()).toEqual([1, 2, 3]);
 });
+
+test('las flechas giran la cámara alrededor del objetivo y +/− acercan sin cambiar la dirección (spec §10)', () => {
+  const { camara, controles, c } = preparar();
+  c.girar(Math.PI / 2, 0);
+  expect(camara.position.distanceTo(controles.target)).toBeCloseTo(10);
+  expect(camara.position.x).toBeCloseTo(-10);
+  c.girar(0, 10); // no pasa por el polo
+  expect(camara.position.y).toBeLessThan(10);
+  expect(camara.position.distanceTo(controles.target)).toBeCloseTo(10);
+  const direccion = camara.position.clone().normalize();
+  c.acercar(0.5);
+  expect(camara.position.length()).toBeCloseTo(5);
+  expect(camara.position.clone().normalize().distanceTo(direccion)).toBeCloseTo(0);
+  c.ir('organo');
+  c.acercar(2); // tomar la cámara con el teclado corta el viaje, como con el ratón
+  expect(c.viajando).toBe(false);
+});

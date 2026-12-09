@@ -23,6 +23,8 @@ button:hover:not(:disabled) { border-color: var(--acento); }
 button:disabled { opacity: 0.45; cursor: default; }
 /* Foco siempre visible (RNF-03). */
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+/* El lienzo llena la vista (overflow: hidden): su marco de foco va por dentro. */
+.vista canvas:focus-visible { outline-offset: -4px; }
 .oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 

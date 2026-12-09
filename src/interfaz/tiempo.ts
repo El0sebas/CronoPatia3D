@@ -35,7 +35,7 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo) {
   velocidad.onchange = () => a.cambiarVelocidad(JSON.parse(velocidad.value) as Velocidad);
 
   // Cada fase ocupa un tramo del mismo ancho, rotulado con su unidad (spec §8).
-  const cursor = el('input', { type: 'range', min: '0', max: '1', step: '0.0001', value: '0', 'aria-label': 'Momento de la enfermedad' });
+  const cursor = el('input', { type: 'range', min: '0', max: '1', step: '0.0001', value: '0', 'aria-label': 'Momento de la enfermedad', 'data-cursor-tiempo': '' });
   let arrastrando = false;
   cursor.onpointerdown = () => (arrastrando = true);
   cursor.onpointerup = () => (arrastrando = false);

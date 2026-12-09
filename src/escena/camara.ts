@@ -36,7 +36,7 @@ export class Camarografo {
 
   constructor(
     private camara: THREE.Camera,
-    private controles: { target: THREE.Vector3; enabled: boolean },
+    private controles: { target: THREE.Vector3; enabled: boolean; minDistance?: number; maxDistance?: number },
     private grupos: Map<IdNivel, THREE.Object3D>,
     private encuadres: Map<IdNivel, Encuadre>,
     private sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -80,6 +80,30 @@ export class Camarografo {
       fundir(this.grupos.get(this.nivel)!, 1);
     }
     this.controles.enabled = true;
+  }
+
+  /** Flechas con foco en el 3D (spec §10): gira alrededor del objetivo, como al arrastrar. */
+  girar(horizontal: number, vertical: number) {
+    this.cancelar();
+    const desplazamiento = this.camara.position.clone().sub(this.controles.target);
+    const esfera = new THREE.Spherical().setFromVector3(desplazamiento);
+    esfera.theta -= horizontal;
+    // Sin pasar por los polos, donde la cámara daría la vuelta de golpe.
+    esfera.phi = THREE.MathUtils.clamp(esfera.phi - vertical, 0.05, Math.PI - 0.05);
+    this.camara.position.copy(this.controles.target).add(desplazamiento.setFromSpherical(esfera));
+    this.camara.lookAt(this.controles.target);
+  }
+
+  /** "+" y "−" (spec §10): factor < 1 acerca y > 1 aleja, dentro de los límites de los controles. */
+  acercar(factor: number) {
+    this.cancelar();
+    const desplazamiento = this.camara.position.clone().sub(this.controles.target);
+    const distancia = THREE.MathUtils.clamp(
+      desplazamiento.length() * factor,
+      this.controles.minDistance ?? 0.01,
+      Math.min(this.controles.maxDistance ?? Infinity, 1000),
+    );
+    this.camara.position.copy(this.controles.target).add(desplazamiento.setLength(distancia));
   }
 
   /** Arrastrar, girar la rueda o tocar el lienzo durante un viaje devuelve el control al usuario (RF-07). */

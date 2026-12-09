@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import type { Cargado } from './carga';
 import type { EventoSonoro, IdNivel, Narracion, Pregunta } from './datos/tipos';
+
+const GIRO = Math.PI / 36; // 5° por pulsación de flecha
+const ACERCAMIENTO = 0.9;
 import type { AlmacenEstado, Estado } from './estado';
 import { EfectosAnimacion } from './escena/animaciones';
 import { aplicarCapas } from './escena/capas';
@@ -22,9 +25,10 @@ import { dibujarMedidor } from './interfaz/medidor';
 import { controlesNarrador } from './interfaz/narrador';
 import { ventanaPregunta } from './interfaz/pregunta';
 import { crearPanel } from './interfaz/panel';
-import { controlesTiempo } from './interfaz/tiempo';
+import { activarTeclado } from './interfaz/teclado';
+import { controlesTiempo, type AccionesTiempo } from './interfaz/tiempo';
 import { estadoEn, etapaEn, ubicarEtapas } from './linea-tiempo/etapas';
-import { construirLinea, deCursor } from './linea-tiempo/fases';
+import { construirLinea, deCursor, tramoEn } from './linea-tiempo/fases';
 import { datosMedidor } from './linea-tiempo/medidor';
 import { PASO_MAXIMO, Reloj } from './linea-tiempo/reloj';
 import { masFuerte } from './narrador/eventos';
@@ -123,7 +127,7 @@ export class Simulador {
       this.estado.cambiar({ nivel: id });
     };
 
-    const tiempo = controlesTiempo(linea, {
+    const tiempoAcciones: AccionesTiempo = {
       reproducirOPausar: () => (['detenido', 'pausaUsuario', 'pausaFase', 'terminado'].includes(this.reloj.estado) ? this.reproducir() : this.pausar()),
       reiniciar: () => {
         this.reloj.reiniciar();
@@ -137,23 +141,26 @@ export class Simulador {
       irACursor: (p) => this.saltar(deCursor(linea, p)),
       cambiarVelocidad: (v) => this.reloj.cambiarVelocidad(v),
       volverAlMenu: alVolverAlMenu,
-    });
+    };
+    const tiempo = controlesTiempo(linea, tiempoAcciones);
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
     const infoEtapa = crearPanel(panel, cargado.datos.glosario, enfermedad.fuentes);
     let etapaEnPanel = -1;
+    const activarNarrador = (activo: boolean) => {
+      if (!activo) this.saltarNarracion();
+      this.estado.cambiar({ narradorActivo: activo });
+    };
+    const repetir = () => {
+      const n = this.pendientes.ultimaNarracion(this.reloj.tiempo);
+      if (!n) return;
+      if (this.estado.leer().narradorActivo) this.reloj.esperarNarracion();
+      this.narrar(n);
+    };
     const narrador = controlesNarrador(
       {
-        activar: (activo) => {
-          if (!activo) this.saltarNarracion();
-          this.estado.cambiar({ narradorActivo: activo });
-        },
+        activar: activarNarrador,
         saltar: () => this.saltarNarracion(),
-        repetir: () => {
-          const n = this.pendientes.ultimaNarracion(this.reloj.tiempo);
-          if (!n) return;
-          if (this.estado.leer().narradorActivo) this.reloj.esperarNarracion();
-          this.narrar(n);
-        },
+        repetir,
         volumen: (v) => {
           this.reproductor.ponerVolumen(v);
           this.estado.cambiar({ volumenNarrador: v });
@@ -163,6 +170,54 @@ export class Simulador {
     );
     vista.append(narrador.subtitulo);
     tiempo.elemento.querySelector('.botones')!.insertBefore(narrador.controles, tiempo.elemento.querySelector('.curso-tipico'));
+    // Mapa de teclas (spec §10, CA-07). El lienzo recibe el foco para que las flechas giren la cámara.
+    const lienzo = this.visor.renderizador.domElement;
+    lienzo.tabIndex = 0;
+    const cambiarVelocidad = (paso: number) => {
+      const lista = tramoEn(linea, this.reloj.tiempo).fase.velocidades;
+      const v = this.reloj.velocidad;
+      const i = lista.findIndex((x) => x.valor === v.valor && x.unidad === v.unidad);
+      this.reloj.cambiarVelocidad(lista[Math.min(Math.max(i + paso, 0), lista.length - 1)]);
+    };
+    const alternar = (clave: 'resaltado' | 'ambienteSilenciado' | 'vistaComparada' | 'modoPreguntas') =>
+      this.estado.cambiar({ [clave]: !this.estado.leer()[clave] });
+    const nivelN = (i: number) => () => {
+      const id = (['cuerpo', 'organo', 'tejido'] as const)[i];
+      if (encuadres.has(id)) irANivel(id);
+    };
+    this.quitar.push(
+      activarTeclado({
+        reproducirOPausar: tiempoAcciones.reproducirOPausar,
+        reiniciar: tiempoAcciones.reiniciar,
+        etapaAnterior: tiempoAcciones.etapaAnterior,
+        etapaSiguiente: tiempoAcciones.etapaSiguiente,
+        velocidadMenor: () => cambiarVelocidad(-1),
+        velocidadMayor: () => cambiarVelocidad(1),
+        nivel1: nivelN(0),
+        nivel2: nivelN(1),
+        nivel3: nivelN(2),
+        volver: () => volver.click(),
+        girarIzquierda: () => camara.girar(-GIRO, 0),
+        girarDerecha: () => camara.girar(GIRO, 0),
+        girarArriba: () => camara.girar(0, GIRO),
+        girarAbajo: () => camara.girar(0, -GIRO),
+        acercar: () => camara.acercar(ACERCAMIENTO),
+        alejar: () => camara.acercar(1 / ACERCAMIENTO),
+        narrador: () => activarNarrador(!this.estado.leer().narradorActivo),
+        saltar: () => this.saltarNarracion(),
+        repetir,
+        resaltado: () => alternar('resaltado'),
+        silenciarAmbiente: () => alternar('ambienteSilenciado'),
+        calidad: () => {
+          const e = this.estado.leer();
+          if (!e.vistaComparada) this.estado.cambiar({ calidad: e.calidad === 'alta' ? 'basica' : 'alta', calidadManual: true });
+        },
+        comparada: () => alternar('vistaComparada'),
+        preguntas: () => alternar('modoPreguntas'),
+        pantallaCompleta: () => void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
+      }),
+    );
+
     const laterales = controlesLaterales(this.estado);
     lateral.append(laterales.elemento);
     this.quitar.push(laterales.quitar);
@@ -280,7 +335,7 @@ export class Simulador {
       ventana.remove();
       if (this.preguntaAbierta === abierta) this.preguntaAbierta = null;
       this.reloj.continuar();
-      this.vista.focus();
+      this.visor.renderizador.domElement.focus(); // el foco vuelve al 3D, no se pierde
     });
     const ventana = ventanaPregunta(abierta, this.cargado.datos.enfermedad.fuentes);
     this.preguntaAbierta = abierta;

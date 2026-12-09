@@ -1,0 +1,25 @@
+Tab llega a la tarjeta: True
+inicio: {'reloj': 'Fase crónica · 0 años', 'vel': '1 s = 1 año', 'boton': '▶ Reproducir', 'narrador': 'true', 'nivel': 'Cuerpo', 'casillas': 'capa-piel capa-organos capa-vasos resaltado', 'calidad': 'alta', 'sub': '', 'foco': 'BODY'}
+N (narrador): false
+] velocidad: 1 s = 5 años
+[ [ velocidad: 1 s = 1 mes
+Espacio: ⏸ Pausar Fase crónica · 7,8 años
+Espacio: ▶ Reproducir Fase crónica · 8,1 años
+AvPág: Fase crónica · 20 años
+AvPág: Fase aguda · 0 horas
+RePág: Fase crónica · 20 años
+R (repetir, sin voz: subtítulo): [EJEMPLO — no es contenido médico] Primera narración.
+S (saltar): ''
+Inicio: Fase crónica · 0 años
+3 (tejido): Tejido
+Esc (volver): Cuerpo
+H A P: capa-piel capa-organos capa-vasos modo-preguntas-sim ambiente-silenciado
+Q: alta
+Q: basica
+V: capa-piel capa-organos capa-vasos vista-comparada resaltado basica
+Tab llega al 3D: True
+flechas y +: la imagen cambió: True
+F pantalla completa: True
+F otra vez: False
+paradas de Tab: 25 | sin marco de foco: ['BODY|Capas Piel Músculos ', 'BODY|Capas Piel Músculos ']
+errores: ninguno

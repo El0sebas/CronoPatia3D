@@ -153,7 +153,7 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "The innermost layer, the tunica intima (also called tunica interna), is simple squamous epithelium surrounded by a connective tissue basement membrane with elastic fibers.",
           "traduccion": "La capa más interna, la túnica íntima (también llamada túnica interna), es un epitelio plano simple rodeado por una membrana basal de tejido conectivo con fibras elásticas.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -171,7 +171,7 @@
           "ubicacion": "Resumen",
           "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
           "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -188,14 +188,14 @@
           "fuente": "nhlbi-aterosclerosis",
           "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
           "fragmento": "La aterosclerosis es una enfermedad común que aparece cuando una sustancia pegajosa llamada placa se acumula en las arterias",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
           "fuente": "nhlbi-aterosclerosis",
           "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
           "fragmento": "Cuando la placa se acumula, las arterias se estrechan.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -211,7 +211,7 @@
           "ubicacion": "Definición",
           "fragmento": "The formation or presence of a thrombus (blood clot) inside a blood vessel.",
           "traduccion": "La formación o presencia de un trombo (coágulo de sangre) dentro de un vaso sanguíneo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -228,7 +228,7 @@
           "fuente": "nhlbi-ataque-cardiaco",
           "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
           "fragmento": "El ataque cardíaco, también conocido como infarto de miocardio, ocurre cuando el flujo de sangre que transporta oxígeno a una parte del músculo cardíaco se bloquea repentinamente.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -245,7 +245,7 @@
           "fuente": "nhgri-fibroblasto",
           "ubicacion": "Definición",
           "fragmento": "Los fibroblastos secretan colágeno, una proteína que ayuda a mantener el marco estructural de los tejidos. También tienen un rol importante en la cicatrización de heridas.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -260,7 +260,7 @@
           "fuente": "nhgri-fibroblasto",
           "ubicacion": "Definición",
           "fragmento": "Los fibroblastos secretan colágeno, una proteína que ayuda a mantener el marco estructural de los tejidos. También tienen un rol importante en la cicatrización de heridas.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -277,7 +277,7 @@
           "fuente": "nci-diccionario-metastasis",
           "ubicacion": "Definición",
           "fragmento": "Diseminación de células cancerosas desde el lugar donde se formó el cáncer por primera vez hasta otra parte del cuerpo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -294,7 +294,7 @@
           "fuente": "nci-diccionario-carcinoma-in-situ",
           "ubicacion": "Definición",
           "fragmento": "Afección por la que se encuentran células anormales, que parecen células cancerosas, al microscopio solo en el lugar donde se formaron y que todavía no se diseminaron al tejido cercano.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -312,7 +312,7 @@
           "fuente": "nci-diccionario-ganglio",
           "ubicacion": "Definición",
           "fragmento": "Los ganglios linfáticos filtran las sustancias que el líquido linfático transporta y contienen linfocitos (glóbulos blancos) que ayudan a combatir infecciones y enfermedades.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -330,7 +330,7 @@
           "ubicacion": "Definición",
           "fragmento": "A term used to describe the presence of abnormal cells within a tissue or organ.",
           "traduccion": "Término que describe la presencia de células anormales en un tejido u órgano.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
@@ -338,7 +338,7 @@
           "ubicacion": "Definición",
           "fragmento": "Dysplasia is not cancer, but it may sometimes become cancer.",
           "traduccion": "La displasia no es cáncer, pero a veces puede convertirse en cáncer.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -353,7 +353,7 @@
           "fuente": "niddk-informacion-general",
           "ubicacion": "Sección «¿Qué es la diabetes?»",
           "fragmento": "La insulina es una hormona producida por el páncreas que ayuda a que la glucosa entre en las células para ser utilizada como energía.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -370,7 +370,7 @@
           "fuente": "niddk-informacion-general",
           "ubicacion": "Sección «¿Qué es la diabetes?»",
           "fragmento": "La glucosa es la principal fuente de energía del cuerpo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -385,7 +385,7 @@
           "fuente": "niddk-diccionario-resistencia",
           "ubicacion": "Definición",
           "fragmento": "Afección en la que el cuerpo produce insulina pero no la usa de manera eficaz.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -400,7 +400,7 @@
           "fuente": "niddk-resistencia",
           "ubicacion": "Sección «¿Qué es la prediabetes?»",
           "fragmento": "La prediabetes significa que los niveles de glucosa en la sangre son más altos de lo normal pero no lo suficientemente altos para ser diagnosticados como diabetes.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -417,14 +417,14 @@
           "fuente": "nei-retinopatia",
           "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
           "fragmento": "La retinopatía diabética es una afección del ojo que puede causar pérdida de visión y ceguera en personas con diabetes.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
           "fuente": "nei-retinopatia",
           "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
           "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -441,7 +441,7 @@
           "fuente": "niddk-neuropatia",
           "ubicacion": "Sección inicial",
           "fragmento": "La neuropatía diabética es un daño en los nervios causado por la diabetes.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -459,21 +459,21 @@
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Los microbios de la tuberculosis pueden vivir en el cuerpo sin enfermarlo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Esto se llama tuberculosis inactiva o infección de tuberculosis latente.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Las personas con tuberculosis inactiva están infectadas con […] pero no tienen la enfermedad de tuberculosis activa.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -491,7 +491,7 @@
           "ubicacion": "p. 17, figura 1.4",
           "fragmento": "the immune system produces special immune cells called macrophages that surround the tubercle bacilli.",
           "traduccion": "el sistema inmunitario produce células especiales llamadas macrófagos que rodean a los bacilos de la tuberculosis.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
@@ -499,7 +499,7 @@
           "ubicacion": "p. 17, figura 1.4",
           "fragmento": "The cells form a barrier shell that keeps the bacilli contained and under control (LTBI).",
           "traduccion": "Las células forman una barrera que mantiene a los bacilos encerrados y bajo control (infección latente).",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -515,7 +515,7 @@
           "ubicacion": "p. 22",
           "fragmento": "Miliary TB is a type of disseminated TB.",
           "traduccion": "La tuberculosis miliar es un tipo de tuberculosis diseminada.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
@@ -523,7 +523,7 @@
           "ubicacion": "p. 22",
           "fragmento": "It is called miliary TB because the chest x-ray has the appearance of millet seeds scattered throughout the lung.",
           "traduccion": "Se llama tuberculosis miliar porque la radiografía de tórax parece tener semillas de mijo esparcidas por todo el pulmón.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -539,7 +539,7 @@
           "ubicacion": "p. 22",
           "fragmento": "Extrapulmonary TB occurs in places other than the lungs, such as the larynx, the lymph nodes, the pleura (the membrane surrounding each lung), the brain, the kidneys, or the bones and joints.",
           "traduccion": "La tuberculosis extrapulmonar ocurre fuera de los pulmones, por ejemplo en la laringe, los ganglios linfáticos, la pleura (la membrana que rodea cada pulmón), el cerebro, los riñones o los huesos y las articulaciones.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

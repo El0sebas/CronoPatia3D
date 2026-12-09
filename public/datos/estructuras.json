@@ -142,7 +142,7 @@
           "fuente": "nhlbi-flujo-sanguineo",
           "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
           "fragmento": "La arteria coronaria izquierda suministra sangre al lado izquierdo del corazón, incluidos la aurícula y el ventrículo izquierdos y el tabique entre los ventrículos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -158,7 +158,7 @@
           "fuente": "nhlbi-flujo-sanguineo",
           "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
           "fragmento": "La arteria descendente anterior izquierda también se ramifica desde la arteria coronaria izquierda y suministra sangre a partes de los ventrículos derecho e izquierdo",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -174,7 +174,7 @@
           "fuente": "nhlbi-flujo-sanguineo",
           "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
           "fragmento": "La arteria circunfleja se ramifica desde la arteria coronaria izquierda e irriga sangre a parte del ventrículo izquierdo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -190,7 +190,7 @@
           "fuente": "nhlbi-flujo-sanguineo",
           "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
           "fragmento": "La arteria coronaria derecha suministra sangre a la aurícula derecha y a partes de los dos ventrículos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -206,7 +206,7 @@
           "fuente": "nhlbi-flujo-sanguineo",
           "ubicacion": "Sección sobre cómo fluye la sangre por el corazón",
           "fragmento": "Cuando la sangre sale del corazón hacia el resto del cuerpo, lo hace a través de una arteria de gran tamaño llamada aorta.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -214,7 +214,7 @@
           "ubicacion": "Sección «Systemic Circuit»",
           "fragmento": "The coronary arteries are the only vessels that branch from the ascending aorta.",
           "traduccion": "Las arterias coronarias son los únicos vasos que se ramifican desde la aorta ascendente.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -231,7 +231,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The two ventricles are thick-walled chambers that forcefully pump blood out of the heart.",
           "traduccion": "Los dos ventrículos son cámaras de pared gruesa que bombean con fuerza la sangre fuera del corazón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -239,7 +239,7 @@
           "ubicacion": "Sección «Systemic Circuit»",
           "fragmento": "The left ventricle is the pump for the systemic circuit, which provides the blood supply for the tissue cells of the body.",
           "traduccion": "El ventrículo izquierdo es la bomba del circuito sistémico, que lleva sangre a las células de los tejidos del cuerpo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -256,7 +256,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The two ventricles are thick-walled chambers that forcefully pump blood out of the heart.",
           "traduccion": "Los dos ventrículos son cámaras de pared gruesa que bombean con fuerza la sangre fuera del corazón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -264,7 +264,7 @@
           "ubicacion": "Sección «Pulmonary Circuit»",
           "fragmento": "The pump for the pulmonary circuit, which circulates blood through the lungs, is the right ventricle.",
           "traduccion": "La bomba del circuito pulmonar, que hace circular la sangre por los pulmones, es el ventrículo derecho.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -281,7 +281,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The two atria are thin-walled chambers that receive blood from the veins.",
           "traduccion": "Las dos aurículas son cámaras de pared delgada que reciben la sangre de las venas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -289,7 +289,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The right atrium receives deoxygenated blood from systemic veins; the left atrium receives oxygenated blood from the pulmonary veins.",
           "traduccion": "La aurícula derecha recibe sangre desoxigenada de las venas sistémicas; la aurícula izquierda recibe sangre oxigenada de las venas pulmonares.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -306,7 +306,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The two atria are thin-walled chambers that receive blood from the veins.",
           "traduccion": "Las dos aurículas son cámaras de pared delgada que reciben la sangre de las venas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -314,7 +314,7 @@
           "ubicacion": "Sección «Structure of the Heart», párrafo de las cuatro cámaras",
           "fragmento": "The right atrium receives deoxygenated blood from systemic veins; the left atrium receives oxygenated blood from the pulmonary veins.",
           "traduccion": "La aurícula derecha recibe sangre desoxigenada de las venas sistémicas; la aurícula izquierda recibe sangre oxigenada de las venas pulmonares.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -322,7 +322,7 @@
           "ubicacion": "Sección «Systemic Circuit»",
           "fragmento": "From the tissue capillaries, the deoxygenated blood returns through a system of veins to the right atrium of the heart.",
           "traduccion": "Desde los capilares de los tejidos, la sangre desoxigenada vuelve por un sistema de venas a la aurícula derecha del corazón.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -339,7 +339,7 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "The innermost layer, the tunica intima (also called tunica interna), is simple squamous epithelium surrounded by a connective tissue basement membrane with elastic fibers.",
           "traduccion": "La capa más interna, la túnica íntima (también llamada túnica interna), es un epitelio plano simple rodeado por una membrana basal de tejido conectivo con fibras elásticas.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -356,7 +356,7 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "The middle layer, the tunica media, is primarily smooth muscle and is usually the thickest layer. It not only provides support for the vessel but also changes vessel diameter to regulate blood flow and blood pressure.",
           "traduccion": "La capa del medio, la túnica media, es sobre todo músculo liso y suele ser la más gruesa. No solo sostiene el vaso, también cambia su diámetro para regular el flujo y la presión de la sangre.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -373,7 +373,7 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "The outermost layer, which attaches the vessel to the surrounding tissue, is the tunica externa or tunica adventitia. This layer is connective tissue with varying amounts of elastic and collagenous fibers.",
           "traduccion": "La capa más externa, que une el vaso al tejido que lo rodea, es la túnica externa o túnica adventicia. Es tejido conectivo con cantidades variables de fibras elásticas y de colágeno.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -390,7 +390,7 @@
           "ubicacion": "Repaso",
           "fragmento": "The lungs, the major organs of the respiratory system, are divided into sections, or lobes. The right lung has three lobes and is slightly larger than the left lung, which has two lobes.",
           "traduccion": "Los pulmones, los órganos principales del aparato respiratorio, se dividen en secciones o lóbulos. El pulmón derecho tiene tres lóbulos y es algo más grande que el izquierdo, que tiene dos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -407,7 +407,7 @@
           "ubicacion": "Sección sobre los pulmones",
           "fragmento": "It is divided into three lobes and each lobe is supplied by one of the secondary bronchi.",
           "traduccion": "(El pulmón derecho) se divide en tres lóbulos, y cada lóbulo recibe uno de los bronquios secundarios.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -424,7 +424,7 @@
           "ubicacion": "Repaso",
           "fragmento": "The lungs are separated by the mediastinum. This area contains the heart, trachea, esophagus, and many lymph nodes.",
           "traduccion": "Los pulmones están separados por el mediastino. Esta zona contiene el corazón, la tráquea, el esófago y muchos ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -432,7 +432,7 @@
           "ubicacion": "Sección inicial",
           "fragmento": "Lymph nodes are small bean-shaped structures that are usually less than 2.5 cm in length.",
           "traduccion": "Los ganglios linfáticos son estructuras pequeñas con forma de frijol que suelen medir menos de 2,5 cm de largo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -440,7 +440,7 @@
           "ubicacion": "Sección inicial",
           "fragmento": "They are widely distributed throughout the body along the lymphatic pathways where they filter the lymph before it is returned to the blood.",
           "traduccion": "Están repartidos por todo el cuerpo a lo largo de las vías linfáticas, donde filtran la linfa antes de que vuelva a la sangre.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -457,7 +457,7 @@
           "ubicacion": "Sección «Cerebrum»",
           "fragmento": "The cerebrum is the part of the brain that receives and processes conscious sensation, generates thought, and controls conscious activity.",
           "traduccion": "El cerebro es la parte del encéfalo que recibe y procesa las sensaciones conscientes, genera el pensamiento y controla la actividad consciente.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -465,7 +465,7 @@
           "ubicacion": "Sección «Cerebrum»",
           "fragmento": "It is the uppermost and largest part of the brain",
           "traduccion": "Es la parte más alta y más grande del encéfalo",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -482,7 +482,7 @@
           "ubicacion": "Sección inicial",
           "fragmento": "Bones provide a rigid framework, known as the skeleton, that support and protect the soft organs of the body.",
           "traduccion": "Los huesos forman un armazón rígido, el esqueleto, que sostiene y protege los órganos blandos del cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -490,7 +490,7 @@
           "ubicacion": "Sección inicial",
           "fragmento": "Vertebrae surround and protect the spinal cord",
           "traduccion": "Las vértebras rodean y protegen la médula espinal",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -507,7 +507,7 @@
           "ubicacion": "Sección «Liver»",
           "fragmento": "The liver is the largest internal organ in the body.",
           "traduccion": "El hígado es el órgano interno más grande del cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -515,7 +515,7 @@
           "ubicacion": "Sección «Liver»",
           "fragmento": "The liver is divided into two lobes, right (larger) and left.",
           "traduccion": "El hígado se divide en dos lóbulos: el derecho (más grande) y el izquierdo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -523,7 +523,7 @@
           "ubicacion": "Sección «Liver»",
           "fragmento": "A primary liver cancer is uncommon; most liver tumors are metastatic.",
           "traduccion": "El cáncer que empieza en el hígado es poco común; la mayoría de los tumores del hígado son metástasis.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -540,7 +540,7 @@
           "ubicacion": "Sección «Pancreas»",
           "fragmento": "The pancreas has two functional components: endocrine, to produce insulin and other hormones, and exocrine, to produce pancreatic juices for digestion.",
           "traduccion": "El páncreas tiene dos componentes: el endocrino, que produce insulina y otras hormonas, y el exocrino, que produce jugos pancreáticos para la digestión.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -548,7 +548,7 @@
           "ubicacion": "Sección «Pancreas»",
           "fragmento": "The pancreas is in direct contact with the stomach, duodenum, spleen, and major vessels of the abdomen.",
           "traduccion": "El páncreas está en contacto directo con el estómago, el duodeno, el bazo y los grandes vasos del abdomen.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -565,7 +565,7 @@
           "ubicacion": "Sección «Kidneys»",
           "fragmento": "The kidneys are the organs that filter the blood, remove the wastes, and excrete the wastes in the urine.",
           "traduccion": "Los riñones son los órganos que filtran la sangre, retiran los desechos y los eliminan en la orina.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -573,7 +573,7 @@
           "ubicacion": "Sección «Kidneys»",
           "fragmento": "The paired kidneys are located between the twelfth thoracic and third lumbar vertebrae, one on each side of the vertebral column.",
           "traduccion": "Los dos riñones están entre la duodécima vértebra torácica y la tercera lumbar, uno a cada lado de la columna vertebral.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -581,7 +581,7 @@
           "ubicacion": "Sección «Kidneys»",
           "fragmento": "Each kidney contains over a million functional units, called nephrons, in the parenchyma (cortex and medulla).",
           "traduccion": "Cada riñón contiene más de un millón de unidades funcionales, llamadas nefronas, en el parénquima (corteza y médula).",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -597,7 +597,7 @@
           "fuente": "nei-retinopatia",
           "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
           "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -613,7 +613,7 @@
           "fuente": "niddk-neuropatia",
           "ubicacion": "Sección inicial",
           "fragmento": "Los nervios son grupos de tejidos especiales que transportan señales entre el cerebro y otras partes del cuerpo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -630,7 +630,7 @@
           "ubicacion": "Sección «Lower Extremity»",
           "fragmento": "Tarsals (14)",
           "traduccion": "Tarsos (14)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -638,7 +638,7 @@
           "ubicacion": "Sección «Lower Extremity»",
           "fragmento": "Metatarsals (10)",
           "traduccion": "Metatarsianos (10)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -646,7 +646,7 @@
           "ubicacion": "Sección «Lower Extremity»",
           "fragmento": "Phalanges (28)",
           "traduccion": "Falanges (28)",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -663,7 +663,7 @@
           "ubicacion": "Sección «Arteries»",
           "fragmento": "Arteries carry blood away from the heart.",
           "traduccion": "Las arterias llevan la sangre desde el corazón.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

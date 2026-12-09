@@ -18,7 +18,7 @@
         "fuente": "cdc-tb-activa",
         "ubicacion": "Sección «Una persona con la enfermedad de tuberculosis activa»",
         "fragmento": "Tiene síntomas y se siente enferma.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "diagnostico",
@@ -26,7 +26,7 @@
         "ubicacion": "Sección de epidemiología",
         "fragmento": "Estimated rates of cavitary TB at the time of diagnosis range from 29 to 87%.",
         "traduccion": "Se estima que, al diagnóstico, entre el 29 y el 87 % de los casos tiene tuberculosis con cavidades.",
-        "verificada": false
+        "verificada": true
       }
     ]
   },
@@ -321,7 +321,7 @@
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección «Cómo se propaga»",
           "fragmento": "Los microbios de la tuberculosis se propagan al aire cuando una persona con la enfermedad de tuberculosis activa de pulmón o garganta tose, habla o canta.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -329,7 +329,7 @@
           "ubicacion": "p. 11",
           "fragmento": "smaller droplet nuclei may reach the small air sacs of the lung (the alveoli), where infection may begin",
           "traduccion": "los núcleos de gotitas más pequeños pueden llegar a los sacos de aire pequeños del pulmón (los alvéolos), donde puede empezar la infección",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -337,7 +337,7 @@
           "ubicacion": "p. 11",
           "fragmento": "a few multiply in the alveoli and enter the lymph nodes and bloodstream and spread throughout the body",
           "traduccion": "unos pocos se multiplican en los alvéolos, entran en los ganglios linfáticos y en la sangre y se diseminan por todo el cuerpo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -345,7 +345,7 @@
           "ubicacion": "p. 11",
           "fragmento": "Within 2 to 8 weeks, however, the body's immune system usually intervenes",
           "traduccion": "Sin embargo, en un plazo de 2 a 8 semanas, el sistema inmunitario del cuerpo suele intervenir",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -353,28 +353,28 @@
           "ubicacion": "p. 11",
           "fragmento": "Within 2 to 8 weeks, however, the body's immune system usually intervenes",
           "traduccion": "Sin embargo, en un plazo de 2 a 8 semanas, el sistema inmunitario del cuerpo suele intervenir",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -382,7 +382,7 @@
           "ubicacion": "p. 11",
           "fragmento": "smaller droplet nuclei may reach the small air sacs of the lung (the alveoli), where infection may begin",
           "traduccion": "los núcleos de gotitas más pequeños pueden llegar a los sacos de aire pequeños del pulmón (los alvéolos), donde puede empezar la infección",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -427,7 +427,7 @@
           "ubicacion": "p. 11",
           "fragmento": "Within 2 to 8 weeks, however, the body's immune system usually intervenes",
           "traduccion": "Sin embargo, en un plazo de 2 a 8 semanas, el sistema inmunitario del cuerpo suele intervenir",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -435,7 +435,7 @@
           "ubicacion": "p. 17, figura 1.4",
           "fragmento": "the immune system produces special immune cells called macrophages that surround the tubercle bacilli.",
           "traduccion": "el sistema inmunitario produce células especiales llamadas macrófagos que rodean a los bacilos de la tuberculosis.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -443,28 +443,28 @@
           "ubicacion": "p. 17, figura 1.4",
           "fragmento": "The cells form a barrier shell that keeps the bacilli contained and under control (LTBI).",
           "traduccion": "Las células forman una barrera que mantiene a los bacilos encerrados y bajo control (infección latente).",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Esto se llama tuberculosis inactiva o infección de tuberculosis latente.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "El único signo de infección por tuberculosis es una reacción […] o a una prueba de sangre para detectar la tuberculosis.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -472,7 +472,7 @@
           "ubicacion": "p. 11",
           "fragmento": "Within 2 to 8 weeks, however, the body's immune system usually intervenes",
           "traduccion": "Sin embargo, en un plazo de 2 a 8 semanas, el sistema inmunitario del cuerpo suele intervenir",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -480,7 +480,7 @@
           "ubicacion": "p. 16",
           "fragmento": "Another 5% will develop TB disease later in their lives.",
           "traduccion": "Otro 5 % enfermará de tuberculosis más adelante en su vida.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -488,7 +488,7 @@
           "ubicacion": "p. 11",
           "fragmento": "Within 2 to 8 weeks, however, the body's immune system usually intervenes",
           "traduccion": "Sin embargo, en un plazo de 2 a 8 semanas, el sistema inmunitario del cuerpo suele intervenir",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -496,35 +496,35 @@
           "ubicacion": "p. 16",
           "fragmento": "Another 5% will develop TB disease later in their lives.",
           "traduccion": "Otro 5 % enfermará de tuberculosis más adelante en su vida.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Los microbios de la tuberculosis pueden vivir en el cuerpo sin enfermarlo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -572,28 +572,28 @@
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección inicial",
           "fragmento": "La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección «Una persona con la enfermedad de tuberculosis activa»",
           "fragmento": "Tiene síntomas y se siente enferma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección «Una persona con la enfermedad de tuberculosis activa»",
           "fragmento": "Puede transmitir los microbios de la tuberculosis a los demás.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -601,14 +601,14 @@
           "ubicacion": "p. 18",
           "fragmento": "Because about half the risk of developing TB disease is concentrated in the first 2 years after infection",
           "traduccion": "Como alrededor de la mitad del riesgo de enfermar de tuberculosis se concentra en los 2 primeros años después de la infección",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "Cerca de la mitad de las personas que contraen la enfermedad […] la enfermedad en los dos años siguientes a la infección.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -616,7 +616,7 @@
           "ubicacion": "p. 16",
           "fragmento": "unless treated, about 5% of the people who have recently been infected with M. tuberculosis will develop TB disease in the first year or two after infection.",
           "traduccion": "si no se tratan, alrededor del 5 % de las personas que se infectaron hace poco con M. tuberculosis enfermarán de tuberculosis en el primer o segundo año después de la infección.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -624,77 +624,77 @@
           "ubicacion": "p. 18",
           "fragmento": "Because about half the risk of developing TB disease is concentrated in the first 2 years after infection",
           "traduccion": "Como alrededor de la mitad del riesgo de enfermar de tuberculosis se concentra en los 2 primeros años después de la infección",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "Cerca de la mitad de las personas que contraen la enfermedad […] la enfermedad en los dos años siguientes a la infección.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Tos intensa que dura 3 semanas o más",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Dolor en el pecho",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "fiebre y",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "sudor durante la noche.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "debilidad o fatiga,",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "pérdida de peso,",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección «Una persona con la enfermedad de tuberculosis activa»",
           "fragmento": "Tiene síntomas y se siente enferma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Los síntomas de la enfermedad de tuberculosis activa dependen de dónde se estén multiplicando los microbios en el cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -742,7 +742,7 @@
           "ubicacion": "Sección sobre la formación de cavidades",
           "fragmento": "In the most accepted model for TB cavity formation, the necrotic center of a granulomatous lung abscess erodes into an airway while some necrotic debris remains inside the newly formed cavity.",
           "traduccion": "En el modelo más aceptado, el centro muerto (necrótico) de un absceso pulmonar con granulomas se abre hacia una vía aérea, y algo del material necrótico queda dentro de la cavidad recién formada.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -750,7 +750,7 @@
           "ubicacion": "Sección de presentación clínica",
           "fragmento": "Most TB cavities occur in the apical or posterior segments of the superior lobes.",
           "traduccion": "La mayoría de las cavidades de la tuberculosis aparecen en los segmentos apicales o posteriores de los lóbulos superiores.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -758,14 +758,14 @@
           "ubicacion": "Sección sobre la transmisión",
           "fragmento": "Therefore, cavitary TB patients with higher bacterial burden are more likely to aerosolize and release M. tuberculosis leading to more transmission events.",
           "traduccion": "Por eso, los pacientes con cavidades y más bacterias tienen más probabilidad de expulsar M. tuberculosis al aire, lo que lleva a más contagios.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Tos con sangre o esputo (flema) desde el fondo de los pulmones",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -773,7 +773,7 @@
           "ubicacion": "Sección de epidemiología",
           "fragmento": "Estimated rates of cavitary TB at the time of diagnosis range from 29 to 87%.",
           "traduccion": "Se estima que, al diagnóstico, entre el 29 y el 87 % de los casos tiene tuberculosis con cavidades.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -781,56 +781,56 @@
           "ubicacion": "Sección de epidemiología",
           "fragmento": "Estimated rates of cavitary TB at the time of diagnosis range from 29 to 87%.",
           "traduccion": "Se estima que, al diagnóstico, entre el 29 y el 87 % de los casos tiene tuberculosis con cavidades.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Tos con sangre o esputo (flema) desde el fondo de los pulmones",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Tos intensa que dura 3 semanas o más",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de síntomas en los pulmones",
           "fragmento": "Dolor en el pecho",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "fiebre y",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "sudor durante la noche.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "pérdida de peso,",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -838,7 +838,7 @@
           "ubicacion": "Sección de epidemiología",
           "fragmento": "Estimated rates of cavitary TB at the time of diagnosis range from 29 to 87%.",
           "traduccion": "Se estima que, al diagnóstico, entre el 29 y el 87 % de los casos tiene tuberculosis con cavidades.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -888,14 +888,14 @@
           "ubicacion": "p. 11",
           "fragmento": "a few multiply in the alveoli and enter the lymph nodes and bloodstream and spread throughout the body",
           "traduccion": "unos pocos se multiplican en los alvéolos, entran en los ganglios linfáticos y en la sangre y se diseminan por todo el cuerpo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección inicial",
           "fragmento": "La enfermedad de tuberculosis generalmente afecta los pulmones, pero también puede afectar otras partes del cuerpo, como el cerebro, los riñones o la columna vertebral.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -903,7 +903,7 @@
           "ubicacion": "p. 22",
           "fragmento": "Extrapulmonary TB occurs in places other than the lungs, such as the larynx, the lymph nodes, the pleura (the membrane surrounding each lung), the brain, the kidneys, or the bones and joints.",
           "traduccion": "La tuberculosis extrapulmonar ocurre fuera de los pulmones, por ejemplo en la laringe, los ganglios linfáticos, la pleura (la membrana que rodea cada pulmón), el cerebro, los riñones o los huesos y las articulaciones.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -911,7 +911,7 @@
           "ubicacion": "p. 22",
           "fragmento": "Miliary TB is a type of disseminated TB.",
           "traduccion": "La tuberculosis miliar es un tipo de tuberculosis diseminada.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -919,14 +919,14 @@
           "ubicacion": "p. 22",
           "fragmento": "It is called miliary TB because the chest x-ray has the appearance of millet seeds scattered throughout the lung.",
           "traduccion": "Se llama tuberculosis miliar porque la radiografía de tórax parece tener semillas de mijo esparcidas por todo el pulmón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -934,7 +934,7 @@
           "ubicacion": "p. 11",
           "fragmento": "a few multiply in the alveoli and enter the lymph nodes and bloodstream and spread throughout the body",
           "traduccion": "unos pocos se multiplican en los alvéolos, entran en los ganglios linfáticos y en la sangre y se diseminan por todo el cuerpo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -942,49 +942,49 @@
           "ubicacion": "p. 11",
           "fragmento": "a few multiply in the alveoli and enter the lymph nodes and bloodstream and spread throughout the body",
           "traduccion": "unos pocos se multiplican en los alvéolos, entran en los ganglios linfáticos y en la sangre y se diseminan por todo el cuerpo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Los síntomas de la enfermedad de tuberculosis activa dependen de dónde se estén multiplicando los microbios en el cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "fiebre y",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "debilidad o fatiga,",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección de otros síntomas",
           "fragmento": "pérdida de peso,",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "cdc-acerca-tb",
           "ubicacion": "Sección inicial",
           "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "cdc-tb-activa",
           "ubicacion": "Sección inicial",
           "fragmento": "La enfermedad de tuberculosis generalmente afecta los pulmones, pero también puede afectar otras partes del cuerpo, como el cerebro, los riñones o la columna vertebral.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -1170,28 +1170,28 @@
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "correcta",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "cdc-tb-sintomas",
           "ubicacion": "Sección inicial",
           "fragmento": "Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la infección de tuberculosis latente?»",
           "fragmento": "Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1212,14 +1212,14 @@
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "cdc-tb-latente-2012",
           "ubicacion": "Sección «¿Qué es la enfermedad de tuberculosis?»",
           "fragmento": "En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1241,7 +1241,7 @@
           "ubicacion": "Sección sobre la transmisión",
           "fragmento": "Therefore, cavitary TB patients with higher bacterial burden are more likely to aerosolize and release M. tuberculosis leading to more transmission events.",
           "traduccion": "Por eso, los pacientes con cavidades y más bacterias tienen más probabilidad de expulsar M. tuberculosis al aire, lo que lleva a más contagios.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
@@ -1249,7 +1249,7 @@
           "ubicacion": "Sección sobre la transmisión",
           "fragmento": "Therefore, cavitary TB patients with higher bacterial burden are more likely to aerosolize and release M. tuberculosis leading to more transmission events.",
           "traduccion": "Por eso, los pacientes con cavidades y más bacterias tienen más probabilidad de expulsar M. tuberculosis al aire, lo que lleva a más contagios.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -1338,21 +1338,21 @@
         "fuente": "cdc-tb-activa",
         "ubicacion": "Sección «Cómo se propaga»",
         "fragmento": "Los microbios de la tuberculosis se propagan al aire cuando una persona con la enfermedad de tuberculosis activa de pulmón o garganta tose, habla o canta.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "cdc-tb-activa",
         "ubicacion": "Sección inicial",
         "fragmento": "La enfermedad de tuberculosis generalmente afecta los pulmones, pero también puede afectar otras partes del cuerpo, como el cerebro, los riñones o la columna vertebral.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "cdc-acerca-tb",
         "ubicacion": "Sección inicial",
         "fragmento": "Los microbios de la tuberculosis pueden vivir en el cuerpo sin enfermarlo.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
@@ -1360,14 +1360,14 @@
         "ubicacion": "p. 17, figura 1.4",
         "fragmento": "The cells form a barrier shell that keeps the bacilli contained and under control (LTBI).",
         "traduccion": "Las células forman una barrera que mantiene a los bacilos encerrados y bajo control (infección latente).",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "cdc-tb-activa",
         "ubicacion": "Sección inicial",
         "fragmento": "La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.",
-        "verificada": false
+        "verificada": true
       }
     ]
   }

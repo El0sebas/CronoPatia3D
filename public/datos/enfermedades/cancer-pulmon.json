@@ -19,7 +19,7 @@
         "fuente": "acs-sintomas-pulmon",
         "ubicacion": "Sección inicial",
         "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "diagnostico",
@@ -27,7 +27,7 @@
         "ubicacion": "Resumen, Resultados",
         "fragmento": "LT since detection by LDCT was 1.1–3.5 if derived from prevalence / incidence ratios",
         "traduccion": "El tiempo de adelanto desde la detección con tomografía de baja dosis fue de 1,1 a 3,5 (años), calculado con la razón entre prevalencia e incidencia",
-        "verificada": false
+        "verificada": true
       }
     ]
   },
@@ -297,28 +297,28 @@
           "ubicacion": "Sección 2",
           "fragmento": "Squamous cell carcinoma is thought to develop through a stepwise process where the epithelium changes from normal to hyperplasia, metaplasia, mild, moderate, and severe dysplasia and then carcinoma in situ.",
           "traduccion": "Se cree que el carcinoma de células escamosas se desarrolla paso a paso: el epitelio pasa de normal a hiperplasia, metaplasia, displasia leve, moderada y grave, y luego a carcinoma in situ.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
           "fragmento": "En el estadio 0, se encuentran células anormales en el revestimiento de las vías respiratorias.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
           "fragmento": "Es posible que estas células anormales se vuelvan cancerosas y se diseminen al tejido normal cercano.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-causas-pulmon",
           "ubicacion": "Sección sobre los cambios en los genes",
           "fragmento": "Normalmente los cambios en muchos genes diferentes son necesarios para que comience el cáncer de pulmón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -326,7 +326,7 @@
           "ubicacion": "Sección 4",
           "fragmento": "Overall, 59% of the lesions with severe dysplasia regressed spontaneously",
           "traduccion": "En total, el 59 % de las lesiones con displasia grave desaparecieron solas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -334,7 +334,7 @@
           "ubicacion": "Sección 4",
           "fragmento": "Overall, only 13% of the CIS lesions regressed spontaneously without treatment",
           "traduccion": "En total, solo el 13 % de los carcinomas in situ desaparecieron solos, sin tratamiento",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -342,7 +342,7 @@
           "ubicacion": "Sección 4",
           "fragmento": "Over 50% of patients with CIS were found to progress to invasive cancer within 30 months",
           "traduccion": "En más del 50 % de los pacientes con carcinoma in situ, este avanzó a cáncer invasor en 30 meses",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -350,7 +350,7 @@
           "ubicacion": "Sección 5",
           "fragmento": "Although some lesions appear to progress from hyperplasia/metaplasia to CIS/invasive cancer within 2 years",
           "traduccion": "Aunque algunas lesiones parecen avanzar de hiperplasia o metaplasia a carcinoma in situ o cáncer invasor en 2 años",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -358,21 +358,21 @@
           "ubicacion": "Sección 4",
           "fragmento": "Over 50% of patients with CIS were found to progress to invasive cancer within 30 months",
           "traduccion": "En más del 50 % de los pacientes con carcinoma in situ, este avanzó a cáncer invasor en 30 meses",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -380,7 +380,7 @@
           "ubicacion": "Sección 2",
           "fragmento": "Squamous cell carcinoma is thought to develop through a stepwise process where the epithelium changes from normal to hyperplasia, metaplasia, mild, moderate, and severe dysplasia and then carcinoma in situ.",
           "traduccion": "Se cree que el carcinoma de células escamosas se desarrolla paso a paso: el epitelio pasa de normal a hiperplasia, metaplasia, displasia leve, moderada y grave, y luego a carcinoma in situ.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -421,21 +421,21 @@
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
           "fragmento": "Es posible que estas células anormales se vuelvan cancerosas y se diseminen al tejido normal cercano.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio IA»",
           "fragmento": "El cáncer no se diseminó a los ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -443,7 +443,7 @@
           "ubicacion": "Resumen, Resultados",
           "fragmento": "LT since detection by LDCT was 1.1–3.5 if derived from prevalence / incidence ratios",
           "traduccion": "El tiempo de adelanto desde la detección con tomografía de baja dosis fue de 1,1 a 3,5 (años), calculado con la razón entre prevalencia e incidencia",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -451,7 +451,7 @@
           "ubicacion": "Resumen, Resultados",
           "fragmento": "LT since detection by LDCT was 1.1–3.5 if derived from prevalence / incidence ratios",
           "traduccion": "El tiempo de adelanto desde la detección con tomografía de baja dosis fue de 1,1 a 3,5 (años), calculado con la razón entre prevalencia e incidencia",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -459,7 +459,7 @@
           "ubicacion": "Sección «Tumor doubling time»",
           "fragmento": "lung cancers detected by screening by LDCT had average DT of 480 days",
           "traduccion": "los cánceres de pulmón detectados con tomografía de baja dosis duplicaron su volumen en 480 días en promedio",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -467,42 +467,42 @@
           "ubicacion": "Resumen, Resultados",
           "fragmento": "LT since detection by LDCT was 1.1–3.5 if derived from prevalence / incidence ratios",
           "traduccion": "El tiempo de adelanto desde la detección con tomografía de baja dosis fue de 1,1 a 3,5 (años), calculado con la razón entre prevalencia e incidencia",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
           "fragmento": "Es posible que estas células anormales se vuelvan cancerosas y se diseminen al tejido normal cercano.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -549,7 +549,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "they can travel to other areas through either the bloodstream or the lymph system.",
           "traduccion": "(las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -557,14 +557,14 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "If they travel through the lymph system, the cancer cells may end up in lymph nodes.",
           "traduccion": "Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio IIIA»",
           "fragmento": "El cáncer se diseminó a los ganglios linfáticos del mismo lado del tórax que el tumor primario.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -572,14 +572,14 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "Some lymph nodes are deep inside the body, such as between the lungs or around the bowel",
           "traduccion": "Algunos ganglios linfáticos están en lo profundo del cuerpo, como entre los pulmones o alrededor del intestino",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -587,7 +587,7 @@
           "ubicacion": "Sección «Tumor doubling time»",
           "fragmento": "clinically detected lung cancers had an average DT of 136 days",
           "traduccion": "los cánceres de pulmón detectados por sus síntomas duplicaron su volumen en 136 días en promedio",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -595,91 +595,91 @@
           "ubicacion": "Sección «Tumor doubling time»",
           "fragmento": "clinically detected lung cancers had an average DT of 136 days",
           "traduccion": "los cánceres de pulmón detectados por sus síntomas duplicaron su volumen en 136 días en promedio",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Una tos que no desaparece o que empeora",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "Tos que no se va o que empeora con el tiempo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Tos con sangre o esputo (saliva o flema) de un color óxido",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Dificultad para respirar o falta de aliento",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "Dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Dolor en el pecho que a menudo empeora con la respiración profunda, la tos o la risa",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "Molestia o dolor en el tórax.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Ronquera",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Cansancio o debilidad",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección de síntomas más comunes",
           "fragmento": "Pérdida de peso inexplicable",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "Pérdida de peso sin razón conocida.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -687,7 +687,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "If they travel through the lymph system, the cancer cells may end up in lymph nodes.",
           "traduccion": "Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -735,35 +735,35 @@
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Pie de la imagen del estadio IVB",
           "fragmento": "células cancerosas que se diseminan desde el pulmón, a través de la sangre y el sistema linfático",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio IVB»",
           "fragmento": "En el estadio IVB, el cáncer se diseminó a muchas partes de uno o más órganos alejados del pulmón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Estadio IVB»",
           "fragmento": "el encéfalo, la glándula suprarrenal, el riñón, el hígado, los ganglios linfáticos distantes o el hueso.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nci-diccionario-metastasis",
           "ubicacion": "Definición",
           "fragmento": "El nuevo tumor metastásico es el mismo tipo de cáncer que el tumor primario.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nih-cancer-disemina",
           "ubicacion": "Sección inicial",
           "fragmento": "Cuando el cáncer se extiende a otros órganos, puede alterar sus funcionamientos y causar problemas potencialmente mortales.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -771,7 +771,7 @@
           "ubicacion": "Sección «Tumor doubling time»",
           "fragmento": "clinically detected lung cancers had an average DT of 136 days",
           "traduccion": "los cánceres de pulmón detectados por sus síntomas duplicaron su volumen en 136 días en promedio",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -779,49 +779,49 @@
           "ubicacion": "Sección «Tumor doubling time»",
           "fragmento": "clinically detected lung cancers had an average DT of 136 days",
           "traduccion": "los cánceres de pulmón detectados por sus síntomas duplicaron su volumen en 136 días en promedio",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección sobre los síntomas cuando el cáncer se propaga a otros órganos",
           "fragmento": "Dolor en los huesos (como dolor en la espalda o las caderas)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección sobre los síntomas cuando el cáncer se propaga a otros órganos",
           "fragmento": "Cambios en el sistema nervioso (como dolor de cabeza, debilidad o adormecimiento de un brazo o de una pierna",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección sobre los síntomas cuando el cáncer se propaga a otros órganos",
           "fragmento": "Coloración amarillenta de la piel y los ojos (ictericia)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección sobre los síntomas cuando el cáncer se propaga a otros órganos",
           "fragmento": "Hinchazón de los ganglios linfáticos (grupos de células del sistema inmunitario), tales como los del cuello",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nih-cancer-disemina",
           "ubicacion": "Sección inicial",
           "fragmento": "Cuando el cáncer se extiende a otros órganos, puede alterar sus funcionamientos y causar problemas potencialmente mortales.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nih-cancer-disemina",
           "ubicacion": "Sección inicial",
           "fragmento": "Cuando esto ocurre, se denomina cáncer metastásico o metástasis. A veces se denomina cáncer en etapa 4 o etapa IV.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -829,7 +829,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "they can travel to other areas through either the bloodstream or the lymph system.",
           "traduccion": "(las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -989,28 +989,28 @@
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "correcta",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "nci-pdq-cpcnp",
           "ubicacion": "Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas»",
           "fragmento": "A veces, el cáncer de pulmón no causa ningún signo ni síntoma.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "acs-sintomas-pulmon",
           "ubicacion": "Sección inicial",
           "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1032,7 +1032,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "they can travel to other areas through either the bloodstream or the lymph system.",
           "traduccion": "(las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "correcta",
@@ -1040,7 +1040,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "If they travel through the lymph system, the cancer cells may end up in lymph nodes.",
           "traduccion": "Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
@@ -1048,7 +1048,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "they can travel to other areas through either the bloodstream or the lymph system.",
           "traduccion": "(las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
@@ -1056,7 +1056,7 @@
           "ubicacion": "Sección «What is the lymph system?»",
           "fragmento": "If they travel through the lymph system, the cancer cells may end up in lymph nodes.",
           "traduccion": "Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1077,14 +1077,14 @@
           "fuente": "nci-diccionario-metastasis",
           "ubicacion": "Definición",
           "fragmento": "El nuevo tumor metastásico es el mismo tipo de cáncer que el tumor primario.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "nci-diccionario-metastasis",
           "ubicacion": "Definición",
           "fragmento": "El nuevo tumor metastásico es el mismo tipo de cáncer que el tumor primario.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -1190,7 +1190,7 @@
         "fuente": "acs-causas-pulmon",
         "ubicacion": "Sección sobre los cambios en los genes",
         "fragmento": "Normalmente los cambios en muchos genes diferentes son necesarios para que comience el cáncer de pulmón.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
@@ -1198,28 +1198,28 @@
         "ubicacion": "Sección 2",
         "fragmento": "Squamous cell carcinoma is thought to develop through a stepwise process where the epithelium changes from normal to hyperplasia, metaplasia, mild, moderate, and severe dysplasia and then carcinoma in situ",
         "traduccion": "Se piensa que el carcinoma escamoso se desarrolla en un proceso por pasos, en el que el epitelio cambia de normal a hiperplasia, metaplasia, displasia leve, moderada y grave, y luego carcinoma in situ",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "nci-pdq-cpcnp",
         "ubicacion": "Sección «Estadio 0 (carcinoma in situ)»",
         "fragmento": "En el estadio 0, se encuentran células anormales en el revestimiento de las vías respiratorias.",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "nci-pdq-cpcnp",
         "ubicacion": "Pie de la imagen del estadio IVB",
         "fragmento": "células cancerosas que se diseminan desde el pulmón, a través de la sangre y el sistema linfático",
-        "verificada": false
+        "verificada": true
       },
       {
         "campo": "presentacion",
         "fuente": "acs-sintomas-pulmon",
         "ubicacion": "Sección inicial",
         "fragmento": "La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado",
-        "verificada": false
+        "verificada": true
       }
     ]
   }

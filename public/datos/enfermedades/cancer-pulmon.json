@@ -44,12 +44,12 @@
       "camara": {
         "posicion": [
           0,
-          1.0,
-          2.6
+          1.05,
+          2.7
         ],
         "objetivo": [
           0,
-          0.98,
+          1.05,
           0
         ]
       },
@@ -72,14 +72,14 @@
       ],
       "camara": {
         "posicion": [
-          -0.25,
-          1.4,
-          0.45
+          -0.2054,
+          1.3613,
+          0.4134
         ],
         "objetivo": [
-          -0.07,
-          1.36,
-          0
+          -0.0178,
+          1.3113,
+          -0.0036
         ]
       },
       "capasIniciales": [
@@ -93,7 +93,108 @@
       ]
     }
   ],
-  "efectos": [],
+  "efectos": [
+    {
+      "clave": "respirar",
+      "nodo": "respirar",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": "respiracion.ritmo",
+      "parametros": {
+        "clip": "respirar"
+      }
+    },
+    {
+      "clave": "displasia",
+      "nodo": "bronquio_lobar_superior_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "tumor",
+      "nodo": "tumor",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "ganglios",
+      "nodo": "ganglios_traqueobronquiales_inferiores",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "ganglios_color",
+      "nodo": "ganglios_traqueobronquiales_inferiores",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8e5bd0"
+      }
+    },
+    {
+      "clave": "celulas_linfa",
+      "nodo": "linfa",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "linfa",
+        "color": "#ffd166",
+        "cantidadMax": 24,
+        "velocidad": 0.12
+      }
+    },
+    {
+      "clave": "celulas_higado",
+      "nodo": "sangre_higado",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "sangre_higado",
+        "color": "#ffd166",
+        "cantidadMax": 24,
+        "velocidad": 0.1
+      }
+    },
+    {
+      "clave": "celulas_cerebro",
+      "nodo": "sangre_cerebro",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "sangre_cerebro",
+        "color": "#ffd166",
+        "cantidadMax": 24,
+        "velocidad": 0.1
+      }
+    },
+    {
+      "clave": "met_cerebro",
+      "nodo": "met_cerebro",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "met_columna",
+      "nodo": "met_columna",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "met_higado",
+      "nodo": "met_higado",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    }
+  ],
   "sonidos": [
     {
       "id": "latido",
@@ -173,7 +274,18 @@
       "estructuras": [
         "bronquio_lobar_superior_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "displasia": 1,
+        "tumor": 0,
+        "ganglios": 0,
+        "ganglios_color": 0,
+        "celulas_linfa": 0,
+        "celulas_higado": 0,
+        "celulas_cerebro": 0,
+        "met_cerebro": 0,
+        "met_columna": 0,
+        "met_higado": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
         "latido.ritmo": 70
@@ -287,7 +399,18 @@
         "lobulo_superior_pulmon_derecho",
         "bronquio_lobar_superior_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "displasia": 1,
+        "tumor": 0.55,
+        "ganglios": 0,
+        "ganglios_color": 0,
+        "celulas_linfa": 0,
+        "celulas_higado": 0,
+        "celulas_cerebro": 0,
+        "met_cerebro": 0,
+        "met_columna": 0,
+        "met_higado": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
         "latido.ritmo": 70
@@ -403,7 +526,18 @@
         "ganglios_traqueobronquiales_inferiores",
         "lobulo_superior_pulmon_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "displasia": 1,
+        "tumor": 0.8,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "celulas_linfa": 0.7,
+        "celulas_higado": 0,
+        "celulas_cerebro": 0,
+        "met_cerebro": 0,
+        "met_columna": 0,
+        "met_higado": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 18,
         "latido.ritmo": 80
@@ -579,7 +713,18 @@
         "higado",
         "lobulo_superior_pulmon_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "displasia": 1,
+        "tumor": 1,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "celulas_linfa": 0.3,
+        "celulas_higado": 0.7,
+        "celulas_cerebro": 0.7,
+        "met_cerebro": 1,
+        "met_columna": 1,
+        "met_higado": 1
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 22,
         "latido.ritmo": 88
@@ -698,20 +843,33 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 5.6,
+          "hasta": 5.17,
           "texto": "En el revestimiento de un bronquio, las células empiezan a cambiar paso a paso."
         },
         {
-          "desde": 5.85,
-          "hasta": 13.05,
+          "desde": 5.42,
+          "hasta": 13.62,
           "texto": "Aparece la displasia y luego el carcinoma in situ: células anormales que todavía no invaden el tejido cercano."
         },
         {
-          "desde": 13.3,
-          "hasta": 15.3,
+          "desde": 13.87,
+          "hasta": 16.79,
           "texto": "Muchas displasias graves desaparecen solas."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0865,
+          1.3667,
+          0.084
+        ],
+        "objetivo": [
+          -0.0416,
+          1.3548,
+          -0.0158
+        ]
+      }
     },
     {
       "id": "n2",
@@ -721,16 +879,29 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 4.8,
+          "hasta": 3.92,
           "texto": "Las células se vuelven cancerosas y forman un tumor en el pulmón."
         },
         {
-          "desde": 5.05,
-          "hasta": 13.45,
+          "desde": 4.17,
+          "hasta": 12.02,
           "texto": "A veces no causa ningún síntoma: una tomografía de baja dosis puede encontrarlo de 1 a 3,5 años antes.",
           "voz": "A veces no causa ningún síntoma: una tomografía de baja dosis puede encontrarlo de uno a tres años y medio antes."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0865,
+          1.3667,
+          0.084
+        ],
+        "objetivo": [
+          -0.0416,
+          1.3548,
+          -0.0158
+        ]
+      }
     },
     {
       "id": "n3",
@@ -740,20 +911,33 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.2,
+          "hasta": 3.25,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.45,
-          "hasta": 9.45,
+          "desde": 3.5,
+          "hasta": 8.93,
           "texto": "Algunas células se desprenden y viajan por el sistema linfático hasta los ganglios del tórax."
         },
         {
-          "desde": 9.7,
-          "hasta": 17.3,
+          "desde": 9.18,
+          "hasta": 16.09,
           "texto": "Muchas veces los síntomas aparecen ahora: tos que no se va, falta de aire o dolor en el pecho."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.078,
+          1.3772,
+          0.1776
+        ],
+        "objetivo": [
+          -0.0208,
+          1.3581,
+          -0.0131
+        ]
+      }
     },
     {
       "id": "n4",
@@ -763,15 +947,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 9.2,
+          "hasta": 9.28,
           "texto": "Puede ocurrir: por la sangre y el sistema linfático, las células llegan a órganos alejados, como el encéfalo, los huesos o el hígado."
         },
         {
-          "desde": 9.45,
-          "hasta": 14.25,
+          "desde": 9.53,
+          "hasta": 14.33,
           "texto": "Allí forman tumores nuevos del mismo tipo de cáncer: son las metástasis."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.36,
+          1.3
+        ],
+        "objetivo": [
+          0,
+          1.38,
+          0
+        ]
+      }
     }
   ],
   "preguntas": [

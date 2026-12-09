@@ -2029,7 +2029,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
 | T-77 Control del mínimo aceptable | Sebastian Madrigal Torres | Completada | README (Presentación): mínimo aceptable aplicado; decisión del responsable del 2026-12-08, registrada por la IA a pedido suyo |
 | T-78 Cáncer de pulmón: contenido | IA (asistente) | Completada | vitest run: Test Files 31 passed (31) Tests 115 passed (115)  — cancer-pulmon.json pasa el validador en desarrollo (pruebas/datos-reales) |
-| T-79 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Pendiente | — |
+| T-79 Cáncer de pulmón: modelos, efectos y voces | IA (asistente) | Completada | evidencias/T-79/recorrido-cancer-pulmon.mp4 (recorrido completo con las voces), recorrido.txt sin errores, capturas |
 | T-80 Cáncer de pulmón: escuchar, verificar y aprobar | Sebastian Madrigal Torres | Pendiente | — |
 | T-81 Diabetes tipo 2: contenido | IA (asistente) | Pendiente | — |
 | T-82 Diabetes tipo 2: modelos, efectos y voces | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 75 de 101
+- **Tareas completadas:** 76 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-78. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-79. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

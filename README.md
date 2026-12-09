@@ -101,6 +101,14 @@ blender -b -P herramientas/blender/organo-aterosclerosis.py -- Z-Anatomy/Startup
 python3 herramientas/sesion/mundo-aterosclerosis.py public/datos/enfermedades/aterosclerosis-iam.json encuadres.json
 ```
 
+**Cáncer de pulmón** (mínimo aceptable, sin tejido): `listas/cuerpo-cancer-pulmon.json` arma el cuerpo con la columna vertebral, el cerebro y el hígado como nodos propios (la opción `excepto` saca las vértebras del esqueleto) y sin pulmones; `organo-cancer-pulmon.py` arma `organo.glb` con los lóbulos, la vía aérea y los ganglios (que respiran con el clip `respirar`), el tumor, las metástasis en su sitio y los caminos de las células. `efectos-cancer-pulmon.py` pasa modelos, efectos y encuadres al JSON.
+
+```bash
+blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/cuerpo-cancer-pulmon.json public/modelos/cancer-pulmon --draco
+blender -b -P herramientas/blender/organo-cancer-pulmon.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/organo-cancer-pulmon.json organo.glb encuadres.json
+python3 herramientas/sesion/efectos-cancer-pulmon.py public/datos/enfermedades/cancer-pulmon.json encuadres.json
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

@@ -3,7 +3,8 @@
 La receta es un JSON con una entrada por capa (piel, musculos, esqueleto, organos, vasos). Cada capa tiene
 nodos, y cada nodo sale de una de estas formas:
   - "nombresOriginales": objetos de Z-Anatomy unidos en un solo nodo (p. ej. los lóbulos de un pulmón);
-  - "colecciones": todo lo que tiene forma dentro de esas colecciones de Z-Anatomy (p. ej. el esqueleto);
+  - "colecciones": todo lo que tiene forma dentro de esas colecciones de Z-Anatomy (p. ej. el esqueleto), menos
+    los objetos de "excepto" (p. ej. las vértebras, cuando la columna va en su propio nodo);
   - "envolvente": una superficie que envuelve esas colecciones (Z-Anatomy no trae piel: se genera
     rellenando el volumen de músculos y huesos con vóxeles y suavizándolo).
 Cada nodo se puede simplificar ("proporcion" de caras que se conservan) y queda en coordenadas del mundo,
@@ -102,7 +103,8 @@ def construir_nodo(capa, nodo, escena):
     if "envolvente" in nodo:
         fuentes = de_colecciones(nodo["envolvente"])
     elif "colecciones" in nodo:
-        fuentes = de_colecciones(nodo["colecciones"])
+        fuera = set(nodo.get("excepto", []))
+        fuentes = [o for o in de_colecciones(nodo["colecciones"]) if o.name not in fuera]
     else:
         fuentes = de_nombres(nodo["nombresOriginales"])
     objeto = bpy.data.objects.new(nodo["id"], unir(fuentes, nodo["id"]))

@@ -1,0 +1,18 @@
+[
+  {"id": "lobulo_superior_pulmon_derecho", "nombreOriginal": "Superior lobe of right lung", "capa": "organos"},
+  {"id": "lobulo_medio_pulmon_derecho", "nombreOriginal": "Middle lobe of right lung", "capa": "organos"},
+  {"id": "lobulo_inferior_pulmon_derecho", "nombreOriginal": "Inferior lobe of right lung", "capa": "organos"},
+  {"id": "lobulo_superior_pulmon_izquierdo", "nombreOriginal": "Superior lobe of left lung", "capa": "organos"},
+  {"id": "lobulo_inferior_pulmon_izquierdo", "nombreOriginal": "Inferior lobe of left lung", "capa": "organos"},
+  {"id": "traquea", "nombreOriginal": "Trachea", "capa": "organos"},
+  {"id": "bronquio_principal_derecho", "nombreOriginal": "Right main bronchus", "capa": "organos"},
+  {"id": "bronquio_principal_izquierdo", "nombreOriginal": "Left main bronchus", "capa": "organos"},
+  {"id": "bronquio_lobar_superior_derecho", "nombreOriginal": "Right superior lobar bronchus", "capa": "organos"},
+  {"id": "bronquio_intermedio_derecho", "nombreOriginal": "Intermediate bronchus.r", "capa": "organos"},
+  {"id": "bronquio_lobar_medio_derecho", "nombreOriginal": "Middle lobar bronchus.r", "capa": "organos"},
+  {"id": "bronquio_lobar_inferior_derecho", "nombreOriginal": "Right inferior lobar bronchus", "capa": "organos"},
+  {"id": "bronquio_lobar_superior_izquierdo", "nombreOriginal": "Left superior lobar bronchus", "capa": "organos"},
+  {"id": "bronquio_lobar_inferior_izquierdo", "nombreOriginal": "Left inferior lobar bronchus", "capa": "organos"},
+  {"id": "ganglios_traqueobronquiales_inferiores", "nombreOriginal": "Inferior tracheobronchial nodes", "capa": "vasos"},
+  {"id": "ganglios_traqueobronquiales_superiores", "nombreOriginal": "Superior tracheobronchial nodes", "capa": "vasos"}
+]

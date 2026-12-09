@@ -16,7 +16,7 @@ const BORDE: Partial<Record<Capa, [string, number]>> = {
   vasos: ['#ff6b6b', 0.25],
   musculos: ['#ff9aa2', 0.2],
 };
-const VIDRIO = /^pulmon/;
+const VIDRIO = /^(pulmon|lobulo)/;
 /** Tono de cada órgano del cuerpo, para que no sean todos iguales (el color de la capa queda para lo demás). */
 const TINTE: [RegExp, string][] = [
   [/^higado/, '#a8414a'],
@@ -26,8 +26,11 @@ const TINTE: [RegExp, string][] = [
   [/^intestinos/, '#f3b39b'],
   [/^pancreas/, '#f2c58f'],
   [/^vejiga/, '#f5c9a8'],
-  [/^traquea/, '#e9d2cf'],
   [/^venas/, '#4f7fe0'],
+  [/^(cerebro|cerebelo)/, '#e9b9c4'],
+  [/^ganglios/, '#b9e08a'],
+  [/^(traquea|bronquio)/, '#f1d9d4'],
+  [/^(tumor|met_)/, '#f2d27a'],
 ];
 
 /** Agrega al material un brillo en los bordes (efecto Fresnel) que no toca su color emisivo de resaltado. */
@@ -85,7 +88,8 @@ function fisico(original: THREE.Material, capa: Capa, nombre: string): THREE.Mes
   }
   if (VIDRIO.test(nombre)) {
     m.color.set('#ffc2cf');
-    m.userData.opacidadPropia = 0.38;
+    // Los lóbulos sueltos (cáncer de pulmón) dejan ver más: dentro están los bronquios, el tumor y los ganglios.
+    m.userData.opacidadPropia = nombre.startsWith('lobulo') ? 0.22 : 0.38;
     m.roughness = 0.2;
   }
   const propia = OPACIDAD_PROPIA[capa];

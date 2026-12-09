@@ -7,6 +7,11 @@ de 800 × 500 (la proporción 16:10 de las tarjetas). Usa Cycles en la CPU: no n
 
 Uso:
     blender -b -P imagen-tarjeta.py -- <salida.jpg> <modelo.glb> [<otro.glb> ...] [--lesion nodo1,nodo2] [--giro 25] [--muestras 64]
+        [--quitar prefijo1,prefijo2] [--crecer nodo1,nodo2] [--transparente prefijo1,prefijo2]
+
+    --quitar  borra los nodos cuyo nombre empieza así (p. ej. metástasis lejos del órgano)
+    --crecer  pone en 1 las deformaciones de esos nodos (p. ej. el tumor, que en reposo casi no se ve)
+    --transparente  deja ver a través de esos nodos (p. ej. los pulmones, para que se vea el tumor)
 """
 import math
 import os
@@ -69,6 +74,9 @@ def main():
     lesion = set(filter(None, opcion(args, "--lesion", "").split(",")))
     giro = math.radians(float(opcion(args, "--giro", "20")))
     muestras = int(opcion(args, "--muestras", "64"))
+    quitar = tuple(filter(None, opcion(args, "--quitar", "").split(",")))
+    crecer = set(filter(None, opcion(args, "--crecer", "").split(",")))
+    transparente = tuple(filter(None, opcion(args, "--transparente", "").split(",")))
     salida, modelos = args[0], args[1:]
     if not modelos:
         sys.exit("Falta al menos un GLB")
@@ -76,7 +84,13 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for ruta in modelos:
         bpy.ops.import_scene.gltf(filepath=ruta)
+    for o in [o for o in bpy.context.scene.objects if quitar and o.name.startswith(quitar)]:
+        bpy.data.objects.remove(o, do_unlink=True)
     mallas = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+    for o in mallas:
+        if o.name in crecer and o.data.shape_keys:
+            for k in o.data.shape_keys.key_blocks[1:]:
+                k.value = 1.0
     faltan = lesion - {o.name for o in mallas}
     if faltan:
         sys.exit(f"Los nodos de --lesion no están en los modelos: {sorted(faltan)}")
@@ -84,6 +98,8 @@ def main():
         capa = o.get("capa", "")
         o.data.materials.clear()
         o.data.materials.append(material(o.name, AMBAR, 0.6) if o.name in lesion else material(o.name, TEJIDO.get(capa, TEJIDO_SANO)))
+        if transparente and o.name.startswith(transparente):
+            o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.3
         for p in o.data.polygons:
             p.use_smooth = True
 

@@ -1,0 +1,16 @@
+[  7.5 s] cargada: Formación · 0 años · Reproducir · nivel Cuerpo · panel «Lesión precursora»
+[ 11.9 s] cambio: Formación · 0,1 años · Pausar · nivel Órgano · panel «Lesión precursora» · «En el revestimiento de un bronquio, las células empiezan a c»
+[ 26.9 s] cambio: Formación · 1,2 años · Pausar · nivel Órgano · panel «Lesión precursora»
+[ 32.0 s] cambio: Formación · 2 años · Pausar · nivel Órgano · panel «Lesión precursora» · PREGUNTA «Un tumor pequeño crece en el pulmón. ¿Qué crees que nota la persona?»
+[ 38.2 s] cambio: Formación · 2,2 años · Pausar · nivel Órgano · panel «Tumor localizado» · «Las células se vuelven cancerosas y forman un tumor en el pu»
+[ 51.4 s] cambio: Diseminación · 0 meses · Reproducir · nivel Órgano · panel «Tumor localizado» · aviso «Cambio de escala: ahora 1 s = 1 mes»
+[ 53.4 s] cambio: Diseminación · 0 meses · Reproducir · nivel Órgano · panel «Tumor localizado» · aviso «Cambio de escala: ahora 1 s = 1 mes»
+[ 60.5 s] cambio: Diseminación · 0 meses · Pausar · nivel Órgano · panel «Tumor localizado» · PREGUNTA «¿Por dónde crees que pueden viajar las células que se desprenden del tumor?»
+[ 66.7 s] cambio: Diseminación · 0,2 meses · Pausar · nivel Órgano · panel «Ganglios linfáticos» · «Puede ocurrir; no sucede en todas las personas.»
+[ 83.8 s] cambio: Diseminación · 4,9 meses · Pausar · nivel Órgano · panel «Ganglios linfáticos»
+[ 88.5 s] cambio: Diseminación · 6 meses · Pausar · nivel Órgano · panel «Ganglios linfáticos» · PREGUNTA «Si las células llegan al hígado y forman un tumor, ¿de qué tipo crees que es?»
+[ 95.3 s] cambio: Diseminación · 6,2 meses · Pausar · nivel Cuerpo · panel «Metástasis» · «Puede ocurrir: por la sangre y el sistema linfático, las cél»
+[108.9 s] cambio: Diseminación · 9,9 meses · Pausar · nivel Cuerpo · panel «Metástasis»
+[116.9 s] cambio: Diseminación · 12 meses · Reproducir · nivel Cuerpo · panel «Metástasis» · FIN
+[119.1 s] terminó: Diseminación · 12 meses · Reproducir · nivel Cuerpo · panel «Metástasis» · FIN
+errores: ninguno

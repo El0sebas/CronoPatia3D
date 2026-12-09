@@ -5,5 +5,12 @@
     "resumen": "Cómo se forma la placa en una arteria del corazón durante décadas y, si se rompe, cómo puede llegar el infarto.",
     "imagen": "modelos/aterosclerosis-iam/tarjeta.jpg",
     "archivo": "enfermedades/aterosclerosis-iam.json"
+  },
+  {
+    "id": "cancer-pulmon",
+    "nombre": "Cáncer de pulmón",
+    "resumen": "Cómo unas células del bronquio cambian durante años hasta formar un tumor y cómo, en meses, puede diseminarse a otros órganos.",
+    "imagen": "modelos/cancer-pulmon/tarjeta.jpg",
+    "archivo": "enfermedades/cancer-pulmon.json"
   }
 ]

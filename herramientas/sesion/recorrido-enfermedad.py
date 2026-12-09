@@ -15,7 +15,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1280, "height": 720}, record_video_dir="/tmp/video72", record_video_size={"width": 1280, "height": 720})
     pg = ctx.new_page(); err = []
     pg.on("pageerror", lambda e: err.append(str(e))); pg.on("console", lambda m: err.append(m.text) if m.type in ("error", "warning") and "GL Driver" not in m.text else None)
-    pg.goto("http://localhost:5199/"); pg.wait_for_selector(".tarjeta"); pg.screenshot(path=E + "0-menu.png")
+    pg.goto("http://localhost:5199/#enfermedades"); pg.wait_for_selector(".tarjeta"); pg.screenshot(path=E + "0-menu.png")
     pg.evaluate("localStorage.setItem('cronopatia-guia-vista','1')")  # sin la guía de los controles
     pg.check("#modo-preguntas"); pg.click(".tarjeta:has-text('Aterosclerosis')")
     pg.wait_for_selector(".simulador, .pantalla-error", timeout=40000); pg.wait_for_timeout(2500)

@@ -146,7 +146,32 @@ export class Simulador {
     };
     document.addEventListener('fullscreenchange', alCambiarCompleta);
     this.quitar.push(() => document.removeEventListener('fullscreenchange', alCambiarCompleta));
-    const ayuda = el('button', { type: 'button', className: 'boton-ayuda', 'aria-label': '¿Cómo se usa?' }, icono('ayuda'));
+    const ayuda = el('button', { type: 'button', className: 'boton-ayuda', 'aria-label': '¿Cómo se usa?', title: '¿Cómo se usa?' }, icono('ayuda'));
+    completa.title = 'Pantalla completa (F)';
+    // Ajustes (capas, ambiente, calidad…): un cajón que se abre sobre el 3D, para que la vista tenga más espacio.
+    const ajustes = el('button', { type: 'button', className: 'boton-ajustes', 'aria-label': 'Ajustes', 'aria-expanded': 'false', title: 'Ajustes' }, icono('ajustes'));
+    const cerrarAjustes = el('button', { type: 'button', className: 'cerrar-ajustes', 'aria-label': 'Cerrar ajustes' }, icono('cerrar'));
+    const abrirAjustes = (abrir: boolean) => {
+      this.elemento.classList.toggle('ajustes-abiertos', abrir);
+      lateral.inert = !abrir;
+      ajustes.setAttribute('aria-expanded', String(abrir));
+      (abrir ? cerrarAjustes : ajustes).focus();
+    };
+    ajustes.onclick = () => abrirAjustes(!this.elemento.classList.contains('ajustes-abiertos'));
+    cerrarAjustes.onclick = () => abrirAjustes(false);
+    lateral.onkeydown = (e) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      abrirAjustes(false);
+    };
+    lateral.inert = true;
+    lateral.append(el('div', { className: 'cabecera-ajustes' }, el('h2', {}, 'Ajustes'), cerrarAjustes));
+    // «Sano vs. enfermo» a la vista: es de lo más educativo y no debe quedar escondido en los ajustes.
+    const comparar = el('button', { type: 'button', className: 'boton-comparar', 'aria-pressed': 'false', title: 'Sano vs. enfermo (V)' }, ...conIcono('comparar', 'Comparar con sano'));
+    comparar.onclick = () => this.estado.cambiar({ vistaComparada: !this.estado.leer().vistaComparada });
+    const verComparar = (activa: boolean) => comparar.setAttribute('aria-pressed', String(activa));
+    verComparar(this.estado.leer().vistaComparada);
+    this.quitar.push(this.estado.suscribir((e) => verComparar(e.vistaComparada)));
     const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
     const sintomas = tarjetaSintomas();
     // En pantalla completa la línea de tiempo queda fuera: un botón flotante permite pausar y seguir.
@@ -156,7 +181,8 @@ export class Simulador {
       flotante,
       menu,
       el('div', { className: 'niveles', role: 'group', 'aria-label': 'Nivel' }, ...botonesNivel, volver),
-      el('div', { className: 'esquina' }, ayuda, completa),
+      el('div', { className: 'esquina' }, ajustes, ayuda, completa),
+      comparar,
       chipEtapa,
       sintomas.elemento,
     );
@@ -263,7 +289,8 @@ export class Simulador {
     const laterales = controlesLaterales(this.estado);
     lateral.append(laterales.elemento);
     this.quitar.push(laterales.quitar);
-    this.elemento = el('main', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento, this.anunciador.elemento);
+    vista.append(lateral); // el cajón de ajustes vive dentro del 3D (también en pantalla completa)
+    this.elemento = el('main', { className: 'simulador' }, vista, panel, tiempo.elemento, this.anunciador.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.
     let etapaMostrada = -1;

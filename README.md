@@ -155,9 +155,11 @@ Revisa el cambio con `git diff` y súbelo en un commit tuyo (RN-12: la IA nunca 
 
 ## Cómo se usa (interfaz)
 
-- **Inicio:** tres pasos de cómo funciona y una tarjeta por enfermedad.
+- **Portada:** explica la app con un visor animado (cuerpo → órgano → tejido mientras pasan los años), cómo funciona en tres pasos, los tres niveles de zum, lo que hay mientras viajas y los viajes disponibles. «¡Empezar el viaje!» lleva al menú. La dirección `/#enfermedades` abre el menú directamente.
+- **Menú («Elige tu viaje»):** el modo preguntas arriba, una tarjeta por enfermedad y los créditos; el botón «¿Qué es CronoPatía?» vuelve a la portada.
 - **Bienvenida de cada enfermedad:** qué es en palabras sencillas (con su fuente), una imagen para entenderla, el camino de etapas que se va a ver y una voz de bienvenida. «¡Empezar el viaje!» arranca el reloj; Escape la cierra sin arrancar. El texto sale de `presentacion` en el JSON (`herramientas/sesion/presentaciones.py` lo escribe, con sus citas, y reescribe las narraciones en tono cercano sin cambiar ningún dato).
 - **Guía de los controles:** cuatro pasos con un foco sobre cada zona; sale sola la primera vez y luego con el botón **?**.
+- **Más espacio para el 3D:** las opciones (capas, ambiente, calidad) están en el cajón **Ajustes** de la esquina del 3D; «Comparar con sano» va como botón sobre el 3D. El cambio de escala y el final del viaje salen como avisos flotantes, sin mover la pantalla.
 - **Pantalla completa:** botón de la esquina del 3D o tecla **F**. Dentro quedan los subtítulos, las preguntas, la etapa actual y un botón flotante de reproducir y pausar.
 - **«Así se siente»:** al empezar cada etapa, una tarjeta animada sobre el 3D con lo que nota la persona (los síntomas citados de la etapa, con un icono cada uno).
 - **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; los cambios entre etapas se suavizan en vez de saltar.

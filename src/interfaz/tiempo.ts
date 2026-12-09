@@ -28,6 +28,7 @@ const mismaVelocidad = (a: Velocidad, b: Velocidad) => a.valor === b.valor && a.
 export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLElement) {
   const boton = (texto: string, accion: () => void, etiqueta = texto, imagen?: NombreIcono, soloIcono = false) => {
     const b = el('button', { type: 'button', 'aria-label': etiqueta }, ...(imagen ? conIcono(imagen, texto, soloIcono) : [texto]));
+    if (soloIcono) b.title = texto; // el nombre aparece al pasar el ratón
     b.onclick = accion;
     return b;
   };
@@ -77,9 +78,8 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLEle
       reloj,
       el('label', { className: 'velocidad' }, 'Velocidad ', velocidad),
       extra,
-      el('span', { className: 'curso-tipico' }, 'Curso típico: los tiempos varían entre personas'),
     ),
-    el('div', { className: 'cursor' }, rotulos, cursor, medidor),
+    el('div', { className: 'cursor' }, el('span', { className: 'curso-tipico' }, 'Curso típico: los tiempos varían entre personas'), rotulos, cursor, medidor),
     avisoEscala,
     final,
   );

@@ -9,6 +9,7 @@ import { el } from './interfaz/dom';
 import { pantallaCarga, pantallaError } from './interfaz/carga';
 import { pantallaCreditos } from './interfaz/creditos';
 import { pantallaInicio, type Opcion } from './interfaz/inicio';
+import { pantallaPortada } from './interfaz/portada';
 import { Simulador } from './simulador';
 import { activarConGesto, crearMezclador } from './sonido/mezclador';
 
@@ -34,24 +35,49 @@ if (import.meta.env.DEV) document.body.prepend(franjaDesarrollo());
 
 let simulador: Simulador | null = null;
 
+const leerEntradas = async () =>
+  (
+    await Promise.all(
+      FUENTES.map((f) =>
+        cargarIndice(f.datos, undefined, f.indice).then((lista) => lista.map((entrada): Opcion => ({ entrada, datos: f.datos, raiz: f.raiz })), () => []),
+      ),
+    )
+  ).flat();
+
+/** Portada: qué es la app. La dirección «#enfermedades» abre directo el menú (y lo recuerda al recargar). */
+async function mostrarPortada() {
+  simulador?.destruir();
+  simulador = null;
+  estado.cambiar({ enfermedadId: null });
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  app.replaceChildren(
+    pantallaPortada({
+      entradas: await leerEntradas(),
+      alEmpezar: () => void mostrarInicio(),
+      alElegir: (opcion) => void elegir(opcion),
+      alCreditos: () => void mostrarCreditos(),
+    }),
+  );
+  scrollTo(0, 0);
+}
+
 async function mostrarInicio() {
   simulador?.destruir();
   simulador = null;
   estado.cambiar({ enfermedadId: null });
-  const listas = await Promise.all(
-    FUENTES.map((f) =>
-      cargarIndice(f.datos, undefined, f.indice).then((lista) => lista.map((entrada): Opcion => ({ entrada, datos: f.datos, raiz: f.raiz })), () => []),
-    ),
-  );
+  if (location.hash !== '#enfermedades') history.replaceState(null, '', '#enfermedades');
+  const entradas = await leerEntradas();
   app.replaceChildren(
     pantallaInicio({
-      entradas: listas.flat(),
+      alPortada: () => void mostrarPortada(),
+      entradas,
       modoPreguntas: estado.leer().modoPreguntas,
       alCambiarModoPreguntas: (modoPreguntas) => estado.cambiar({ modoPreguntas }),
       alElegir: (opcion) => void elegir(opcion),
       alCreditos: () => void mostrarCreditos(),
     }),
   );
+  scrollTo(0, 0);
 }
 
 async function mostrarCreditos() {
@@ -72,7 +98,7 @@ async function elegir(opcion: Opcion) {
   const cancelada = () => mia !== eleccion;
   const carga = pantallaCarga(opcion.entrada.nombre, () => {
     eleccion++;
-    void mostrarInicio();
+    void (location.hash === '#enfermedades' ? mostrarInicio() : mostrarPortada());
   });
   app.replaceChildren(carga.elemento);
   try {
@@ -94,4 +120,4 @@ function mostrarSimulador(cargado: Cargado) {
   app.replaceChildren(simulador.elemento);
 }
 
-void mostrarInicio();
+void (location.hash === '#enfermedades' ? mostrarInicio() : mostrarPortada());

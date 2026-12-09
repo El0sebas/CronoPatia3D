@@ -21,7 +21,7 @@ export function dibujarMedidor(ranura: HTMLElement, datos: ReturnType<typeof dat
         title: TEXTO_NIVEL[t.nivel] + (t.condicional ? ` · ${PUEDE_OCURRIR}` : ''),
         style: `left:${pct(t.desde)};width:${pct(t.hasta - t.desde)}`,
       },
-      el('span', {}, TEXTO_NIVEL[t.nivel], t.condicional ? el('em', {}, ' · Puede ocurrir') : null),
+      el('span', {}, t.nivel === 'ninguno' ? 'Sin síntomas' : TEXTO_NIVEL[t.nivel], t.condicional ? el('em', {}, ' · Puede ocurrir') : null),
     ),
   );
   const d = datos.diagnostico;

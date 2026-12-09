@@ -32,6 +32,12 @@ const RUTAS = {
   hueso: '<path d="M8 8.5 15.5 16M6.2 9.8a2 2 0 1 1-.6-3.4 2 2 0 1 1 3.4.6M17.8 14.2a2 2 0 1 1 .6 3.4 2 2 0 1 1-3.4-.6"/>',
   pulmones: '<path d="M12 4v7M12 11c-1 0-2 1-2.5 2M12 11c1 0 2 1 2.5 2"/><path d="M9.5 8C6 8 4.5 12 4.5 16c0 2.5 2 3 3.5 2.5s2-1.5 2-3V9.5M14.5 8c3.5 0 5 4 5 8 0 2.5-2 3-3.5 2.5s-2-1.5-2-3V9.5"/>',
   sonrisa: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5a4 4 0 0 0 7 0"/><circle cx="9.3" cy="9.8" r=".7" fill="currentColor"/><circle cx="14.7" cy="9.8" r=".7" fill="currentColor"/>',
+  persona: '<circle cx="12" cy="5" r="2.3"/><path d="M8 9.5h8l-1.2 5.5h-1.6l-.6 5.5h-2.2l-.6-5.5H8.2z"/>',
+  ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  comparar: '<rect x="3.5" y="5" width="7" height="14" rx="2"/><rect x="13.5" y="5" width="7" height="14" rx="2"/><path d="M12 3v18" stroke-dasharray="2 2"/>',
+  cohete: '<path d="M12 3c3 2 4.5 5.5 4 9.5l-2 3h-4l-2-3C7.5 8.5 9 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M8.5 13.5 6 16l2 1M15.5 13.5 18 16l-2 1M10.5 18.5 12 21l1.5-2.5"/>',
+  reloj: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  capas: '<path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/>',
   lupa: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/>',
 } as const;
 

@@ -79,7 +79,8 @@ export class Visor {
       const r = document.createElement('div');
       r.textContent = texto;
       r.hidden = true;
-      r.style.cssText = `position:absolute;top:64px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#24204a;color:#fff;font:600 18px Fredoka,system-ui,sans-serif;pointer-events:none`;
+      // Arriba, en el centro de cada mitad (entre el menú, los niveles y la esquina).
+      r.style.cssText = `position:absolute;z-index:4;top:18px;left:${i ? 75 : 25}%;transform:translateX(-50%);padding:4px 14px;border-radius:999px;border:2.5px solid #24204a;box-shadow:0 3px 0 #24204a;background:${i ? '#ffe1e6' : '#d4f6ee'};color:#24204a;font:600 18px Fredoka,system-ui,sans-serif;pointer-events:none`;
       contenedor.appendChild(r);
       return r;
     });

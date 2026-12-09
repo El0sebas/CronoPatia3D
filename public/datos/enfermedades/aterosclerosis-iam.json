@@ -1018,7 +1018,212 @@
       ]
     }
   ],
-  "preguntas": [],
+  "preguntas": [
+    {
+      "id": "p1",
+      "etapa": "estria-grasa",
+      "enunciado": "¿Qué crees que empieza a acumularse en la pared de la arteria?",
+      "opciones": [
+        "Grasas y células",
+        "Hueso",
+        "Aire"
+      ],
+      "correcta": 0,
+      "explicacion": "En la capa interna de la arteria se acumulan grasas, células inflamatorias y células de músculo liso: son las estrías grasas.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
+          "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
+          "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "etapa": "placa",
+      "enunciado": "La placa crece y estrecha la arteria durante años. ¿Qué crees que nota la persona?",
+      "opciones": [
+        "Puede no notar nada",
+        "Siempre siente un dolor fuerte",
+        "Tiene fiebre todo el tiempo"
+      ],
+      "correcta": 0,
+      "explicacion": "Las primeras etapas suelen no causar síntomas, y algunas personas no notan nada hasta que la placa causa un problema grave.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "etapa": "ruptura-coagulo",
+      "enunciado": "¿Qué crees que pasa si la placa se rompe?",
+      "opciones": [
+        "Se forma un coágulo que puede bloquear la arteria",
+        "La arteria se limpia sola",
+        "No pasa nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Si una placa se rompe, se pueden formar coágulos que bloquean la arteria; es la causa más frecuente de trombosis coronaria.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "plaque rupture represents the most common cause of coronary thrombosis.",
+          "traduccion": "la ruptura de la placa es la causa más frecuente de trombosis coronaria.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "plaque rupture represents the most common cause of coronary thrombosis.",
+          "traduccion": "la ruptura de la placa es la causa más frecuente de trombosis coronaria.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "etapa": "infarto",
+      "enunciado": "La arteria sigue bloqueada. ¿Qué crees que le pasa al músculo del corazón?",
+      "opciones": [
+        "Empieza a morir si la sangre no vuelve pronto",
+        "Se vuelve más fuerte",
+        "No cambia"
+      ],
+      "correcta": 0,
+      "explicacion": "Si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir. Por eso cada minuto cuenta.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Cada minuto cuenta.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Cada minuto cuenta.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "etapa": "cicatriz",
+      "enunciado": "¿Qué crees que ocupa el lugar del músculo dañado?",
+      "opciones": [
+        "Una cicatriz, en semanas o meses",
+        "Músculo nuevo en un día",
+        "Grasa"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero aparecen fibroblastos y colágeno joven; desde la cuarta semana se forma una cicatriz densa, completa a los 2 o 3 meses.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven",
+          "fragmento": "Fibroblast and young collagen | 5–10 days | 2–4 weeks",
+          "traduccion": "Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibrosis densa",
+          "fragmento": "Dense fibrosis | 4 weeks | 2–3 months | No",
+          "traduccion": "Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven",
+          "fragmento": "Fibroblast and young collagen | 5–10 days | 2–4 weeks",
+          "traduccion": "Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibrosis densa",
+          "fragmento": "Dense fibrosis | 4 weeks | 2–3 months | No",
+          "traduccion": "Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece",
+          "verificada": false
+        }
+      ]
+    }
+  ],
   "eventosSonoros": [],
   "fuentes": [
     {

@@ -1,0 +1,27 @@
+Términos del glosario y la primera etapa en cuyo panel aparecen:
+  íntima                 → arteria-sana
+  estrías grasas         → arteria-sana
+  placa                  → placa
+  trombosis              → ruptura-coagulo
+  infarto de miocardio   → infarto
+  fibroblastos           → cicatriz
+  colágeno               → cicatriz
+
+Preguntas (una por etapa, ninguna en la primera):
+  p1 en «estria-grasa»: ¿Qué crees que empieza a acumularse en la pared de la arteria?
+     correcta: Grasas y células · explicación (21 palabras): En la capa interna de la arteria se acumulan grasas, células inflamatorias y células de músculo liso: son las estrías grasas.
+     panel de la etapa: En la capa interna de la arteria, la íntima, empiezan a acumularse grasas, células inflamatorias y células de músculo liso: son las estrías grasas. Todavía no p…
+  p2 en «placa»: La placa crece y estrecha la arteria durante años. ¿Qué crees que nota la persona?
+     correcta: Puede no notar nada · explicación (21 palabras): Las primeras etapas suelen no causar síntomas, y algunas personas no notan nada hasta que la placa causa un problema grave.
+     panel de la etapa: En algunos puntos de la arteria se acumula más grasa, que queda cubierta por una capa fibromuscular: es la placa. Con los años crece y estrecha la arteria. Pued…
+  p3 en «ruptura-coagulo»: ¿Qué crees que pasa si la placa se rompe?
+     correcta: Se forma un coágulo que puede bloquear la arteria · explicación (21 palabras): Si una placa se rompe, se pueden formar coágulos que bloquean la arteria; es la causa más frecuente de trombosis coronaria.
+     panel de la etapa: La placa se rompe y sobre ella se forma un coágulo que bloquea la arteria; la ruptura de la placa es la causa más frecuente de trombosis coronaria. El músculo q…
+  p4 en «infarto»: La arteria sigue bloqueada. ¿Qué crees que le pasa al músculo del corazón?
+     correcta: Empieza a morir si la sangre no vuelve pronto · explicación (22 palabras): Si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir. Por eso cada minuto cuenta.
+     panel de la etapa: Si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir: es el infarto de miocardio. En estudios experimentales, la lesión av…
+  p5 en «cicatriz»: ¿Qué crees que ocupa el lugar del músculo dañado?
+     correcta: Una cicatriz, en semanas o meses · explicación (22 palabras): Primero aparecen fibroblastos y colágeno joven; desde la cuarta semana se forma una cicatriz densa, completa a los 2 o 3 meses.
+     panel de la etapa: El músculo dañado se reemplaza poco a poco por tejido de reparación: entre los 5 y los 10 días aparecen fibroblastos y colágeno joven, y desde la cuarta semana …
+
+etapas con pregunta: ['estria-grasa', 'placa', 'ruptura-coagulo', 'infarto', 'cicatriz'] | primera etapa: arteria-sana

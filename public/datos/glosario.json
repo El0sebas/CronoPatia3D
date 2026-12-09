@@ -1,0 +1,180 @@
+{
+  "fuentes": [
+    {
+      "id": "seer-vasos",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Classification & Structure of Blood Vessels (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-aterosclerosis",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024",
+      "anio": 2024,
+      "url": "https://www.nhlbi.nih.gov/es/salud/aterosclerosis",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-ataque-cardiaco",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "luca-2023",
+      "tipo": "articulo",
+      "cita": "Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056",
+      "anio": 2023,
+      "url": "https://www.mdpi.com/2075-1729/13/10/2056",
+      "doi": "10.3390/life13102056",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nci-diccionario-trombosis",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. NCI Dictionary of Cancer Terms: thrombosis (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/thrombosis",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhgri-fibroblasto",
+      "tipo": "cdc-nih",
+      "cita": "National Human Genome Research Institute (NHGRI), NIH. Glosario de términos genéticos: Fibroblasto (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.genome.gov/es/genetics-glossary/Fibroblasto",
+      "consultada": "2026-12-08"
+    }
+  ],
+  "terminos": [
+    {
+      "id": "intima",
+      "termino": "íntima",
+      "variantes": [
+        "túnica íntima"
+      ],
+      "definicion": "Capa más interna de la pared de una arteria: una sola capa de células planas sobre una membrana de tejido conectivo.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "seer-vasos",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "The innermost layer, the tunica intima (also called tunica interna), is simple squamous epithelium surrounded by a connective tissue basement membrane with elastic fibers.",
+          "traduccion": "La capa más interna, la túnica íntima (también llamada túnica interna), es un epitelio plano simple rodeado por una membrana basal de tejido conectivo con fibras elásticas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "estrias-grasas",
+      "termino": "estrías grasas",
+      "variantes": [
+        "estría grasa"
+      ],
+      "definicion": "Acumulación de grasas, células inflamatorias y células de músculo liso en la pared de una arteria; así comienza la aterosclerosis.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
+          "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "placa",
+      "termino": "placa",
+      "variantes": [
+        "placas"
+      ],
+      "definicion": "Sustancia pegajosa que se acumula en las arterias y las estrecha.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "La aterosclerosis es una enfermedad común que aparece cuando una sustancia pegajosa llamada placa se acumula en las arterias",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Cuando la placa se acumula, las arterias se estrechan.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "trombosis",
+      "termino": "trombosis",
+      "variantes": [],
+      "definicion": "Formación o presencia de un trombo, es decir, un coágulo de sangre, dentro de un vaso sanguíneo.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nci-diccionario-trombosis",
+          "ubicacion": "Definición",
+          "fragmento": "The formation or presence of a thrombus (blood clot) inside a blood vessel.",
+          "traduccion": "La formación o presencia de un trombo (coágulo de sangre) dentro de un vaso sanguíneo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "infarto-de-miocardio",
+      "termino": "infarto de miocardio",
+      "variantes": [
+        "ataque cardíaco"
+      ],
+      "definicion": "Ataque cardíaco: se bloquea de repente el flujo de sangre que lleva oxígeno a una parte del músculo del corazón.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "El ataque cardíaco, también conocido como infarto de miocardio, ocurre cuando el flujo de sangre que transporta oxígeno a una parte del músculo cardíaco se bloquea repentinamente.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "fibroblastos",
+      "termino": "fibroblastos",
+      "variantes": [
+        "fibroblasto"
+      ],
+      "definicion": "Células que producen colágeno y tienen un papel importante en la cicatrización de heridas.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhgri-fibroblasto",
+          "ubicacion": "Definición",
+          "fragmento": "Los fibroblastos secretan colágeno, una proteína que ayuda a mantener el marco estructural de los tejidos. También tienen un rol importante en la cicatrización de heridas.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "colageno",
+      "termino": "colágeno",
+      "variantes": [],
+      "definicion": "Proteína que ayuda a mantener el armazón de los tejidos; la producen los fibroblastos.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhgri-fibroblasto",
+          "ubicacion": "Definición",
+          "fragmento": "Los fibroblastos secretan colágeno, una proteína que ayuda a mantener el marco estructural de los tejidos. También tienen un rol importante en la cicatrización de heridas.",
+          "verificada": false
+        }
+      ]
+    }
+  ]
+}

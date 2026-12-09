@@ -2021,7 +2021,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-68 Guion de aterosclerosis | IA (asistente) | Completada | evidencias/T-68/guion.md: 6 narraciones (n1–n6, de 9 a 21 s estimados) que solo dicen lo que está en el panel de su etapa; las 3 de etapas condicionales lo dicen en voz ('Puede ocurrir…'); formas de pronunciación para números y la sigla NHLBI; pasa el validador |
 | T-69 Preguntas y glosario de aterosclerosis | IA (asistente) | Completada | evidencias/T-69/revision.txt: 5 preguntas (una por etapa desde la segunda, 3 opciones, explicación ≤ 22 palabras, citas en correcta y explicación) y 7 términos del glosario (definición ≤ 25 palabras con su cita), todos presentes en algún panel; pasan el validador en desarrollo; nada verificado |
 | T-70 Modelos de cuerpo y órgano | IA (asistente) | Completada | evidencias/T-70: cuerpo de aterosclerosis en 5 capas (piel 0,08 MB, músculos 0,53, esqueleto 0,41, órganos 0,07 con corazón y pulmones, vasos 0,13 con aorta y coronarias) y el corazón con sus coronarias (organo.glb, 0,28 MB, 9 nodos con los ids del catálogo); 1,51 MB en total con Draco; cargan en Three.js con sus colores y sin errores |
-| T-71 Modelo de tejido y animaciones | IA (asistente) | Pendiente | — |
+| T-71 Modelo de tejido y animaciones | IA (asistente) | Completada | evidencias/T-71: tejido.glb (124 KB con Draco) carga en Three.js con su clip 'latir', los morphs 'crecer' y 'romper' de la placa y 'crecer' del coágulo, y los 13 puntos del trayecto de la sangre; etapas-tejido.mp4 y .png muestran la arteria sana, la estría grasa, la placa que estrecha la luz, la ruptura con el coágulo, la zona del infarto en ámbar y la cicatriz |
 | T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Pendiente | — |
 | T-73 Voces de aterosclerosis | IA (asistente) | Completada | evidencias/T-73/salida.txt: los 6 MP3 de aterosclerosis (n1–n6, de 9,2 a 20,1 s, 625 KB en total) en public/audio/aterosclerosis-iam/ y los tiempos de sus subtítulos escritos en el JSON; el script no da avisos (coinciden con el audio ± 250 ms y ninguno pasa de 30 s) |
 | T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 71 de 101
+- **Tareas completadas:** 72 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-70. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-71. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

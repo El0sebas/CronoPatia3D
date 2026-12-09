@@ -96,18 +96,19 @@
       ],
       "camara": {
         "posicion": [
-          0,
-          0,
-          3
+          0.6,
+          0.15,
+          3.2
         ],
         "objetivo": [
           0,
-          0,
+          -0.4,
           0
         ]
       },
       "capasIniciales": [
-        "vasos"
+        "vasos",
+        "organos"
       ],
       "etapas": [],
       "ambiente": [

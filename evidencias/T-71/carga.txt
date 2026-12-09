@@ -1,0 +1,2 @@
+{'clips': ['latir (1.00 s, pista tejido.scale)'], 'morphsPlaca': ['crecer', 'romper'], 'morphsCoagulo': ['crecer'], 'puntosSangre': 13}
+errores: ninguno

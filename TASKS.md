@@ -2029,4 +2029,4 @@ Convertir `PLAN.md` en 99 tareas pequeñas y verificables. Primero se construye 
 - **Tareas completadas:** 95 de 99
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-99. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-100. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

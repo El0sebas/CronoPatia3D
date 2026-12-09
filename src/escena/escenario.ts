@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /**
- * Ambiente del escenario (RNF-06): luces de color que acompañan a la cámara, un fondo azul oscuro con
+ * Ambiente del escenario (RNF-06): luces de color que acompañan a la cámara, un fondo lavanda claro con
  * degradado y un resplandor detrás del tema, y partículas que flotan lejos, como polvo en un haz de luz.
  * Todo sigue a la cámara y se escala con la distancia al objetivo, así se ve igual en el cuerpo entero
  * que a un centímetro de una arteria.

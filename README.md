@@ -167,18 +167,35 @@ Revisa el cambio con `git diff` y súbelo en un commit tuyo (RN-12: la IA nunca 
 
 ## Módulos
 
-Cada sección se completa en la tarea que construye el módulo.
+El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cada archivo empieza con un comentario que explica qué hace y qué requisitos cumple.
 
-| Módulo | Carpeta | Descripción |
+| Módulo | Carpeta | Qué hace |
 |---|---|---|
-| Datos | `src/datos/` | Pendiente |
-| Línea de tiempo | `src/linea-tiempo/` | Pendiente |
-| Narrador | `src/narrador/` | Pendiente |
-| Escena 3D | `src/escena/` | Pendiente |
-| Sonido | `src/sonido/` | Pendiente |
-| Interfaz | `src/interfaz/` | Pendiente |
-| Estado y arranque | `src/estado.ts`, `src/principal.ts` | Pendiente |
-| Herramientas | `herramientas/` | Pendiente |
+| Datos | `src/datos/` | `tipos.ts` define los JSON; `cargador.ts` los lee (fetch en la app, disco en las pruebas); `validar.ts` revisa campos, ids, tiempos, límites de palabras y duración, y citas (en modo presentación exige que estén verificadas). |
+| Línea de tiempo | `src/linea-tiempo/` | `fases.ts` convierte unidades y velocidades por fase; `reloj.ts` es el reloj con pausas, saltos y pendientes; `etapas.ts` calcula el estado visual y sonoro de cada momento; `medidor.ts` arma los tramos de la barra de síntomas. |
+| Narrador | `src/narrador/` | `reproductor.ts` reproduce cada MP3 y lo sincroniza con el reloj; `subtitulos.ts` elige el subtítulo del segundo actual; `pendientes.ts` ordena preguntas y narraciones de un mismo momento; `preguntas.ts` lleva el modo preguntas; `eventos.ts` decide qué evento sonoro suena. |
+| Escena 3D | `src/escena/` | `visor.ts` (renderizador, cámara, posprocesado y vista comparada), `escenario.ts` (luces, fondo lavanda y polvo), `modelos.ts` (GLB por nivel, con Draco), `capas.ts` (capas del cuerpo y desvanecido del contexto), `camara.ts` (viajes de 1,5 s entre niveles), `efectos.ts`, `animaciones.ts` y `particulas.ts` (cambios de cada etapa), `apariencia.ts` (materiales de tejido), `resaltado.ts` y `seleccion.ts` (contorno y clic), `comparada.ts` (lado sano), `calidad.ts` (aviso de fps bajos), `errores.ts` (modelos que no cargan). |
+| Sonido | `src/sonido/` | `sintes.ts` sintetiza los cinco sonidos sin archivos; `ambiente.ts` los ajusta según la etapa; `mezclador.ts` reparte los volúmenes y evita los sustos. |
+| Interfaz | `src/interfaz/` | Pantallas y controles: `portada.ts`, `inicio.ts` (menú), `carga.ts`, `intro.ts` (bienvenida), `guia.ts`, `tiempo.ts` (reproducir, cursor y velocidad), `medidor.ts`, `narrador.ts` (subtítulos y controles), `panel.ts` y `glosario.ts`, `sintomas.ts` («Así se siente»), `pregunta.ts`, `lateral.ts` (Ajustes), `teclado.ts`, `anunciador.ts` (lector de pantalla), `avisos.ts`, `creditos.ts`, `iconos.ts`, `textos.ts`, `dom.ts` y `estilos.css` (diseño claro). |
+| Estado y arranque | `src/estado.ts`, `src/principal.ts`, `src/carga.ts`, `src/simulador.ts` | El estado compartido; el arranque y la navegación portada → menú → simulador; la carga con progreso y cancelación; y el simulador, que une todo en el bucle por fotograma. |
+| Herramientas | `herramientas/` | Lo que produce los datos y no va dentro de la app; ver la tabla siguiente. |
+
+### Scripts de `herramientas/`
+
+| Carpeta | Script | Qué hace |
+|---|---|---|
+| `voces/` | `generar-voces.py` | Genera las narraciones y la bienvenida con Piper, calcula los tiempos de los subtítulos y los comprueba. |
+| `blender/` | `prueba-z-anatomy.py`, `recortar-renombrar.py`, `capas-cuerpo.py` | Prueban Z-Anatomy, recortan y renombran al español y exportan el cuerpo por capas. |
+| `blender/` | `organo-*.py`, `arteria.py`, `tejido-aterosclerosis.py` | Arman el `organo.glb` de cada enfermedad (lesiones, animaciones, caminos de partículas y encuadres). |
+| `blender/` | `imagen-tarjeta.py`, `aclarar-tarjeta.py` | Renderizan la imagen de cada tarjeta y le ponen el fondo lavanda. |
+| `blender/` | `modelo-ejemplo.py`, `comun.py` | Modelo ficticio de las pruebas y funciones compartidas. |
+| `sesion/` | `contenido-*.py`, `guion-aterosclerosis.py`, `preguntas-glosario-aterosclerosis.py`, `presentaciones.py` | Escriben el contenido de cada enfermedad (etapas, narraciones, preguntas, glosario y bienvenida) con sus citas, sin marcarlas como verificadas. |
+| `sesion/` | `efectos-*.py`, `mundo-aterosclerosis.py` | Pasan al JSON los efectos y los encuadres que salen de Blender. |
+| `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
+| `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
+| `sesion/` | `cerrar.py`, `gen_tasks.py` | Cierran tareas en `TASKS.md` con su evidencia y generan la lista de tareas. |
+| `escena-prueba/` | `index.html` | Escena de 20 corazones para medir el portátil de la presentación (T-05). |
+| — | `plantilla-enfermedad.json` | Plantilla con todos los campos de una enfermedad nueva (spec §16). |
 
 ## Presentación
 
@@ -188,6 +205,20 @@ Cada sección se completa en la tarea que construye el módulo.
 - **Equipo de referencia** (portátil de la presentación, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
   - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.
   - **Consejo:** el portátil tiene dos gráficas. Para que Chrome use la NVIDIA también con el proyector: *Configuración → Sistema → Pantalla → Gráficos → Google Chrome → Alto rendimiento*.
+
+## Limitaciones conocidas
+
+Al 2026-12-09:
+
+- **Nada publicado todavía en Vercel.** Ninguna cita está verificada. El modo presentación revisa también los catálogos comunes, así que ninguna enfermedad aparece en el sitio hasta que el responsable verifique `verificacion/citas-catalogos.md` y las listas de cada enfermedad (T-75, T-80, T-83 y T-86). Por ahora solo se ven en `npm run dev`, con la franja de aviso.
+- **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
+- **Probado solo en Chrome y con render por software.** Faltan Edge y Firefox (T-90) y medir los fps con el diseño nuevo en el equipo de referencia (T-88). Las cargas de 2,3–2,8 s se midieron en este entorno, no en el portátil.
+- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo después de escuchar (T-74 y equivalentes). Los audios se regeneraron con la voz alegre y hay que escucharlos de nuevo.
+- **Voz de bienvenida:** suena sola si el navegador lo permite. Si la bloquea, se escucha con el botón «Escuchar».
+- **Guía de uso:** si el navegador no deja guardar datos (por ejemplo, en algunos modos privados), la guía aparece cada vez.
+- **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna, pero no está pensado para tocar.
+- **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
+- **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
 
 ## Créditos y licencias
 

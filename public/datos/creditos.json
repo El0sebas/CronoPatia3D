@@ -6,7 +6,7 @@
       "autor": "Gauthier Kervyn",
       "licencia": "CC BY-SA 4.0",
       "enlace": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
-      "cambios": "Se recorta a las estructuras de cada enfermedad, se renombran los nodos al español, se convierten las curvas (vasos) en mallas, se simplifican las mallas y se exporta a GLB con Draco. La piel del cuerpo no está en Z-Anatomy: es una superficie generada a partir de sus músculos y huesos. Los modelos derivados conservan la licencia CC BY-SA 4.0."
+      "cambios": "Se recorta a las estructuras de cada enfermedad, se renombran los nodos al español, se convierten las curvas (vasos) en mallas, se simplifican las mallas y se exporta a GLB con Draco. La piel del cuerpo no está en Z-Anatomy: es una superficie generada a partir de sus músculos y huesos. Las lesiones (placa, coágulo, tumor, cavidad, úlcera y demás) y el tramo de arteria en corte son modelos propios añadidos en Blender. Las imágenes de las tarjetas son renders de estos modelos sobre fondo lavanda. Los modelos y las imágenes derivados conservan la licencia CC BY-SA 4.0."
     },
     {
       "id": "bodyparts3d",
@@ -22,7 +22,7 @@
       "autor": "HirCoir (Piper-TTS-Spanish)",
       "licencia": "Apache-2.0",
       "enlace": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high",
-      "cambios": "Se usa para generar las narraciones; el tono se sube un 7 % con rubberband para una voz más alegre."
+      "cambios": "Se usa para generar las narraciones y las bienvenidas. Para una voz más alegre habla algo más rápido y con más entonación, y el tono se sube un 7 % con el filtro rubberband de ffmpeg."
     },
     {
       "id": "three",

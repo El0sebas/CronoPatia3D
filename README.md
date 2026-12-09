@@ -142,6 +142,17 @@ La escena carga 20 copias del corazón de T-08 con los efectos de la calidad alt
 | [`PLAN.md`](PLAN.md) | Cómo se construye técnicamente |
 | [`TASKS.md`](TASKS.md) | Las tareas, su estado y su evidencia |
 
+## Verificar citas y escuchar audios (responsable)
+
+En `verificacion/` hay una lista por enfermedad (`citas-<id>.md`: primero los audios para escuchar, luego cada cita con su enlace y su fragmento) y otra para los catálogos comunes (`citas-catalogos.md`: estructuras y glosario, que se verifican una sola vez). Marca con `[x]` cada cita que compruebes y ejecuta:
+
+```bash
+python3 herramientas/sesion/aplicar-verificacion.py verificacion/citas-<id>.md --probar   # muestra qué cambiaría
+python3 herramientas/sesion/aplicar-verificacion.py verificacion/citas-<id>.md            # pone verificada: true en las marcadas
+```
+
+Revisa el cambio con `git diff` y súbelo en un commit tuyo (RN-12: la IA nunca marca citas). Si el contenido cambia, las listas se regeneran con `python3 herramientas/sesion/listar-citas.py public/datos verificacion`; las citas ya verificadas salen marcadas.
+
 ## Cómo se usa (interfaz)
 
 - **Inicio:** tres pasos de cómo funciona y una tarjeta por enfermedad.

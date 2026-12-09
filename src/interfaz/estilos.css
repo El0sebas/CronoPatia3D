@@ -169,9 +169,19 @@ body:has(.franja-desarrollo) .simulador { height: calc(100vh - 24px); }
   background: radial-gradient(circle at 50% 40%, #fbfaff, #dfe2ff 75%); border: 3px solid var(--tinta); box-shadow: var(--sombra-alta);
 }
 .vista:fullscreen { border: none; border-radius: 0; box-shadow: none; }
-.reproducir-flotante { display: none; position: absolute; left: 18px; bottom: 18px; z-index: 6; width: 64px; height: 64px; padding: 0; }
-.reproducir-flotante .icono { width: 28px; height: 28px; }
-.vista:fullscreen .reproducir-flotante { display: inline-flex; }
+/* Barra de pantalla completa: retroceder, pausar o seguir, saltar etapa, momento actual y velocidad de la voz. */
+.barra-completa {
+  display: none; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; align-items: center; gap: 10px;
+  padding: 8px 12px; background: var(--papel); border: 3px solid var(--tinta); border-radius: 999px; box-shadow: var(--sombra-alta);
+}
+.vista:fullscreen .barra-completa { display: flex; }
+.barra-completa > button:not(.velocidad-voz) { width: 52px; height: 52px; padding: 0; }
+.barra-completa > button.principal { width: 64px; height: 64px; }
+.barra-completa .icono { width: 26px; height: 26px; }
+.reloj-completa { font: 600 18px var(--titulos); padding: 4px 12px; background: var(--sol-suave); border: 2px solid var(--tinta); border-radius: 12px; white-space: nowrap; }
+.velocidad-voz { padding: 6px 12px; font-size: 16px; min-width: 56px; }
+/* En pantalla completa los subtítulos suben para no tapar la barra. */
+.vista:fullscreen .subtitulo { bottom: 110px; }
 .panel { grid-area: panel; padding: 18px 20px; overflow: auto; font-size: 18px; }
 .tiempo { grid-area: tiempo; padding: 10px 18px; }
 .tiempo .botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

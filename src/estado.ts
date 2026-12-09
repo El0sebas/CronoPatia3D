@@ -7,6 +7,8 @@ export interface Estado {
   capas: Record<Capa, boolean>;
   narradorActivo: boolean;
   volumenNarrador: number;
+  /** Rapidez de la voz del narrador y de la bienvenida (0,75× a 1,5×); el tono no cambia. */
+  velocidadVoz: number;
   volumenAmbiente: number;
   ambienteSilenciado: boolean;
   modoPreguntas: boolean;
@@ -23,6 +25,7 @@ export const ESTADO_INICIAL: Estado = {
   capas: { piel: true, musculos: false, esqueleto: false, organos: true, vasos: true },
   narradorActivo: true,
   volumenNarrador: 1,
+  velocidadVoz: 1,
   volumenAmbiente: 0.6,
   ambienteSilenciado: false,
   modoPreguntas: false,

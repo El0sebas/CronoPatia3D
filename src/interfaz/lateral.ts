@@ -1,6 +1,7 @@
 import type { Capa } from '../datos/tipos';
 import type { AlmacenEstado, Estado } from '../estado';
 import { el } from './dom';
+import { VELOCIDADES_VOZ, textoVelocidadVoz } from './narrador';
 
 const CAPAS: [Capa, string][] = [
   ['piel', 'Piel'],
@@ -44,6 +45,9 @@ export function controlesLaterales(estado: AlmacenEstado) {
   calidad.onchange = () => estado.cambiar({ calidad: calidad.value as Estado['calidad'], calidadManual: true });
   const notaCalidad = el('p', { className: 'nota' });
 
+  const voz = el('select', { 'aria-label': 'Velocidad de la voz' }, ...VELOCIDADES_VOZ.map((v) => el('option', { value: String(v) }, v === 1 ? '1× (normal)' : textoVelocidadVoz(v))));
+  voz.onchange = () => estado.cambiar({ velocidadVoz: Number(voz.value) });
+
   const grupo = (titulo: string, ...hijos: (Node | string)[]) =>
     el('fieldset', {}, el('legend', {}, titulo), ...hijos);
 
@@ -52,6 +56,7 @@ export function controlesLaterales(estado: AlmacenEstado) {
     { className: 'controles-laterales' },
     grupo('Capas', ...capas.map((c) => c.etiqueta)),
     grupo('Vista', comparada.etiqueta, resaltado.etiqueta, preguntas.etiqueta),
+    grupo('Voz del narrador', el('label', { className: 'deslizador' }, 'Velocidad ', voz)),
     grupo('Ambiente', el('label', { className: 'deslizador' }, 'Volumen ', volumen), silencio.etiqueta),
     grupo('Calidad', el('label', { className: 'deslizador' }, 'Calidad (Q) ', calidad), notaCalidad),
   );
@@ -63,6 +68,7 @@ export function controlesLaterales(estado: AlmacenEstado) {
     resaltado.input.checked = e.resaltado;
     silencio.input.checked = e.ambienteSilenciado;
     volumen.value = String(e.volumenAmbiente);
+    voz.value = String(e.velocidadVoz);
     volumen.disabled = e.ambienteSilenciado;
     calidad.value = e.vistaComparada ? 'basica' : e.calidad;
     calidad.disabled = e.vistaComparada;

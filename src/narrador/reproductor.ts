@@ -6,6 +6,7 @@ export interface AudioNarracion {
   pause(): void;
   currentTime: number;
   volume: number;
+  playbackRate: number;
   addEventListener(tipo: 'ended' | 'error', avisar: () => void): void;
   removeEventListener(tipo: 'ended' | 'error', avisar: () => void): void;
 }
@@ -26,9 +27,11 @@ const audioDelNavegador = (src: string): AudioNarracion => {
 /** Reproduce una narración a la vez (spec §12: nunca dos a la vez). */
 export class Reproductor {
   private audios = new Map<string, AudioNarracion>();
-  private actual: { audio: AudioNarracion; limpiar: () => void; terminar: (fin: FinNarracion) => void; limite: number } | null = null;
+  private actual: { audio: AudioNarracion; limpiar: () => void; terminar: (fin: FinNarracion) => void; duracion: number } | null = null;
   private temporizador: ReturnType<typeof setTimeout> | undefined;
   volumen = 1;
+  /** Velocidad de la voz (1 = normal); el navegador mantiene el tono. */
+  rapidez = 1;
 
   constructor(private base: string, private crearAudio: (src: string) => AudioNarracion = audioDelNavegador) {}
 
@@ -54,7 +57,8 @@ export class Reproductor {
     };
     audio.currentTime = 0;
     audio.volume = this.volumen;
-    this.actual = { audio, limpiar, terminar, limite: duracion(narracion) + MARGEN_CORTE };
+    audio.playbackRate = this.rapidez;
+    this.actual = { audio, limpiar, terminar, duracion: duracion(narracion) };
     this.programarCorte();
     audio.play().catch(alFallar); // bloqueado por el navegador: siguen los subtítulos y el reloj
   }
@@ -85,6 +89,13 @@ export class Reproductor {
     if (this.actual) this.actual.audio.volume = v;
   }
 
+  ponerRapidez(r: number) {
+    this.rapidez = r;
+    if (!this.actual) return;
+    this.actual.audio.playbackRate = r;
+    this.programarCorte();
+  }
+
   /** Segundos de audio ya reproducidos, para los subtítulos. */
   tiempoActual() {
     return this.actual?.audio.currentTime ?? 0;
@@ -93,6 +104,8 @@ export class Reproductor {
   private programarCorte() {
     const actual = this.actual!;
     clearTimeout(this.temporizador);
-    this.temporizador = setTimeout(() => actual.terminar('cortada'), (actual.limite - actual.audio.currentTime) * 1000);
+    // Lo que falta del audio dura menos (o más) según la velocidad de la voz; el margen es fijo.
+    const falta = Math.max(actual.duracion - actual.audio.currentTime, 0) / this.rapidez + MARGEN_CORTE;
+    this.temporizador = setTimeout(() => actual.terminar('cortada'), falta * 1000);
   }
 }

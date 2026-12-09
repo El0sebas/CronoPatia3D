@@ -9,6 +9,7 @@ const n1 = datos.narraciones[0] as Narracion; // dura 5 s
 class AudioFalso implements AudioNarracion {
   currentTime = 0;
   volume = 1;
+  playbackRate = 1;
   sonando = false;
   oyentes: Record<string, (() => void)[]> = { ended: [], error: [] };
   constructor(public src: string, private bloqueado = false) {}
@@ -74,5 +75,20 @@ describe('reproductor de narración (T-27)', () => {
     r.reanudar();
     vi.advanceTimersByTime(10_000);
     expect(fines).toEqual(['cortada']);
+  });
+
+  test('la velocidad de la voz llega al audio y el corte espera según esa velocidad', () => {
+    const { r, audios, fines, avisar } = preparar();
+    r.ponerRapidez(0.75);
+    r.reproducir(n1, avisar);
+    expect(audios[0].playbackRate).toBe(0.75);
+    // 5 s de audio a 0,75× tardan 6,67 s; el corte llega 5 s después.
+    vi.advanceTimersByTime(11_600);
+    expect(fines).toEqual([]);
+    vi.advanceTimersByTime(100);
+    expect(fines).toEqual(['cortada']);
+    r.reproducir(n1, avisar);
+    r.ponerRapidez(1.5);
+    expect(audios[0].playbackRate).toBe(1.5);
   });
 });

@@ -27,7 +27,7 @@ import { pantallaIntro } from './interfaz/intro';
 import { tarjetaSintomas } from './interfaz/sintomas';
 import { controlesLaterales } from './interfaz/lateral';
 import { dibujarMedidor, PUEDE_OCURRIR, TEXTO_NIVEL } from './interfaz/medidor';
-import { controlesNarrador } from './interfaz/narrador';
+import { VELOCIDADES_VOZ, controlesNarrador, textoVelocidadVoz } from './interfaz/narrador';
 import { ventanaPregunta } from './interfaz/pregunta';
 import { crearPanel } from './interfaz/panel';
 import { activarTeclado } from './interfaz/teclado';
@@ -105,6 +105,7 @@ export class Simulador {
     const camara = (this.camara = new Camarografo(this.visor.camara, this.visor.controles, niveles, encuadres));
     this.reproductor = new Reproductor(cargado.opcion.raiz);
     this.reproductor.volumen = this.estado.leer().volumenNarrador;
+    this.reproductor.rapidez = this.estado.leer().velocidadVoz;
     this.reproductor.precargar(enfermedad.narraciones);
     const inicial = encuadres.get('cuerpo') ?? enfermedad.niveles[0].camara;
     this.visor.camara.position.fromArray(inicial.posicion);
@@ -182,11 +183,17 @@ export class Simulador {
     this.quitar.push(this.estado.suscribir((e) => verComparar(e.vistaComparada)));
     const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
     const sintomas = tarjetaSintomas();
-    // En pantalla completa la línea de tiempo queda fuera: un botón flotante permite pausar y seguir.
-    const flotante = el('button', { type: 'button', className: 'reproducir-flotante principal', 'aria-label': 'Reproducir en pantalla completa' }, icono('reproducir'));
+    // En pantalla completa la línea de tiempo queda fuera: una barra flotante permite retroceder una etapa,
+    // pausar o seguir, saltar a la siguiente, cambiar la velocidad de la voz y ver en qué momento va.
+    const flotante = el('button', { type: 'button', className: 'principal', 'aria-label': 'Reproducir en pantalla completa', title: 'Reproducir (espacio)' }, icono('reproducir'));
+    const anteriorCompleta = el('button', { type: 'button', 'aria-label': 'Etapa anterior en pantalla completa', title: 'Etapa anterior' }, icono('anterior'));
+    const siguienteCompleta = el('button', { type: 'button', 'aria-label': 'Etapa siguiente en pantalla completa', title: 'Etapa siguiente' }, icono('siguiente'));
+    const vozCompleta = el('button', { type: 'button', className: 'velocidad-voz' });
+    const relojCompleta = el('span', { className: 'reloj-completa' });
+    const barraCompleta = el('div', { className: 'barra-completa', role: 'group', 'aria-label': 'Controles en pantalla completa' }, anteriorCompleta, flotante, siguienteCompleta, relojCompleta, vozCompleta);
     let flotanteEnPausa = true;
     vista.append(
-      flotante,
+      barraCompleta,
       menu,
       el('div', { className: 'niveles', role: 'group', 'aria-label': 'Nivel' }, ...botonesNivel, volver),
       el('div', { className: 'esquina' }, ajustes, ayuda, completa),
@@ -215,6 +222,8 @@ export class Simulador {
       volverAlMenu: alVolverAlMenu,
     };
     flotante.onclick = tiempoAcciones.reproducirOPausar;
+    anteriorCompleta.onclick = tiempoAcciones.etapaAnterior;
+    siguienteCompleta.onclick = tiempoAcciones.etapaSiguiente;
 
     const activarNarrador = (activo: boolean) => {
       if (!activo) this.saltarNarracion();
@@ -235,8 +244,29 @@ export class Simulador {
           this.reproductor.ponerVolumen(v);
           this.estado.cambiar({ volumenNarrador: v });
         },
+        velocidad: (v) => this.estado.cambiar({ velocidadVoz: v }),
       },
-      { activo: this.estado.leer().narradorActivo, volumen: this.estado.leer().volumenNarrador },
+      { activo: this.estado.leer().narradorActivo, volumen: this.estado.leer().volumenNarrador, velocidad: this.estado.leer().velocidadVoz },
+    );
+    // La velocidad de la voz se cambia desde el botón del narrador, la barra de pantalla completa o Ajustes.
+    const verVozCompleta = (v: number) => {
+      vozCompleta.textContent = `Voz ${textoVelocidadVoz(v)}`;
+      vozCompleta.setAttribute('aria-label', `Velocidad de la voz: ${textoVelocidadVoz(v)}`);
+      vozCompleta.title = 'Velocidad de la voz: clic para cambiarla';
+    };
+    vozCompleta.onclick = () => {
+      const i = VELOCIDADES_VOZ.indexOf(this.estado.leer().velocidadVoz);
+      this.estado.cambiar({ velocidadVoz: VELOCIDADES_VOZ[(i + 1) % VELOCIDADES_VOZ.length] });
+    };
+    verVozCompleta(this.estado.leer().velocidadVoz);
+    narrador.ponerVelocidad(this.estado.leer().velocidadVoz);
+    this.quitar.push(
+      this.estado.suscribir((e, cambio) => {
+        if (cambio.velocidadVoz === undefined) return;
+        this.reproductor.ponerRapidez(e.velocidadVoz);
+        narrador.ponerVelocidad(e.velocidadVoz);
+        verVozCompleta(e.velocidadVoz);
+      }),
     );
     const tiempo = controlesTiempo(linea, tiempoAcciones, narrador.controles);
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
@@ -309,6 +339,8 @@ export class Simulador {
       aplicarCapas(this.modelo, e.capas, resaltadas, capasPuestas);
       capasPuestas = true;
       this.visor.contorno.selectedObjects = resaltar(this.modelo, resaltadas, e.resaltado);
+      comparada.ponerVista(e.capas, resaltadas, e.resaltado, capasPuestas);
+      this.visor.contornoComparada = comparada.contorno;
       this.visor.ponerCalidad(e.vistaComparada ? 'basica' : e.calidad, camara.nivel === 'tejido');
       this.visor.ponerComparada(e.vistaComparada ? comparada.escena : null);
       this.ambiente?.ponerNivel(camara.nivel);
@@ -342,7 +374,7 @@ export class Simulador {
     }, () => {
       intro.cerrar();
       lienzo.focus();
-    });
+    }, this.reproductor.rapidez);
     this.elemento.append(intro);
     this.alReproducir = () => intro.isConnected && intro.cerrar(); // si alguien da play directo, la bienvenida se va
     this.quitar.push(() => intro.detener());
@@ -392,7 +424,7 @@ export class Simulador {
       camara.actualizar(paso);
       vista.classList.toggle('viajando', camara.viajando);
       apartarContexto(contexto, this.visor.distancia);
-      if (e.vistaComparada) comparada.actualizar(pasoCiclos, e.capas);
+      if (e.vistaComparada) comparada.actualizar(pasoCiclos, this.visor.distancia, paso);
       this.visor.dibujar();
       // 5. Sonido.
       if (!pausaUsuario) this.ambiente?.actualizar(sonoro);
@@ -406,6 +438,7 @@ export class Simulador {
         this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
       }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
+      if (document.fullscreenElement) relojCompleta.textContent = tiempo.elemento.querySelector('.reloj-texto')?.textContent ?? '';
       if (DETENIDO.includes(this.reloj.estado) !== flotanteEnPausa) {
         flotanteEnPausa = !flotanteEnPausa;
         flotante.replaceChildren(icono(flotanteEnPausa ? 'reproducir' : 'pausar'));

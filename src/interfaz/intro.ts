@@ -6,10 +6,13 @@ import { conIcono, icono } from './iconos';
  * Bienvenida al entrar en una enfermedad: qué es (en palabras sencillas, con su fuente), una imagen para
  * entenderla y el camino de etapas que se va a recorrer. Suena la voz de bienvenida si hay audio.
  */
-export function pantallaIntro(enfermedad: Enfermedad, raiz: string, volumen: number, alEmpezar: () => void, alCerrar: () => void) {
+export function pantallaIntro(enfermedad: Enfermedad, raiz: string, volumen: number, alEmpezar: () => void, alCerrar: () => void, rapidez = 1) {
   const p = enfermedad.presentacion;
   const audio = p?.audio ? new Audio(raiz + p.audio) : null;
-  if (audio) audio.volume = volumen;
+  if (audio) {
+    audio.volume = volumen;
+    audio.playbackRate = rapidez;
+  }
   const subtitulo = el('p', { className: 'intro-subtitulo', 'aria-live': 'polite' });
   if (audio && p?.subtitulos) {
     audio.ontimeupdate = () => {

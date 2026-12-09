@@ -30,6 +30,8 @@ export class Visor {
   private dibujo: RenderPass;
   /** Vista comparada (RF-13): a la izquierda esta escena ("Sano"), a la derecha la principal. */
   private comparada: THREE.Scene | null = null;
+  /** Partes del lado sano con contorno (las mismas estructuras que el lado enfermo). */
+  contornoComparada: THREE.Object3D[] = [];
   /** Luces que acompañan a la cámara (una copia para la escena "Sano") y el fondo con su polvo flotante. */
   private luces = crearLuces();
   private lucesSana = crearLuces();
@@ -166,7 +168,7 @@ export class Visor {
       this.renderizador.setViewport(x, 0, ancho / 2, alto);
       this.renderizador.setScissor(x, 0, ancho / 2, alto);
       this.dibujo.scene = this.contorno.renderScene = escena;
-      this.contorno.selectedObjects = escena === this.escena ? resaltadas : [];
+      this.contorno.selectedObjects = escena === this.escena ? resaltadas : this.contornoComparada;
       this.composicion.render();
     }
     this.dibujo.scene = this.contorno.renderScene = this.escena;

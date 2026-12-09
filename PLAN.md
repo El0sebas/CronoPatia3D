@@ -314,7 +314,8 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
     - A la izquierda y lo más grande posible, el 3D (dividido si la vista comparada está activa), con el menú, los niveles, la etapa, "Comparar con sano", «Así se siente», los subtítulos de ≥ 28 px y, en la esquina, Ajustes, guía y pantalla completa.
     - Abajo, la línea de tiempo con el cursor, el medidor de síntomas y el narrador.
     - A la derecha, el panel con el glosario (≥ 18 px).
-    - Ajustes: cajón dentro del 3D con capas, vista comparada, modo preguntas, volumen del ambiente, calidad y resaltado.
+    - Ajustes: cajón dentro del 3D con capas, vista comparada, modo preguntas, velocidad de la voz, volumen del ambiente, calidad y resaltado.
+    - Pantalla completa: barra flotante con etapa anterior, reproducir o pausar, etapa siguiente, el momento y la velocidad de la voz.
   - **Créditos:** cada recurso con autor, licencia y enlace.
   - **Ventana de pregunta:** sobre el 3D.
 - **Controles principales:**

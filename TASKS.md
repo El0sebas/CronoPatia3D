@@ -2015,7 +2015,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-62 Script de voces | IA (asistente) | Completada | evidencias/T-62: con la narración de ejemplo, n1.mp3 (5,51 s; segmentos 0,00–3,34 y 3,59–5,45) y n2.mp3 (4,88 s) coinciden con los tiempos escritos en el JSON; ffmpeg encuentra el silencio entre segmentos donde dice el JSON, y la comprobación avisa si un corte o el final no coinciden |
 | T-63 Script de Blender: recorte y renombrado | IA (asistente) | Completada | evidencias/T-63/lista-nodos.txt y corazon-renombrado.png: el GLB de prueba tiene los 7 nodos renombrados al español sin tildes (ventriculo_izquierdo, arteria_coronaria_derecha…) con nombreOriginal y capa en sus extras, y carga en Three.js sin errores |
 | T-64 Script de Blender: capas y exportación | IA (asistente) | Completada | evidencias/T-64: con Blender 5.2.5 LTS y Draco, el cuerpo de prueba sale en 5 GLB (piel 0,08 MB, músculos 0,57, esqueleto 0,49, órganos 0,09 y vasos 0,01; total 1,25 MB, 10,6 MB sin Draco), cada uno ≤ 10 MB, y los cinco cargan en Three.js con el decodificador local sin errores |
-| T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
+| T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Completada | evidencias/T-65/tarjeta-prueba.jpg: imagen de prueba de 800 × 500 (21 KB) con el estilo de RNF-06: fondo #0b1a33 (medido #0a1a33 en el JPEG), corazón en rosados suaves, la arteria descendente anterior en ámbar como lesión y luz de contra cian; se genera en 10 s con Cycles en la CPU |
 | T-66 Estructuras de aterosclerosis | IA (asistente) | Completada | evidencias/T-66: 12 estructuras en public/datos/estructuras.json (9 de Z-Anatomy, cuyos nombres existen y se exportan renombradas, y 3 capas de la pared arterial del modelo propio), cada una con descripción ≤ 30 palabras y cita con ubicación, fragmento y traducción; el catálogo pasa el validador en desarrollo; ninguna cita marcada como verificada |
 | T-67 Contenido médico de aterosclerosis | IA (asistente) | Completada | evidencias/T-67: public/datos/enfermedades/aterosclerosis-iam.json con 3 fases (crónica 55 años, aguda 360 min, recuperación 12 semanas), 6 etapas (3 condicionales), síntomas, nivel de síntomas y diagnóstico típico, con 73 citas a 12 fuentes; pasa el validador en desarrollo; resumen-contenido.md para la revisión; nada marcado como verificado |
 | T-68 Guion de aterosclerosis | IA (asistente) | Completada | evidencias/T-68/guion.md: 6 narraciones (n1–n6, de 9 a 21 s estimados) que solo dicen lo que está en el panel de su etapa; las 3 de etapas condicionales lo dicen en voz ('Puede ocurrir…'); formas de pronunciación para números y la sigla NHLBI; pasa el validador |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 69 de 101
+- **Tareas completadas:** 70 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-64. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-65. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

@@ -88,6 +88,12 @@ blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend he
 
 Con la receta de prueba, las cinco capas pesan 1,25 MB con Draco (10,6 MB sin él).
 
+**Imagen de la tarjeta** (`imagen-tarjeta.py`, T-65): importa los GLB, pinta el tejido con los colores del proyecto y los nodos de `--lesion` en ámbar, ilumina igual para todas las enfermedades (con una luz de contra cian, como el contorno del resaltado) y renderiza con Cycles en la CPU un JPEG de 800 × 500 sobre el fondo `#0b1a33`.
+
+```bash
+blender -b -P herramientas/blender/imagen-tarjeta.py -- tarjeta.jpg organo.glb --lesion arteria_interventricular_anterior
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

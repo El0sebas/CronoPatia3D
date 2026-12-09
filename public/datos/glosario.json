@@ -120,6 +120,22 @@
       "anio": 2018,
       "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/que-es",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "cdc-acerca-tb",
+      "tipo": "cdc-nih",
+      "cita": "Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025",
+      "anio": 2025,
+      "url": "https://cdc.gov/tb/es/about/la-tuberculosis.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "cdc-modulo-1",
+      "tipo": "cdc-nih",
+      "cita": "Centers for Disease Control and Prevention (CDC), Division of Tuberculosis Elimination. Self-Study Modules on Tuberculosis, Module 1: Transmission and Pathogenesis of Tuberculosis. Atlanta, 2019",
+      "anio": 2019,
+      "url": "https://stacks.cdc.gov/view/cdc/80807/cdc_80807_DS1.pdf",
+      "consultada": "2026-12-09"
     }
   ],
   "terminos": [
@@ -425,6 +441,104 @@
           "fuente": "niddk-neuropatia",
           "ubicacion": "Sección inicial",
           "fragmento": "La neuropatía diabética es un daño en los nervios causado por la diabetes.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "tuberculosis-inactiva",
+      "termino": "tuberculosis inactiva",
+      "variantes": [
+        "infección latente",
+        "infección de tuberculosis latente"
+      ],
+      "definicion": "Los microbios de la tuberculosis viven en el cuerpo sin enfermarlo: la persona está infectada pero no tiene la enfermedad activa.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Los microbios de la tuberculosis pueden vivir en el cuerpo sin enfermarlo.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Esto se llama tuberculosis inactiva o infección de tuberculosis latente.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las personas con tuberculosis inactiva están infectadas con […] pero no tienen la enfermedad de tuberculosis activa.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "macrofagos",
+      "termino": "macrófagos",
+      "variantes": [
+        "macrófago"
+      ],
+      "definicion": "Células especiales del sistema inmunitario que rodean a los bacilos de la tuberculosis y forman una barrera que los encierra.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "cdc-modulo-1",
+          "ubicacion": "p. 17, figura 1.4",
+          "fragmento": "the immune system produces special immune cells called macrophages that surround the tubercle bacilli.",
+          "traduccion": "el sistema inmunitario produce células especiales llamadas macrófagos que rodean a los bacilos de la tuberculosis.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "cdc-modulo-1",
+          "ubicacion": "p. 17, figura 1.4",
+          "fragmento": "The cells form a barrier shell that keeps the bacilli contained and under control (LTBI).",
+          "traduccion": "Las células forman una barrera que mantiene a los bacilos encerrados y bajo control (infección latente).",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "tuberculosis-miliar",
+      "termino": "tuberculosis miliar",
+      "variantes": [],
+      "definicion": "Tipo de tuberculosis diseminada; en la radiografía de tórax parece haber semillas de mijo esparcidas por todo el pulmón.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "cdc-modulo-1",
+          "ubicacion": "p. 22",
+          "fragmento": "Miliary TB is a type of disseminated TB.",
+          "traduccion": "La tuberculosis miliar es un tipo de tuberculosis diseminada.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "cdc-modulo-1",
+          "ubicacion": "p. 22",
+          "fragmento": "It is called miliary TB because the chest x-ray has the appearance of millet seeds scattered throughout the lung.",
+          "traduccion": "Se llama tuberculosis miliar porque la radiografía de tórax parece tener semillas de mijo esparcidas por todo el pulmón.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "tuberculosis-extrapulmonar",
+      "termino": "tuberculosis extrapulmonar",
+      "variantes": [],
+      "definicion": "Tuberculosis fuera de los pulmones: por ejemplo en los ganglios linfáticos, la pleura, el cerebro, los riñones o los huesos.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "cdc-modulo-1",
+          "ubicacion": "p. 22",
+          "fragmento": "Extrapulmonary TB occurs in places other than the lungs, such as the larynx, the lymph nodes, the pleura (the membrane surrounding each lung), the brain, the kidneys, or the bones and joints.",
+          "traduccion": "La tuberculosis extrapulmonar ocurre fuera de los pulmones, por ejemplo en la laringe, los ganglios linfáticos, la pleura (la membrana que rodea cada pulmón), el cerebro, los riñones o los huesos y las articulaciones.",
           "verificada": false
         }
       ]

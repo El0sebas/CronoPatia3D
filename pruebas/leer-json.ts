@@ -9,3 +9,7 @@ export const leerJson: Leer = async (ruta) => {
   if (!cargar) throw new Error(`no existe ${ruta}`);
   return cargar();
 };
+
+/** Rutas (desde la raíz del proyecto) de los JSON que empiezan por `prefijo`, p. ej. "public/datos/enfermedades/". */
+export const rutasJson = (prefijo: string) =>
+  Object.keys(archivos).map((k) => (k.startsWith('../') ? k.slice(3) : `pruebas/${k.slice(2)}`)).filter((r) => r.startsWith(prefijo));

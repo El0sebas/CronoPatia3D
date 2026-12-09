@@ -2017,7 +2017,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-64 Script de Blender: capas y exportación | IA (asistente) | Pendiente | — |
 | T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
 | T-66 Estructuras de aterosclerosis | IA (asistente) | Completada | evidencias/T-66: 12 estructuras en public/datos/estructuras.json (9 de Z-Anatomy, cuyos nombres existen y se exportan renombradas, y 3 capas de la pared arterial del modelo propio), cada una con descripción ≤ 30 palabras y cita con ubicación, fragmento y traducción; el catálogo pasa el validador en desarrollo; ninguna cita marcada como verificada |
-| T-67 Contenido médico de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-67 Contenido médico de aterosclerosis | IA (asistente) | Completada | evidencias/T-67: public/datos/enfermedades/aterosclerosis-iam.json con 3 fases (crónica 55 años, aguda 360 min, recuperación 12 semanas), 6 etapas (3 condicionales), síntomas, nivel de síntomas y diagnóstico típico, con 73 citas a 12 fuentes; pasa el validador en desarrollo; resumen-contenido.md para la revisión; nada marcado como verificado |
 | T-68 Guion de aterosclerosis | IA (asistente) | Pendiente | — |
 | T-69 Preguntas y glosario de aterosclerosis | IA (asistente) | Pendiente | — |
 | T-70 Modelos de cuerpo y órgano | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 64 de 101
+- **Tareas completadas:** 65 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-66. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-67. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

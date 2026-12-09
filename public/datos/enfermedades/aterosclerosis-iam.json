@@ -1,0 +1,997 @@
+{
+  "id": "aterosclerosis-iam",
+  "nombre": "Aterosclerosis e infarto de miocardio",
+  "estructuras": [
+    "arteria_coronaria_izquierda",
+    "arteria_interventricular_anterior",
+    "arteria_circunfleja",
+    "arteria_coronaria_derecha",
+    "aorta_ascendente",
+    "ventriculo_izquierdo",
+    "ventriculo_derecho",
+    "auricula_izquierda",
+    "auricula_derecha",
+    "intima_arterial",
+    "media_arterial",
+    "adventicia_arterial"
+  ],
+  "diagnostico": {
+    "fase": "aguda",
+    "desde": 0,
+    "hasta": 180,
+    "citas": [
+      {
+        "campo": "diagnostico",
+        "fuente": "udmi-2018",
+        "ubicacion": "Sección 26, p. e636",
+        "fragmento": "hs-cTn assays shorten the time to diagnosis in many patients to within 3 hours of onset of symptoms",
+        "traduccion": "las pruebas de troponina cardíaca de alta sensibilidad acortan el tiempo de diagnóstico, en muchos pacientes, a menos de 3 horas desde el inicio de los síntomas",
+        "verificada": false
+      }
+    ]
+  },
+  "niveles": [
+    {
+      "id": "cuerpo",
+      "modelos": [
+        "modelos/aterosclerosis-iam/cuerpo-piel.glb",
+        "modelos/aterosclerosis-iam/cuerpo-esqueleto.glb",
+        "modelos/aterosclerosis-iam/cuerpo-organos.glb",
+        "modelos/aterosclerosis-iam/cuerpo-vasos.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          1.3,
+          2.2
+        ],
+        "objetivo": [
+          0,
+          1.3,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "respiracion",
+        "latido"
+      ]
+    },
+    {
+      "id": "organo",
+      "modelos": [
+        "modelos/aterosclerosis-iam/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          0,
+          0.35
+        ],
+        "objetivo": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido"
+      ]
+    },
+    {
+      "id": "tejido",
+      "modelos": [
+        "modelos/aterosclerosis-iam/tejido.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          0,
+          3
+        ],
+        "objetivo": [
+          0,
+          0,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido",
+        "flujo"
+      ]
+    }
+  ],
+  "efectos": [],
+  "sonidos": [
+    {
+      "id": "latido",
+      "tipo": "latido",
+      "parametros": {
+        "ritmo": 70,
+        "volumen": 0.6
+      }
+    },
+    {
+      "id": "flujo",
+      "tipo": "flujo",
+      "parametros": {
+        "intensidad": 0.6,
+        "volumen": 0.4
+      }
+    },
+    {
+      "id": "respiracion",
+      "tipo": "respiracion",
+      "parametros": {
+        "ritmo": 14,
+        "volumen": 0.25
+      }
+    }
+  ],
+  "fases": [
+    {
+      "id": "cronica",
+      "nombre": "Fase crónica",
+      "unidad": "anio",
+      "duracion": 55,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        },
+        {
+          "valor": 5,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "aguda",
+      "nombre": "Fase aguda",
+      "unidad": "minuto",
+      "duracion": 360,
+      "velocidades": [
+        {
+          "valor": 10,
+          "unidad": "segundo"
+        },
+        {
+          "valor": 1,
+          "unidad": "minuto"
+        },
+        {
+          "valor": 10,
+          "unidad": "minuto"
+        },
+        {
+          "valor": 1,
+          "unidad": "hora"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 10,
+        "unidad": "minuto"
+      }
+    },
+    {
+      "id": "recuperacion",
+      "nombre": "Recuperación",
+      "unidad": "semana",
+      "duracion": 12,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "dia"
+        },
+        {
+          "valor": 1,
+          "unidad": "semana"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "semana"
+      }
+    }
+  ],
+  "etapas": [
+    {
+      "id": "arteria-sana",
+      "fase": "cronica",
+      "inicio": 0,
+      "fin": 10,
+      "nombre": "Arteria sana",
+      "descripcion": "La arteria coronaria está sana. Su pared tiene tres capas —íntima, media y adventicia— y la sangre pasa sin obstáculos, llevando oxígeno y nutrientes al músculo del corazón.",
+      "rango": "Aproximadamente la primera década, antes de que aparezcan estrías grasas en las arterias coronarias",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-vasos",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "The wall of an artery consists of three layers.",
+          "traduccion": "La pared de una arteria tiene tres capas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-flujo-sanguineo",
+          "ubicacion": "Sección «Suministrar oxígeno al músculo cardíaco»",
+          "fragmento": "Al igual que otros músculos del cuerpo, el corazón necesita sangre para recibir oxígeno y nutrientes. Las arterias coronarias suministran sangre al corazón.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre la edad de aparición de las estrías grasas",
+          "fragmento": "can usually be found in the aorta in the first decade of life and in the coronary arteries in the second decade",
+          "traduccion": "(las estrías grasas) suelen encontrarse en la aorta en la primera década de la vida y en las arterias coronarias en la segunda década",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre la edad de aparición de las estrías grasas",
+          "fragmento": "can usually be found in the aorta in the first decade of life and in the coronary arteries in the second decade",
+          "traduccion": "(las estrías grasas) suelen encontrarse en la aorta en la primera década de la vida y en las arterias coronarias en la segunda década",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "La placa suele comenzar a formarse durante la infancia y empeora con la edad.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "estria-grasa",
+      "fase": "cronica",
+      "inicio": 10,
+      "fin": 20,
+      "nombre": "Estría grasa",
+      "descripcion": "En la capa interna de la arteria, la íntima, empiezan a acumularse grasas, células inflamatorias y células de músculo liso: son las estrías grasas. Todavía no producen síntomas.",
+      "rango": "En las arterias coronarias, aproximadamente durante la segunda década",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [
+        "arteria_interventricular_anterior",
+        "intima_arterial"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
+          "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "origen-infancia-2000",
+          "ubicacion": "Resumen",
+          "fragmento": "Atherosclerosis begins in childhood as deposits of cholesterol and its esters, referred to as fatty streaks, in the intima of large muscular arteries.",
+          "traduccion": "La aterosclerosis comienza en la infancia como depósitos de colesterol y sus ésteres, llamados estrías grasas, en la íntima de las grandes arterias musculares.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre las lesiones iniciales",
+          "fragmento": "have no initial clinical expression",
+          "traduccion": "(estas lesiones) no tienen expresión clínica al principio",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre la edad de aparición de las estrías grasas",
+          "fragmento": "can usually be found in the aorta in the first decade of life and in the coronary arteries in the second decade",
+          "traduccion": "(las estrías grasas) suelen encontrarse en la aorta en la primera década de la vida y en las arterias coronarias en la segunda década",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre la edad de aparición de las estrías grasas",
+          "fragmento": "can usually be found in the aorta in the first decade of life and in the coronary arteries in the second decade",
+          "traduccion": "(las estrías grasas) suelen encontrarse en la aorta en la primera década de la vida y en las arterias coronarias en la segunda década",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo, sobre las lesiones iniciales",
+          "fragmento": "have no initial clinical expression",
+          "traduccion": "(estas lesiones) no tienen expresión clínica al principio",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Las primeras etapas de la aterosclerosis suelen no causar síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.",
+          "traduccion": "La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "La placa suele comenzar a formarse durante la infancia y empeora con la edad.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "placa",
+      "fase": "cronica",
+      "inicio": 20,
+      "fin": 55,
+      "nombre": "Placa",
+      "descripcion": "En algunos puntos de la arteria se acumula más grasa, que queda cubierta por una capa fibromuscular: es la placa. Con los años crece y estrecha la arteria. Puede pasar décadas sin dar síntomas: algunas personas no notan nada hasta que la placa causa un problema grave.",
+      "rango": "Desde la tercera década; las lesiones avanzadas aparecen hacia la quinta o sexta década (aprox.)",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [
+        "arteria_interventricular_anterior",
+        "intima_arterial"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "origen-infancia-2000",
+          "ubicacion": "Resumen",
+          "fragmento": "In some persons and at certain arterial sites, more lipid accumulates and is covered by a fibromuscular cap to form a fibrous plaque.",
+          "traduccion": "En algunas personas y en ciertos lugares de las arterias se acumula más lípido, que queda cubierto por una capa fibromuscular y forma una placa fibrosa.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Cuando la placa se acumula, las arterias se estrechan.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "pday-registro",
+          "ubicacion": "Descripción detallada del estudio",
+          "fragmento": "Fibrous plaques generally first appeared between the ages of 20 and 30 and in proportion to the prevalence of ischemic disease in the adult population.",
+          "traduccion": "Las placas fibrosas aparecían por primera vez, en general, entre los 20 y los 30 años, en proporción a la frecuencia de enfermedad isquémica en la población adulta.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "The advanced lesion appears in the fifth to sixth decades of life",
+          "traduccion": "La lesión avanzada aparece en la quinta a sexta década de la vida",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "Although atherosclerosis manifests clinically in middle and late adulthood",
+          "traduccion": "Aunque la aterosclerosis se manifiesta clínicamente en la adultez media y tardía",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "pday-registro",
+          "ubicacion": "Descripción detallada del estudio",
+          "fragmento": "Fibrous plaques generally first appeared between the ages of 20 and 30 and in proportion to the prevalence of ischemic disease in the adult population.",
+          "traduccion": "Las placas fibrosas aparecían por primera vez, en general, entre los 20 y los 30 años, en proporción a la frecuencia de enfermedad isquémica en la población adulta.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "luca-2023",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "The advanced lesion appears in the fifth to sixth decades of life",
+          "traduccion": "La lesión avanzada aparece en la quinta a sexta década de la vida",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "La placa suele comenzar a formarse durante la infancia y empeora con la edad.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "ruptura-coagulo",
+      "fase": "aguda",
+      "inicio": 0,
+      "fin": 15,
+      "nombre": "Ruptura de la placa y coágulo",
+      "descripcion": "La placa se rompe y sobre ella se forma un coágulo que bloquea la arteria; la ruptura de la placa es la causa más frecuente de trombosis coronaria. El músculo que dependía de esa arteria deja de recibir oxígeno, y los primeros cambios en sus células se ven a los 10–15 minutos.",
+      "rango": "Minutos: los primeros cambios en las células del músculo aparecen a los 10–15 minutos de faltar la sangre",
+      "sintomas": [
+        "Dolor, opresión o molestia en el centro o en el lado izquierdo del pecho, que no desaparece con el reposo",
+        "Dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
+        "Falta de aire, sudoración sin motivo, náuseas o vómitos, o mareo repentino"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "arteria_interventricular_anterior",
+        "intima_arterial"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "luca-2023",
+          "ubicacion": "Resumen",
+          "fragmento": "plaque rupture represents the most common cause of coronary thrombosis.",
+          "traduccion": "la ruptura de la placa es la causa más frecuente de trombosis coronaria.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "El corazón no recibe suficiente oxígeno.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "are seen as early as 10–15 minutes after the onset of ischemia",
+          "traduccion": "(los primeros cambios en las células) se ven ya a los 10–15 minutos del inicio de la isquemia",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "are seen as early as 10–15 minutes after the onset of ischemia",
+          "traduccion": "(los primeros cambios en las células) se ven ya a los 10–15 minutos del inicio de la isquemia",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "are seen as early as 10–15 minutes after the onset of ischemia",
+          "traduccion": "(los primeros cambios en las células) se ven ya a los 10–15 minutos del inicio de la isquemia",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor en el pecho, opresión o molestia en el centro o en el lado izquierdo del pecho",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "no desaparece con el reposo o al tomar un medicamento.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "falta de aire en reposo o al hacer apenas un poco de actividad física",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "sudoración sin motivo",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "náuseas (sensación de malestar estomacal) y vómitos",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "vahídos o mareo repentino",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Un ataque cardíaco es una emergencia médica potencialmente mortal que requiere tratamiento inmediato.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor en el pecho, opresión o molestia en el centro o en el lado izquierdo del pecho",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-aterosclerosis",
+          "ubicacion": "Sección «¿Qué es la aterosclerosis?»",
+          "fragmento": "Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "infarto",
+      "fase": "aguda",
+      "inicio": 15,
+      "fin": 360,
+      "nombre": "Infarto de miocardio",
+      "descripcion": "Si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir: es el infarto de miocardio. En estudios experimentales, la lesión avanza desde la capa interna de la pared del corazón hacia la externa a lo largo de varias horas. Por eso cada minuto cuenta.",
+      "rango": "Desde unos minutos hasta varias horas después del bloqueo (aprox.)",
+      "sintomas": [
+        "Dolor, opresión o molestia en el centro o en el lado izquierdo del pecho, que no desaparece con el reposo",
+        "Dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
+        "Falta de aire, sudoración sin motivo, náuseas o vómitos, o mareo repentino",
+        "Los síntomas pueden aparecer y desaparecer durante varias horas"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "ventriculo_izquierdo",
+        "arteria_interventricular_anterior"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "Experimentally, necrosis progresses from the subendocardium to the subepicardium over several hours.",
+          "traduccion": "En estudios experimentales, la necrosis avanza desde el subendocardio hasta el subepicardio a lo largo de varias horas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-aterosclerosis-sintomas",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Cada minuto cuenta.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "are seen as early as 10–15 minutes after the onset of ischemia",
+          "traduccion": "(los primeros cambios en las células) se ven ya a los 10–15 minutos del inicio de la isquemia",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "Experimentally, necrosis progresses from the subendocardium to the subepicardium over several hours.",
+          "traduccion": "En estudios experimentales, la necrosis avanza desde el subendocardio hasta el subepicardio a lo largo de varias horas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "It can take hours before myocyte necrosis can be identified by postmortem examination in humans",
+          "traduccion": "Pueden pasar horas antes de que la necrosis de los miocitos pueda identificarse en el examen post mortem en humanos",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "Experimentally, necrosis progresses from the subendocardium to the subepicardium over several hours.",
+          "traduccion": "En estudios experimentales, la necrosis avanza desde el subendocardio hasta el subepicardio a lo largo de varias horas.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "udmi-2018",
+          "ubicacion": "Sección 4 (definición patológica), p. e622",
+          "fragmento": "It can take hours before myocyte necrosis can be identified by postmortem examination in humans",
+          "traduccion": "Pueden pasar horas antes de que la necrosis de los miocitos pueda identificarse en el examen post mortem en humanos",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor en el pecho, opresión o molestia en el centro o en el lado izquierdo del pecho",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "no desaparece con el reposo o al tomar un medicamento.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor o molestias en uno o los dos brazos, la espalda, los hombros, el cuello, la mandíbula o sobre el ombligo",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "falta de aire en reposo o al hacer apenas un poco de actividad física",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "sudoración sin motivo",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "náuseas (sensación de malestar estomacal) y vómitos",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "vahídos o mareo repentino",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "Los síntomas también pueden aparecer y desaparecer durante varias horas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Un ataque cardíaco es una emergencia médica potencialmente mortal que requiere tratamiento inmediato.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-ataque-sintomas",
+          "ubicacion": "Sección de síntomas",
+          "fragmento": "dolor en el pecho, opresión o molestia en el centro o en el lado izquierdo del pecho",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-ataque-cardiaco",
+          "ubicacion": "Sección «¿Qué es un ataque cardíaco?»",
+          "fragmento": "Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "cicatriz",
+      "fase": "recuperacion",
+      "inicio": 0,
+      "fin": 12,
+      "nombre": "Cicatriz",
+      "descripcion": "El músculo dañado se reemplaza poco a poco por tejido de reparación: entre los 5 y los 10 días aparecen fibroblastos y colágeno joven, y desde la cuarta semana se forma una cicatriz densa, que se completa a los 2 o 3 meses. Muchas personas retoman sus actividades normales en unas pocas semanas.",
+      "rango": "Semanas a meses: la cicatriz densa se completa a los 2–3 meses (aprox.)",
+      "sintomas": [
+        "Preocupación por tener otro ataque cardíaco",
+        "Depresión en algunas personas"
+      ],
+      "nivelSintomas": "leves",
+      "condicional": true,
+      "estructuras": [
+        "ventriculo_izquierdo"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {},
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven",
+          "fragmento": "Fibroblast and young collagen | 5–10 days | 2–4 weeks",
+          "traduccion": "Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibrosis densa",
+          "fragmento": "Dense fibrosis | 4 weeks | 2–3 months | No",
+          "traduccion": "Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección sobre la recuperación",
+          "fragmento": "Es posible que pueda retomar sus actividades normales en unas pocas semanas",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven",
+          "fragmento": "Fibroblast and young collagen | 5–10 days | 2–4 weeks",
+          "traduccion": "Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibrosis densa",
+          "fragmento": "Dense fibrosis | 4 weeks | 2–3 months | No",
+          "traduccion": "Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "michaud-2020",
+          "ubicacion": "Tabla 4 (sin reperfusión): fila de fibrosis densa",
+          "fragmento": "Dense fibrosis | 4 weeks | 2–3 months | No",
+          "traduccion": "Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección sobre los sentimientos después del ataque",
+          "fragmento": "Después de un ataque cardíaco, es posible que le preocupe tener otro.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección sobre los sentimientos después del ataque",
+          "fragmento": "También puede ser que sienta depresión y que le cueste ajustarse a los nuevos cambios en el estilo de vida.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección sobre la recuperación",
+          "fragmento": "Es posible que pueda retomar sus actividades normales en unas pocas semanas",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "michaud-2020",
+          "ubicacion": "Título de la tabla 4",
+          "fragmento": "Histologic parameters of tissue damage and repair overtime in myocardial infarction (without reperfusion)",
+          "traduccion": "Parámetros histológicos del daño y la reparación del tejido a lo largo del tiempo en el infarto de miocardio (sin reperfusión)",
+          "verificada": false
+        }
+      ]
+    }
+  ],
+  "narraciones": [],
+  "preguntas": [],
+  "eventosSonoros": [],
+  "fuentes": [
+    {
+      "id": "nhlbi-aterosclerosis",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024",
+      "anio": 2024,
+      "url": "https://www.nhlbi.nih.gov/es/salud/aterosclerosis",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-aterosclerosis-sintomas",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024",
+      "anio": 2024,
+      "url": "https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-flujo-sanguineo",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. Cómo funciona el corazón: cómo fluye la sangre por el corazón. Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/corazon/flujo-sanguineo",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-ataque-cardiaco",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-ataque-sintomas",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: síntomas. Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/sintomas",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-ataque-recuperacion",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "seer-vasos",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Classification & Structure of Blood Vessels (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "luca-2023",
+      "tipo": "articulo",
+      "cita": "Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056",
+      "anio": 2023,
+      "url": "https://www.mdpi.com/2075-1729/13/10/2056",
+      "doi": "10.3390/life13102056",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "origen-infancia-2000",
+      "tipo": "articulo",
+      "cita": "Origin of atherosclerosis in childhood and adolescence. Am J Clin Nutr. 2000;72(5 Suppl):1307S–1315S (resumen en PubMed)",
+      "anio": 2000,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11063473/",
+      "doi": "10.1093/ajcn/72.5.1307s",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "pday-registro",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI). Pathobiological Determinants of Atherosclerosis in Youth (PDAY). ClinicalTrials.gov NCT00005679, actualizado el 17 de febrero de 2016",
+      "anio": 2016,
+      "url": "https://clinicaltrials.gov/study/NCT00005679",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "udmi-2018",
+      "tipo": "guia",
+      "cita": "Thygesen K, Alpert JS, Jaffe AS, Chaitman BR, Bax JJ, Morrow DA, White HD; Executive Group on behalf of the Joint ESC/ACC/AHA/WHF Task Force for the Universal Definition of Myocardial Infarction. Fourth Universal Definition of Myocardial Infarction (2018). Circulation. 2018;138:e618–e651",
+      "anio": 2018,
+      "url": "https://doi.org/10.1161/CIR.0000000000000617",
+      "doi": "10.1161/CIR.0000000000000617",
+      "consultada": "2026-12-08"
+    },
+    {
+      "id": "michaud-2020",
+      "tipo": "articulo",
+      "cita": "Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194",
+      "anio": 2020,
+      "url": "https://doi.org/10.1007/s00428-019-02662-1",
+      "doi": "10.1007/s00428-019-02662-1",
+      "consultada": "2026-12-08"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-import { leerJson as leer } from './leer-json';
+import { leerJson as leer, rutasJson } from './leer-json';
 import { describe, expect, test } from 'vitest';
 import { cargarEnfermedad, cargarIndice, type EnfermedadCargada } from '../src/datos/cargador';
 import { validarCatalogos, validarEnfermedad } from '../src/datos/validar';
-import type { CatalogoEstructuras, Glosario } from '../src/datos/tipos';
+import type { CatalogoEstructuras, Enfermedad, Glosario } from '../src/datos/tipos';
 import enfermedad from './ejemplo/enfermedades/ejemplo.json';
 import estructuras from './ejemplo/estructuras.json';
 import glosario from './ejemplo/glosario.json';
@@ -14,6 +14,17 @@ describe('datos reales (T-18)', () => {
     for (const entrada of indice) {
       const datos = await cargarEnfermedad('public/datos/', entrada, leer);
       expect(validarEnfermedad(datos, 'presentacion'), entrada.id).toEqual([]);
+    }
+  });
+
+  test('cada enfermedad de public/datos/enfermedades pasa el validador en desarrollo, esté o no en el índice', async () => {
+    const estructuras = (await leer('public/datos/estructuras.json')) as CatalogoEstructuras;
+    const glosario = ((await leer('public/datos/glosario.json').catch(() => null)) ?? { fuentes: [], terminos: [] }) as Glosario;
+    const rutas = rutasJson('public/datos/enfermedades/');
+    expect(rutas.length).toBeGreaterThan(0);
+    for (const ruta of rutas) {
+      const enfermedad = (await leer(ruta)) as Enfermedad;
+      expect(validarEnfermedad({ enfermedad, estructuras, glosario }, 'desarrollo'), ruta).toEqual([]);
     }
   });
 

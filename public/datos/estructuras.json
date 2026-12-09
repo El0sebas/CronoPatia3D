@@ -79,6 +79,54 @@
       "anio": 2026,
       "url": "https://www.training.seer.cancer.gov/biliary/anatomy/liver.html",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-pancreas",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Anatomy of the Pancreas & Duodenum (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.training.seer.cancer.gov/biliary/anatomy",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-rinones",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Kidneys (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nei-retinopatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025",
+      "anio": 2025,
+      "url": "https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-neuropatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la neuropatía diabética? Última revisión: febrero de 2018",
+      "anio": 2018,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/que-es",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-apendicular",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Appendicular Skeleton (126 bones) (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://www.training.seer.cancer.gov/anatomy/skeletal/divisions/appendicular.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "seer-vasos-catalogo",
+      "tipo": "cdc-nih",
+      "cita": "National Cancer Institute (NCI), NIH. SEER Training Modules: Classification & Structure of Blood Vessels (sin fecha de publicación)",
+      "anio": 2026,
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/blood/classification.html",
+      "consultada": "2026-12-09"
     }
   ],
   "estructuras": [
@@ -475,6 +523,146 @@
           "ubicacion": "Sección «Liver»",
           "fragmento": "A primary liver cancer is uncommon; most liver tumors are metastatic.",
           "traduccion": "El cáncer que empieza en el hígado es poco común; la mayoría de los tumores del hígado son metástasis.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "pancreas",
+      "nombreOriginal": "Pancreas",
+      "nombre": "Páncreas",
+      "capa": "organos",
+      "descripcion": "Órgano detrás del estómago con dos funciones: produce insulina y otras hormonas, y jugos para la digestión.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-pancreas",
+          "ubicacion": "Sección «Pancreas»",
+          "fragmento": "The pancreas has two functional components: endocrine, to produce insulin and other hormones, and exocrine, to produce pancreatic juices for digestion.",
+          "traduccion": "El páncreas tiene dos componentes: el endocrino, que produce insulina y otras hormonas, y el exocrino, que produce jugos pancreáticos para la digestión.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-pancreas",
+          "ubicacion": "Sección «Pancreas»",
+          "fragmento": "The pancreas is in direct contact with the stomach, duodenum, spleen, and major vessels of the abdomen.",
+          "traduccion": "El páncreas está en contacto directo con el estómago, el duodeno, el bazo y los grandes vasos del abdomen.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "rinones",
+      "nombreOriginal": "Kidney",
+      "nombre": "Riñones",
+      "capa": "organos",
+      "descripcion": "Dos órganos a los lados de la columna que filtran la sangre y eliminan los desechos en la orina; cada uno tiene más de un millón de nefronas.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-rinones",
+          "ubicacion": "Sección «Kidneys»",
+          "fragmento": "The kidneys are the organs that filter the blood, remove the wastes, and excrete the wastes in the urine.",
+          "traduccion": "Los riñones son los órganos que filtran la sangre, retiran los desechos y los eliminan en la orina.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-rinones",
+          "ubicacion": "Sección «Kidneys»",
+          "fragmento": "The paired kidneys are located between the twelfth thoracic and third lumbar vertebrae, one on each side of the vertebral column.",
+          "traduccion": "Los dos riñones están entre la duodécima vértebra torácica y la tercera lumbar, uno a cada lado de la columna vertebral.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-rinones",
+          "ubicacion": "Sección «Kidneys»",
+          "fragmento": "Each kidney contains over a million functional units, called nephrons, in the parenchyma (cortex and medulla).",
+          "traduccion": "Cada riñón contiene más de un millón de unidades funcionales, llamadas nefronas, en el parénquima (corteza y médula).",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "retinas",
+      "nombreOriginal": "Retina",
+      "nombre": "Retinas",
+      "capa": "organos",
+      "descripcion": "La capa de tejido sensible a la luz en la parte de atrás del ojo, con vasos sanguíneos muy pequeños.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "nervios_ciaticos",
+      "nombreOriginal": "Sciatic nerve",
+      "nombre": "Nervios de las piernas",
+      "capa": "vasos",
+      "descripcion": "Los nervios llevan señales entre el cerebro y el resto del cuerpo; estos recorren las piernas hasta los pies.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Los nervios son grupos de tejidos especiales que transportan señales entre el cerebro y otras partes del cuerpo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "pies",
+      "nombreOriginal": "Foot bones",
+      "nombre": "Pies",
+      "capa": "esqueleto",
+      "descripcion": "Cada pie tiene huesos del tarso, metatarsianos y falanges (los dedos).",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-apendicular",
+          "ubicacion": "Sección «Lower Extremity»",
+          "fragmento": "Tarsals (14)",
+          "traduccion": "Tarsos (14)",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-apendicular",
+          "ubicacion": "Sección «Lower Extremity»",
+          "fragmento": "Metatarsals (10)",
+          "traduccion": "Metatarsianos (10)",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "seer-apendicular",
+          "ubicacion": "Sección «Lower Extremity»",
+          "fragmento": "Phalanges (28)",
+          "traduccion": "Falanges (28)",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "arterias_piernas",
+      "nombreOriginal": "Femoral artery",
+      "nombre": "Arterias de las piernas",
+      "capa": "vasos",
+      "descripcion": "Arterias que llevan la sangre desde el corazón hacia las piernas y los pies.",
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "seer-vasos-catalogo",
+          "ubicacion": "Sección «Arteries»",
+          "fragmento": "Arteries carry blood away from the heart.",
+          "traduccion": "Las arterias llevan la sangre desde el corazón.",
           "verificada": false
         }
       ]

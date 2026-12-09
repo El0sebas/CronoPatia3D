@@ -1,0 +1,1223 @@
+{
+  "id": "diabetes-2",
+  "nombre": "Diabetes tipo 2",
+  "estructuras": [
+    "pancreas",
+    "retinas",
+    "rinones",
+    "nervios_ciaticos",
+    "pies",
+    "arterias_piernas"
+  ],
+  "diagnostico": {
+    "fase": "con-diabetes",
+    "desde": 0,
+    "hasta": 10,
+    "citas": [
+      {
+        "campo": "diagnostico",
+        "fuente": "niddk-sintomas",
+        "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+        "fragmento": "En cambio, los síntomas de la diabetes tipo 2 suelen progresar muy despacio, a lo largo de varios años, y pueden ser tan leves que a veces ni siquiera se notan.",
+        "verificada": false
+      },
+      {
+        "campo": "diagnostico",
+        "fuente": "niddk-sintomas",
+        "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+        "fragmento": "Algunas solo se enteran de que tienen la enfermedad cuando surgen problemas de salud relacionados con la diabetes, como visión borrosa o problemas del corazón.",
+        "verificada": false
+      },
+      {
+        "campo": "diagnostico",
+        "fuente": "fong-2003",
+        "ubicacion": "Sección inicial",
+        "fragmento": "Up to 21% of patients with type 2 diabetes have retinopathy at the time of first diagnosis of diabetes, and most develop some degree of retinopathy over time.",
+        "traduccion": "Hasta el 21 % de los pacientes con diabetes tipo 2 ya tienen retinopatía cuando se les diagnostica la diabetes, y la mayoría desarrolla algún grado de retinopatía con el tiempo.",
+        "verificada": false
+      }
+    ]
+  },
+  "niveles": [
+    {
+      "id": "cuerpo",
+      "modelos": [
+        "modelos/diabetes-2/cuerpo-piel.glb",
+        "modelos/diabetes-2/cuerpo-musculos.glb",
+        "modelos/diabetes-2/cuerpo-esqueleto.glb",
+        "modelos/diabetes-2/cuerpo-organos.glb",
+        "modelos/diabetes-2/cuerpo-vasos.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0,
+          1.0,
+          2.6
+        ],
+        "objetivo": [
+          0,
+          0.98,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "esqueleto",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido"
+      ]
+    },
+    {
+      "id": "organo",
+      "modelos": [
+        "modelos/diabetes-2/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0.1,
+          1.1,
+          0.45
+        ],
+        "objetivo": [
+          0.02,
+          1.08,
+          0
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido"
+      ]
+    }
+  ],
+  "efectos": [],
+  "sonidos": [
+    {
+      "id": "latido",
+      "tipo": "latido",
+      "parametros": {
+        "ritmo": 70,
+        "volumen": 0.4
+      }
+    },
+    {
+      "id": "respiracion",
+      "tipo": "respiracion",
+      "parametros": {
+        "ritmo": 14,
+        "volumen": 0.2
+      }
+    }
+  ],
+  "fases": [
+    {
+      "id": "antes",
+      "nombre": "Antes de la diabetes",
+      "unidad": "anio",
+      "duracion": 10,
+      "velocidades": [
+        {
+          "valor": 3,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "con-diabetes",
+      "nombre": "Con diabetes",
+      "unidad": "anio",
+      "duracion": 25,
+      "velocidades": [
+        {
+          "valor": 3,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        },
+        {
+          "valor": 2,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    }
+  ],
+  "etapas": [
+    {
+      "id": "resistencia-insulina",
+      "fase": "antes",
+      "inicio": 0,
+      "fin": 4,
+      "nombre": "Resistencia a la insulina",
+      "descripcion": "Las células de los músculos, la grasa y el hígado dejan de responder bien a la insulina y les cuesta absorber la glucosa de la sangre. El páncreas compensa produciendo más insulina, así que la glucosa todavía se mantiene. Por lo general no hay síntomas.",
+      "rango": "Con el tiempo: la duración varía mucho entre personas (aprox.)",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [
+        "pancreas"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 70,
+        "respiracion.ritmo": 14
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?»",
+          "fragmento": "La resistencia a la insulina se produce cuando las células de los músculos, grasa e hígado no responden bien a la insulina y no pueden absorber la glucosa de la sangre fácilmente.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?»",
+          "fragmento": "Como resultado, el páncreas produce más insulina para ayudar a que la glucosa entre a las células.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?», paso 3",
+          "fragmento": "Con el tiempo, las células dejan de responder bien a la insulina, lo cual se conoce como resistencia.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?», paso 3",
+          "fragmento": "Con el tiempo, las células dejan de responder bien a la insulina, lo cual se conoce como resistencia.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué causa la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "Con el tiempo, una persona podría desarrollar diabetes tipo 2.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?», paso 3",
+          "fragmento": "Con el tiempo, las células dejan de responder bien a la insulina, lo cual se conoce como resistencia.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Puntos clave",
+          "fragmento": "La resistencia a la insulina causa prediabetes y diabetes tipo 2.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "prediabetes",
+      "fase": "antes",
+      "inicio": 4,
+      "fin": 10,
+      "nombre": "Prediabetes",
+      "descripcion": "El páncreas ya no puede mantener el ritmo: la glucosa en la sangre queda más alta de lo normal, aunque todavía no tanto como en la diabetes. Suele no dar síntomas: más de 8 de cada 10 personas con prediabetes no saben que la tienen.",
+      "rango": "Años: sin cambios, muchas personas con prediabetes llegan a la diabetes tipo 2 en unos 5 años (aprox.)",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": false,
+      "estructuras": [
+        "pancreas"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 70,
+        "respiracion.ritmo": 14
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Sección «¿Qué es la resistencia a la insulina?», paso 5",
+          "fragmento": "Con el tiempo, el páncreas no puede mantener el ritmo y los niveles de azúcar en la sangre siguen aumentando.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué es la prediabetes?»",
+          "fragmento": "La prediabetes significa que los niveles de glucosa en la sangre son más altos de lo normal pero no lo suficientemente altos para ser diagnosticados como diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "más de 8 de cada 10 de ellos no saben que la tienen.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si no toman medidas, muchas personas con prediabetes podrían tener diabetes tipo 2 dentro de los próximos 5 años.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si no toman medidas, muchas personas con prediabetes podrían tener diabetes tipo 2 dentro de los próximos 5 años.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "más de 8 de cada 10 de ellos no saben que la tienen.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "cdc-resistencia",
+          "ubicacion": "Puntos clave",
+          "fragmento": "La resistencia a la insulina causa prediabetes y diabetes tipo 2.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "fase": "con-diabetes",
+      "inicio": 0,
+      "fin": 8,
+      "nombre": "Diabetes tipo 2",
+      "descripcion": "El cuerpo no produce suficiente insulina o no la usa bien, y la glucosa en la sangre queda demasiado alta. Los síntomas avanzan muy despacio, a lo largo de varios años, y pueden ser tan leves que no se notan: algunas personas solo se enteran cuando aparecen otros problemas de salud.",
+      "rango": "Años: los síntomas avanzan muy despacio, a lo largo de varios años (aprox.)",
+      "sintomas": [
+        "Más sed y más ganas de orinar",
+        "Más apetito y cansancio",
+        "Visión borrosa",
+        "Pérdida de peso sin razón aparente"
+      ],
+      "nivelSintomas": "leves",
+      "condicional": false,
+      "estructuras": [
+        "pancreas"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 74,
+        "respiracion.ritmo": 14
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-diabetes-2",
+          "ubicacion": "Sección «¿Qué causa la diabetes tipo 2?»",
+          "fragmento": "En la diabetes tipo 2, el cuerpo no produce suficiente insulina o no la usa bien.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-diabetes-2",
+          "ubicacion": "Sección «¿Qué es la diabetes tipo 2?»",
+          "fragmento": "La diabetes tipo 2, el tipo más común de diabetes, es una enfermedad que ocurre cuando el nivel de glucosa en la sangre, también llamado azúcar en la sangre, es demasiado alto.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué causa la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "Sin suficiente insulina, la glucosa adicional permanece en el torrente sanguíneo en lugar de entrar a las células.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "En cambio, los síntomas de la diabetes tipo 2 suelen progresar muy despacio, a lo largo de varios años, y pueden ser tan leves que a veces ni siquiera se notan.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "Algunas solo se enteran de que tienen la enfermedad cuando surgen problemas de salud relacionados con la diabetes, como visión borrosa o problemas del corazón.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "En cambio, los síntomas de la diabetes tipo 2 suelen progresar muy despacio, a lo largo de varios años, y pueden ser tan leves que a veces ni siquiera se notan.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "En cambio, los síntomas de la diabetes tipo 2 suelen progresar muy despacio, a lo largo de varios años, y pueden ser tan leves que a veces ni siquiera se notan.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "aumento de la sed y de las ganas de orinar",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "aumento del apetito",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "fatiga",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "visión borrosa",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "pérdida de peso sin razón aparente",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "En cambio, los síntomas de la diabetes tipo 2 suelen progresar muy despacio, a lo largo de varios años, y pueden ser tan leves que a veces ni siquiera se notan.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "Muchas personas con diabetes tipo 2 no tienen síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué causa la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "Con el tiempo, una persona podría desarrollar diabetes tipo 2.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "retinopatia",
+      "fase": "con-diabetes",
+      "inicio": 8,
+      "fin": 13,
+      "nombre": "Daño en los ojos",
+      "descripcion": "Puede ocurrir: si la glucosa sigue alta mucho tiempo, daña los vasos sanguíneos pequeños de la retina, en el fondo del ojo. Al principio se debilitan, se abultan o filtran líquido, y no hay síntomas; con los años puede perderse visión.",
+      "rango": "Años a décadas: en las dos primeras décadas, alrededor del 60 % o más de las personas con diabetes tipo 2 tienen retinopatía (aprox.)",
+      "sintomas": [
+        "Al principio, ningún síntoma",
+        "Más adelante, visión borrosa o pérdida de visión"
+      ],
+      "nivelSintomas": "leves",
+      "condicional": true,
+      "estructuras": [
+        "retinas"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 74,
+        "respiracion.ritmo": 14
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección «¿Qué son las enfermedades diabéticas del ojo?»",
+          "fragmento": "Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección «La retinopatía diabética»",
+          "fragmento": "Durante la etapa temprana de la retinopatía diabética, los vasos sanguíneos pueden debilitarse, abultarse o filtrar líquido hacia la retina.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección sobre los síntomas",
+          "fragmento": "Las primeras etapas de la retinopatía diabética por lo general no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "La retinopatía diabética es una afección del ojo que puede causar pérdida de visión y ceguera en personas con diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fong-2003",
+          "ubicacion": "Sección inicial",
+          "fragmento": "During the first two decades of disease, nearly all patients with type 1 diabetes and",
+          "traduccion": "Durante las dos primeras décadas de la enfermedad, casi todos los pacientes con diabetes tipo 1 y",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fong-2003",
+          "ubicacion": "Sección inicial (continuación de la frase anterior; el signo antes de 60 % no se lee bien en el PDF)",
+          "fragmento": "60% of patients with type 2 diabetes have retinopathy.",
+          "traduccion": "60 % de los pacientes con diabetes tipo 2 tienen retinopatía.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "fong-2003",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Up to 21% of patients with type 2 diabetes have retinopathy at the time of first diagnosis of diabetes, and most develop some degree of retinopathy over time.",
+          "traduccion": "Hasta el 21 % de los pacientes con diabetes tipo 2 ya tienen retinopatía cuando se les diagnostica la diabetes, y la mayoría desarrolla algún grado de retinopatía con el tiempo.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "fong-2003",
+          "ubicacion": "Sección inicial",
+          "fragmento": "During the first two decades of disease, nearly all patients with type 1 diabetes and",
+          "traduccion": "Durante las dos primeras décadas de la enfermedad, casi todos los pacientes con diabetes tipo 1 y",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "fong-2003",
+          "ubicacion": "Sección inicial (continuación de la frase anterior; el signo antes de 60 % no se lee bien en el PDF)",
+          "fragmento": "60% of patients with type 2 diabetes have retinopathy.",
+          "traduccion": "60 % de los pacientes con diabetes tipo 2 tienen retinopatía.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección sobre los síntomas",
+          "fragmento": "Las primeras etapas de la retinopatía diabética por lo general no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "La retinopatía diabética es una afección del ojo que puede causar pérdida de visión y ceguera en personas con diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-sintomas",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la diabetes?»",
+          "fragmento": "visión borrosa",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección sobre los síntomas",
+          "fragmento": "Con frecuencia, cuando estas enfermedades están en etapa temprana no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección sobre los síntomas",
+          "fragmento": "Las primeras etapas de la retinopatía diabética por lo general no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección «¿Qué son las enfermedades diabéticas del ojo?»",
+          "fragmento": "Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "nefropatia",
+      "fase": "con-diabetes",
+      "inicio": 13,
+      "fin": 19,
+      "nombre": "Daño en los riñones",
+      "descripcion": "Puede ocurrir: la glucosa alta daña los vasos sanguíneos de los riñones, que dejan de filtrar la sangre como deberían. Con los años, una proteína de la sangre, la albúmina, empieza a pasar a la orina. La mayoría de las personas no tiene síntomas.",
+      "rango": "Décadas: rara vez en los primeros 10 años; la falla de los riñones suele llegar entre los 15 y 25 años (aprox.)",
+      "sintomas": [],
+      "nivelSintomas": "ninguno",
+      "condicional": true,
+      "estructuras": [
+        "rinones"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 76,
+        "respiracion.ritmo": 15
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección «¿Qué causa la enfermedad de los riñones causada por la diabetes?»",
+          "fragmento": "Un nivel alto de azúcar en la sangre, también conocida como glucosa en la sangre, puede dañar los vasos sanguíneos de los riñones.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección «¿Qué es la enfermedad de los riñones causada por la diabetes?»",
+          "fragmento": "La enfermedad de los riñones significa que los riñones están dañados y no pueden filtrar la sangre como deberían.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "Con el paso de los años, en las personas que padecen la enfermedad renal, pequeñas cantidades de albúmina (una proteína de la sangre) empiezan a pasar a la orina.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección «¿Cómo puedo saber si tengo la enfermedad de los riñones causada por la diabetes?»",
+          "fragmento": "La mayoría de las personas con la enfermedad de los riñones causada por la diabetes no tienen síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Alrededor de uno de cada cuatro adultos con diabetes tiene la enfermedad de los riñones.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "La enfermedad renal diabética toma años en desarrollarse.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección «¿Cómo puedo saber si tengo la enfermedad de los riñones causada por la diabetes?»",
+          "fragmento": "La mayoría de las personas con la enfermedad de los riñones causada por la diabetes no tienen síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección «¿Cómo puedo saber si tengo la enfermedad de los riñones causada por la diabetes?»",
+          "fragmento": "La mayoría de las personas con la enfermedad de los riñones causada por la diabetes no tienen síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-rinones",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Alrededor de uno de cada cuatro adultos con diabetes tiene la enfermedad de los riñones.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "neuropatia",
+      "fase": "con-diabetes",
+      "inicio": 19,
+      "fin": 25,
+      "nombre": "Daño en los nervios y los pies",
+      "descripcion": "Puede ocurrir: con el tiempo, la glucosa alta daña los nervios, sobre todo los de los pies y las piernas. Si se pierde la sensibilidad, la persona puede no notar heridas que se vuelven ampollas y llagas, sanan mal y se infectan; a veces se llega a perder un dedo, el pie o parte de la pierna.",
+      "rango": "Años: es más probable cuanto más tiempo se tiene diabetes; hasta la mitad de las personas la tienen (aprox.)",
+      "sintomas": [
+        "Ardor, hormigueo o entumecimiento en los pies",
+        "Dolor o debilidad en las piernas",
+        "Ampollas y llagas que no se notan y sanan mal"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "nervios_ciaticos",
+        "pies",
+        "arterias_piernas"
+      ],
+      "estadoVisual": {},
+      "estadoSonoro": {
+        "latido.ritmo": 78,
+        "respiracion.ritmo": 15
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección «¿Qué causa la neuropatía diabética?»",
+          "fragmento": "Con el tiempo, las concentraciones altas de glucosa en la sangre, o azúcar en la sangre, y de grasas en la sangre, pueden dañar los nervios.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "La neuropatía periférica es un daño en los nervios que generalmente afecta los pies y las piernas, y a veces afecta las manos y los brazos.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "Si la neuropatía periférica hace que la persona pierda sensibilidad en los pies, es posible que no note la presión o las lesiones que resultan en ampollas y llagas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La neuropatía periférica puede causar problemas en los pies que ocasionan ampollas y llagas.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "Estas llagas e infecciones pueden ocasionar la pérdida de un dedo del pie, de todo el pie o de una parte de la pierna.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si una persona tiene diabetes, su probabilidad de desarrollar daños en los nervios causados por la diabetes aumenta a medida que envejece y mientras más tiempo tenga diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si una persona tiene diabetes, su probabilidad de desarrollar daños en los nervios causados por la diabetes aumenta a medida que envejece y mientras más tiempo tenga diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "hasta la mitad de las personas con diabetes tienen neuropatía periférica",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la neuropatía periférica?»",
+          "fragmento": "ardor",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la neuropatía periférica?»",
+          "fragmento": "hormigueo, como punzadas de \"alfileres y agujas\"",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la neuropatía periférica?»",
+          "fragmento": "entumecimiento",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la neuropatía periférica?»",
+          "fragmento": "dolor",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la neuropatía periférica?»",
+          "fragmento": "debilidad",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La neuropatía periférica puede causar problemas en los pies que ocasionan ampollas y llagas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "Estas llagas e infecciones pueden ocasionar la pérdida de un dedo del pie, de todo el pie o de una parte de la pierna.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "hasta la mitad de las personas con diabetes tienen neuropatía periférica",
+          "verificada": false
+        }
+      ]
+    }
+  ],
+  "narraciones": [
+    {
+      "id": "n1",
+      "fase": "antes",
+      "momento": 0,
+      "audio": "audio/diabetes-2/n1.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.8,
+          "texto": "Las células de los músculos, la grasa y el hígado dejan de responder bien a la insulina."
+        },
+        {
+          "desde": 7.05,
+          "hasta": 11.85,
+          "texto": "El páncreas compensa produciendo más insulina. Por lo general no hay síntomas."
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "fase": "antes",
+      "momento": 4,
+      "audio": "audio/diabetes-2/n2.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 8.0,
+          "texto": "Con el tiempo, el páncreas no puede mantener el ritmo y la glucosa en la sangre sube: es la prediabetes."
+        },
+        {
+          "desde": 8.25,
+          "hasta": 13.45,
+          "texto": "Más de 8 de cada 10 personas que la tienen no lo saben."
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "fase": "con-diabetes",
+      "momento": 0,
+      "audio": "audio/diabetes-2/n3.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 4.0,
+          "texto": "La glucosa queda demasiado alta: es la diabetes tipo 2."
+        },
+        {
+          "desde": 4.25,
+          "hasta": 8.65,
+          "texto": "Los síntomas avanzan muy despacio y a veces ni se notan."
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "fase": "con-diabetes",
+      "momento": 8,
+      "audio": "audio/diabetes-2/n4.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.2,
+          "texto": "Puede ocurrir; no sucede en todas las personas."
+        },
+        {
+          "desde": 3.45,
+          "hasta": 11.05,
+          "texto": "Si la glucosa sigue alta mucho tiempo, daña los vasos pequeños de la retina, en el fondo del ojo."
+        },
+        {
+          "desde": 11.3,
+          "hasta": 13.3,
+          "texto": "Al principio no hay síntomas."
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "fase": "con-diabetes",
+      "momento": 13,
+      "audio": "audio/diabetes-2/n5.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.8,
+          "texto": "Puede ocurrir: la glucosa alta daña también los vasos de los riñones, que filtran peor la sangre."
+        },
+        {
+          "desde": 7.05,
+          "hasta": 10.25,
+          "texto": "La mayoría de las personas no tiene síntomas."
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "fase": "con-diabetes",
+      "momento": 19,
+      "audio": "audio/diabetes-2/n6.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.6,
+          "texto": "Puede ocurrir: se dañan los nervios de los pies."
+        },
+        {
+          "desde": 3.85,
+          "hasta": 8.25,
+          "texto": "Sin sensibilidad, una herida puede pasar inadvertida, infectarse y sanar mal."
+        }
+      ]
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "p1",
+      "etapa": "prediabetes",
+      "enunciado": "La glucosa empieza a subir un poco. ¿Qué crees que nota la persona?",
+      "opciones": [
+        "Por lo general, nada",
+        "Mucho dolor",
+        "Fiebre"
+      ],
+      "correcta": 0,
+      "explicacion": "La prediabetes usualmente no presenta síntomas: más de 8 de cada 10 personas que la tienen no lo saben.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "más de 8 de cada 10 de ellos no saben que la tienen.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?»",
+          "fragmento": "La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "cdc-prediabetes",
+          "ubicacion": "Sección inicial",
+          "fragmento": "más de 8 de cada 10 de ellos no saben que la tienen.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "etapa": "retinopatia",
+      "enunciado": "Si la glucosa sigue alta durante años, ¿qué crees que se daña en los ojos?",
+      "opciones": [
+        "Los vasos sanguíneos pequeños de la retina",
+        "Las pestañas",
+        "Nada"
+      ],
+      "correcta": 0,
+      "explicacion": "La glucosa alta por mucho tiempo puede dañar los vasos sanguíneos pequeños del fondo del ojo, en la retina.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección «¿Qué son las enfermedades diabéticas del ojo?»",
+          "fragmento": "Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-ojos",
+          "ubicacion": "Sección «¿Qué son las enfermedades diabéticas del ojo?»",
+          "fragmento": "Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "etapa": "neuropatia",
+      "enunciado": "Si los nervios de los pies pierden sensibilidad, ¿qué crees que puede pasar con una herida?",
+      "opciones": [
+        "Puede pasar inadvertida e infectarse",
+        "Duele más que antes",
+        "Sana más rápido"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin sensibilidad, la persona puede no notar lesiones que se vuelven ampollas y llagas; la diabetes las hace difíciles de curar.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "Si la neuropatía periférica hace que la persona pierda sensibilidad en los pies, es posible que no note la presión o las lesiones que resultan en ampollas y llagas.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "Si la neuropatía periférica hace que la persona pierda sensibilidad en los pies, es posible que no note la presión o las lesiones que resultan en ampollas y llagas.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-periferica",
+          "ubicacion": "Sección «¿Qué problemas causa la neuropatía periférica?»",
+          "fragmento": "La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.",
+          "verificada": false
+        }
+      ]
+    }
+  ],
+  "eventosSonoros": [],
+  "fuentes": [
+    {
+      "id": "niddk-resistencia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018",
+      "anio": 2018,
+      "url": "https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "cdc-resistencia",
+      "tipo": "cdc-nih",
+      "cita": "Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la resistencia a la insulina y la diabetes tipo 2. Revisada el 26 de abril de 2024",
+      "anio": 2024,
+      "url": "https://www.cdc.gov/diabetes/spanish/basics/diabetes-insulin-resistance.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "cdc-prediabetes",
+      "tipo": "cdc-nih",
+      "cita": "Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la prediabetes y la diabetes tipo 2. Revisada el 8 de mayo de 2024",
+      "anio": 2024,
+      "url": "https://cdc.gov/diabetes-prevention/es/about-prediabetes-type-2/prediabetes-y-diabetes-tipo-2.html",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-sintomas",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Síntomas y causas de la diabetes. Última revisión: noviembre de 2016",
+      "anio": 2016,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/sintomas-causas",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-diabetes-2",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Diabetes tipo 2. Última revisión: mayo de 2017",
+      "anio": 2017,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/diabetes-tipo-2",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-ojos",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Las enfermedades diabéticas del ojo. Última revisión: diciembre de 2017",
+      "anio": 2017,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/ojos",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nei-retinopatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025",
+      "anio": 2025,
+      "url": "https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "fong-2003",
+      "tipo": "guia",
+      "cita": "Fong DS, Aiello L, Gardner TW, King GL, Blankenship G, Cavallerano JD, Ferris FL III, Klein R; American Diabetes Association. Diabetic retinopathy (Position Statement). Diabetes Care. 2003;26(1):226–229",
+      "anio": 2003,
+      "url": "https://ada.silverchair.com/care/article-pdf/26/1/226/648059/dc0103000226.pdf",
+      "doi": "10.2337/diacare.26.1.226",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-rinones",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. La enfermedad de los riñones causada por la diabetes. Última revisión: febrero de 2017",
+      "anio": 2017,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/rinones",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nkudic-2009",
+      "tipo": "cdc-nih",
+      "cita": "National Kidney and Urologic Diseases Information Clearinghouse (NKUDIC), NIDDK, NIH. La enfermedad renal en personas con diabetes. Publicación NIH n.º 09–3925S, junio de 2009",
+      "anio": 2009,
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-HE20-PURL-gpo29116/pdf/GOVPUB-HE20-PURL-gpo29116.pdf",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-neuropatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la neuropatía diabética? Última revisión: febrero de 2018",
+      "anio": 2018,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/que-es",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-periferica",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018",
+      "anio": 2018,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica",
+      "consultada": "2026-12-09"
+    }
+  ]
+}

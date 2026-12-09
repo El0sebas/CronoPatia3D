@@ -80,6 +80,46 @@
       "anio": 2026,
       "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/dysplasia",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-informacion-general",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Información general sobre la diabetes (sin fecha visible)",
+      "anio": 2026,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/ver-todo-contenido",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-diccionario-resistencia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Diccionario: resistencia a la insulina (sin fecha visible)",
+      "anio": 2026,
+      "url": "https://www.niddk.nih.gov/Spanish-Dictionary/r/resistencia-a-la-insulina",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-resistencia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018",
+      "anio": 2018,
+      "url": "https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nei-retinopatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025",
+      "anio": 2025,
+      "url": "https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-neuropatia",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la neuropatía diabética? Última revisión: febrero de 2018",
+      "anio": 2018,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/que-es",
+      "consultada": "2026-12-09"
     }
   ],
   "terminos": [
@@ -282,6 +322,109 @@
           "ubicacion": "Definición",
           "fragmento": "Dysplasia is not cancer, but it may sometimes become cancer.",
           "traduccion": "La displasia no es cáncer, pero a veces puede convertirse en cáncer.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "insulina",
+      "termino": "insulina",
+      "variantes": [],
+      "definicion": "Hormona que produce el páncreas y que ayuda a que la glucosa entre en las células para usarla como energía.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "niddk-informacion-general",
+          "ubicacion": "Sección «¿Qué es la diabetes?»",
+          "fragmento": "La insulina es una hormona producida por el páncreas que ayuda a que la glucosa entre en las células para ser utilizada como energía.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "glucosa",
+      "termino": "glucosa",
+      "variantes": [
+        "azúcar en la sangre"
+      ],
+      "definicion": "La principal fuente de energía del cuerpo; en la sangre también se llama azúcar en la sangre.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "niddk-informacion-general",
+          "ubicacion": "Sección «¿Qué es la diabetes?»",
+          "fragmento": "La glucosa es la principal fuente de energía del cuerpo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "resistencia-a-la-insulina",
+      "termino": "resistencia a la insulina",
+      "variantes": [],
+      "definicion": "Afección en la que el cuerpo produce insulina pero no la usa de manera eficaz.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "niddk-diccionario-resistencia",
+          "ubicacion": "Definición",
+          "fragmento": "Afección en la que el cuerpo produce insulina pero no la usa de manera eficaz.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "prediabetes",
+      "termino": "prediabetes",
+      "variantes": [],
+      "definicion": "Glucosa en la sangre más alta de lo normal, pero no tanto como para diagnosticar diabetes.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "niddk-resistencia",
+          "ubicacion": "Sección «¿Qué es la prediabetes?»",
+          "fragmento": "La prediabetes significa que los niveles de glucosa en la sangre son más altos de lo normal pero no lo suficientemente altos para ser diagnosticados como diabetes.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "retinopatia-diabetica",
+      "termino": "retinopatía diabética",
+      "variantes": [
+        "retinopatía"
+      ],
+      "definicion": "Afección del ojo por la diabetes que daña los vasos sanguíneos de la retina y puede causar pérdida de visión.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "La retinopatía diabética es una afección del ojo que puede causar pérdida de visión y ceguera en personas con diabetes.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "nei-retinopatia",
+          "ubicacion": "Sección «¿Qué es la retinopatía diabética?»",
+          "fragmento": "Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "neuropatia-diabetica",
+      "termino": "neuropatía diabética",
+      "variantes": [
+        "neuropatía"
+      ],
+      "definicion": "Daño en los nervios causado por la diabetes.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "niddk-neuropatia",
+          "ubicacion": "Sección inicial",
+          "fragmento": "La neuropatía diabética es un daño en los nervios causado por la diabetes.",
           "verificada": false
         }
       ]

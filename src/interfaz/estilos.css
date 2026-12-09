@@ -126,6 +126,16 @@ select { background: var(--superficie); border: 1px solid var(--borde); border-r
 .narrador button[aria-pressed='true'] { border-color: var(--acento); background: #17406b; }
 .narrador input { width: 90px; accent-color: var(--acento); }
 
+/* Controles laterales (T-56) */
+.controles-laterales fieldset { min-width: 0; margin: 0 0 12px; padding: 6px 10px 10px; border: 1px solid var(--borde); border-radius: 10px; }
+.controles-laterales legend { padding: 0 4px; font-weight: 600; font-size: 16px; color: var(--tenue); }
+.controles-laterales .casilla { display: flex; gap: 6px; align-items: center; padding: 2px 0; font-size: 16px; cursor: pointer; }
+.controles-laterales input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--acento); }
+.controles-laterales .deslizador { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+.controles-laterales input[type='range'] { flex: 1; min-width: 0; accent-color: var(--acento); }
+.controles-laterales select { background: var(--superficie); border: 1px solid var(--borde); border-radius: 6px; padding: 2px 6px; }
+.controles-laterales .nota { margin: 6px 0 0; font-size: 14px; color: var(--tenue); }
+
 /* Ventana de pregunta (RF-14) */
 .pregunta {
   position: absolute; z-index: 10; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92%, 620px);

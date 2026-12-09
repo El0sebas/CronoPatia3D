@@ -1,0 +1,8 @@
+capas iniciales: piel=true musculos=false esqueleto=false organos=true vasos=true
+pregunta abierta; reloj: Fase crónica · 20 años
+tras apagar el modo: ventana 0 | reloj: Fase crónica · 27 años | panel: Etapa e2 [EJEMPLO — no es contenido médico]
+calidad manual: Elegida a mano.
+comparada: select basica (bloqueado) | Básica mientras la vista comparada está activa.
+sin comparada vuelve a: alta
+ganancias pedidas (volumen 0,3 → silencio → sin silencio): [0, 0, 1, 0, 0.3, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0.3]
+errores: ninguno

@@ -2006,7 +2006,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-53 Glosario | IA (asistente) | Completada | evidencias/T-53/termino-con-tab.png: con Tab se llega a 'lesión' subrayada y aparece su definición con su fuente (CP-27); 2 pruebas de la búsqueda de términos pasan |
 | T-54 Controles del narrador | IA (asistente) | Completada | evidencias/T-54: el reloj espera la narración n1 con su subtítulo; Saltar corta el audio y el reloj sigue (CP-04); al arrastrar el cursor no suena nada y Repetir reproduce n2 con su encuadre en tejido (CP-05); con el narrador apagado salen los subtítulos sin espera (RN-09) |
 | T-55 Ventana de pregunta | IA (asistente) | Completada | evidencias/T-55: la pregunta p1 abre al llegar a e2 (reloj espera en 20 años, foco retenido, panel en e1); responder mal marca la correcta con su explicación y fuente; tras reiniciar vuelve; Esc omite; con el modo apagado no aparece ninguna (CP-26, CA-23) |
-| T-56 Controles laterales | IA (asistente) | Pendiente | — |
+| T-56 Controles laterales | IA (asistente) | Completada | evidencias/T-56: cada capa se oculta y se muestra; resaltado y calidad manual ('Elegida a mano'); la vista comparada fija básica y al quitarla vuelve la anterior; volumen 0,3 y silencio llegan al mezclador; apagar el modo con la pregunta abierta la omite y el reloj sigue |
 | T-57 Teclado y pantalla completa | IA (asistente) | Pendiente | — |
 | T-58 Accesibilidad | IA (asistente) | Pendiente | — |
 | T-59 Avisos permanentes | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 55 de 101
+- **Tareas completadas:** 56 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-55. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-56. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

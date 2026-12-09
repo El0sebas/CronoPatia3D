@@ -74,7 +74,7 @@ export class Visor {
       const r = document.createElement('div');
       r.textContent = texto;
       r.hidden = true;
-      r.style.cssText = `position:absolute;top:12px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#0b1a33cc;color:#fff;font:600 18px system-ui,sans-serif;pointer-events:none`;
+      r.style.cssText = `position:absolute;top:64px;${i ? 'right' : 'left'}:12px;padding:4px 12px;border-radius:6px;background:#0b1a33cc;color:#fff;font:600 18px system-ui,sans-serif;pointer-events:none`;
       contenedor.appendChild(r);
       return r;
     });

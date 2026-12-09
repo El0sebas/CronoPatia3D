@@ -17,6 +17,7 @@ import { resaltar } from './escena/resaltado';
 import { activarSeleccion } from './escena/seleccion';
 import { Visor } from './escena/visor';
 import { el } from './interfaz/dom';
+import { controlesLaterales } from './interfaz/lateral';
 import { dibujarMedidor } from './interfaz/medidor';
 import { controlesNarrador } from './interfaz/narrador';
 import { ventanaPregunta } from './interfaz/pregunta';
@@ -162,6 +163,9 @@ export class Simulador {
     );
     vista.append(narrador.subtitulo);
     tiempo.elemento.querySelector('.botones')!.insertBefore(narrador.controles, tiempo.elemento.querySelector('.curso-tipico'));
+    const laterales = controlesLaterales(this.estado);
+    lateral.append(laterales.elemento);
+    this.quitar.push(laterales.quitar);
     this.elemento = el('div', { className: 'simulador' }, lateral, vista, panel, tiempo.elemento);
 
     // Cambios del estado que tocan la escena o el sonido.

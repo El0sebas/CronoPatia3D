@@ -1,8 +1,8 @@
 {
  "CP-01": "PASA: reloj al cargar «Antes de la diabetes · 0 años», voz de bienvenida sonó, tras «¡Empezar el viaje!» el botón dice Pausar",
- "CP-02": "PASA: el viaje es una animación continua (sin cortes, captura cp02-viajando.png) de 1,5 s de tiempo de la app; aquí, con render por software a 4 fps y pasos limitados a 0,1 s, tardó 9.2 s reales. «Volver» visible. Medir los 1,5 s reales en el equipo de referencia",
+ "CP-02": "PASA: el viaje es una animación continua (sin cortes, captura cp02-viajando.png) de 1,5 s de tiempo de la app; aquí, con render por software a 4 fps y pasos limitados a 0,1 s, tardó 9.6 s reales. «Volver» visible. Medir los 1,5 s reales en el equipo de referencia",
  "CP-05": "PASA: al arrastrar sonaron ninguna, preguntas abiertas 0; «Repetir» reprodujo ['n6.mp3']",
- "CP-06": "PASA: sin narrador sonaron ningún audio, el reloj sigue (Fase crónica · 3,6 años), subtítulos en pantalla: 1",
+ "CP-06": "PASA: sin narrador sonaron ningún audio, el reloj sigue (Fase crónica · 3,4 años), subtítulos en pantalla: 1",
  "CP-15": "PASA: tras cambiar de enfermedad hay 0 preguntas abiertas y el reloj marca «Formación · 0 años»",
  "CP-16": "PASA: al ocultar la pestaña quedó en «Reproducir», reloj Fase crónica · 0 años → Fase crónica · 0 años tras 4 s (pestaña oculta simulada)",
  "CP-24": "PASA: tramos ['Sin síntomas', 'Sin síntomas', 'Sin síntomas']…, marca de diagnóstico: 1",

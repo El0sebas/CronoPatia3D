@@ -44,7 +44,7 @@ const leerEntradas = async () =>
     )
   ).flat();
 
-/** Portada: qué es la app. La dirección «#enfermedades» abre directo el menú (y lo recuerda al recargar). */
+/** Portada: qué es la app. Toda visita empieza aquí, aunque la dirección termine en «#enfermedades». */
 async function mostrarPortada() {
   simulador?.destruir();
   simulador = null;
@@ -120,4 +120,5 @@ function mostrarSimulador(cargado: Cargado) {
   app.replaceChildren(simulador.elemento);
 }
 
-void (location.hash === '#enfermedades' ? mostrarInicio() : mostrarPortada());
+// Quien abre el sitio siempre aterriza en la portada que explica la app (pedido del responsable).
+void mostrarPortada();

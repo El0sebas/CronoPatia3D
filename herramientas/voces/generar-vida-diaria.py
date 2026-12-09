@@ -1,14 +1,13 @@
-"""Voces de las escenas «En su día a día» y del final del viaje (cambios pedidos tras T-76).
+"""Voces de las historias «En su día a día» y de la despedida del final del viaje (RF-19, RF-04).
 
-Por cada etapa con síntomas, la voz lee el síntoma principal tal como está en el JSON (verificado por el
-responsable), con una entrada que no añade datos: «En su día a día: <síntoma>.». Las etapas sin síntomas
-comparten una frase: «Por ahora, la persona hace su vida normal y no nota nada.» (es lo que dice su nivel de
-síntomas). Al final del viaje, una despedida sin datos médicos. Misma voz alegre que las narraciones.
+Lee src/interfaz/historias.json: cada etapa tiene sus frases, que solo cuentan lo que dice el panel de esa etapa
+(síntomas y descripción citados, RN-10). Pide a Piper cada frase por separado con la misma voz alegre de las
+narraciones, las une con 0,25 s de silencio, escribe en el JSON `desde` y `hasta` de cada frase (la animación y
+los subtítulos van con esos tiempos) y guarda `public/audio/<id>/dia-<etapa>.mp3`. Comprueba, como
+generar-voces.py, que cada corte cae en un silencio del MP3 y que la historia dura 30 s o menos.
+La despedida (`final.mp3`) no tiene datos médicos.
 
-La regla del síntoma principal es la misma de src/interfaz/vida-diaria.ts: el primero que no empiece por
-«Al principio» ni por «Síntomas según».
-
-Uso: python3 herramientas/voces/generar-vida-diaria.py public/datos/enfermedades/<id>.json public/audio/<id>/
+Uso: python3 herramientas/voces/generar-vida-diaria.py [id de enfermedad …]   (sin ids: todas)
 """
 import importlib.util, json, sys
 from pathlib import Path
@@ -17,21 +16,8 @@ spec = importlib.util.spec_from_file_location("voces", Path(__file__).with_name(
 voces = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(voces)
 
-NADA = "Por ahora, la persona hace su vida normal y no nota nada."
-
-
-def sintoma_principal(etapa: dict) -> str | None:
-    for s in etapa["sintomas"]:
-        if not s.startswith(("Al principio", "Síntomas según")):
-            return s
-    return None
-
-
-def texto_de(etapa: dict) -> str:
-    s = sintoma_principal(etapa)
-    if etapa["nivelSintomas"] == "ninguno" or not s:
-        return NADA
-    return f"En su día a día: {s[0].lower() + s[1:]}."
+RAIZ = Path(__file__).resolve().parents[2]
+HISTORIAS = RAIZ / "src/interfaz/historias.json"
 
 
 def nombre_corto(nombre: str) -> str:
@@ -40,18 +26,31 @@ def nombre_corto(nombre: str) -> str:
     return ("el " if corto.startswith("cáncer") else "la ") + corto
 
 
-def main() -> None:
-    datos = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    carpeta = Path(sys.argv[2])
+def main() -> int:
+    historias = json.loads(HISTORIAS.read_text(encoding="utf-8"))
+    elegidas = sys.argv[1:] or list(historias)
     voz = voces.PiperVoice.load(str(voces.MODELO))
-    textos = {f"dia-{e['id']}": texto_de(e) for e in datos["etapas"]}
-    textos["final"] = (f"¡Muy bien, llegaste al final del viaje! Ya viste cómo avanza {nombre_corto(datos['nombre'])}. "
-                       "Puedes verlo otra vez, o elegir otra enfermedad.")
-    for nombre, texto in textos.items():
-        pcm, frecuencia = voces.sintetizar(voz, texto)
-        voces.a_mp3(pcm, frecuencia, carpeta / f"{nombre}.mp3")
-        print(f"{nombre}.mp3 · {voces.duracion_mp3(carpeta / f'{nombre}.mp3'):.1f} s · {texto}")
+    errores = 0
+    for id_ in elegidas:
+        carpeta = RAIZ / "public/audio" / id_
+        datos = json.loads((RAIZ / f"public/datos/enfermedades/{id_}.json").read_text(encoding="utf-8"))
+        for etapa, historia in historias[id_]["etapas"].items():
+            pcm, frecuencia, tiempos = voces.armar(voz, {"subtitulos": historia["frases"]})
+            for frase, (desde, hasta) in zip(historia["frases"], tiempos):
+                frase["desde"], frase["hasta"] = desde, hasta
+            ruta = carpeta / f"dia-{etapa}.mp3"
+            voces.a_mp3(pcm, frecuencia, ruta)
+            dura = voces.duracion_mp3(ruta)
+            avisos = voces.comprobar(ruta, tiempos)
+            errores += len(avisos)
+            print(f"{id_}/{ruta.name} · {dura:.1f} s{' · ' + '; '.join(avisos) if avisos else ''}")
+        final = (f"¡Muy bien, llegaste al final del viaje! Ya viste cómo avanza {nombre_corto(datos['nombre'])}. "
+                 "Puedes verlo otra vez, o elegir otra enfermedad.")
+        pcm, frecuencia = voces.sintetizar(voz, final)
+        voces.a_mp3(pcm, frecuencia, carpeta / "final.mp3")
+    HISTORIAS.write_text(json.dumps(historias, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return 1 if errores else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

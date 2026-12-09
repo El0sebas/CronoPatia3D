@@ -13,7 +13,7 @@ def abrir_ejemplo(b, modo=False, sin_narrador=True, viewport=(1280, 720)):
     pg.on("pageerror", lambda e: pg.err.append(str(e)))
     pg.on("console", lambda m: pg.err.append(m.text) if m.type == "error" else None)
     pg.add_init_script(ESPIA_AUDIO)
-    pg.goto("http://localhost:5199/#enfermedades")
+    pg.goto("http://localhost:5199/"); pg.click(".heroe button.principal")
     pg.wait_for_selector(".tarjeta")
     pg.evaluate("localStorage.setItem('cronopatia-guia-vista','1')")  # sin la guía de los controles
     if modo: pg.check("#modo-preguntas")

@@ -187,7 +187,7 @@ CronoPatia3D/
 - **Entradas:** el estado completo y lo que el usuario hace con el ratón y el teclado.
 - **Procesamiento:**
   - Dibuja las pantallas (portada, menú, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
-  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`), la tarjeta «Así se siente» (`sintomas.ts`) con la escena «En su día a día» (`vida-diaria.ts`, SVG y CSS propios) y la tarjeta de cierre (`final.ts`); los iconos son SVG propios (`iconos.ts`). La voz de «En su día a día» la lleva `narrador/voz-diaria.ts` (MP3 de `herramientas/voces/generar-vida-diaria.py`, misma voz Piper).
+  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`), la tarjeta «Así se siente» (`sintomas.ts`) con la historia «En su día a día» y la tarjeta de cierre (`final.ts`); los iconos son SVG propios (`iconos.ts`). Las historias están en `interfaz/historias.json` (frases con sus pasos: pose, movimiento, fondo y objetos); `vida-diaria.ts` dibuja el personaje articulado en SVG y lo mueve con JavaScript al segundo de la voz. La voz la lleva `narrador/voz-diaria.ts`: el reloj la espera como a una narración (MP3 y tiempos de cada frase de `herramientas/voces/generar-vida-diaria.py`, misma voz Piper).
   - Ajustes es un cajón dentro del 3D (también en pantalla completa); el aviso de escala y el final flotan sobre el 3D.
   - Muestra el panel con el glosario: la primera aparición de cada término y sus variantes. Mientras hay una pregunta abierta, muestra la etapa anterior.
   - Muestra la ventana de pregunta, que retiene el foco.
@@ -230,7 +230,7 @@ CronoPatia3D/
 
 ### 7.1 Arranque
 1. `principal.ts` crea el estado, la escena, el sonido y la interfaz.
-2. `datos/` lee `indice.json` y la interfaz muestra la portada (o el menú si la dirección termina en `#enfermedades`).
+2. `datos/` lee `indice.json` y la interfaz muestra la portada: toda visita empieza ahí, aunque la dirección termine en `#enfermedades`.
 3. El sonido se activa con el primer clic o Enter, porque el navegador no deja sonar antes.
 
 ### 7.2 Elegir una enfermedad (RF-01)

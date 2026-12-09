@@ -53,6 +53,13 @@ export class Reloj {
     this.volverA = 'reproduciendo';
   }
 
+  /** Lo que el reloj esperaba (la historia «En su día a día») terminó: sigue, o seguirá al reanudar la pausa. */
+  soltarEspera() {
+    if (this.estado === 'pausaUsuario') {
+      if (this.esperaPausada === 'pausaNarracion') this.esperaPausada = null;
+    } else this.continuar();
+  }
+
   /** "Repetir": el reloj espera la narración y luego vuelve a donde estaba. */
   esperarNarracion() {
     this.volverA = this.estado === 'pausaNarracion' ? 'reproduciendo' : this.estado;

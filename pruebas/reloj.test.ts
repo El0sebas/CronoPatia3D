@@ -123,6 +123,19 @@ describe('reloj: estados y eventos de spec §9 (T-21)', () => {
     expect(reloj.estado).toBe('pausaUsuario');
   });
 
+  test('la historia «En su día a día» hace esperar al reloj; si termina durante la pausa, al reanudar sigue andando', () => {
+    const { reloj } = nuevo();
+    reloj.reproducir();
+    reloj.esperarNarracion();
+    reloj.soltarEspera();
+    expect(reloj.estado).toBe('reproduciendo');
+    reloj.esperarNarracion();
+    reloj.pausar();
+    reloj.soltarEspera();
+    reloj.reproducir();
+    expect(reloj.estado).toBe('reproduciendo');
+  });
+
   test('al llegar al final queda terminado', () => {
     const { reloj } = nuevo();
     reloj.irA(aGlobal(linea, 'aguda', 5.9));

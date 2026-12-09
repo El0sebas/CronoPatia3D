@@ -25,6 +25,7 @@ import { conIcono, icono } from './interfaz/iconos';
 import { iniciarGuia } from './interfaz/guia';
 import { pantallaIntro } from './interfaz/intro';
 import { tarjetaSintomas } from './interfaz/sintomas';
+import { duracionHistoria, fraseEn, historiaDe } from './interfaz/vida-diaria';
 import { tarjetaFinal } from './interfaz/final';
 import { VozDiaria } from './narrador/voz-diaria';
 import { controlesLaterales } from './interfaz/lateral';
@@ -74,6 +75,12 @@ export class Simulador {
   private narracion: { n: Narracion; audio: boolean; reloj: ReturnType<typeof crearTemporizador> } | null = null;
   /** Voz de la escena «En su día a día»; nunca a la vez que una narración. */
   private vozDiaria = new VozDiaria();
+  /** Historia «En su día a día» de la etapa del panel: segundo que va, si ya se contó y si se quedó sin voz. */
+  private dia: ReturnType<typeof historiaDe> = null;
+  private tDia = 0;
+  private diaContada = false;
+  private diaAvisada = false;
+  private diaSinVoz = false;
   private vozFinal: HTMLAudioElement | null = null;
 
   constructor(
@@ -188,8 +195,11 @@ export class Simulador {
     verComparar(this.estado.leer().vistaComparada);
     this.quitar.push(this.estado.suscribir((e) => verComparar(e.vistaComparada)));
     const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
-    const sintomas = tarjetaSintomas();
-    let nadaDicho = false;
+    // Cerrar la tarjeta también corta la voz de su historia (y el reloj deja de esperarla).
+    const sintomas = tarjetaSintomas(() => {
+      this.vozDiaria.terminar('corte');
+      this.diaContada = true;
+    });
     let finalMostrado = false;
     let giroTocado = false;
     this.visor.controles.addEventListener('start', () => {
@@ -452,22 +462,49 @@ export class Simulador {
         etiqueta.hidden = true; // la tarjeta de una parte hablaba de la etapa anterior
         infoEtapa.mostrar(etapa);
         chipEtapa.textContent = etapa.nombre;
-        sintomas.mostrar(etapa);
-        // La voz de «En su día a día»; la de «la persona no nota nada» solo la primera vez.
-        const nada = etapa.nivelSintomas === 'ninguno';
-        this.vozDiaria.programar(nada && nadaDicho ? null : `${cargado.opcion.raiz}audio/${enfermedad.id}/dia-${etapa.id}.mp3`);
-        if (nada) nadaDicho = true;
+        // «En su día a día»: la historia de la etapa, que el narrador lee cuando no hay otra narración.
+        this.dia = historiaDe(enfermedad.id, etapa.id);
+        this.tDia = 0;
+        this.diaContada = this.diaAvisada = this.diaSinVoz = false;
+        sintomas.mostrar(etapa, this.dia);
+        this.vozDiaria.programar(this.dia ? `${cargado.opcion.raiz}audio/${enfermedad.id}/dia-${etapa.id}.mp3` : null);
         this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
       }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
       const estadoAhora = this.estado.leer();
+      const conIntro = !!this.elemento.querySelector('.intro');
+      const seguir = estadoAhora.narradorActivo && !this.narracion && !this.preguntaAbierta && !conIntro;
       this.vozDiaria.actualizar(
         paso,
-        estadoAhora.narradorActivo && !this.narracion && !this.preguntaAbierta && this.reloj.estado === 'reproduciendo' && !this.elemento.querySelector('.intro'),
+        { libre: seguir && this.reloj.estado === 'reproduciendo', seguir, pausado: pausaUsuario },
         this.reproductor.volumen,
         this.reproductor.rapidez,
-        (d) => sintomas.mantener(d),
+        {
+          // Como una narración: el reloj espera la historia y el 3D sigue moviéndose.
+          alEmpezar: () => this.reloj.esperarNarracion(),
+          alTerminar: (motivo) => {
+            if (motivo === 'fallo') this.diaSinVoz = true;
+            else this.diaContada = true;
+            this.reloj.soltarEspera();
+          },
+        },
       );
+      // La animación va al ritmo de la voz; sin narrador (o sin audio), a su propio ritmo mientras el reloj anda.
+      const dia = this.dia;
+      const sinVoz = !estadoAhora.narradorActivo || this.diaSinVoz;
+      if (dia) {
+        const fin = duracionHistoria(dia.historia);
+        if (this.vozDiaria.hablando) this.tDia = this.vozDiaria.tiempo;
+        else if (this.diaContada) this.tDia = Math.max(this.tDia, fin);
+        else if (sinVoz && !pausaUsuario && !conIntro) this.tDia += paso;
+        if (!this.diaAvisada && this.tDia >= fin && (this.diaContada || sinVoz)) {
+          this.diaAvisada = true;
+          sintomas.mantener(3);
+        }
+      }
+      sintomas.dibujar(pausaUsuario ? 0 : paso, this.tDia);
+      const textoDia =
+        dia && sintomas.visible && (this.vozDiaria.hablando || (sinVoz && !this.diaAvisada)) ? dia.historia.frases[fraseEn(dia.historia, this.tDia)].texto : null;
       // Final del viaje: tarjeta de cierre, voz de despedida y la cámara que se aleja y gira despacio.
       const terminado = this.reloj.estado === 'terminado';
       if (terminado !== finalMostrado) {
@@ -506,8 +543,8 @@ export class Simulador {
       if (n && !n.audio && segundos >= duracion(n.n)) this.narracion = null;
       narrador.actualizar({
         activo: e.narradorActivo,
-        texto: this.narracion ? (subtituloEn(this.narracion.n, segundos)?.texto ?? null) : null,
-        hablando: !!this.narracion,
+        texto: this.narracion ? (subtituloEn(this.narracion.n, segundos)?.texto ?? null) : textoDia,
+        hablando: !!this.narracion || this.vozDiaria.hablando,
         hayAnterior: !!this.pendientes.ultimaNarracion(this.reloj.tiempo),
       });
       // 7. Calidad: baja sola a básica tras 3 s por debajo de 30 fps, salvo elección manual (RNF-01).
@@ -545,6 +582,7 @@ export class Simulador {
     const audio = this.estado.leer().narradorActivo;
     this.narracion = { n, audio, reloj };
     this.camara.irANarracion(n);
+    if (this.vozDiaria.hablando) this.diaContada = true; // «Repetir» corta la historia
     if (n.camara) {
       this.encuadreActual = n.id;
       this.ponerNivel(this.camara.nivel); // botones, capas y ambiente del nivel nuevo
@@ -575,6 +613,7 @@ export class Simulador {
 
   /** "Saltar": se corta el audio y el reloj sigue (CP-04). */
   private saltarNarracion() {
+    if (this.vozDiaria.hablando) return this.vozDiaria.terminar('corte'); // «Saltar» también salta la historia
     this.reproductor.detener();
     this.mezclador?.narracion(false);
     this.narracion = null;
@@ -584,6 +623,10 @@ export class Simulador {
   /** Cursor y etapas: lo que queda en el punto o después vuelve a estar pendiente (RN-06, RN-08). */
   private saltar(t: number) {
     this.reproductor.detener(); // al saltar no suena nada intermedio (RN-08)
+    if (this.vozDiaria.hablando) {
+      this.vozDiaria.reiniciar(); // la historia de la etapa vuelve a empezar cuando el reloj ande
+      this.tDia = 0;
+    }
     this.mezclador?.narracion(false);
     this.narracion = null;
     this.preguntaAbierta?.cerrar(); // tras irA el reloj ya no espera: cerrar no lo hace avanzar de más

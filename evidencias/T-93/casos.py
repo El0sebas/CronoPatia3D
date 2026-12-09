@@ -17,7 +17,7 @@ with sync_playwright() as p:
     reloj = lambda: pg.locator('.reloj-texto').inner_text()
     def abrir(nombre, modo=False, cerrar_intro=True):
         pg.goto("about:blank")  # si la dirección solo cambia el #, el navegador no recarga
-        pg.goto("http://localhost:5199/#enfermedades"); pg.wait_for_selector(".tarjeta")
+        pg.goto("http://localhost:5199/"); pg.click(".heroe button.principal"); pg.wait_for_selector(".tarjeta")
         pg.evaluate("localStorage.setItem('cronopatia-guia-vista','1')")
         if modo: pg.check("#modo-preguntas")
         pg.click(f".tarjeta:has-text('{nombre}')"); pg.wait_for_selector(".intro", timeout=60000); pg.wait_for_timeout(600)

@@ -1,7 +1,8 @@
 /**
- * Voz de la escena «En su día a día» (y la del final del viaje): suena sola, nunca a la vez que una narración
- * (spec §12). Se programa al cambiar de etapa y espera a que haya 1,2 s seguidos sin narración ni pregunta y con
- * el reloj andando; si empieza una narración, se corta. Cada voz suena una sola vez por visita a la etapa.
+ * Voz de la historia «En su día a día» (RF-19, RN-10). Se comporta como una narración más: empieza cuando no hay
+ * narración ni pregunta y el reloj anda, y mientras habla el reloj la espera (el 3D sigue moviéndose). Nunca suena
+ * a la vez que una narración. Se corta al cambiar de etapa, con «Saltar», al cerrar la tarjeta o al apagar el
+ * narrador; se pausa con el reloj. La animación sigue su `tiempo`, así va al ritmo de la voz.
  */
 export interface AudioSimple {
   play(): Promise<void>;
@@ -9,56 +10,104 @@ export interface AudioSimple {
   volume: number;
   playbackRate: number;
   duration: number;
+  currentTime: number;
   onended: ((ev: Event) => void) | null;
 }
 
-export const ESPERA_VOZ_DIARIA = 1.2; // s sin narración antes de hablar
+export const ESPERA_VOZ_DIARIA = 0.4; // s seguidos sin narración antes de empezar
+
+export type FinVozDiaria = 'fin' | 'corte' | 'fallo';
+export interface AvisosVozDiaria {
+  alEmpezar(): void;
+  alTerminar(motivo: FinVozDiaria): void;
+}
+export interface CondicionesVozDiaria {
+  /** Puede empezar: narrador encendido, sin narración ni pregunta y el reloj andando. */
+  libre: boolean;
+  /** Puede seguir hablando: narrador encendido y sin narración ni pregunta (el reloj está esperándola). */
+  seguir: boolean;
+  /** Pausa de la persona: la voz se detiene y sigue al reanudar. */
+  pausado: boolean;
+}
 
 export class VozDiaria {
   private pendiente: string | null = null;
+  private src: string | null = null;
   private libre = 0;
   private actual: AudioSimple | null = null;
+  private pausada = false;
+  private avisos: AvisosVozDiaria | null = null;
 
   constructor(private crear: (src: string) => AudioSimple = (src) => new Audio(src)) {}
 
-  /** Programa la voz de la etapa nueva (o nada, con null) y corta la que estuviera sonando. */
+  /** Programa la voz de la etapa nueva (o nada, con null) y corta la que estuviera sonando, sin avisar. */
   programar(src: string | null) {
     this.detener();
     this.pendiente = src;
     this.libre = 0;
   }
 
-  /**
-   * Cada fotograma. `puede`: no hay narración, ni pregunta, ni pausa. Devuelve los segundos que va a durar la voz
-   * cuando empieza (para mantener la tarjeta), o null.
-   */
-  actualizar(paso: number, puede: boolean, volumen: number, rapidez: number, alEmpezar?: (duracion: number) => void) {
-    if (!puede) {
-      this.libre = 0;
-      if (this.actual) this.detener();
+  /** Cada fotograma. */
+  actualizar(paso: number, c: CondicionesVozDiaria, volumen: number, rapidez: number, avisos: AvisosVozDiaria) {
+    this.avisos = avisos;
+    const audio = this.actual;
+    if (audio) {
+      if (!c.seguir) return this.terminar('corte');
+      audio.volume = volumen;
+      audio.playbackRate = rapidez;
+      if (c.pausado !== this.pausada) {
+        this.pausada = c.pausado;
+        if (c.pausado) audio.pause();
+        else void audio.play().catch(() => this.terminar('fallo'));
+      }
       return;
     }
-    if (!this.pendiente) return;
+    if (!this.pendiente || !c.libre) {
+      this.libre = 0;
+      return;
+    }
     this.libre += paso;
     if (this.libre < ESPERA_VOZ_DIARIA) return;
-    const audio = this.crear(this.pendiente);
+    const nuevo = this.crear(this.pendiente);
+    this.src = this.pendiente;
     this.pendiente = null;
-    audio.volume = volumen;
-    audio.playbackRate = rapidez;
-    audio.onended = () => this.actual === audio && (this.actual = null);
-    this.actual = audio;
-    void audio.play().then(
-      () => alEmpezar?.((Number.isFinite(audio.duration) ? audio.duration : 6) / rapidez),
-      () => this.actual === audio && (this.actual = null), // bloqueada o sin archivo: no pasa nada
-    );
+    nuevo.volume = volumen;
+    nuevo.playbackRate = rapidez;
+    nuevo.onended = () => this.actual === nuevo && this.terminar('fin');
+    this.actual = nuevo;
+    this.pausada = false;
+    avisos.alEmpezar();
+    void nuevo.play().catch(() => this.actual === nuevo && this.terminar('fallo')); // sin archivo o bloqueada
   }
 
   get hablando() {
     return !!this.actual;
   }
 
+  /** Segundo de la voz (para la animación y los subtítulos). */
+  get tiempo() {
+    return this.actual?.currentTime ?? 0;
+  }
+
+  /** Corta la voz y avisa (el reloj deja de esperarla). */
+  terminar(motivo: FinVozDiaria = 'corte') {
+    if (!this.actual) return;
+    this.actual.pause();
+    this.actual = null;
+    this.avisos?.alTerminar(motivo);
+  }
+
+  /** Corta la voz sin avisar: empezó una narración (que ya hace esperar al reloj) o se cierra el simulador. */
   detener() {
     this.actual?.pause();
     this.actual = null;
+  }
+
+  /** Salto dentro de la etapa: si estaba hablando, la historia vuelve a empezar cuando el reloj ande. */
+  reiniciar() {
+    if (!this.actual) return;
+    this.detener();
+    this.pendiente = this.src;
+    this.libre = 0;
   }
 }

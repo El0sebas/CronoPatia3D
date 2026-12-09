@@ -94,6 +94,13 @@ Con la receta de prueba, las cinco capas pesan 1,25 MB con Draco (10,6 MB sin é
 blender -b -P herramientas/blender/imagen-tarjeta.py -- tarjeta.jpg organo.glb --lesion arteria_interventricular_anterior
 ```
 
+**Un solo mundo** (`organo-aterosclerosis.py` y `arteria.py`): la cámara no cambia de modelo entre niveles; todo el cuerpo se ve siempre y la cámara se acerca al lugar. El script arma `organo.glb` con el corazón (bajo el nodo `latido`, con el clip `latir`), los parches `zona_infarto` y `cicatriz` sobre la pared del ventrículo izquierdo, y el **tramo de arteria en corte** del nivel tejido (`arteria.py`: íntima, media, adventicia, estría, placa, coágulo, camino de la sangre y clip `pulso`) a escala real dentro de la arteria descendente anterior, en el primer lugar que se ve desde fuera sin que lo tape la orejuela. Escribe los encuadres del órgano y del tejido; `herramientas/sesion/mundo-aterosclerosis.py` los pasa al JSON. Desde lejos se ve el cuerpo entero; al acercarse, el cuerpo queda como una silueta tenue.
+
+```bash
+blender -b -P herramientas/blender/organo-aterosclerosis.py -- Z-Anatomy/Startup.blend public/datos/estructuras.json organo.glb encuadres.json
+python3 herramientas/sesion/mundo-aterosclerosis.py public/datos/enfermedades/aterosclerosis-iam.json encuadres.json
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.
@@ -130,6 +137,7 @@ Cada sección se completa en la tarea que construye el módulo.
 ## Presentación
 
 - **Fecha de presentación:** por definir.
+- **Mínimo aceptable (T-77, spec §2):** aplicado. Decisión del responsable (Sebastian Madrigal Torres) del 2026-12-08, registrada por la IA a pedido suyo: se entrega **aterosclerosis completa** (cuerpo, órgano y tejido) y **cáncer de pulmón, diabetes tipo 2 y tuberculosis sin el nivel tejido** (solo cuerpo y órgano). Es el único recorte; los demás requisitos se mantienen.
 - **Equipo de referencia** (portátil de la presentación, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
   - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.
   - **Consejo:** el portátil tiene dos gráficas. Para que Chrome use la NVIDIA también con el proyector: *Configuración → Sistema → Pantalla → Gráficos → Google Chrome → Alto rendimiento*.

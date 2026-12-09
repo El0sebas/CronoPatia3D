@@ -2046,7 +2046,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-93 Casos de prueba manuales | IA (asistente) | Pendiente | — |
 | T-94 Revisión del historial de verificación | Sebastian Madrigal Torres | Pendiente | — |
 | T-95 Enlaces de fuentes | IA (asistente) | Pendiente | — |
-| T-96 Ruta de nuevas enfermedades | IA (asistente) | Pendiente | — |
+| T-96 Ruta de nuevas enfermedades | IA (asistente) | Completada | Enfermedad de prueba desde la plantilla en copia temporal: pasa el validador, aparece en el menú y carga con vite build y vite preview sin cambiar el código; no se subió (evidencias/T-96/) |
 | T-97 Ensayo de la presentación | Sebastian Madrigal Torres | Pendiente | — |
 | T-98 README final | IA (asistente) | Pendiente | — |
 | T-99 Créditos y licencias completos | IA (asistente) | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 89 de 101
+- **Tareas completadas:** 90 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-92. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-96. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

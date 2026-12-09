@@ -898,12 +898,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 2.4,
+          "hasta": 2.48,
           "texto": "Esta es una arteria coronaria sana."
         },
         {
-          "desde": 2.65,
-          "hasta": 9.45,
+          "desde": 2.73,
+          "hasta": 9.12,
           "texto": "Su pared tiene tres capas, y la sangre pasa sin obstáculos llevando oxígeno al músculo del corazón."
         }
       ]
@@ -916,12 +916,12 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.6,
+          "hasta": 4.63,
           "texto": "Aproximadamente en la segunda década aparecen las estrías grasas."
         },
         {
-          "desde": 3.85,
-          "hasta": 11.05,
+          "desde": 4.88,
+          "hasta": 11.77,
           "texto": "Grasas y células se acumulan en la capa interna de la arteria, la íntima. Todavía no producen síntomas."
         }
       ]
@@ -934,17 +934,17 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.4,
+          "hasta": 6.49,
           "texto": "Desde la tercera década, en algunos puntos se forma una placa cubierta por una capa fibromuscular."
         },
         {
-          "desde": 6.65,
-          "hasta": 9.85,
+          "desde": 6.74,
+          "hasta": 9.6,
           "texto": "Con los años crece y estrecha la arteria."
         },
         {
-          "desde": 10.1,
-          "hasta": 20.9,
+          "desde": 9.85,
+          "hasta": 20.04,
           "texto": "Según el NHLBI, algunas personas no notan nada hasta que la placa causa un problema grave.",
           "voz": "Según el Instituto Nacional del Corazón, los Pulmones y la Sangre de Estados Unidos, algunas personas no notan nada hasta que la placa causa un problema grave."
         }
@@ -958,17 +958,17 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.2,
+          "hasta": 3.22,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.45,
-          "hasta": 9.45,
+          "desde": 3.47,
+          "hasta": 9.64,
           "texto": "La placa se rompe y sobre ella se forma un coágulo que bloquea la arteria."
         },
         {
-          "desde": 9.7,
-          "hasta": 17.3,
+          "desde": 9.89,
+          "hasta": 16.22,
           "texto": "El músculo deja de recibir oxígeno, y a los 10–15 minutos ya hay cambios en sus células.",
           "voz": "El músculo deja de recibir oxígeno, y a los diez o quince minutos ya hay cambios en sus células."
         }
@@ -982,18 +982,18 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 7.6,
+          "hasta": 6.93,
           "texto": "Puede ocurrir: si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir."
         },
         {
-          "desde": 7.85,
-          "hasta": 9.85,
+          "desde": 7.18,
+          "hasta": 8.86,
           "texto": "Es el infarto de miocardio.",
           "voz": "Es el infarto de miocardio."
         },
         {
-          "desde": 10.1,
-          "hasta": 14.5,
+          "desde": 9.11,
+          "hasta": 13.51,
           "texto": "La lesión avanza durante varias horas. Por eso cada minuto cuenta."
         }
       ]
@@ -1006,13 +1006,13 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 10.0,
+          "hasta": 8.63,
           "texto": "Puede ocurrir tras un infarto: el músculo dañado se reemplaza poco a poco por una cicatriz, que se completa a los 2 o 3 meses.",
           "voz": "Puede ocurrir tras un infarto: el músculo dañado se reemplaza poco a poco por una cicatriz, que se completa a los dos o tres meses."
         },
         {
-          "desde": 10.25,
-          "hasta": 14.25,
+          "desde": 8.88,
+          "hasta": 13.85,
           "texto": "Muchas personas retoman sus actividades normales en unas pocas semanas."
         }
       ]

@@ -2023,7 +2023,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-70 Modelos de cuerpo y órgano | IA (asistente) | Pendiente | — |
 | T-71 Modelo de tejido y animaciones | IA (asistente) | Pendiente | — |
 | T-72 Efectos y sonidos de aterosclerosis | IA (asistente) | Pendiente | — |
-| T-73 Voces de aterosclerosis | IA (asistente) | Pendiente | — |
+| T-73 Voces de aterosclerosis | IA (asistente) | Completada | evidencias/T-73/salida.txt: los 6 MP3 de aterosclerosis (n1–n6, de 9,2 a 20,1 s, 625 KB en total) en public/audio/aterosclerosis-iam/ y los tiempos de sus subtítulos escritos en el JSON; el script no da avisos (coinciden con el audio ± 250 ms y ninguno pasa de 30 s) |
 | T-74 Escuchar los audios de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
 | T-75 Verificar las citas de aterosclerosis | Sebastian Madrigal Torres | Pendiente | — |
 | T-76 Aprobar la prueba vertical | Sebastian Madrigal Torres | Pendiente | — |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 67 de 101
+- **Tareas completadas:** 68 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-69. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-73. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

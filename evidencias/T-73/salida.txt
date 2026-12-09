@@ -1,0 +1,7 @@
+n1: public/audio/aterosclerosis-iam/n1.mp3 · 9.20 s · segmentos 0.00–2.48, 2.73–9.12
+n2: public/audio/aterosclerosis-iam/n2.mp3 · 11.83 s · segmentos 0.00–4.63, 4.88–11.77
+n3: public/audio/aterosclerosis-iam/n3.mp3 · 20.11 s · segmentos 0.00–6.49, 6.74–9.60, 9.85–20.04
+n4: public/audio/aterosclerosis-iam/n4.mp3 · 16.27 s · segmentos 0.00–3.22, 3.47–9.64, 9.89–16.22
+n5: public/audio/aterosclerosis-iam/n5.mp3 · 13.58 s · segmentos 0.00–6.93, 7.18–8.86, 9.11–13.51
+n6: public/audio/aterosclerosis-iam/n6.mp3 · 13.92 s · segmentos 0.00–8.63, 8.88–13.85
+Tiempos escritos en public/datos/enfermedades/aterosclerosis-iam.json

@@ -123,7 +123,7 @@ def main() -> int:
     problemas = 0
     for n in narraciones:
         pcm, frecuencia, tiempos = armar(voz, n)
-        destino = a.carpeta_audio / n["audio"]
+        destino = a.carpeta_audio / Path(n["audio"]).name  # en el JSON la ruta va desde public/
         a_mp3(pcm, frecuencia, destino)
         for segmento, (desde, hasta) in zip(n["subtitulos"], tiempos):
             segmento["desde"], segmento["hasta"] = desde, hasta

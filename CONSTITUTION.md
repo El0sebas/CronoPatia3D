@@ -78,7 +78,7 @@ El proyecto **NO** debe:
 
 ## 7. Licencias
 
-- **Alcance y permitidas:** estas reglas valen para los recursos que van dentro de la app; las herramientas no cuentan (Piper es GPL-3.0, pero esa licencia no se aplica al audio que genera). Se permiten CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, MIT y Apache-2.0. Un recurso ND solo se usa sin modificarlo.
+- **Alcance y permitidas:** estas reglas valen para los recursos que van dentro de la app; las herramientas no cuentan (Piper es GPL-3.0, pero esa licencia no se aplica al audio que genera). Se permiten CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, MIT, Apache-2.0 y, solo para tipografías, SIL Open Font License 1.1 (OFL), que exige incluir su licencia junto a la fuente. Un recurso ND solo se usa sin modificarlo.
 - **Inventario:** cada recurso se registra en `public/datos/creditos.json` con autor, licencia, enlace y cambios hechos, y se muestra en la pantalla de créditos. Un recurso BY-SA modificado conserva su licencia, y un recurso derivado de otro cita a ambos. Los recursos concretos se eligen en el spec.
 
 ## 8. Seguridad y privacidad
@@ -116,7 +116,7 @@ El proyecto **NO** debe:
 | 1.1 | 2026-12-06 | Mejora: roles, jerarquía y qué va en cada documento, licencias, contenido médico escrito por la IA con cita por dato, voces sintéticas, repositorio privado | Sebastian Madrigal Torres |
 | 1.2 | 2026-12-06 | Mejora: Node.js, npm, Python y git como herramientas permitidas; pruebas de Vitest solo para reglas que son lógica de la app | Sebastian Madrigal Torres |
 | 1.3 | 2026-12-06 | Mejora: `@types/three` como dependencia de desarrollo | Sebastian Madrigal Torres |
-| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir) | Sebastian Madrigal Torres |
+| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir). Ajuste del 2026-12-09, sin cambio de versión por decisión del responsable: OFL 1.1 permitida solo para tipografías | Sebastian Madrigal Torres |
 
 ## 12. Checklist de aprobación
 

@@ -64,7 +64,7 @@ Aplicación web educativa e inmersiva con un cuerpo humano 3D animado y una lín
 ## 5. Tecnologías, recursos y arquitectura
 
 - **Tecnologías:** las de la constitución §3.
-- **Recursos:** modelo anatómico Z-Anatomy (CC BY-SA 4.0), con atribución también a BodyParts3D (CC BY-SA 2.1 Japón), del que deriva; voz sintética `es_MX-claude-high` de Piper (Apache-2.0), con un tono más alegre. Los modelos del nivel tejido, las animaciones, el sonido y las imágenes de las tarjetas los produce el proyecto.
+- **Recursos:** modelo anatómico Z-Anatomy (CC BY-SA 4.0), con atribución también a BodyParts3D (CC BY-SA 2.1 Japón), del que deriva; voz sintética `es_MX-claude-high` de Piper (Apache-2.0), con un tono más alegre. Tipografías Fredoka y Nunito (SIL OFL 1.1), servidas desde la app para que funcionen sin internet. Los modelos del nivel tejido, las animaciones, el sonido y las imágenes de las tarjetas los produce el proyecto.
 - **Arquitectura:** aplicación de una sola página, modular y dirigida por datos. Cada enfermedad es un archivo de datos con sus modelos y audios; el motor es el mismo para todas.
 
 ## 6. Estructura inicial de carpetas
@@ -283,4 +283,4 @@ Las cuatro enfermedades son el alcance de esta versión. Más adelante se pueden
 |---|---|---|---|
 | 1.0 | 2026-12-03 | Versión inicial: cuatro enfermedades, línea de tiempo y narrador | Sebastian Madrigal Torres |
 | 1.1 | 2026-12-06 | Mejora: tiempo por fases, animación, sonido, medidor de síntomas, vista sano vs. enfermo, modo preguntas, glosario, citas verificadas, presentación sin internet y ruta para nuevas enfermedades | Sebastian Madrigal Torres |
-| 1.2 | 2026-12-09 | Mejora pedida por el responsable tras ver el avance: interfaz más amena para cualquier persona. Portada (RF-16), bienvenida con voz (RF-17), guía de uso (RF-18), «Así se siente» (RF-19), botones del final "Ver otra vez" y "Elegir otra enfermedad" (RF-04), estilo claro y voz alegre (RNF-06), Ajustes en un cajón sobre el 3D y pantalla completa con botón (§10). Impacto: plan §5, §6, §8, §9 y §16; CA-01, CA-07, CA-11, CA-19 y CP-01 amplían lo que comprueban, sin cambiar sus IDs | Sebastian Madrigal Torres |
+| 1.2 | 2026-12-09 | Mejora pedida por el responsable tras ver el avance: interfaz más amena para cualquier persona. Portada (RF-16), bienvenida con voz (RF-17), guía de uso (RF-18), «Así se siente» (RF-19), botones del final "Ver otra vez" y "Elegir otra enfermedad" (RF-04), estilo claro, tipografías Fredoka y Nunito (§5) y voz alegre (RNF-06), Ajustes en un cajón sobre el 3D y pantalla completa con botón (§10). Impacto: plan §5, §6, §8, §9 y §16; CA-01, CA-07, CA-11, CA-19 y CP-01 amplían lo que comprueban, sin cambiar sus IDs | Sebastian Madrigal Torres |

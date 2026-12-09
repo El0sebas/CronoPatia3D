@@ -34,11 +34,11 @@
     {
       "id": "cuerpo",
       "modelos": [
-        "modelos/tuberculosis/cuerpo-piel.glb",
-        "modelos/tuberculosis/cuerpo-musculos.glb",
-        "modelos/tuberculosis/cuerpo-esqueleto.glb",
-        "modelos/tuberculosis/cuerpo-organos.glb",
-        "modelos/tuberculosis/cuerpo-vasos.glb"
+        "modelos/cancer-pulmon/cuerpo-piel.glb",
+        "modelos/cancer-pulmon/cuerpo-musculos.glb",
+        "modelos/cancer-pulmon/cuerpo-esqueleto.glb",
+        "modelos/cancer-pulmon/cuerpo-organos.glb",
+        "modelos/cancer-pulmon/cuerpo-vasos.glb"
       ],
       "camara": {
         "posicion": [
@@ -71,14 +71,14 @@
       ],
       "camara": {
         "posicion": [
-          -0.25,
-          1.42,
-          0.45
+          -0.2047,
+          1.3803,
+          0.4146
         ],
         "objetivo": [
-          -0.07,
-          1.38,
-          0
+          -0.0177,
+          1.3179,
+          -0.0011
         ]
       },
       "capasIniciales": [
@@ -92,7 +92,131 @@
       ]
     }
   ],
-  "efectos": [],
+  "efectos": [
+    {
+      "clave": "respirar",
+      "nodo": "respirar",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": "respiracion.ritmo",
+      "parametros": {
+        "clip": "respirar"
+      }
+    },
+    {
+      "clave": "microbios_aire",
+      "nodo": "aire",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "aire",
+        "color": "#c8f7a8",
+        "cantidadMax": 30,
+        "velocidad": 0.2,
+        "tamano": 0.6
+      }
+    },
+    {
+      "clave": "granuloma",
+      "nodo": "granuloma",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "lesion_activa",
+      "nodo": "lesion_activa",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "cavidad",
+      "nodo": "cavidad",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "lesion_opaca",
+      "nodo": "lesion_activa",
+      "tipo": "opacidad",
+      "inicial": 1
+    },
+    {
+      "clave": "ganglios",
+      "nodo": "ganglios_traqueobronquiales_inferiores",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "ganglios_color",
+      "nodo": "ganglios_traqueobronquiales_inferiores",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8e5bd0"
+      }
+    },
+    {
+      "clave": "miliar",
+      "nodo": "miliar",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "foco_cerebro",
+      "nodo": "foco_cerebro",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "foco_rinon",
+      "nodo": "foco_rinon",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "foco_columna",
+      "nodo": "foco_columna",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "microbios_cerebro",
+      "nodo": "sangre_cerebro",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "sangre_cerebro",
+        "color": "#c8f7a8",
+        "cantidadMax": 24,
+        "velocidad": 0.1
+      }
+    },
+    {
+      "clave": "microbios_rinon",
+      "nodo": "sangre_rinon",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "sangre_rinon",
+        "color": "#c8f7a8",
+        "cantidadMax": 24,
+        "velocidad": 0.1
+      }
+    }
+  ],
   "sonidos": [
     {
       "id": "latido",
@@ -172,7 +296,21 @@
       "estructuras": [
         "lobulo_superior_pulmon_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "microbios_aire": 1,
+        "granuloma": 0,
+        "lesion_activa": 0,
+        "cavidad": 0,
+        "lesion_opaca": 1,
+        "ganglios": 0,
+        "ganglios_color": 0,
+        "miliar": 0,
+        "foco_cerebro": 0,
+        "foco_rinon": 0,
+        "foco_columna": 0,
+        "microbios_cerebro": 0,
+        "microbios_rinon": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
         "latido.ritmo": 70
@@ -263,7 +401,21 @@
         "lobulo_superior_pulmon_derecho",
         "ganglios_traqueobronquiales_inferiores"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "microbios_aire": 0,
+        "granuloma": 1,
+        "lesion_activa": 0,
+        "cavidad": 0,
+        "lesion_opaca": 1,
+        "ganglios": 0.4,
+        "ganglios_color": 0.3,
+        "miliar": 0,
+        "foco_cerebro": 0,
+        "foco_rinon": 0,
+        "foco_columna": 0,
+        "microbios_cerebro": 0,
+        "microbios_rinon": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
         "latido.ritmo": 70
@@ -395,7 +547,21 @@
       "estructuras": [
         "lobulo_superior_pulmon_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "microbios_aire": 0,
+        "granuloma": 1,
+        "lesion_activa": 1,
+        "cavidad": 0,
+        "lesion_opaca": 1,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "miliar": 0,
+        "foco_cerebro": 0,
+        "foco_rinon": 0,
+        "foco_columna": 0,
+        "microbios_cerebro": 0,
+        "microbios_rinon": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 20,
         "latido.ritmo": 84
@@ -550,7 +716,21 @@
       "estructuras": [
         "lobulo_superior_pulmon_derecho"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "microbios_aire": 0,
+        "granuloma": 1,
+        "lesion_activa": 1,
+        "cavidad": 1,
+        "lesion_opaca": 0.35,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "miliar": 0,
+        "foco_cerebro": 0,
+        "foco_rinon": 0,
+        "foco_columna": 0,
+        "microbios_cerebro": 0,
+        "microbios_rinon": 0
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 24,
         "latido.ritmo": 90
@@ -682,7 +862,21 @@
         "rinones",
         "columna_vertebral"
       ],
-      "estadoVisual": {},
+      "estadoVisual": {
+        "microbios_aire": 0,
+        "granuloma": 1,
+        "lesion_activa": 1,
+        "cavidad": 1,
+        "lesion_opaca": 0.35,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "miliar": 1,
+        "foco_cerebro": 1,
+        "foco_rinon": 1,
+        "foco_columna": 1,
+        "microbios_cerebro": 0.7,
+        "microbios_rinon": 0.7
+      },
       "estadoSonoro": {
         "respiracion.ritmo": 24,
         "latido.ritmo": 92
@@ -804,15 +998,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 5.2,
+          "hasta": 4.88,
           "texto": "Una persona con tuberculosis activa tose y los microbios quedan en el aire."
         },
         {
-          "desde": 5.45,
-          "hasta": 11.05,
+          "desde": 5.13,
+          "hasta": 10.82,
           "texto": "Quien los respira puede infectarse: llegan hasta los alvéolos, en lo profundo del pulmón."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0971,
+          1.44,
+          0.2243
+        ],
+        "objetivo": [
+          -0.0284,
+          1.4171,
+          -0.0045
+        ]
+      }
     },
     {
       "id": "n2",
@@ -822,16 +1029,29 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.0,
+          "hasta": 5.4,
           "texto": "En 2 a 8 semanas, el sistema inmunitario rodea a los microbios y los encierra.",
           "voz": "En dos a ocho semanas, el sistema inmunitario rodea a los microbios y los encierra."
         },
         {
-          "desde": 6.25,
-          "hasta": 10.25,
+          "desde": 5.65,
+          "hasta": 10.18,
           "texto": "Es la tuberculosis inactiva: no hay síntomas ni se contagia."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0961,
+          1.4044,
+          0.0979
+        ],
+        "objetivo": [
+          -0.0474,
+          1.3882,
+          -0.0105
+        ]
+      }
     },
     {
       "id": "n3",
@@ -841,20 +1061,33 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 3.2,
+          "hasta": 3.24,
           "texto": "Puede ocurrir; no sucede en todas las personas."
         },
         {
-          "desde": 3.45,
-          "hasta": 10.25,
+          "desde": 3.49,
+          "hasta": 10.47,
           "texto": "Si el sistema inmunitario ya no puede contener a los microbios, se multiplican: es la enfermedad activa."
         },
         {
-          "desde": 10.5,
-          "hasta": 14.5,
+          "desde": 10.72,
+          "hasta": 14.4,
           "texto": "Hay tos de semanas, fiebre y sudor por la noche."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0961,
+          1.4044,
+          0.0979
+        ],
+        "objetivo": [
+          -0.0474,
+          1.3882,
+          -0.0105
+        ]
+      }
     },
     {
       "id": "n4",
@@ -864,15 +1097,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 6.0,
+          "hasta": 6.15,
           "texto": "Puede ocurrir: una zona del pulmón se deshace y deja una cavidad llena de bacterias."
         },
         {
-          "desde": 6.25,
-          "hasta": 9.85,
+          "desde": 6.4,
+          "hasta": 10.26,
           "texto": "Al toser, salen al aire: la persona contagia más."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0961,
+          1.4044,
+          0.0979
+        ],
+        "objetivo": [
+          -0.0474,
+          1.3882,
+          -0.0105
+        ]
+      }
     },
     {
       "id": "n5",
@@ -882,15 +1128,28 @@
       "subtitulos": [
         {
           "desde": 0.0,
-          "hasta": 8.4,
+          "hasta": 8.03,
           "texto": "Puede ocurrir: por la sangre, los microbios llegan a otras partes del cuerpo, como el cerebro, los riñones o la columna."
         },
         {
-          "desde": 8.65,
-          "hasta": 11.85,
+          "desde": 8.28,
+          "hasta": 12.19,
           "texto": "Sin tratamiento, la tuberculosis activa puede ser mortal."
         }
-      ]
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.36,
+          1.35
+        ],
+        "objetivo": [
+          0,
+          1.36,
+          0
+        ]
+      }
     }
   ],
   "preguntas": [

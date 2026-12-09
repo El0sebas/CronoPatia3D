@@ -1,0 +1,18 @@
+[  7.6 s] cargada: Primeras semanas · 0 semanas · Reproducir · nivel Cuerpo · panel «Contagio»
+[ 11.1 s] cambio: Primeras semanas · 0 semanas · Pausar · nivel Órgano · panel «Contagio» · «Una persona con tuberculosis activa tose y los microbios que»
+[ 22.5 s] cambio: Primeras semanas · 0,2 semanas · Pausar · nivel Órgano · panel «Contagio»
+[ 27.2 s] cambio: Primeras semanas · 2 semanas · Pausar · nivel Órgano · panel «Contagio» · PREGUNTA «Los microbios quedaron encerrados en el pulmón. ¿Crees que la persona puede contagiar a otros?»
+[ 32.6 s] cambio: Primeras semanas · 2 semanas · Pausar · nivel Órgano · panel «Infección latente» · «En 2 a 8 semanas, el sistema inmunitario rodea a los microbi»
+[ 42.9 s] cambio: Primeras semanas · 2,2 semanas · Pausar · nivel Órgano · panel «Infección latente»
+[ 59.2 s] cambio: Meses después · 0 meses · Reproducir · nivel Órgano · panel «Infección latente» · aviso «Cambio de escala: ahora 1 s = 1 mes»
+[ 65.1 s] cambio: Meses después · 0 meses · Pausar · nivel Órgano · panel «Infección latente» · PREGUNTA «¿Cuántas personas infectadas crees que llegan a enfermar si no se tratan?»
+[ 70.5 s] cambio: Meses después · 0 meses · Pausar · nivel Órgano · panel «Enfermedad activa» · «Puede ocurrir; no sucede en todas las personas.»
+[ 85.0 s] cambio: Meses después · 0,2 meses · Pausar · nivel Órgano · panel «Enfermedad activa»
+[100.2 s] cambio: Meses después · 10 meses · Pausar · nivel Órgano · panel «Enfermedad activa» · PREGUNTA «Se formó una cavidad llena de bacterias en el pulmón. ¿Qué crees que pasa al toser?»
+[105.7 s] cambio: Meses después · 10 meses · Pausar · nivel Órgano · panel «Cavidades en el pulmón» · «Puede ocurrir: una zona del pulmón se deshace y deja una cav»
+[116.0 s] cambio: Meses después · 10 meses · Pausar · nivel Órgano · panel «Cavidades en el pulmón»
+[127.2 s] cambio: Meses después · 18 meses · Pausar · nivel Cuerpo · panel «Diseminación» · «Puede ocurrir: por la sangre, los microbios llegan a otras p»
+[140.0 s] cambio: Meses después · 19 meses · Pausar · nivel Cuerpo · panel «Diseminación»
+[146.8 s] cambio: Meses después · 24 meses · Reproducir · nivel Cuerpo · panel «Diseminación» · FIN
+[148.2 s] terminó: Meses después · 24 meses · Reproducir · nivel Cuerpo · panel «Diseminación» · FIN
+errores: ninguno

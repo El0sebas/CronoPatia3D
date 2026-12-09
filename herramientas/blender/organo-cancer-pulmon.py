@@ -231,4 +231,5 @@ def main():
     print(f"  encuadres: {json.dumps(encuadres)}")
 
 
-main()
+if __name__ == "__main__":
+    main()

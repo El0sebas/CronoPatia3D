@@ -19,5 +19,12 @@
     "resumen": "Cómo la glucosa sube poco a poco durante años y, si sigue alta, cómo puede dañar los ojos, los riñones y los nervios.",
     "imagen": "modelos/diabetes-2/tarjeta.jpg",
     "archivo": "enfermedades/diabetes-2.json"
+  },
+  {
+    "id": "tuberculosis",
+    "nombre": "Tuberculosis pulmonar",
+    "resumen": "Cómo un microbio que se respira puede quedar encerrado en el pulmón durante años y, si se activa, cómo daña el pulmón y se disemina.",
+    "imagen": "modelos/tuberculosis/tarjeta.jpg",
+    "archivo": "enfermedades/tuberculosis.json"
   }
 ]

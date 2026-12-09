@@ -34,6 +34,9 @@ const TINTE: [RegExp, string][] = [
   [/^(traquea|bronquio)/, '#f1d9d4'],
   [/^(tumor|met_)/, '#f2d27a'],
   [/^ulcera/, '#b3261e'],
+  [/^(granuloma|miliar|foco_)/, '#f3ead2'],
+  [/^lesion_activa/, '#d9c27a'],
+  [/^cavidad/, '#3a1418'],
 ];
 
 /** Agrega al material un brillo en los bordes (efecto Fresnel) que no toca su color emisivo de resaltado. */

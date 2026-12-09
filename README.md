@@ -117,6 +117,13 @@ blender -b -P herramientas/blender/organo-diabetes-2.py -- Z-Anatomy/Startup.ble
 python3 herramientas/sesion/efectos-diabetes-2.py public/datos/enfermedades/diabetes-2.json encuadres.json
 ```
 
+**Tuberculosis** (mínimo aceptable, sin tejido): reutiliza el cuerpo de cáncer de pulmón (`modelos/cancer-pulmon/cuerpo-*.glb`) para no duplicar archivos. `organo-tuberculosis.py` toma las piezas de `organo-cancer-pulmon.py` y agrega el granuloma, la lesión activa, la cavidad, los nódulos miliares, los focos fuera del pulmón y los caminos del aire y de la sangre. `efectos-tuberculosis.py` pasa modelos, efectos y encuadres al JSON.
+
+```bash
+blender -b -P herramientas/blender/organo-tuberculosis.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/organo-cancer-pulmon.json organo.glb encuadres.json
+python3 herramientas/sesion/efectos-tuberculosis.py public/datos/enfermedades/tuberculosis.json encuadres.json
+```
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

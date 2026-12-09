@@ -1,0 +1,39 @@
+== cuerpo-piel.glb
+tamaño (m): [0.655, 1.699, 0.256]
+   piel (17060 vértices)
+errores: ninguno
+== cuerpo-musculos.glb
+tamaño (m): [0.671, 1.701, 0.269]
+   musculos001 (78572 vértices)
+   musculos001_1 (16794 vértices)
+errores: ninguno
+== cuerpo-esqueleto.glb
+tamaño (m): [0.669, 1.696, 0.25]
+   esqueleto001 (67163 vértices)
+   esqueleto001_1 (15340 vértices)
+   esqueleto001_2 (3758 vértices)
+   esqueleto001_3 (1441 vértices)
+   esqueleto001_4 (775 vértices)
+   esqueleto001_5 (587 vértices)
+   esqueleto001_6 (351 vértices)
+   esqueleto001_7 (22 vértices)
+errores: ninguno
+== cuerpo-organos.glb
+tamaño (m): [0.262, 0.266, 0.187]
+   corazon (11191 vértices)
+   pulmon_derecho001 (193 vértices)
+   pulmon_derecho001_1 (555 vértices)
+   pulmon_derecho001_2 (436 vértices)
+   pulmon_derecho001_3 (269 vértices)
+   pulmon_derecho001_4 (104 vértices)
+   pulmon_derecho001_5 (148 vértices)
+   pulmon_izquierdo001 (172 vértices)
+   pulmon_izquierdo001_1 (352 vértices)
+   pulmon_izquierdo001_2 (321 vértices)
+   pulmon_izquierdo001_3 (242 vértices)
+   pulmon_izquierdo001_4 (268 vértices)
+errores: ninguno
+== cuerpo-vasos.glb
+tamaño (m): [0.042, 0.368, 0.094]
+   aorta (2236 vértices)
+errores: ninguno

@@ -1,0 +1,13 @@
+/tmp/cuerpo-draco/cuerpo-piel.glb: 0.08 MB · 1 nodos · 17060 vértices · 36 s
+    piel                       17060 vértices
+/tmp/cuerpo-draco/cuerpo-musculos.glb: 0.57 MB · 1 nodos · 87964 vértices · 33 s
+    musculos                   87964 vértices
+/tmp/cuerpo-draco/cuerpo-esqueleto.glb: 0.49 MB · 1 nodos · 75454 vértices · 11 s
+    esqueleto                  75454 vértices
+/tmp/cuerpo-draco/cuerpo-organos.glb: 0.09 MB · 3 nodos · 13812 vértices · 0 s
+    corazon                    11193 vértices
+    pulmon_izquierdo            1148 vértices
+    pulmon_derecho              1471 vértices
+/tmp/cuerpo-draco/cuerpo-vasos.glb: 0.01 MB · 1 nodos · 2064 vértices · 0 s
+    aorta                       2064 vértices
+Total: 1.25 MB con Draco

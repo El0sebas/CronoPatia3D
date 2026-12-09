@@ -80,6 +80,14 @@ Los scripts también corren con el módulo `bpy` 5.2 de pip (`python script.py �
 blender -b -P herramientas/blender/recortar-renombrar.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/prueba-corazon.json corazon.glb --draco
 ```
 
+**Capas del cuerpo** (`capas-cuerpo.py`, T-64): arma un GLB por capa (`cuerpo-<capa>.glb`) según una receta (`listas/cuerpo-*.json`). Cada nodo une piezas de Z-Anatomy (por nombre o por colección) o es una **envolvente**: Z-Anatomy no trae piel, así que la piel se genera rellenando con vóxeles el volumen de músculos y huesos y suavizándolo. Cada nodo se simplifica con `proporcion`, lleva el color de su capa (RNF-06) y queda en coordenadas del mundo para que las capas encajen. Al final comprueba que cada archivo pesa ≤ 10 MB y que el total cabe en el presupuesto.
+
+```bash
+blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/cuerpo-prueba.json salida/ --draco
+```
+
+Con la receta de prueba, las cinco capas pesan 1,25 MB con Draco (10,6 MB sin él).
+
 ### Medir el portátil de la presentación (T-05)
 
 1. Conecta el cargador del portátil.

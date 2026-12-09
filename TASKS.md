@@ -2014,7 +2014,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 | T-61 Integración completa | IA (asistente) | Completada | evidencias/T-61/recorrido-completo.mp4 y recorrido.txt: la enfermedad de ejemplo se recorre de principio a fin con voz y preguntas (n1, pregunta p1, cambio de escala, n2 con encuadre en tejido, final) sin errores; CP-16: con la pestaña oculta 5 s queda en pausa sin avanzar; CP-15: cambiar de enfermedad con una pregunta abierta la cierra y carga desde cero con un solo lienzo |
 | T-62 Script de voces | IA (asistente) | Completada | evidencias/T-62: con la narración de ejemplo, n1.mp3 (5,51 s; segmentos 0,00–3,34 y 3,59–5,45) y n2.mp3 (4,88 s) coinciden con los tiempos escritos en el JSON; ffmpeg encuentra el silencio entre segmentos donde dice el JSON, y la comprobación avisa si un corte o el final no coinciden |
 | T-63 Script de Blender: recorte y renombrado | IA (asistente) | Completada | evidencias/T-63/lista-nodos.txt y corazon-renombrado.png: el GLB de prueba tiene los 7 nodos renombrados al español sin tildes (ventriculo_izquierdo, arteria_coronaria_derecha…) con nombreOriginal y capa en sus extras, y carga en Three.js sin errores |
-| T-64 Script de Blender: capas y exportación | IA (asistente) | En progreso | herramientas/blender/capas-cuerpo.py listo; cuerpo de prueba: 5 capas ≤ 10 MB cada una y 10,6 MB en total sin Draco (evidencias/T-64). Falta exportar con Draco: la aplicación completa de Blender no se puede descargar en la sesión |
+| T-64 Script de Blender: capas y exportación | IA (asistente) | Completada | evidencias/T-64: con Blender 5.2.5 LTS y Draco, el cuerpo de prueba sale en 5 GLB (piel 0,08 MB, músculos 0,57, esqueleto 0,49, órganos 0,09 y vasos 0,01; total 1,25 MB, 10,6 MB sin Draco), cada uno ≤ 10 MB, y los cinco cargan en Three.js con el decodificador local sin errores |
 | T-65 Script de Blender: imágenes de tarjetas | IA (asistente) | Pendiente | — |
 | T-66 Estructuras de aterosclerosis | IA (asistente) | Completada | evidencias/T-66: 12 estructuras en public/datos/estructuras.json (9 de Z-Anatomy, cuyos nombres existen y se exportan renombradas, y 3 capas de la pared arterial del modelo propio), cada una con descripción ≤ 30 palabras y cita con ubicación, fragmento y traducción; el catálogo pasa el validador en desarrollo; ninguna cita marcada como verificada |
 | T-67 Contenido médico de aterosclerosis | IA (asistente) | Completada | evidencias/T-67: public/datos/enfermedades/aterosclerosis-iam.json con 3 fases (crónica 55 años, aguda 360 min, recuperación 12 semanas), 6 etapas (3 condicionales), síntomas, nivel de síntomas y diagnóstico típico, con 73 citas a 12 fuentes; pasa el validador en desarrollo; resumen-contenido.md para la revisión; nada marcado como verificado |
@@ -2067,7 +2067,7 @@ Convertir `PLAN.md` en 101 tareas pequeñas y verificables. Primero se construye
 ## 13. Cierre
 
 - **Estado del proyecto:** En progreso
-- **Tareas completadas:** 68 de 101
+- **Tareas completadas:** 69 de 101
 - **Pruebas ejecutadas:** 0
 - **Errores pendientes:** 0
-- **Observaciones:** completadas T-01 a T-73. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app
+- **Observaciones:** completadas T-01 a T-64. Equipo de referencia: 60 fps estables en la escena de prueba. Sitio: https://crono-patia3-d.vercel.app

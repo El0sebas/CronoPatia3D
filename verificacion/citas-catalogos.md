@@ -437,5 +437,29 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
    > Extrapulmonary TB occurs in places other than the lungs, such as the larynx, the lymph nodes, the pleura (the membrane surrounding each lung), the brain, the kidneys, or the bones and joints.
    > *Traducción:* La tuberculosis extrapulmonar ocurre fuera de los pulmones, por ejemplo en la laringe, los ganglios linfáticos, la pleura (la membrana que rodea cada pulmón), el cerebro, los riñones o los huesos y las articulaciones.
 
+### insuficiencia cardíaca
+
+**Dato:** Afección en la que el corazón no bombea la sangre suficiente que el cuerpo necesita.
+
+70. [ ] **definicion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/glosario.json terminos.21.citas.0 -->
+   > es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.
+
+### fibrilación ventricular
+
+**Dato:** Tipo de arritmia que impide que el corazón bombee sangre; es la principal causa de paro cardíaco.
+
+71. [ ] **definicion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/glosario.json terminos.22.citas.0 -->
+   > Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.
+
+72. [ ] **definicion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/glosario.json terminos.22.citas.1 -->
+   > La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular
+
+### paro cardíaco
+
+**Dato:** Cuando el corazón deja de bombear en forma súbita e imprevista.
+
+73. [ ] **definicion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/glosario.json terminos.23.citas.0 -->
+   > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
+
 ---
-Total: 69 citas · verificadas: 69.
+Total: 73 citas · verificadas: 69.

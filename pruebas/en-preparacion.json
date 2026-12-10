@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "aterosclerosis-iam",
+    "nombre": "Aterosclerosis e infarto de miocardio",
+    "resumen": "La placa que crece durante décadas en una arteria del corazón y, en el peor caso, el infarto, la insuficiencia cardíaca y el paro cardíaco.",
+    "imagen": "modelos/aterosclerosis-iam/tarjeta.jpg",
+    "archivo": "enfermedades/aterosclerosis-iam.json"
+  }
+]

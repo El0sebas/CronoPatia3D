@@ -179,7 +179,7 @@ Si ya revisaste todas las citas de una o varias listas, no hace falta marcar las
 - **«Así se siente»:** en cada etapa, después de su narración, una tarjeta sobre el 3D con la historia animada «En su día a día» de un personaje (Andrés, Marta, Luis o Sofía) al que la etapa le cambia la rutina, y los síntomas citados de la etapa, con un icono cada uno. El narrador lee la historia mientras la animación va al ritmo de su voz, y el tiempo la espera. La tarjeta se cierra sola 3 s después (o con su ×, que también corta la voz) y se ve aunque el sistema pida reducir movimiento. Las historias están en `public/datos/historias/<id>.json` y solo cuentan lo que dice el panel de su etapa.
 - **Clic en una parte del cuerpo:** dice qué es y qué le pasa en ese momento de la enfermedad (o en qué etapas cambia).
 - **Botones de nivel:** si la etapa ya mostró ese nivel en un lugar propio (el ojo, los pies), la cámara va ahí.
-- **Final del viaje:** confeti, las etapas recorridas que se encienden, la cámara que gira alrededor del cuerpo y una voz de despedida.
+- **Final del viaje:** el viaje acaba en el peor caso, así que la despedida es tranquila: las etapas recorridas se encienden, la tarjeta recuerda que las de borde punteado no le pasan a todas las personas, la cámara gira alrededor del cuerpo y una voz se despide.
 - **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; entre lugares lejanos (del ojo al pie) la cámara se aleja hasta ver los dos y se acerca al segundo (2,4 s). Al saltar a otra etapa, la cámara viaja al lugar de esa etapa. Los cambios entre etapas se suavizan en vez de saltar. La portada hace el mismo zum: del cuerpo al corazón y del corazón a la arteria, y se puede pausar.
 - **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en la portada, el menú, la bienvenida, el simulador, Ajustes, la tarjeta de una parte y el final.
 
@@ -206,8 +206,10 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | `blender/` | `prueba-z-anatomy.py`, `recortar-renombrar.py`, `capas-cuerpo.py` | Prueban Z-Anatomy, recortan y renombran al español y exportan el cuerpo por capas. |
 | `blender/` | `organo-*.py`, `arteria.py`, `tejido-aterosclerosis.py` | Arman el `organo.glb` de cada enfermedad (lesiones, animaciones, caminos de partículas y encuadres). |
 | `blender/` | `imagen-tarjeta.py`, `aclarar-tarjeta.py` | Renderizan la imagen de cada tarjeta y le ponen el fondo lavanda. |
+| `blender/` | `edema.py` | Arma `edema.glb`: el líquido de las piernas de la insuficiencia cardíaca, a partir de la piel del cuerpo. |
 | `blender/` | `modelo-ejemplo.py`, `comun.py` | Modelo ficticio de las pruebas y funciones compartidas. |
 | `sesion/` | `contenido-*.py`, `guion-aterosclerosis.py`, `preguntas-glosario-aterosclerosis.py`, `presentaciones.py` | Escriben el contenido de cada enfermedad (etapas, narraciones, preguntas, glosario y bienvenida) con sus citas, sin marcarlas como verificadas. |
+| `sesion/` | `peor-caso-aterosclerosis.py` | Agrega a aterosclerosis las etapas del peor caso (insuficiencia cardíaca y paro cardíaco) con sus citas, narraciones, preguntas, efectos y términos del glosario, sin marcar nada como verificado. |
 | `sesion/` | `efectos-*.py`, `mundo-aterosclerosis.py` | Pasan al JSON los efectos y los encuadres que salen de Blender. |
 | `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
 | `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
@@ -239,6 +241,7 @@ Al 2026-12-09:
 - **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna y las tarjetas se acomodan para no romper la pantalla, pero no está pensado para tocar.
 - **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
 - **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
+- **Peor caso (en preparación):** aterosclerosis ya llega hasta la insuficiencia cardíaca y el paro cardíaco, con citas nuevas sin verificar; mientras el responsable no las verifique, está en `pruebas/en-preparacion.json` (solo se ve en la versión de desarrollo). Siguen cáncer de pulmón, diabetes tipo 2 y tuberculosis, una a la vez.
 - **Comprobaciones:** el responsable confirmó el sitio de Vercel con las cuatro enfermedades (T-91), los enlaces de las fuentes (T-95) y CP-19, CP-21 y CP-28 (T-93). Queda la entrega final (T-101).
 - **Control de calidad:** el del 2026-12-09 está en `evidencias/control-calidad/informe.md`.
 

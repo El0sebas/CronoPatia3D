@@ -37,6 +37,7 @@ const TINTE: [RegExp, string][] = [
   [/^(granuloma|miliar|foco_)/, '#f3ead2'],
   [/^lesion_activa/, '#d9c27a'],
   [/^cavidad/, '#3a1418'],
+  [/^edema/, '#6fb0ff'],
 ];
 
 /** Agrega al material un brillo en los bordes (efecto Fresnel) que no toca su color emisivo de resaltado. */
@@ -100,6 +101,8 @@ function fisico(original: THREE.Material, capa: Capa, nombre: string): THREE.Mes
   }
   const propia = OPACIDAD_PROPIA[capa];
   if (propia !== undefined) m.userData.opacidadPropia = propia;
+  // El líquido de las piernas (insuficiencia cardíaca) se ve por encima de la piel, sin taparla del todo.
+  if (nombre.startsWith('edema')) m.userData.opacidadPropia = 0.7;
   const borde = BORDE[capa];
   if (borde) conBorde(m, ...borde);
   return m;

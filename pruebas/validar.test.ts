@@ -86,6 +86,19 @@ describe('validador: citas y versiones (T-15)', () => {
     expect(problemas.every((p) => p.regla === 'cita sin verificar')).toBe(true);
   });
 
+  test('en la versión publicada, un término sin verificar que su panel no usa no impide cargarla', () => {
+    const datos = ejemplo();
+    const todas = [datos.enfermedad.diagnostico.citas, ...datos.enfermedad.etapas.map((e) => e.citas), ...datos.enfermedad.preguntas.map((p) => p.citas),
+      ...datos.estructuras.estructuras.map((e) => e.citas), ...datos.glosario.terminos.map((t) => t.citas)].flat();
+    for (const c of todas) c.verificada = true;
+    const nuevo = { ...structuredClone(datos.glosario.terminos[0]), id: 'otro', termino: 'palabra de otra enfermedad', variantes: [] };
+    nuevo.citas = nuevo.citas.map((c) => ({ ...c, verificada: false }));
+    datos.glosario.terminos.push(nuevo);
+    expect(revisarCitas(datos, 'publicada')).toEqual([]);
+    datos.enfermedad.etapas[0].descripcion += ' Aquí aparece la palabra de otra enfermedad.';
+    expect(revisarCitas(datos, 'publicada').map((p) => p.elemento)).toEqual(['Término otro']);
+  });
+
   test('con todo verificado, la versión publicada lo acepta', () => {
     const datos = ejemplo();
     const todas = [datos.enfermedad.diagnostico.citas, ...datos.enfermedad.etapas.map((e) => e.citas), ...datos.enfermedad.preguntas.map((p) => p.citas),

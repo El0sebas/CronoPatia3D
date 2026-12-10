@@ -496,6 +496,8 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-09 | Listas de verificación con un script que solo aplica lo que marca el responsable | Facilita RN-12 sin que la IA marque citas | Sebastian Madrigal Torres |
 | 2026-12-09 | Historias de «En su día a día» dibujadas en SVG y movidas con JavaScript, con sus datos en `public/datos/historias/` | Sin librerías nuevas; se ven aunque el sistema pida reducir movimiento; agregar una enfermedad no toca el código (RNF-04) | Sebastian Madrigal Torres |
 | 2026-12-09 | La historia detiene el reloj como una narración, en cuanto puede empezar | Una etapa corta no se pasa sin contarla y nunca hay dos voces a la vez | Sebastian Madrigal Torres |
+| 2026-12-10 | En la versión publicada, cada enfermedad exige verificados solo los términos del glosario que muestra su panel | El glosario es común: un término nuevo de una enfermedad en preparación no debe impedir cargar las ya publicadas (RN-02 se cumple en lo que se muestra) | Sebastian Madrigal Torres |
+| 2026-12-10 | Peor caso con efectos que ya ofrece el motor (escala, opacidad, color, ciclos en 0) | Corazón dilatado, edema, piel gris azulada y latido que se detiene sin efectos nuevos (RNF-04) ni imágenes crudas | Sebastian Madrigal Torres |
 | 2026-12-09 | Todas las voces a -16 LUFS con `loudnorm` de ffmpeg (ganancia fija) | Iban de -14,5 a -18,6 LUFS; la ganancia fija no cambia la duración ni los subtítulos | Sebastian Madrigal Torres |
 
 ## 17. Resultado esperado

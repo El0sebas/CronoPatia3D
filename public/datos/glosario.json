@@ -136,6 +136,22 @@
       "anio": 2019,
       "url": "https://stacks.cdc.gov/view/cdc/80807/cdc_80807_DS1.pdf",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "nhlbi-insuficiencia",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024",
+      "anio": 2024,
+      "url": "https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nhlbi-paro-cardiaco",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/paro-cardiaco",
+      "consultada": "2026-12-09"
     }
   ],
   "terminos": [
@@ -540,6 +556,60 @@
           "fragmento": "Extrapulmonary TB occurs in places other than the lungs, such as the larynx, the lymph nodes, the pleura (the membrane surrounding each lung), the brain, the kidneys, or the bones and joints.",
           "traduccion": "La tuberculosis extrapulmonar ocurre fuera de los pulmones, por ejemplo en la laringe, los ganglios linfáticos, la pleura (la membrana que rodea cada pulmón), el cerebro, los riñones o los huesos y las articulaciones.",
           "verificada": true
+        }
+      ]
+    },
+    {
+      "id": "insuficiencia_cardiaca",
+      "termino": "insuficiencia cardíaca",
+      "variantes": [],
+      "definicion": "Afección en la que el corazón no bombea la sangre suficiente que el cuerpo necesita.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "fibrilacion_ventricular",
+      "termino": "fibrilación ventricular",
+      "variantes": [],
+      "definicion": "Tipo de arritmia que impide que el corazón bombee sangre; es la principal causa de paro cardíaco.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.",
+          "verificada": false
+        },
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "paro_cardiaco",
+      "termino": "paro cardíaco",
+      "variantes": [
+        "paros cardíacos"
+      ],
+      "definicion": "Cuando el corazón deja de bombear en forma súbita e imprevista.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
+          "verificada": false
         }
       ]
     }

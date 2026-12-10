@@ -89,6 +89,7 @@ export const POSES: Record<string, Pose> = {
   regando: P({ torso: 10, cabeza: 14, brazoB: [62, 10], brazoA: [10, 20] }),
   mirarPie: P({ torso: 26, cabeza: 36, brazoA: [10, 20], brazoB: [20, 20], piernaB: [34, 46], piernaA: [-4, 2], alto: 43 }),
   pasear: P({ brazoB: [40, 10] }),
+  caido: P({ giro: -90, brazoA: [14, 24], brazoB: [-18, 34], piernaA: [6, 12], piernaB: [22, 34], alto: 7, cabeza: -10 }),
 };
 
 /** Movimiento que se suma a la pose; `pulso` (0 a 1) marca el golpe de tos o la patada. */
@@ -135,6 +136,8 @@ export function ciclo(nombre: string | undefined, r: number): { d: Partial<Recor
     }
     case 'temblar':
       return { d: { torso: 1.6 * s(9), cabeza: 2 * s(9, 1) }, pulso: 0 };
+    case 'nada':
+      return { d: {}, pulso: 0 };
     case 'mareo':
       return { d: { torso: 7 * s(0.6), cabeza: 10 * s(0.6, 0.8) }, pulso: 0 };
     default:
@@ -268,6 +271,8 @@ const PEGADOS: Record<string, { en: 'manoB' | 'cabeza' | 'pecho' | 'espalda' | '
   nube: { en: 'encima', dibujo: '<g class="nube"><path d="M-14 0a7 7 0 0 1 9-7a9 9 0 0 1 16 2a6 6 0 0 1 3 11h-24a6 6 0 0 1-4-6z"/><path class="lluvia" d="M-8 10v6M0 10v6M8 10v6"/></g>' },
   cansancio: { en: 'encima', dibujo: '<g class="cansancio"><rect x="-11" y="-6" width="20" height="11" rx="2.5"/><rect x="9" y="-2.5" width="3" height="4" rx="1"/><rect class="carga" x="-9" y="-4" width="5" height="7" rx="1"/></g>' },
   interrogacion: { en: 'encima', dibujo: '<g class="interrogacion"><text x="0" y="0">?</text></g>' },
+  hinchazon: { en: 'pies', dibujo: '<g class="hinchazon"><ellipse cx="-9" cy="-1" rx="7" ry="5"/><ellipse cx="9" cy="-1" rx="7" ry="5"/></g>' },
+  corazonParado: { en: 'encima', dibujo: '<g class="corazon-parado"><path d="M0 4l-7-7a4 4 0 0 1 7-5a4 4 0 0 1 7 5z"/><path class="linea-plana" d="M-14 10h28"/></g>' },
   vistaBorrosa: { en: 'cabeza', dibujo: '<g class="vista-borrosa"><circle cx="5" cy="-2" r="5"/><circle cx="5" cy="-2" r="9"/></g>' },
 };
 
@@ -284,6 +289,8 @@ const BURBUJAS: Record<string, string> = {
   'glucosa-alta': '<rect class="vaso-sangre" x="-14" y="-7" width="28" height="14" rx="7"/><g class="glucosa"><circle cx="-9" cy="-2" r="2"/><circle cx="-5" cy="2" r="2"/><circle cx="-1" cy="-2" r="2"/><circle cx="3" cy="2" r="2"/><circle cx="7" cy="-2" r="2"/><circle cx="10" cy="2" r="2"/></g>',
   rinon: '<path class="rinon" d="M2-12q-12-2-12 12q0 14 12 12q4-1 3-6q-4-6 0-12q1-5-3-6z"/><path class="rinon" d="M0 0h6" />',
   'microbios-encerrados': '<circle class="barrera" r="11"/><g class="microbio-dentro"><circle cx="-3" cy="-2" r="2"/><circle cx="3" cy="1" r="2"/><circle cx="-1" cy="4" r="2"/></g>',
+  'corazon-dilatado': '<path class="corazon-sano" d="M0 7l-9-9a5 5 0 0 1 9-6a5 5 0 0 1 9 6z"/><path class="corazon-grande" d="M0 11l-13-13a7 7 0 0 1 13-8a7 7 0 0 1 13 8z"/>',
+  'corazon-parado': '<path class="corazon-gris" d="M0 8l-10-10a6 6 0 0 1 10-7a6 6 0 0 1 10 7z"/><path class="linea-plana" d="M-16 13h32"/>',
   'microbios-sueltos': '<g class="microbio-suelto"><circle cx="-8" cy="-6" r="2"/><circle cx="6" cy="-8" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="-6" cy="7" r="2"/><circle cx="0" cy="0" r="2"/></g>',
 };
 
@@ -299,13 +306,14 @@ const CARAS: Record<string, string> = {
   serio: '<circle class="ojo" cx="4" cy="-2" r="1.4"/><path class="boca" d="M3 4.6h4.5"/>',
   dolor: '<path class="ojo-cerrado" d="M2.4-1.6l3.4-1M2.4-2.8l3.4 1.2"/><path class="ceja" d="M2-6l4.5 1.6"/><path class="boca" d="M2.4 5.6q3-2.6 6 0"/>',
   cansado: '<path class="ojo-cerrado" d="M2.4-1.8h3.6"/><path class="boca" d="M3 4.8q2.2-.8 4.4 0"/>',
+  inconsciente: '<path class="ojo-cerrado" d="M2.2-1.8h4"/><path class="boca" d="M3 4.8h3.6"/>',
   triste: '<circle class="ojo" cx="4" cy="-1.6" r="1.3"/><path class="ceja" d="M2-5.4l4 -1"/><path class="boca" d="M2.6 5.4q2.6-2.2 5.2 0"/>',
 };
 
 /** Todo lo que un paso puede nombrar en `ver` (para comprobar public/datos/historias/). */
 export const NOMBRES_VER = new Set([...Object.keys(OBJETOS), ...Object.keys(PEGADOS), ...Object.keys(BURBUJAS).map((b) => `burbuja-${b}`), 'borroso']);
 export const NOMBRES_FONDO = new Set(Object.keys(FONDOS));
-export const NOMBRES_CICLO = new Set(['caminar', 'lento', 'correr', 'subir', 'toser', 'jadear', 'respirar', 'beber', 'patear', 'temblar', 'mareo']);
+export const NOMBRES_CICLO = new Set(['nada', 'caminar', 'lento', 'correr', 'subir', 'toser', 'jadear', 'respirar', 'beber', 'patear', 'temblar', 'mareo']);
 export const NOMBRES_CARA = new Set(Object.keys(CARAS));
 
 const NS = 'http://www.w3.org/2000/svg';

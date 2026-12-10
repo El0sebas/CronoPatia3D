@@ -38,7 +38,8 @@
         "modelos/aterosclerosis-iam/cuerpo-musculos.glb",
         "modelos/aterosclerosis-iam/cuerpo-esqueleto.glb",
         "modelos/aterosclerosis-iam/cuerpo-organos.glb",
-        "modelos/aterosclerosis-iam/cuerpo-vasos.glb"
+        "modelos/aterosclerosis-iam/cuerpo-vasos.glb",
+        "modelos/aterosclerosis-iam/edema.glb"
       ],
       "camara": {
         "posicion": [
@@ -61,7 +62,8 @@
       "etapas": [],
       "ambiente": [
         "respiracion",
-        "latido"
+        "latido",
+        "zumbido"
       ]
     },
     {
@@ -89,7 +91,8 @@
       "etapas": [],
       "ambiente": [
         "latido",
-        "flujo"
+        "flujo",
+        "zumbido"
       ]
     },
     {
@@ -117,7 +120,8 @@
       "etapas": [],
       "ambiente": [
         "latido",
-        "flujo"
+        "flujo",
+        "zumbido"
       ]
     }
   ],
@@ -205,6 +209,91 @@
       "parametros": {
         "color": "#f5b942"
       }
+    },
+    {
+      "clave": "dilatacion",
+      "nodo": "latido",
+      "tipo": "escala",
+      "parametros": {
+        "max": 1.16
+      }
+    },
+    {
+      "clave": "edema",
+      "nodo": "edema",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "cianosis",
+      "nodo": "piel",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8f9cc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "ventriculo_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "ventriculo_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "auricula_izquierda",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "auricula_derecha",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "aorta_ascendente",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "aorta",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "arterias_cuello",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "arterias_piernas",
+      "tipo": "color",
+      "parametros": {
+        "color": "#a99bc4"
+      }
     }
   ],
   "sonidos": [
@@ -238,6 +327,14 @@
       "parametros": {
         "intensidad": 0.6,
         "volumen": 0.7
+      }
+    },
+    {
+      "id": "zumbido",
+      "tipo": "zumbido",
+      "parametros": {
+        "tono": 55,
+        "volumen": 0
       }
     }
   ],
@@ -312,6 +409,46 @@
       "velocidadInicial": {
         "valor": 1,
         "unidad": "semana"
+      }
+    },
+    {
+      "id": "anios-despues",
+      "nombre": "Años después",
+      "unidad": "anio",
+      "duracion": 5,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "paro",
+      "nombre": "Paro cardíaco",
+      "unidad": "minuto",
+      "duracion": 10,
+      "velocidades": [
+        {
+          "valor": 10,
+          "unidad": "segundo"
+        },
+        {
+          "valor": 1,
+          "unidad": "minuto"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "minuto"
       }
     }
   ],
@@ -1080,6 +1217,281 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "insuficiencia-cardiaca",
+      "fase": "anios-despues",
+      "inicio": 0,
+      "fin": 5,
+      "nombre": "Insuficiencia cardíaca",
+      "descripcion": "Más tarde, la muerte de células del músculo y la cicatriz, junto con cambios en la forma del ventrículo y una pared más delgada (remodelado), pueden hacer que el corazón ya no bombee la sangre suficiente que el cuerpo necesita. Es la insuficiencia cardíaca, que avanza con el tiempo a medida que el corazón se debilita.",
+      "rango": "En los 5 años después del infarto, en cerca de 1 de cada 3 personas (aprox.)",
+      "sintomas": [
+        "Cansancio y dificultad para respirar",
+        "Acumulación de líquido en la parte inferior del cuerpo"
+      ],
+      "nivelSintomas": "evidentes",
+      "condicional": true,
+      "estructuras": [
+        "ventriculo_izquierdo"
+      ],
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 1,
+        "coagulo": 1,
+        "necrosis": 1,
+        "cicatriz": 1,
+        "lesion_arteria": 1,
+        "sangre": 0.3,
+        "dilatacion": 1,
+        "edema": 1,
+        "latido": 0.6,
+        "pulso": 0.6
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 95,
+        "latido.volumen": 0.45,
+        "flujo.intensidad": 0.3,
+        "respiracion.ritmo": 24,
+        "respiracion.volumen": 0.35
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Pathophysiology of HF after MI»",
+          "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
+          "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Pathophysiology of HF after MI»",
+          "fragmento": "pathological remodelling, with changes to the ventricular geometry, wall thinning, ischaemic mitral regurgitation",
+          "traduccion": "remodelado patológico, con cambios en la forma del ventrículo, adelgazamiento de la pared, insuficiencia mitral isquémica",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "con el tiempo a medida que el corazón se debilita (la crónica).",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Temporal trends in HF after MI»",
+          "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
+          "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Temporal trends in HF after MI»",
+          "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
+          "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "es posible que se sienta cansado y con dificultad respiratoria",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "acumulación de líquido en la parte inferior del cuerpo",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "es posible que se sienta cansado y con dificultad respiratoria",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?»",
+          "fragmento": "Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista",
+          "fragmento": "Insuficiencia cardíaca",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Temporal trends in HF after MI»",
+          "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
+          "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "paro-cardiaco",
+      "fase": "paro",
+      "inicio": 0,
+      "fin": 10,
+      "nombre": "Paro cardíaco",
+      "descripcion": "Puede llegar de repente: un tipo de arritmia, como la fibrilación ventricular, impide que el corazón bombee sangre, y este deja de bombear en forma súbita. La sangre deja de fluir al cerebro y a otros órganos vitales. Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
+      "rango": "Llega de repente; la muerte puede llegar en cuestión de minutos (aprox.)",
+      "sintomas": [
+        "Cae de repente y queda inconsciente",
+        "No respira, o respira de forma ineficaz o agitada",
+        "No tiene pulso"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "ventriculo_izquierdo",
+        "ventriculo_derecho"
+      ],
+      "estadoVisual": {
+        "estria": 1,
+        "placa": 1,
+        "ruptura": 1,
+        "coagulo": 1,
+        "necrosis": 1,
+        "cicatriz": 1,
+        "lesion_arteria": 1,
+        "sangre": 0,
+        "dilatacion": 1,
+        "edema": 1,
+        "latido": 0,
+        "pulso": 0,
+        "cianosis": 1,
+        "apagado": 1
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 180,
+        "latido.volumen": 0,
+        "flujo.intensidad": 0,
+        "flujo.volumen": 0,
+        "respiracion.ritmo": 8,
+        "respiracion.volumen": 0,
+        "zumbido.volumen": 0.22
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "cae de repente y queda inconsciente (se desmaya)",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "no respira, o su respiración es ineficaz o respira agitadamente",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "no tiene pulso",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "cae de repente y queda inconsciente (se desmaya)",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?»",
+          "fragmento": "Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nhlbi-ataque-recuperacion",
+          "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista",
+          "fragmento": "Paro cardíaco súbito",
+          "verificada": false
+        }
+      ]
     }
   ],
   "narraciones": [
@@ -1284,6 +1696,136 @@
           0.036,
           1.278,
           0.0401
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "fase": "anios-despues",
+      "momento": 0,
+      "audio": "audio/aterosclerosis-iam/n7.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.28,
+          "texto": "Puede ocurrir en el peor caso: con los años, el ventrículo cambia de forma y su pared se adelgaza."
+        },
+        {
+          "desde": 6.53,
+          "hasta": 11.23,
+          "texto": "El corazón se debilita y ya no bombea la sangre suficiente que el cuerpo necesita."
+        },
+        {
+          "desde": 11.48,
+          "hasta": 13.84,
+          "texto": "Es la insuficiencia cardíaca."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.17,
+          1.335,
+          0.39
+        ],
+        "objetivo": [
+          0.036,
+          1.278,
+          0.0401
+        ]
+      }
+    },
+    {
+      "id": "n8",
+      "fase": "anios-despues",
+      "momento": 2,
+      "audio": "audio/aterosclerosis-iam/n8.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 2.67,
+          "texto": "La persona se cansa y le cuesta respirar."
+        },
+        {
+          "desde": 2.92,
+          "hasta": 7.23,
+          "texto": "Y se le acumula líquido en la parte de abajo del cuerpo, como en las piernas."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0.32,
+          0.42,
+          1.25
+        ],
+        "objetivo": [
+          0.0,
+          0.32,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "n9",
+      "fase": "paro",
+      "momento": 0,
+      "audio": "audio/aterosclerosis-iam/n9.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.95,
+          "texto": "Puede ocurrir en el peor caso: una arritmia, como la fibrilación ventricular, impide que el corazón bombee."
+        },
+        {
+          "desde": 7.2,
+          "hasta": 13.14,
+          "texto": "El corazón deja de bombear de golpe, y la sangre ya no llega al cerebro ni a los demás órganos."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.17,
+          1.335,
+          0.39
+        ],
+        "objetivo": [
+          0.036,
+          1.278,
+          0.0401
+        ]
+      }
+    },
+    {
+      "id": "n10",
+      "fase": "paro",
+      "momento": 1,
+      "audio": "audio/aterosclerosis-iam/n10.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.48,
+          "texto": "La persona se desmaya, no respira y no tiene pulso."
+        },
+        {
+          "desde": 3.73,
+          "hasta": 9.78,
+          "texto": "Nueve de cada diez personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en minutos.",
+          "voz": "Nueve de cada diez personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en minutos."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.0,
+          2.6
+        ],
+        "objetivo": [
+          0,
+          0.98,
+          0
         ]
       }
     }
@@ -1492,11 +2034,96 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "p6",
+      "etapa": "insuficiencia-cardiaca",
+      "enunciado": "Con los años, ¿qué crees que le puede pasar a un corazón que tuvo un infarto?",
+      "opciones": [
+        "Se debilita y no bombea la sangre que el cuerpo necesita",
+        "Se vuelve más fuerte que antes",
+        "Vuelve a ser como era antes del infarto"
+      ],
+      "correcta": 0,
+      "explicacion": "La cicatriz y los cambios de forma del ventrículo pueden debilitarlo: en 5 años, cerca de 1 de cada 3 personas tiene insuficiencia cardíaca.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-insuficiencia",
+          "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
+          "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
+          "verificada": false
+        },
+        {
+          "campo": "correcta",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Pathophysiology of HF after MI»",
+          "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
+          "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Pathophysiology of HF after MI»",
+          "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
+          "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "cahill-2017",
+          "ubicacion": "Sección «Temporal trends in HF after MI»",
+          "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
+          "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "etapa": "paro-cardiaco",
+      "enunciado": "Si el corazón deja de bombear de golpe, ¿qué crees que pasa primero?",
+      "opciones": [
+        "La sangre deja de llegar al cerebro y a otros órganos",
+        "Nada, el cuerpo sigue igual unas horas",
+        "Solo duele el pecho"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin bombeo, la sangre deja de fluir al cerebro y a otros órganos vitales; por eso un paro cardíaco puede causar la muerte en minutos.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "nhlbi-paro-cardiaco",
+          "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
+          "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
+          "verificada": false
+        }
+      ]
     }
   ],
   "eventosSonoros": [
     {
       "fase": "aguda",
+      "momento": 0,
+      "sonido": "impacto"
+    },
+    {
+      "fase": "paro",
       "momento": 0,
       "sonido": "impacto"
     }
@@ -1601,6 +2228,31 @@
       "url": "https://doi.org/10.1007/s00428-019-02662-1",
       "doi": "10.1007/s00428-019-02662-1",
       "consultada": "2026-12-08"
+    },
+    {
+      "id": "nhlbi-insuficiencia",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024",
+      "anio": 2024,
+      "url": "https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "nhlbi-paro-cardiaco",
+      "tipo": "cdc-nih",
+      "cita": "National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022",
+      "anio": 2022,
+      "url": "https://www.nhlbi.nih.gov/es/salud/paro-cardiaco",
+      "consultada": "2026-12-09"
+    },
+    {
+      "id": "cahill-2017",
+      "tipo": "articulo",
+      "cita": "Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415",
+      "anio": 2017,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/",
+      "doi": "10.4330/wjc.v9.i5.407",
+      "consultada": "2026-12-09"
     }
   ],
   "presentacion": {

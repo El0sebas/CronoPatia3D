@@ -11,6 +11,10 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 - [ ] **n4** · `public/audio/aterosclerosis-iam/n4.mp3` · Puede ocurrir; no sucede en todas las personas. / ¡Atención! La placa se rompe y encima se forma un coágulo que tapa la arteria. / El músculo se queda sin oxígeno, y a los 10–15 minutos ya hay cambios en sus células.
 - [ ] **n5** · `public/audio/aterosclerosis-iam/n5.mp3` · Puede ocurrir: si la sangre no vuelve a pasar rápido, el músculo del corazón empieza a morir. / Es el infarto de miocardio. / La lesión avanza durante varias horas. Por eso cada minuto cuenta.
 - [ ] **n6** · `public/audio/aterosclerosis-iam/n6.mp3` · Puede ocurrir tras un infarto: el músculo dañado se cambia poco a poco por una cicatriz, que se completa a los 2 o 3 meses. / La buena noticia: muchas personas retoman sus actividades normales en unas pocas semanas.
+- [ ] **n7** · `public/audio/aterosclerosis-iam/n7.mp3` · Puede ocurrir en el peor caso: con los años, el ventrículo cambia de forma y su pared se adelgaza. / El corazón se debilita y ya no bombea la sangre suficiente que el cuerpo necesita. / Es la insuficiencia cardíaca.
+- [ ] **n8** · `public/audio/aterosclerosis-iam/n8.mp3` · La persona se cansa y le cuesta respirar. / Y se le acumula líquido en la parte de abajo del cuerpo, como en las piernas.
+- [ ] **n9** · `public/audio/aterosclerosis-iam/n9.mp3` · Puede ocurrir en el peor caso: una arritmia, como la fibrilación ventricular, impide que el corazón bombee. / El corazón deja de bombear de golpe, y la sangre ya no llega al cerebro ni a los demás órganos.
+- [ ] **n10** · `public/audio/aterosclerosis-iam/n10.mp3` · La persona se desmaya, no respira y no tiene pulso. / Nueve de cada diez personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en minutos.
 
 ## Bienvenida (qué es)
 
@@ -326,17 +330,108 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
    > Histologic parameters of tissue damage and repair overtime in myocardial infarction (without reperfusion)
    > *Traducción:* Parámetros histológicos del daño y la reparación del tejido a lo largo del tiempo en el infarto de miocardio (sin reperfusión)
 
+### Insuficiencia cardíaca
+
+**Dato:** Más tarde, la muerte de células del músculo y la cicatriz, junto con cambios en la forma del ventrículo y una pared más delgada (remodelado), pueden hacer que el corazón ya no bombee la sangre suficiente que el cuerpo necesita. Es la insuficiencia cardíaca, que avanza con el tiempo a medida que el corazón se debilita. · Rango: En los 5 años después del infarto, en cerca de 1 de cada 3 personas (aprox.) · Tiempos: 0–5 (anios-despues) · Síntomas: evidentes (Cansancio y dificultad para respirar; Acumulación de líquido en la parte inferior del cuerpo) · Condicional: sí
+
+82. [ ] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.0 -->
+   > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
+   > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
+
+83. [ ] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.1 -->
+   > pathological remodelling, with changes to the ventricular geometry, wall thinning, ischaemic mitral regurgitation
+   > *Traducción:* remodelado patológico, con cambios en la forma del ventrículo, adelgazamiento de la pared, insuficiencia mitral isquémica
+
+84. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.2 -->
+   > es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.
+
+85. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.3 -->
+   > con el tiempo a medida que el corazón se debilita (la crónica).
+
+86. [ ] **tiempos** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.4 -->
+   > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
+   > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
+
+87. [ ] **rango** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.5 -->
+   > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
+   > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
+
+88. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.6 -->
+   > es posible que se sienta cansado y con dificultad respiratoria
+
+89. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.7 -->
+   > acumulación de líquido en la parte inferior del cuerpo
+
+90. [ ] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.8 -->
+   > es posible que se sienta cansado y con dificultad respiratoria
+
+91. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.9 -->
+   > Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.
+
+92. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.10 -->
+   > Insuficiencia cardíaca
+
+93. [ ] **condicional** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.11 -->
+   > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
+   > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
+
+### Paro cardíaco
+
+**Dato:** Puede llegar de repente: un tipo de arritmia, como la fibrilación ventricular, impide que el corazón bombee sangre, y este deja de bombear en forma súbita. La sangre deja de fluir al cerebro y a otros órganos vitales. Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos. · Rango: Llega de repente; la muerte puede llegar en cuestión de minutos (aprox.) · Tiempos: 0–10 (paro) · Síntomas: graves (Cae de repente y queda inconsciente; No respira, o respira de forma ineficaz o agitada; No tiene pulso) · Condicional: sí
+
+94. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.0 -->
+   > Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.
+
+95. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.1 -->
+   > La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular
+
+96. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.2 -->
+   > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
+
+97. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.3 -->
+   > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
+
+98. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.4 -->
+   > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
+
+99. [ ] **tiempos** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.5 -->
+   > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
+
+100. [ ] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.6 -->
+   > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
+
+101. [ ] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.7 -->
+   > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
+
+102. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.8 -->
+   > cae de repente y queda inconsciente (se desmaya)
+
+103. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.9 -->
+   > no respira, o su respiración es ineficaz o respira agitadamente
+
+104. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.10 -->
+   > no tiene pulso
+
+105. [ ] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.11 -->
+   > cae de repente y queda inconsciente (se desmaya)
+
+106. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.12 -->
+   > Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.
+
+107. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.13 -->
+   > Paro cardíaco súbito
+
 ## Preguntas
 
 ### p1: ¿Qué crees que empieza a acumularse en la pared de la arteria?
 
 **Dato:** Correcta: Grasas y células · Explicación: En la capa interna de la arteria se acumulan grasas, células inflamatorias y células de músculo liso: son las estrías grasas.
 
-82. [x] **correcta** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.0.citas.0 -->
+108. [x] **correcta** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.0.citas.0 -->
    > The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.
    > *Traducción:* La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.
 
-83. [x] **explicacion** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.0.citas.1 -->
+109. [x] **explicacion** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.0.citas.1 -->
    > The process of atherosclerosis begins in childhood as fatty streaks—an accumulation of lipids, inflammatory cells, and smooth muscle cells in the arterial wall.
    > *Traducción:* La aterosclerosis comienza en la infancia como estrías grasas: una acumulación de lípidos, células inflamatorias y células de músculo liso en la pared arterial.
 
@@ -344,33 +439,33 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: Puede no notar nada · Explicación: Las primeras etapas suelen no causar síntomas, y algunas personas no notan nada hasta que la placa causa un problema grave.
 
-84. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.0 -->
+110. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.0 -->
    > Las primeras etapas de la aterosclerosis suelen no causar síntomas.
 
-85. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.1 -->
+111. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.1 -->
    > Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.
 
-86. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.2 -->
+112. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.2 -->
    > Las primeras etapas de la aterosclerosis suelen no causar síntomas.
 
-87. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.3 -->
+113. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.1.citas.3 -->
    > Algunas personas pueden no notar los síntomas hasta que la acumulación de placa causa problemas graves.
 
 ### p3: ¿Qué crees que pasa si la placa se rompe?
 
 **Dato:** Correcta: Se forma un coágulo que puede bloquear la arteria · Explicación: Si una placa se rompe, se pueden formar coágulos que bloquean la arteria; es la causa más frecuente de trombosis coronaria.
 
-88. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024 · Sección «¿Qué es la aterosclerosis?» · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.0 -->
+114. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024 · Sección «¿Qué es la aterosclerosis?» · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.0 -->
    > Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.
 
-89. [x] **correcta** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.1 -->
+115. [x] **correcta** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.1 -->
    > plaque rupture represents the most common cause of coronary thrombosis.
    > *Traducción:* la ruptura de la placa es la causa más frecuente de trombosis coronaria.
 
-90. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024 · Sección «¿Qué es la aterosclerosis?» · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.2 -->
+116. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la aterosclerosis? Actualizado el 30 de octubre de 2024 · Sección «¿Qué es la aterosclerosis?» · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.2 -->
    > Si una placa se rompe, se pueden formar coágulos sanguíneos que bloquean la arteria o se desplazan a otras partes del cuerpo.
 
-91. [x] **explicacion** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.3 -->
+117. [x] **explicacion** · Luca AC, David SG, David AG, Țarcă V, Pădureț IA, Mîndru DE, Roșu ST, Roșu EV, Adumitrăchioaiei H, Bernic J, Cojocaru E, Țarcă E. Atherosclerosis from Newborn to Adult: Epidemiology, Pathological Aspects, and Risk Factors. Life. 2023;13(10):2056 · Resumen · [abrir](https://www.mdpi.com/2075-1729/13/10/2056) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.2.citas.3 -->
    > plaque rupture represents the most common cause of coronary thrombosis.
    > *Traducción:* la ruptura de la placa es la causa más frecuente de trombosis coronaria.
 
@@ -378,37 +473,69 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: Empieza a morir si la sangre no vuelve pronto · Explicación: Si el flujo de sangre no se restablece con rapidez, el músculo del corazón empieza a morir. Por eso cada minuto cuenta.
 
-92. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022 · Sección «¿Qué es un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.0 -->
+118. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022 · Sección «¿Qué es un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.0 -->
    > Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.
 
-93. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.1 -->
+119. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.1 -->
    > Cada minuto cuenta.
 
-94. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022 · Sección «¿Qué es un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.2 -->
+120. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un ataque cardíaco? Actualizado el 24 de marzo de 2022 · Sección «¿Qué es un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.2 -->
    > Si el flujo de sangre no se restaura con rapidez, el músculo cardíaco empezará a morir.
 
-95. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.3 -->
+121. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Aterosclerosis: síntomas. Actualizado el 30 de octubre de 2024 · Sección inicial · [abrir](https://www.nhlbi.nih.gov/es/salud/aterosclerosis/sintomas) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.3.citas.3 -->
    > Cada minuto cuenta.
 
 ### p5: ¿Qué crees que ocupa el lugar del músculo dañado?
 
 **Dato:** Correcta: Una cicatriz, en semanas o meses · Explicación: Primero aparecen fibroblastos y colágeno joven; desde la cuarta semana se forma una cicatriz densa, completa a los 2 o 3 meses.
 
-96. [x] **correcta** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.0 -->
+122. [x] **correcta** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.0 -->
    > Fibroblast and young collagen | 5–10 days | 2–4 weeks
    > *Traducción:* Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas
 
-97. [x] **correcta** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibrosis densa · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.1 -->
+123. [x] **correcta** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibrosis densa · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.1 -->
    > Dense fibrosis | 4 weeks | 2–3 months | No
    > *Traducción:* Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece
 
-98. [x] **explicacion** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.2 -->
+124. [x] **explicacion** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibroblastos y colágeno joven · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.2 -->
    > Fibroblast and young collagen | 5–10 days | 2–4 weeks
    > *Traducción:* Fibroblastos y colágeno joven: aparecen a los 5–10 días; desarrollo completo a las 2–4 semanas
 
-99. [x] **explicacion** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibrosis densa · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.3 -->
+125. [x] **explicacion** · Michaud K, Basso C, d'Amati G, Giordano C, Kholová I, Preston SD, Rizzo S, Sabatasso S, Sheppard MN, Vink A, van der Wal AC; AECVP. Diagnosis of myocardial infarction at autopsy: AECVP reappraisal in the light of the current clinical classification. Virchows Arch. 2020;476(2):179–194 · Tabla 4 (sin reperfusión): fila de fibrosis densa · [abrir](https://doi.org/10.1007/s00428-019-02662-1) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.4.citas.3 -->
    > Dense fibrosis | 4 weeks | 2–3 months | No
    > *Traducción:* Fibrosis densa: aparece a las 4 semanas; desarrollo completo a los 2–3 meses; no desaparece
+
+### p6: Con los años, ¿qué crees que le puede pasar a un corazón que tuvo un infarto?
+
+**Dato:** Correcta: Se debilita y no bombea la sangre que el cuerpo necesita · Explicación: La cicatriz y los cambios de forma del ventrículo pueden debilitarlo: en 5 años, cerca de 1 de cada 3 personas tiene insuficiencia cardíaca.
+
+126. [ ] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.0 -->
+   > es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.
+
+127. [ ] **correcta** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.1 -->
+   > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
+   > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
+
+128. [ ] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.2 -->
+   > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
+   > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
+
+129. [ ] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.3 -->
+   > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
+   > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
+
+### p7: Si el corazón deja de bombear de golpe, ¿qué crees que pasa primero?
+
+**Dato:** Correcta: La sangre deja de llegar al cerebro y a otros órganos · Explicación: Sin bombeo, la sangre deja de fluir al cerebro y a otros órganos vitales; por eso un paro cardíaco puede causar la muerte en minutos.
+
+130. [ ] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.0 -->
+   > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
+
+131. [ ] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.1 -->
+   > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
+
+132. [ ] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.2 -->
+   > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
 
 ---
-Total: 99 citas · verificadas: 99.
+Total: 132 citas · verificadas: 99.

@@ -60,7 +60,7 @@ export function controlesTiempo(linea: Linea, a: AccionesTiempo, extra?: HTMLEle
   const final = el(
     'div',
     { className: 'final', role: 'status', hidden: true },
-    el('strong', {}, '¡Llegaste al final del viaje!'),
+    el('strong', {}, 'Llegaste al final del viaje'),
     ' ',
     boton('Ver otra vez', a.reiniciar, 'Ver otra vez', 'reiniciar'),
     boton('Elegir otra enfermedad', a.volverAlMenu, 'Elegir otra enfermedad', 'casa'),

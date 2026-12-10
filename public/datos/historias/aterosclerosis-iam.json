@@ -314,6 +314,107 @@
      ]
     }
    ]
+  },
+  "insuficiencia-cardiaca": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Años después, Andrés se cansa con muy poco y le cuesta respirar.",
+     "desde": 0.0,
+     "hasta": 4.35,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1.2,
+       "ciclo": "subir",
+       "x": [
+        -55,
+        25
+       ],
+       "y": [
+        0,
+        24
+       ],
+       "ver": [
+        "escalera"
+       ],
+       "cara": "cansado"
+      },
+      {
+       "pose": "encorvado",
+       "peso": 1,
+       "ciclo": "jadear",
+       "x": 25,
+       "y": 24,
+       "ver": [
+        "escalera",
+        "aire",
+        "cansancio",
+        "burbuja-corazon-dilatado"
+       ],
+       "cara": "cansado"
+      }
+     ]
+    },
+    {
+     "texto": "Y se le acumula líquido en la parte de abajo del cuerpo, como en las piernas.",
+     "desde": 4.6,
+     "hasta": 8.92,
+     "pasos": [
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "ver": [
+        "asiento",
+        "hinchazon",
+        "burbuja-corazon-dilatado"
+       ],
+       "cara": "cansado"
+      }
+     ]
+    }
+   ]
+  },
+  "paro-cardiaco": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Un día, Andrés cae de repente y queda inconsciente.",
+     "desde": 0.0,
+     "hasta": 3.58,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 0.7,
+       "ciclo": "caminar",
+       "avance": 0.8,
+       "cara": "cansado"
+      },
+      {
+       "pose": "caido",
+       "peso": 1,
+       "cara": "inconsciente"
+      }
+     ]
+    },
+    {
+     "texto": "No respira y no tiene pulso: su corazón dejó de bombear.",
+     "desde": 3.83,
+     "hasta": 7.8,
+     "pasos": [
+      {
+       "pose": "caido",
+       "peso": 1,
+       "cara": "inconsciente",
+       "ver": [
+        "corazonParado",
+        "burbuja-corazon-parado"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

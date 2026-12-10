@@ -1,5 +1,5 @@
 import type { EnfermedadCargada } from './cargador';
-import type { CampoMedico, CatalogoEstructuras, Cita, Fuente, Glosario, Subtitulo } from './tipos';
+import type { CampoMedico, CatalogoEstructuras, Cita, Enfermedad, Fuente, Glosario, Subtitulo } from './tipos';
 
 /** Un problema en los datos: qué elemento, qué regla y el detalle (spec §13). */
 export interface ProblemaDatos {
@@ -131,8 +131,22 @@ export function revisarCitas({ enfermedad, estructuras, glosario }: EnfermedadCa
   for (const e of enfermedad.etapas) revisar(`Etapa ${e.id}`, e.citas, CAMPOS_ETAPA, enfermedad.fuentes);
   for (const p of enfermedad.preguntas) revisar(`Pregunta ${p.id}`, p.citas, ['correcta', 'explicacion'], enfermedad.fuentes);
   for (const e of estructuras.estructuras) revisar(`Estructura ${e.id}`, e.citas, ['descripcion'], estructuras.fuentes);
-  for (const t of glosario.terminos) revisar(`Término ${t.id}`, t.citas, ['definicion'], glosario.fuentes);
+  for (const t of terminosQueMuestra(glosario.terminos, enfermedad, version)) revisar(`Término ${t.id}`, t.citas, ['definicion'], glosario.fuentes);
   return problemas;
+}
+
+/**
+ * El glosario es común a todas las enfermedades: en la versión publicada, cada una exige verificados solo los términos
+ * que aparecen en su panel (los únicos que muestra, RF-15). Así, un término nuevo de otra enfermedad todavía en
+ * preparación no impide cargar las ya publicadas. En desarrollo, y al revisar el catálogo solo, se revisan todos.
+ */
+function terminosQueMuestra(terminos: Glosario['terminos'], enfermedad: Enfermedad, version: Version) {
+  if (version !== 'publicada' || !enfermedad.etapas?.length) return terminos;
+  const panel = enfermedad.etapas
+    .flatMap((e) => [e.nombre, e.descripcion, ...e.sintomas])
+    .join(' ')
+    .toLowerCase();
+  return terminos.filter((t) => [t.termino, ...(t.variantes ?? [])].some((v) => panel.includes(v.toLowerCase())));
 }
 
 /** Rango válido de cada parámetro, por tipo de sonido (plan §8). */

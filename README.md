@@ -215,7 +215,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | `sesion/` | `publicar.py` | Para el responsable, después de verificar: devuelve a `public/datos/indice.json` las enfermedades en preparación que ya tienen todas sus citas verificadas. |
 | `sesion/` | `efectos-*.py`, `mundo-aterosclerosis.py` | Pasan al JSON los efectos y los encuadres que salen de Blender. |
 | `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
-| `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
+| `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
 | `sesion/` | `qa-recorrido.py`, `qa-limites.py`, `qa-movil.py`, `qa-encuadre.py`, `qa-3d.py`, `escenas.py`, `reducido.py`, `video-historias.py` | Control de calidad (`evidencias/control-calidad/`): recorrido completo con narrador, casos límite de las historias, pantallas pequeñas, encuadres por etapa, capturas del 3D, hojas de escenas, «reducir movimiento» y video de las historias con su voz. En la versión de desarrollo el simulador queda en `window.__sim` para estas pruebas. |
 | `sesion/` | `cerrar.py`, `gen_tasks.py` | Cierran tareas en `TASKS.md` con su evidencia y generan la lista de tareas. |
 | `escena-prueba/` | `index.html` | Escena de 20 corazones para medir el equipo de referencia (T-05). |
@@ -232,18 +232,17 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 
 ## Limitaciones conocidas
 
-Al 2026-12-09:
+Al 2026-12-10:
 
-- **Publicación:** el responsable verificó las 430 citas (commit `bd5db96` del 2026-12-09), y las cuatro enfermedades pasaron al índice publicado (`public/datos/indice.json`). `pruebas/en-preparacion.json` queda vacío para las próximas enfermedades.
+- **Publicación:** el responsable verificó todas las citas, incluidas las del peor caso (commit `974f792` del 2026-12-10), y las cuatro enfermedades están en el índice publicado (`public/datos/indice.json`). `pruebas/en-preparacion.json` queda vacío para las próximas enfermedades: mientras una enfermedad nueva tenga citas sin verificar, va ahí (solo se ve en la versión de desarrollo); para publicarla se revisan las listas de `verificacion/`, se corre `aplicar-verificacion.py` y luego `publicar.py`.
 - **Navegador:** se prueba solo en Chrome (spec RNF-05). Edge y Firefox recientes deberían funcionar, pero no se prueban.
 - **Rendimiento:** en el equipo de referencia, las cuatro enfermedades van a 60 fps (T-88). Los modelos pesan de 1,96 a 2,22 MB por enfermedad (límite 30 MB).
-- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El responsable escuchó y aprobó los audios de las narraciones y bienvenidas el 2026-12-09; faltan por escuchar las historias de «En su día a día», la despedida y todas las voces con el volumen igualado.
+- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El 2026-12-09 el responsable confirmó que escuchó todos los audios de ese momento (`evidencias/T-74/audios-revisados.md`); las voces del peor caso, agregadas el 2026-12-10, no están en esa lista.
 - **Voz de bienvenida:** suena sola si el navegador lo permite. Si la bloquea, se escucha con el botón «Escuchar».
 - **Guía de uso:** si el navegador no deja guardar datos (por ejemplo, en algunos modos privados), la guía aparece cada vez.
 - **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna y las tarjetas se acomodan para no romper la pantalla, pero no está pensado para tocar.
 - **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
 - **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
-- **Peor caso (en preparación):** las cuatro enfermedades llegan ya hasta su peor caso, con citas nuevas sin verificar; mientras el responsable no las verifique, están en `pruebas/en-preparacion.json` (solo se ven en la versión de desarrollo) y la versión publicada muestra el aviso de viajes en revisión. Para publicarlas: revisar las listas de `verificacion/`, correr `aplicar-verificacion.py` (con `--todas` si ya se revisó todo) y luego `publicar.py`.
 - **Comprobaciones:** el responsable confirmó el sitio de Vercel con las cuatro enfermedades (T-91), los enlaces de las fuentes (T-95) y CP-19, CP-21 y CP-28 (T-93). Queda la entrega final (T-101).
 - **Control de calidad:** el del 2026-12-09 está en `evidencias/control-calidad/informe.md`.
 

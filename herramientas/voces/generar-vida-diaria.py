@@ -1,8 +1,8 @@
 """Voces de las historias «En su día a día» y de la despedida del final del viaje (RF-19, RF-04).
 
-Lee src/interfaz/historias.json: cada etapa tiene sus frases, que solo cuentan lo que dice el panel de esa etapa
+Lee public/datos/historias/<id>.json: cada etapa tiene sus frases, que solo cuentan lo que dice el panel de esa etapa
 (síntomas y descripción citados, RN-10). Pide a Piper cada frase por separado con la misma voz alegre de las
-narraciones, las une con 0,25 s de silencio, escribe en el JSON `desde` y `hasta` de cada frase (la animación y
+narraciones, las une con 0,25 s de silencio, escribe en ese JSON `desde` y `hasta` de cada frase (la animación y
 los subtítulos van con esos tiempos) y guarda `public/audio/<id>/dia-<etapa>.mp3`. Comprueba, como
 generar-voces.py, que cada corte cae en un silencio del MP3 y que la historia dura 30 s o menos.
 La despedida (`final.mp3`) no tiene datos médicos.
@@ -17,7 +17,7 @@ voces = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(voces)
 
 RAIZ = Path(__file__).resolve().parents[2]
-HISTORIAS = RAIZ / "src/interfaz/historias.json"
+HISTORIAS = RAIZ / "public/datos/historias"
 
 
 def nombre_corto(nombre: str) -> str:
@@ -27,14 +27,15 @@ def nombre_corto(nombre: str) -> str:
 
 
 def main() -> int:
-    historias = json.loads(HISTORIAS.read_text(encoding="utf-8"))
-    elegidas = sys.argv[1:] or list(historias)
+    elegidas = sys.argv[1:] or sorted(p.stem for p in HISTORIAS.glob("*.json"))
     voz = voces.PiperVoice.load(str(voces.MODELO))
     errores = 0
     for id_ in elegidas:
+        archivo = HISTORIAS / f"{id_}.json"
+        historias = json.loads(archivo.read_text(encoding="utf-8"))
         carpeta = RAIZ / "public/audio" / id_
         datos = json.loads((RAIZ / f"public/datos/enfermedades/{id_}.json").read_text(encoding="utf-8"))
-        for etapa, historia in historias[id_]["etapas"].items():
+        for etapa, historia in historias["etapas"].items():
             pcm, frecuencia, tiempos = voces.armar(voz, {"subtitulos": historia["frases"]})
             for frase, (desde, hasta) in zip(historia["frases"], tiempos):
                 frase["desde"], frase["hasta"] = desde, hasta
@@ -48,7 +49,7 @@ def main() -> int:
                  "Puedes verlo otra vez, o elegir otra enfermedad.")
         pcm, frecuencia = voces.sintetizar(voz, final)
         voces.a_mp3(pcm, frecuencia, carpeta / "final.mp3")
-    HISTORIAS.write_text(json.dumps(historias, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        archivo.write_text(json.dumps(historias, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 1 if errores else 0
 
 

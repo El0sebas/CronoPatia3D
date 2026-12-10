@@ -476,7 +476,7 @@ export class Simulador {
         infoEtapa.mostrar(etapa);
         chipEtapa.textContent = etapa.nombre;
         // «En su día a día»: la historia de la etapa, que el narrador lee cuando no hay otra narración.
-        this.dia = historiaDe(enfermedad.id, etapa.id);
+        this.dia = historiaDe(cargado.datos.historias, etapa.id);
         this.tDia = 0;
         this.diaContada = this.diaAvisada = this.diaSinVoz = false;
         sintomas.mostrar(etapa, this.dia, !this.dia);

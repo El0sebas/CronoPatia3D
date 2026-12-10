@@ -60,7 +60,7 @@ python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json 
 python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json public/audio/<id>/ --solo n3   # solo una
 ```
 
-**Generar las historias «En su día a día»** (`generar-vida-diaria.py`): lee `src/interfaz/historias.json`, pide a Piper cada frase con la misma voz, las une con 0,25 s de silencio, escribe `desde` y `hasta` de cada frase en el JSON (la animación y los subtítulos los usan) y guarda `dia-<etapa>.mp3` y la despedida `final.mp3`. Comprueba los cortes y que cada historia dure 30 s o menos.
+**Generar las historias «En su día a día»** (`generar-vida-diaria.py`): lee `public/datos/historias/<id>.json`, pide a Piper cada frase con la misma voz, las une con 0,25 s de silencio, escribe `desde` y `hasta` de cada frase en ese JSON (la animación y los subtítulos los usan) y guarda `dia-<etapa>.mp3` y la despedida `final.mp3`. Comprueba los cortes y que cada historia dure 30 s o menos.
 
 **Igualar el volumen** (`igualar-volumen.py`): deja todas las voces en -16 LUFS con un pico de -1,5 dBTP, con una ganancia fija que no cambia la duración. Los dos generadores lo aplican solos a cada MP3 nuevo; también se puede correr sobre los existentes.
 
@@ -176,11 +176,12 @@ Si ya revisaste todas las citas de una o varias listas, no hace falta marcar las
 - **Pantalla completa:** botón de la esquina del 3D o tecla **F**. Dentro quedan los subtítulos, las preguntas, la etapa actual y una barra flotante para retroceder o saltar una etapa, reproducir o pausar, ver el momento y cambiar la velocidad de la voz.
 - **Velocidad de la voz:** 0,75×, 1×, 1,25× o 1,5×, sin cambiar el tono, desde el botón del narrador, Ajustes o la barra de pantalla completa. Vale también para la bienvenida.
 - **Sano vs. enfermo:** los dos lados se ven igual (capas, transparencia, cuerpo tenue de cerca y zona resaltada) para comparar el deterioro en el mismo lugar.
-- **«Así se siente»:** al empezar cada etapa, una tarjeta animada sobre el 3D con lo que nota la persona: la historia animada «En su día a día» de un personaje (Andrés, Marta, Luis o Sofía) al que la etapa le cambia la rutina, que lee el narrador mientras la animación va al ritmo de su voz, y los síntomas citados de la etapa, con un icono cada uno. Se ve aunque el sistema pida reducir movimiento.
+- **«Así se siente»:** en cada etapa, después de su narración, una tarjeta sobre el 3D con la historia animada «En su día a día» de un personaje (Andrés, Marta, Luis o Sofía) al que la etapa le cambia la rutina, y los síntomas citados de la etapa, con un icono cada uno. El narrador lee la historia mientras la animación va al ritmo de su voz, y el tiempo la espera. La tarjeta se cierra sola 3 s después (o con su ×, que también corta la voz) y se ve aunque el sistema pida reducir movimiento. Las historias están en `public/datos/historias/<id>.json` y solo cuentan lo que dice el panel de su etapa.
 - **Clic en una parte del cuerpo:** dice qué es y qué le pasa en ese momento de la enfermedad (o en qué etapas cambia).
+- **Botones de nivel:** si la etapa ya mostró ese nivel en un lugar propio (el ojo, los pies), la cámara va ahí.
 - **Final del viaje:** confeti, las etapas recorridas que se encienden, la cámara que gira alrededor del cuerpo y una voz de despedida.
 - **Viajes de cámara:** 1,5 s con un efecto de túnel de zum; entre lugares lejanos (del ojo al pie) la cámara se aleja hasta ver los dos y se acerca al segundo (2,4 s). Al saltar a otra etapa, la cámara viaja al lugar de esa etapa. Los cambios entre etapas se suavizan en vez de saltar. La portada hace el mismo zum: del cuerpo al corazón y del corazón a la arteria, y se puede pausar.
-- **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en la portada, el menú, la bienvenida, el simulador y Ajustes.
+- **Diseño:** claro y juguetón (tinta violeta, lavanda, coral, sol, menta y uva; Fredoka y Nunito, ambas OFL). Accesibilidad 100 en Lighthouse en la portada, el menú, la bienvenida, el simulador, Ajustes, la tarjeta de una parte y el final.
 
 ## Módulos
 
@@ -193,7 +194,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | Narrador | `src/narrador/` | `reproductor.ts` reproduce cada MP3 y lo sincroniza con el reloj; `subtitulos.ts` elige el subtítulo del segundo actual; `pendientes.ts` ordena preguntas y narraciones de un mismo momento; `preguntas.ts` lleva el modo preguntas; `eventos.ts` decide qué evento sonoro suena; `voz-diaria.ts` lee la historia «En su día a día» como una narración más (el reloj la espera, nunca pisa otra voz). |
 | Escena 3D | `src/escena/` | `visor.ts` (renderizador, cámara, posprocesado y vista comparada), `escenario.ts` (luces, fondo lavanda y polvo), `modelos.ts` (GLB por nivel, con Draco), `capas.ts` (capas del cuerpo y desvanecido del contexto), `camara.ts` (viajes de 1,5 s entre niveles), `efectos.ts`, `animaciones.ts` y `particulas.ts` (cambios de cada etapa), `apariencia.ts` (materiales de tejido), `resaltado.ts` y `seleccion.ts` (contorno y clic), `comparada.ts` (lado sano), `calidad.ts` (aviso de fps bajos), `errores.ts` (modelos que no cargan). |
 | Sonido | `src/sonido/` | `sintes.ts` sintetiza los cinco sonidos sin archivos; `ambiente.ts` los ajusta según la etapa; `mezclador.ts` reparte los volúmenes y evita los sustos. |
-| Interfaz | `src/interfaz/` | Pantallas y controles: `portada.ts`, `inicio.ts` (menú), `carga.ts`, `intro.ts` (bienvenida), `guia.ts`, `tiempo.ts` (reproducir, cursor y velocidad), `medidor.ts`, `narrador.ts` (subtítulos y controles), `panel.ts` y `glosario.ts`, `sintomas.ts` («Así se siente»), `vida-diaria.ts` e `historias.json` (historias animadas «En su día a día»), `final.ts` (tarjeta de cierre), `pregunta.ts`, `lateral.ts` (Ajustes), `teclado.ts`, `anunciador.ts` (lector de pantalla), `avisos.ts`, `creditos.ts`, `iconos.ts`, `textos.ts`, `dom.ts` y `estilos.css` (diseño claro). |
+| Interfaz | `src/interfaz/` | Pantallas y controles: `portada.ts`, `inicio.ts` (menú), `carga.ts`, `intro.ts` (bienvenida), `guia.ts`, `tiempo.ts` (reproducir, cursor y velocidad), `medidor.ts`, `narrador.ts` (subtítulos y controles), `panel.ts` y `glosario.ts`, `sintomas.ts` («Así se siente»), `vida-diaria.ts` (historias animadas «En su día a día»), `final.ts` (tarjeta de cierre), `pregunta.ts`, `lateral.ts` (Ajustes), `teclado.ts`, `anunciador.ts` (lector de pantalla), `avisos.ts`, `creditos.ts`, `iconos.ts`, `textos.ts`, `dom.ts` y `estilos.css` (diseño claro). |
 | Estado y arranque | `src/estado.ts`, `src/principal.ts`, `src/carga.ts`, `src/simulador.ts` | El estado compartido; el arranque y la navegación portada → menú → simulador; la carga con progreso y cancelación; y el simulador, que une todo en el bucle por fotograma. |
 | Herramientas | `herramientas/` | Lo que produce los datos y no va dentro de la app; ver la tabla siguiente. |
 
@@ -201,7 +202,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 
 | Carpeta | Script | Qué hace |
 |---|---|---|
-| `voces/` | `generar-voces.py`, `generar-vida-diaria.py`, `igualar-volumen.py` | Genera las narraciones y la bienvenida con Piper, calcula los tiempos de los subtítulos y los comprueba; `generar-vida-diaria.py` genera con la misma voz las historias de «En su día a día» (`dia-<etapa>.mp3`, frase por frase, y escribe sus tiempos en `historias.json`) y la despedida (`final.mp3`); `igualar-volumen.py` deja todas las voces en -16 LUFS. |
+| `voces/` | `generar-voces.py`, `generar-vida-diaria.py`, `igualar-volumen.py` | Genera las narraciones y la bienvenida con Piper, calcula los tiempos de los subtítulos y los comprueba; `generar-vida-diaria.py` genera con la misma voz las historias de «En su día a día» (`dia-<etapa>.mp3`, frase por frase, y escribe sus tiempos en `public/datos/historias/<id>.json`) y la despedida (`final.mp3`); `igualar-volumen.py` deja todas las voces en -16 LUFS. |
 | `blender/` | `prueba-z-anatomy.py`, `recortar-renombrar.py`, `capas-cuerpo.py` | Prueban Z-Anatomy, recortan y renombran al español y exportan el cuerpo por capas. |
 | `blender/` | `organo-*.py`, `arteria.py`, `tejido-aterosclerosis.py` | Arman el `organo.glb` de cada enfermedad (lesiones, animaciones, caminos de partículas y encuadres). |
 | `blender/` | `imagen-tarjeta.py`, `aclarar-tarjeta.py` | Renderizan la imagen de cada tarjeta y le ponen el fondo lavanda. |
@@ -210,9 +211,10 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | `sesion/` | `efectos-*.py`, `mundo-aterosclerosis.py` | Pasan al JSON los efectos y los encuadres que salen de Blender. |
 | `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
 | `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
+| `sesion/` | `qa-recorrido.py`, `qa-limites.py`, `qa-movil.py`, `qa-encuadre.py`, `qa-3d.py`, `escenas.py`, `reducido.py`, `video-historias.py` | Control de calidad (`evidencias/control-calidad/`): recorrido completo con narrador, casos límite de las historias, pantallas pequeñas, encuadres por etapa, capturas del 3D, hojas de escenas, «reducir movimiento» y video de las historias con su voz. En la versión de desarrollo el simulador queda en `window.__sim` para estas pruebas. |
 | `sesion/` | `cerrar.py`, `gen_tasks.py` | Cierran tareas en `TASKS.md` con su evidencia y generan la lista de tareas. |
 | `escena-prueba/` | `index.html` | Escena de 20 corazones para medir el equipo de referencia (T-05). |
-| — | `plantilla-enfermedad.json` | Plantilla con todos los campos de una enfermedad nueva (spec §16). |
+| — | `plantilla-enfermedad.json`, `plantilla-historias.json` | Plantillas con todos los campos de una enfermedad nueva y de sus historias «En su día a día» (spec §16). |
 
 ## Estado del proyecto
 
@@ -231,13 +233,14 @@ Al 2026-12-09:
 - **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
 - **Navegador:** se prueba solo en Chrome (spec RNF-05). Edge y Firefox recientes deberían funcionar, pero no se prueban.
 - **Rendimiento:** en el equipo de referencia, las cuatro enfermedades van a 60 fps (T-88). Los modelos pesan de 1,96 a 2,22 MB por enfermedad (límite 30 MB).
-- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El responsable escuchó y aprobó todos los audios de la voz alegre el 2026-12-09.
+- **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El responsable escuchó y aprobó los audios de las narraciones y bienvenidas el 2026-12-09; faltan por escuchar las historias de «En su día a día», la despedida y todas las voces con el volumen igualado.
 - **Voz de bienvenida:** suena sola si el navegador lo permite. Si la bloquea, se escucha con el botón «Escuchar».
 - **Guía de uso:** si el navegador no deja guardar datos (por ejemplo, en algunos modos privados), la guía aparece cada vez.
-- **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna, pero no está pensado para tocar.
+- **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna y las tarjetas se acomodan para no romper la pantalla, pero no está pensado para tocar.
 - **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
 - **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
-- **Comprobaciones que quedan abiertas:** abrir el sitio de Vercel en una ventana privada con las cuatro enfermedades (T-91), probar los enlaces de las fuentes (T-95) y tres casos que necesitan el portátil o el sitio publicado (T-93: CP-19, CP-21 y CP-28).
+- **Comprobaciones:** el responsable confirmó el sitio de Vercel con las cuatro enfermedades (T-91), los enlaces de las fuentes (T-95) y CP-19, CP-21 y CP-28 (T-93). Queda la entrega final (T-101).
+- **Control de calidad:** el del 2026-12-09 está en `evidencias/control-calidad/informe.md`.
 
 ## Créditos y licencias
 

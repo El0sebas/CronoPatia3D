@@ -24,7 +24,8 @@ describe('datos reales (T-18)', () => {
     expect(rutas.length).toBeGreaterThan(0);
     for (const ruta of rutas) {
       const enfermedad = (await leer(ruta)) as Enfermedad;
-      expect(validarEnfermedad({ enfermedad, estructuras, glosario }, 'desarrollo'), ruta).toEqual([]);
+      const historias = (await leer(`public/datos/historias/${enfermedad.id}.json`).catch(() => null)) as EnfermedadCargada['historias'];
+      expect(validarEnfermedad({ enfermedad, estructuras, glosario, historias }, 'desarrollo'), ruta).toEqual([]);
     }
   });
 

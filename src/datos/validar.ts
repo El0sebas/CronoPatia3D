@@ -284,8 +284,27 @@ export function validarCatalogos(estructuras: CatalogoEstructuras, glosario: Glo
 }
 
 /** Todas las revisiones juntas. Si faltan campos, las demás no se ejecutan para no fallar con datos incompletos. */
+/** Historias «En su día a día» (RF-19, RN-10): de etapas que existen, con texto y pasos, y de 30 s o menos. */
+export function revisarHistorias({ enfermedad, historias }: EnfermedadCargada): ProblemaDatos[] {
+  if (!historias) return [];
+  const problemas: ProblemaDatos[] = [];
+  const etapas = new Set(enfermedad.etapas.map((e) => e.id));
+  if (!historias.personaje?.nombre) problemas.push({ elemento: 'historias', regla: 'campo obligatorio', detalle: 'falta el personaje y su nombre' });
+  for (const [id, h] of Object.entries(historias.etapas ?? {})) {
+    const elemento = `historia de la etapa ${id}`;
+    if (!etapas.has(id)) problemas.push({ elemento, regla: 'referencia inexistente', detalle: `no hay ninguna etapa "${id}"` });
+    if (!h.frases?.length) problemas.push({ elemento, regla: 'campo obligatorio', detalle: 'no tiene frases' });
+    for (const f of h.frases ?? []) {
+      if (!f.texto?.trim() || !f.pasos?.length) problemas.push({ elemento, regla: 'campo obligatorio', detalle: `frase sin texto o sin pasos: "${f.texto ?? ''}"` });
+    }
+    const fin = h.frases?.at(-1)?.hasta ?? 0;
+    if (fin > 30) problemas.push({ elemento, regla: 'límite de contenido', detalle: `la voz dura ${fin.toFixed(1)} s (máximo 30, RN-10)` });
+  }
+  return problemas;
+}
+
 export function validarEnfermedad(datos: EnfermedadCargada, version: Version): ProblemaDatos[] {
   const campos = revisarCampos(datos);
   if (campos.length) return campos;
-  return [...revisarTiempos(datos), ...revisarCitas(datos, version), ...revisarReferencias(datos), ...revisarLimites(datos)];
+  return [...revisarTiempos(datos), ...revisarCitas(datos, version), ...revisarReferencias(datos), ...revisarLimites(datos), ...revisarHistorias(datos)];
 }

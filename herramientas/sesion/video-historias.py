@@ -5,7 +5,8 @@ historias = [('aterosclerosis-iam', 'ruptura-coagulo'), ('diabetes-2', 'diabetes
 PREP = """async ([enf, etapa]) => {
   const m = await import('/src/interfaz/vida-diaria.ts');
   document.body.innerHTML = '';
-  const h = m.historiaDe(enf, etapa);
+  const datos = await (await fetch(`/datos/historias/${enf}.json`)).json();
+  const h = m.historiaDe(datos, etapa);
   const caja = document.createElement('div');
   caja.id = 'caja';
   caja.style.cssText = 'width:640px;padding:16px;background:#fff1c4;border:3px solid #24204a;border-radius:24px;font:600 22px Fredoka, sans-serif;color:#24204a';

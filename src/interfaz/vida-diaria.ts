@@ -1,17 +1,20 @@
-import datos from './historias.json';
+import type { Angulos, FraseHistoria, Historia, HistoriasEnfermedad, PasoHistoria, Personaje } from '../datos/tipos';
 
 /**
  * «En su día a día» (RF-19): una historia corta por etapa, con una persona dibujada a la que la enfermedad le
  * cambia la rutina (corre, sube escaleras, tose, tiene sed, no ve bien la letra…). El narrador la lee frase por
  * frase y la animación va al ritmo de esa voz: cada frase tiene sus pasos (pose, movimiento, fondo y objetos).
  *
- * Los textos están en historias.json y solo cuentan lo que dice el panel de la etapa (síntomas y descripción
- * citados, RN-10): lo cotidiano (el parque, el bus, las plantas) es la escena, no un dato médico.
+ * Los textos están en public/datos/historias/<id>.json (se leen con la enfermedad) y solo cuentan lo que dice
+ * el panel de la etapa (síntomas y descripción citados, RN-10): lo cotidiano (el parque, el bus, las plantas) es la escena, no un dato médico.
  * El dibujo es SVG propio y se mueve con JavaScript, así que también se ve cuando el sistema pide reducir
  * movimiento: es contenido de la etapa, como los viajes de la cámara, y la tarjeta se puede cerrar.
  */
 
-export type Angulos = [number, number];
+export type { Historia, Personaje };
+type Paso = PasoHistoria;
+type Frase = FraseHistoria;
+
 export interface Pose {
   torso: number; // inclinación desde la vertical, positiva hacia adelante
   cabeza: number;
@@ -22,48 +25,12 @@ export interface Pose {
   alto: number; // altura de la cadera sobre el suelo
   giro: number; // giro del cuerpo entero (acostado)
 }
-export interface Paso {
-  pose?: string;
-  ciclo?: string;
-  peso?: number;
-  avance?: number; // velocidad del fondo (caminar, correr)
-  x?: number | [number, number];
-  y?: number | [number, number];
-  ver?: string[];
-  cara?: string;
-  fondo?: string;
-}
-export interface Frase {
-  texto: string;
-  desde: number; // s dentro del MP3 (los escribe generar-vida-diaria.py)
-  hasta: number;
-  pasos: Paso[];
-}
-export interface Historia {
-  fondo: string;
-  frases: Frase[];
-}
-export interface Personaje {
-  nombre: string;
-  camisa: string;
-  pantalon: string;
-  piel: string;
-  pelo: string;
-  colorPelo: string;
-}
-
-type Datos = Record<string, { personaje: Personaje; etapas: Record<string, Historia> }>;
-const HISTORIAS = datos as Datos;
 
 /** La historia de una etapa y su personaje, o null si no tiene. */
-export function historiaDe(enfermedad: string, etapa: string): { personaje: Personaje; historia: Historia } | null {
-  const e = HISTORIAS[enfermedad];
-  const historia = e?.etapas[etapa];
-  return historia ? { personaje: e.personaje, historia } : null;
+export function historiaDe(datos: HistoriasEnfermedad | null, etapa: string): { personaje: Personaje; historia: Historia } | null {
+  const historia = datos?.etapas[etapa];
+  return datos && historia ? { personaje: datos.personaje, historia } : null;
 }
-
-export const enfermedadesConHistorias = () => Object.keys(HISTORIAS);
-export const etapasConHistoria = (enfermedad: string) => Object.keys(HISTORIAS[enfermedad]?.etapas ?? {});
 
 /** Inicio y fin de cada frase: los del MP3 o, sin ellos, una estimación por largo del texto. */
 export function horario(h: Historia): { ini: number; fin: number }[] {
@@ -283,7 +250,7 @@ const PEGADOS: Record<string, { en: 'manoB' | 'cabeza' | 'pecho' | 'espalda' | '
   vaso: { en: 'manoB', dibujo: '<g class="vaso"><path d="M-4-10h8l-1 12h-6z"/><rect class="agua" x="-3" y="-5" width="6" height="6"/></g>' },
   libro: { en: 'manoB', dibujo: '<g class="libro"><path d="M-12-10l12 3 12-3v16l-12 3-12-3z"/><path d="M0-7v16"/><g class="letras"><path d="M-9-5l6 1.5M-9-1l6 1.5M-9 3l6 1.5M3-3.5l6-1.5M3 .5l6-1.5M3 4.5l6-1.5"/></g></g>' },
   regadera: { en: 'manoB', dibujo: '<g class="regadera"><rect x="-6" y="-2" width="14" height="12" rx="3"/><path d="M8 2l12-6"/><g class="chorro"><path d="M22-2v6M25 0v6M19 0v6"/></g></g>' },
-  panuelo: { en: 'manoB', dibujo: '<g class="panuelo"><rect x="-6" y="-12" width="12" height="11" rx="2"/><circle class="mancha" cx="1" cy="-6" r="2"/></g>' },
+  panuelo: { en: 'manoB', dibujo: '<g class="panuelo"><rect x="-6" y="-12" width="12" height="11" rx="2"/><path d="M-3-8h6M-3-5h4"/></g>' },
   sudor: { en: 'cabeza', dibujo: '<g class="sudor"><path d="M-12-2q3 5 0 7q-3-2 0-7z"/><path d="M12 2q3 5 0 7q-3-2 0-7z"/></g>' },
   gotaSed: { en: 'encima', dibujo: '<g class="gota-sed"><path d="M0-10q7 10 0 14q-7-4 0-14z"/></g>' },
   dolorPecho: { en: 'pecho', dibujo: '<g class="dolor"><path d="M4-8l5-4M6 0h7M4 8l5 4"/><circle r="5"/></g>' },
@@ -335,7 +302,7 @@ const CARAS: Record<string, string> = {
   triste: '<circle class="ojo" cx="4" cy="-1.6" r="1.3"/><path class="ceja" d="M2-5.4l4 -1"/><path class="boca" d="M2.6 5.4q2.6-2.2 5.2 0"/>',
 };
 
-/** Todo lo que un paso puede nombrar en `ver` (para comprobar historias.json). */
+/** Todo lo que un paso puede nombrar en `ver` (para comprobar public/datos/historias/). */
 export const NOMBRES_VER = new Set([...Object.keys(OBJETOS), ...Object.keys(PEGADOS), ...Object.keys(BURBUJAS).map((b) => `burbuja-${b}`), 'borroso']);
 export const NOMBRES_FONDO = new Set(Object.keys(FONDOS));
 export const NOMBRES_CICLO = new Set(['caminar', 'lento', 'correr', 'subir', 'toser', 'jadear', 'respirar', 'beber', 'patear', 'temblar', 'mareo']);

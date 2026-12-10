@@ -1,0 +1,19 @@
+{
+ "personaje": { "nombre": "Nombre", "camisa": "#ff5d73", "pantalon": "#3b3f8f", "piel": "#f2c39b", "pelo": "corto", "colorPelo": "#4a2c1d" },
+ "etapas": {
+  "id-de-la-etapa": {
+   "fondo": "parque",
+   "frases": [
+    {
+     "texto": "Una frase que solo cuenta lo que dice el panel de la etapa (RN-10).",
+     "desde": 0,
+     "hasta": 0,
+     "pasos": [
+      { "pose": "parado", "ciclo": "caminar", "avance": 1, "cara": "feliz", "peso": 1 },
+      { "pose": "manoPecho", "ciclo": "respirar", "cara": "dolor", "ver": ["dolorPecho"], "peso": 1 }
+     ]
+    }
+   ]
+  }
+ }
+}

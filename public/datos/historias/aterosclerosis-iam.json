@@ -1,0 +1,319 @@
+{
+ "personaje": {
+  "nombre": "Andrés",
+  "camisa": "#ff5d73",
+  "pantalon": "#3b3f8f",
+  "piel": "#f2c39b",
+  "pelo": "corto",
+  "colorPelo": "#4a2c1d"
+ },
+ "etapas": {
+  "arteria-sana": {
+   "fondo": "parque",
+   "frases": [
+    {
+     "texto": "Andrés sale a correr al parque, como cada mañana.",
+     "desde": 0.0,
+     "hasta": 3.41,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "correr",
+       "avance": 2.2,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Su corazón está sano y él se siente muy bien.",
+     "desde": 3.66,
+     "hasta": 6.88,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "correr",
+       "avance": 2.2,
+       "cara": "feliz",
+       "ver": [
+        "corazonOk"
+       ]
+      },
+      {
+       "pose": "feliz",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "corazonOk",
+        "burbuja-arteria-sana"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "estria-grasa": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Andrés va a su trabajo y sube las escaleras sin problema.",
+     "desde": 0.0,
+     "hasta": 3.7,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.2,
+       "cara": "feliz"
+      },
+      {
+       "pose": "parado",
+       "peso": 1.6,
+       "ciclo": "subir",
+       "x": [
+        -55,
+        25
+       ],
+       "y": [
+        0,
+        24
+       ],
+       "ver": [
+        "escalera"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Por dentro, en su arteria empieza a acumularse grasa, pero todavía no le causa síntomas.",
+     "desde": 3.95,
+     "hasta": 9.74,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "x": 25,
+       "y": 24,
+       "ver": [
+        "escalera",
+        "burbuja-arteria-estria"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  "placa": {
+   "fondo": "cancha",
+   "frases": [
+    {
+     "texto": "Los domingos, Andrés juega fútbol con sus amigos.",
+     "desde": 0.0,
+     "hasta": 3.38,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "correr",
+       "avance": 1.6,
+       "cara": "feliz"
+      },
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "patear",
+       "ver": [
+        "pelota"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "La placa de su arteria crece con los años, y puede pasar décadas sin dar síntomas.",
+     "desde": 3.63,
+     "hasta": 8.4,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "patear",
+       "ver": [
+        "pelota",
+        "burbuja-arteria-placa"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  "ruptura-coagulo": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Un día, la placa se rompe y un coágulo tapa la arteria.",
+     "desde": 0.0,
+     "hasta": 4.3,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.1,
+       "cara": "serio",
+       "ver": [
+        "burbuja-arteria-coagulo"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Andrés siente una opresión en el pecho, que no se le quita aunque se detenga.",
+     "desde": 4.55,
+     "hasta": 9.12,
+     "pasos": [
+      {
+       "pose": "manoPecho",
+       "peso": 1.4,
+       "ciclo": "respirar",
+       "cara": "dolor",
+       "ver": [
+        "dolorPecho"
+       ]
+      },
+      {
+       "pose": "manoPecho",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "dolor",
+       "ver": [
+        "dolorPecho"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Le duele el brazo, le falta el aire y empieza a sudar.",
+     "desde": 9.37,
+     "hasta": 13.78,
+     "pasos": [
+      {
+       "pose": "manoPecho",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "dolor",
+       "ver": [
+        "dolorPecho",
+        "dolorBrazo"
+       ]
+      },
+      {
+       "pose": "encorvado",
+       "peso": 1.3,
+       "ciclo": "jadear",
+       "cara": "dolor",
+       "ver": [
+        "aire",
+        "sudor"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "infarto": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Andrés tiene que sentarse: el dolor sigue, se marea y el corazón le late rápido.",
+     "desde": 0.0,
+     "hasta": 5.24,
+     "pasos": [
+      {
+       "pose": "sentadoManoPecho",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "dolor",
+       "ver": [
+        "banco",
+        "dolorPecho"
+       ]
+      },
+      {
+       "pose": "sentado",
+       "peso": 1.3,
+       "ciclo": "mareo",
+       "cara": "cansado",
+       "ver": [
+        "banco",
+        "mareo",
+        "corazonRapido"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Estos síntomas pueden ir y venir durante horas, y cada minuto cuenta.",
+     "desde": 5.49,
+     "hasta": 9.77,
+     "pasos": [
+      {
+       "pose": "sentadoManoPecho",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "dolor",
+       "ver": [
+        "banco",
+        "relojAviso",
+        "sudor"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cicatriz": {
+   "fondo": "parque",
+   "frases": [
+    {
+     "texto": "Poco a poco, Andrés vuelve a sus actividades y sale a caminar otra vez.",
+     "desde": 0.0,
+     "hasta": 5.0,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 0.9,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "A veces le preocupa tener otro infarto, y algunas personas sienten depresión.",
+     "desde": 5.25,
+     "hasta": 10.39,
+     "pasos": [
+      {
+       "pose": "sentadoTriste",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "triste",
+       "ver": [
+        "banco",
+        "nube"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

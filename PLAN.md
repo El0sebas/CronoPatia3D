@@ -27,7 +27,7 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
   - La IA escribe el contenido médico con una cita por dato; solo el responsable lo verifica (RN-12).
   - Voz sintética con Piper (`es_MX-claude-high`) y modelo anatómico Z-Anatomy.
   - Proyecto sin uso comercial: el sitio se publica en Vercel (plan Hobby), el repositorio es público y la app también funciona sin internet.
-  - Node.js, npm, Python y git son herramientas permitidas (constitución 1.2), y `@types/three` es una dependencia de desarrollo permitida (constitución 1.3).
+  - Node.js, npm, Python y git son herramientas permitidas (constitución 1.2), y `@types/three` es una dependencia de desarrollo permitida (constitución 1.3). Playwright se permite para las pruebas en el navegador (constitución 1.4, revisión del 2026-12-09).
   - No se usan texturas KTX2, porque crearlas exige una herramienta no autorizada.
   - Las reglas de proceso (como RN-12) se comprueban con una revisión documentada, no con Vitest.
 
@@ -45,8 +45,9 @@ Este documento no repite requisitos: los nombra por su ID (RF, RNF, RN, CA, CP).
 | Python | Scripts de `herramientas/` | 3.11 o superior |
 | Blender | Preparar, animar y exportar modelos | 5.2 LTS |
 | Piper TTS | Generar las voces con `es_MX-claude-high` | 1.9.x |
-| ffmpeg | Convertir las voces a MP3 y subir su tono con el filtro `rubberband`, que trae ffmpeg | 6 o superior |
+| ffmpeg | Convertir las voces a MP3, subir su tono con el filtro `rubberband` e igualar su volumen con `loudnorm`, filtros que trae ffmpeg | 6 o superior |
 | Lighthouse | Revisar la accesibilidad | El incluido en Chrome |
+| Playwright | Recorrer la app en Chrome para las pruebas manuales, las evidencias y el control de calidad (`herramientas/sesion/`); no va dentro de la app | 1.x (con Python) |
 | git | Control de versiones | Cualquiera reciente |
 
 - **Dependencias adicionales:** `@types/three` (los tipos de TypeScript de Three.js), versión 0.187.x, aprobada en la constitución 1.3.
@@ -91,15 +92,18 @@ CronoPatia3D/
 ├── tsconfig.json                 # TypeScript con strict: true
 ├── public/
 │   ├── datos/                    # indice.json, estructuras.json, glosario.json, creditos.json
-│   │   └── enfermedades/         # <id>.json, uno por enfermedad
+│   │   ├── enfermedades/         # <id>.json, uno por enfermedad
+│   │   └── historias/            # <id>.json: personaje e historias «En su día a día» de cada enfermedad
 │   ├── modelos/<id>/             # cuerpo-<capa>.glb, organo.glb, tejido.glb
-│   ├── audio/<id>/               # <id-narracion>.mp3 y bienvenida.mp3
+│   ├── audio/<id>/               # <id-narracion>.mp3, bienvenida.mp3, dia-<etapa>.mp3 (historias) y final.mp3
 │   ├── fuentes/                  # tipografías del diseño claro con su licencia
 │   └── decodificadores/          # decodificador Draco, copiado del paquete de Three.js
 ├── herramientas/
-│   ├── voces/                    # script de Python con Piper y ffmpeg
+│   ├── voces/                    # scripts de Python con Piper y ffmpeg (voces, historias y volumen)
 │   ├── blender/                  # scripts de Blender
-│   └── plantilla-enfermedad.json # punto de partida para una enfermedad nueva
+│   ├── sesion/                   # contenido, verificación, evidencias y control de calidad
+│   ├── plantilla-enfermedad.json # punto de partida para una enfermedad nueva
+│   └── plantilla-historias.json  # y para sus historias «En su día a día»
 ├── evidencias/                   # T-XX/: capturas, videos e informes de cada tarea
 ├── verificacion/                 # listas para que el responsable verifique citas y escuche audios
 ├── src/
@@ -116,11 +120,11 @@ CronoPatia3D/
 ### Módulo 1 — Datos (`src/datos/`)
 
 - **Responsabilidad:** leer y validar los archivos de datos. Es el único que sabe cómo están escritos.
-- **Entradas:** `indice.json`; el JSON de la enfermedad elegida; `estructuras.json`; `glosario.json`; `creditos.json`; la versión de la app (desarrollo o publicada).
+- **Entradas:** `indice.json`; el JSON de la enfermedad elegida y sus historias (`historias/<id>.json`, opcional); `estructuras.json`; `glosario.json`; `creditos.json`; la versión de la app (desarrollo o publicada).
 - **Procesamiento:**
   - Define los tipos de todas las entidades.
   - Carga los archivos e informa el progreso.
-  - Valida con un validador escrito a mano, sin librerías: campos obligatorios, reglas de tiempo, citas, referencias, rangos y límites de contenido (§8 de este plan).
+  - Valida con un validador escrito a mano, sin librerías: campos obligatorios, reglas de tiempo, citas, referencias, rangos y límites de contenido (§8 de este plan), también de las historias.
   - En la versión publicada rechaza citas sin verificar.
 - **Salidas:** la enfermedad lista para usar, o una lista de errores que dice el elemento y la regla incumplida.
 - **Requisitos relacionados:** RF-01, RF-09, RF-11, RN-01, RN-02, RN-10, RN-14, spec §13.
@@ -150,8 +154,9 @@ CronoPatia3D/
   - Reproduce cada narración con un `<audio>` precargado y la corta si no termina 5 s después de su duración.
   - Muestra los subtítulos según el tiempo del audio, o con un temporizador si el narrador está apagado.
   - Abre la pregunta, registra la respuesta y avisa al reloj para continuar.
+  - Lee la historia de cada etapa (`voz-diaria.ts`) como una narración más: en cuanto no hay narración ni pregunta, el reloj la espera; habla tras un respiro de 0,4 s, se pausa con el reloj y se corta con «Saltar», al cerrar su tarjeta, al apagar el narrador o al cambiar de etapa. Su segundo de audio mueve la animación y los subtítulos.
 - **Salidas:** peticiones al reloj (esperar o seguir), subtítulo actual, pregunta abierta y su resultado, eventos sonoros a disparar y encuadre de cámara pedido.
-- **Requisitos relacionados:** RF-07, RF-14, RN-06 a RN-10, RN-13, RN-14, CA-04, CA-05, CA-23.
+- **Requisitos relacionados:** RF-07, RF-14, RF-19, RN-06 a RN-10, RN-13, RN-14, CA-04, CA-05, CA-23.
 
 ### Módulo 4 — Escena 3D (`src/escena/`)
 
@@ -160,7 +165,7 @@ CronoPatia3D/
 - **Procesamiento:**
   - Crea el renderizador, la luz de entorno común y la cámara con `OrbitControls`.
   - Carga los GLB con `GLTFLoader` y Draco, y libera geometrías y texturas al cambiar de enfermedad.
-  - Viaja entre encuadres en ≤ 1,5 s con fundido entre modelos, y sin animación si el sistema pide reducir movimiento.
+  - Viaja entre encuadres en ≤ 1,5 s con fundido entre modelos (2,4 s entre lugares lejanos, §9), también con «reducir movimiento». Un botón de nivel va al lugar que la narración de la etapa mostró en ese nivel, si hay uno.
   - Muestra u oculta capas, y vuelve semitransparente la que tapa algo resaltado.
   - Resalta con color emisivo y contorno.
   - Aplica los efectos: deformaciones (morph targets), opacidad, color, escala, `AnimationMixer` y partículas con `InstancedMesh` sobre la cadena de puntos vacíos.
@@ -187,7 +192,8 @@ CronoPatia3D/
 - **Entradas:** el estado completo y lo que el usuario hace con el ratón y el teclado.
 - **Procesamiento:**
   - Dibuja las pantallas (portada, menú, carga, simulador y créditos), los controles, el cursor por tramos y el medidor.
-  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`), la tarjeta «Así se siente» (`sintomas.ts`) con la historia «En su día a día» y la tarjeta de cierre (`final.ts`); los iconos son SVG propios (`iconos.ts`). Las historias están en `interfaz/historias.json` (frases con sus pasos: pose, movimiento, fondo y objetos); `vida-diaria.ts` dibuja el personaje articulado en SVG y lo mueve con JavaScript al segundo de la voz. La voz la lleva `narrador/voz-diaria.ts`: el reloj la espera como a una narración (MP3 y tiempos de cada frase de `herramientas/voces/generar-vida-diaria.py`, misma voz Piper).
+  - Muestra la bienvenida de cada enfermedad (`intro.ts`), la guía de uso (`guia.ts`), la tarjeta «Así se siente» (`sintomas.ts`) con la historia «En su día a día» y la tarjeta de cierre (`final.ts`); los iconos son SVG propios (`iconos.ts`). `vida-diaria.ts` dibuja el personaje articulado en SVG (sin librerías) y lo mueve con JavaScript al segundo de la voz, con los pasos de cada frase (pose, movimiento, fondo y objetos). La tarjeta aparece cuando empieza la historia y se cierra sola 3 s después de que termina.
+  - La tarjeta de una parte (`escena/seleccion.ts`) dice qué es y qué le pasa en la etapa actual, con los datos de esa etapa.
   - Ajustes es un cajón dentro del 3D (también en pantalla completa); el aviso de escala y el final flotan sobre el 3D.
   - Muestra el panel con el glosario: la primera aparición de cada término y sus variantes. Mientras hay una pregunta abierta, muestra la etapa anterior.
   - Muestra la ventana de pregunta, que retiene el foco.
@@ -210,12 +216,12 @@ CronoPatia3D/
 - **Responsabilidad:** producir voces, modelos e imágenes.
 - **Entradas:** textos y formas de pronunciación de las narraciones; Z-Anatomy; lista de estructuras de cada enfermedad.
 - **Procesamiento:**
-  - **Voces:** Piper genera un segmento a la vez y lo une con 0,25 s de silencio; se calculan `desde` y `hasta`, se convierte a MP3 con ffmpeg y la voz se registra en `creditos.json`. Para una voz alegre (RNF-06), Piper habla algo más rápido y con más entonación, y `rubberband` sube el tono un 7 % sin cambiar la duración, así los tiempos de los subtítulos no se mueven. La voz de bienvenida se genera igual.
+  - **Voces:** Piper genera un segmento a la vez y lo une con 0,25 s de silencio; se calculan `desde` y `hasta`, se convierte a MP3 con ffmpeg y la voz se registra en `creditos.json`. Para una voz alegre (RNF-06), Piper habla algo más rápido y con más entonación, y `rubberband` sube el tono un 7 % sin cambiar la duración, así los tiempos de los subtítulos no se mueven. La voz de bienvenida se genera igual; `generar-vida-diaria.py` hace lo mismo con cada frase de las historias y escribe sus tiempos en `historias/<id>.json`, y genera la despedida. `igualar-volumen.py` deja cada voz en -16 LUFS con una ganancia fija (los generadores lo aplican solos).
   - **Contenido de la bienvenida:** `herramientas/sesion/presentaciones.py` escribe `presentacion` con sus citas (sin marcarlas como verificadas).
   - **Verificación:** `herramientas/sesion/listar-citas.py` arma las listas de `verificacion/` y `aplicar-verificacion.py` pasa a los JSON solo las citas que el responsable marcó (RN-12).
   - **Blender:** recorta Z-Anatomy, renombra los nodos al español (guarda `nombreOriginal`), divide el cuerpo por capas, crea los modelos y animaciones del nivel tejido, exporta con Draco y renderiza la imagen de cada tarjeta; `aclarar-tarjeta.py` le pone el fondo lavanda del diseño claro.
-  - **Plantilla:** `plantilla-enfermedad.json` es el punto de partida de una enfermedad nueva.
-- **Salidas:** MP3, subtítulos con tiempos, GLB e imágenes de tarjetas.
+  - **Plantillas:** `plantilla-enfermedad.json` y `plantilla-historias.json` son el punto de partida de una enfermedad nueva y de sus historias (`desde` y `hasta` los llena `generar-vida-diaria.py`; poses, movimientos, fondos y objetos posibles en `vida-diaria.ts`).
+- **Salidas:** MP3, subtítulos y frases con tiempos, GLB e imágenes de tarjetas.
 - **Requisitos relacionados:** RN-13, RNF-05, RNF-06, spec §5 y §16.
 
 ## 7. Flujo técnico
@@ -276,6 +282,8 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | Modelos | GLB con Draco; texturas PNG o JPEG ≤ 2048 px | `public/modelos/<id>/` | Escena |
 | Narraciones | MP3 | `public/audio/<id>/` | Narrador |
 | Voz de bienvenida | MP3 (`bienvenida.mp3`) | `public/audio/<id>/` | Interfaz (bienvenida) |
+| Historias «En su día a día» | JSON (`historias/<id>.json`): personaje y, por etapa, frases con texto, `desde`, `hasta` y pasos | `public/datos/` | Datos → interfaz (tarjeta) y narrador (voz) |
+| Voces de las historias y despedida | MP3 (`dia-<etapa>.mp3`, `final.mp3`) | `public/audio/<id>/` | Narrador (`voz-diaria.ts`) y final |
 | Guía de uso vista | `localStorage` (`cronopatia-guia-vista`), envuelto en try/catch | Navegador | Interfaz |
 | Estado de la app | Objeto en memoria | `estado.ts` | Todos los módulos |
 | Respuestas a preguntas | En memoria, solo mientras la pregunta está abierta | Interfaz | Narrador (se descartan) |
@@ -298,9 +306,9 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Campos obligatorios.
   - Etapas contiguas, sin solapes y dentro de su fase; momentos dentro de su fase; fases con velocidades (RN-01, RN-03).
   - Una cita para cada dato médico; en la versión publicada, todas verificadas (RN-02).
-  - Referencias existentes: estructuras, efectos, sonidos, etapas, opciones, niveles, nodos, clips y trayectos; encuadres en niveles disponibles.
+  - Referencias existentes: estructuras, efectos, sonidos, etapas (también las de las historias), opciones, niveles, nodos, clips y trayectos; encuadres en niveles disponibles.
   - Rangos: 0–1 y los rangos de los sonidos.
-  - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración y voz de bienvenida ≤ 30 s, «qué es» ≤ 45 y «para imaginarla» ≤ 30, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
+  - Límites de contenido: descripción ≤ 65 palabras, explicación ≤ 30, definición ≤ 25, narración, voz de bienvenida e historia ≤ 30 s, «qué es» ≤ 45 y «para imaginarla» ≤ 30, una pregunta por etapa como máximo, ninguna en la primera etapa y diagnóstico como rango (RN-10, RN-14).
 
 ## 9. Diseño de interfaz
 
@@ -327,7 +335,8 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
   - Cada clic o tecla llama a una función del estado; la escena y la interfaz se actualizan en el siguiente fotograma.
   - Avisos siempre visibles: "Material educativo…", "Curso típico" y, en desarrollo, la franja "Contenido sin verificar".
   - Accesibilidad: foco siempre visible, región `aria-live` para la etapa, los subtítulos y las preguntas, y respeto por la reducción de movimiento.
-- **Estilo (RNF-06):** claro y tipo pegatina. Colores: tinta `#24204a`, cielo `#eef1ff`, papel `#ffffff`, coral `#ff5d73`, sol `#ffc93c`, menta `#2ec4a6` y uva `#6b48ff`; tinta sobre coral, sol y menta, y blanco solo sobre uva y tinta (contraste AA). Bordes de 2,5 px en tinta y sombra sólida de 4 px. Títulos en Fredoka y texto en Nunito, servidas desde `public/fuentes/`. Viajes de cámara de 1,5 s con un efecto de túnel de zum y transiciones suavizadas entre etapas. Entre lugares lejanos (los objetivos separados más de lo que muestra el encuadre más abierto) el viaje dura 2,4 s y la distancia sube a mitad de camino hasta ver los dos lugares (1,4 × su separación). Al saltar de etapa, la cámara viaja al encuadre de la última narración de ese momento, sin narrarla. Con «reducir movimiento» se apagan latidos, rebotes y el túnel; el viaje de cámara y el zum de la portada se mantienen (movimiento esencial, WCAG 2.3.3).
+- **Estilo (RNF-06):** claro y tipo pegatina. Colores: tinta `#24204a`, cielo `#eef1ff`, papel `#ffffff`, coral `#ff5d73`, sol `#ffc93c`, menta `#2ec4a6` y uva `#6b48ff`; tinta sobre coral, sol y menta, y blanco solo sobre uva y tinta (contraste AA). Bordes de 2,5 px en tinta y sombra sólida de 4 px. Títulos en Fredoka y texto en Nunito, servidas desde `public/fuentes/`. Viajes de cámara de 1,5 s con un efecto de túnel de zum y transiciones suavizadas entre etapas. Entre lugares lejanos (los objetivos separados más de lo que muestra el encuadre más abierto) el viaje dura 2,4 s y la distancia sube a mitad de camino hasta ver los dos lugares (1,4 × su separación). Al saltar de etapa, la cámara viaja al encuadre de la última narración de ese momento, sin narrarla. Con «reducir movimiento» se apagan latidos, rebotes y el túnel; el viaje de cámara, el zum de la portada, las historias y la tarjeta del final se mantienen (son contenido; la portada se puede pausar y las tarjetas cerrar).
+- **Tamaños de pantalla:** las tarjetas se adaptan al tamaño del 3D con consultas de contenedor (`@container`): con poco alto, la tarjeta de la historia deja solo la escena y corre los subtítulos a la izquierda (siempre ≥ 28 px a 1280×720), y la del final se compacta para que sus botones se vean; con el 3D angosto (menos de 600 px), los niveles bajan a una segunda fila. Los celulares siguen fuera de alcance (spec §2): esto solo evita que la pantalla se rompa.
 
 ## 10. Fases de implementación
 
@@ -359,7 +368,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 ### Fase 5 — Validación y entrega
 
 - **Objetivo:** comprobar todos los criterios y entregar.
-- **Actividades:** pruebas automáticas, rendimiento, modo sin internet, navegadores, sitio publicado en Vercel, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, ensayo con proyector, README y créditos.
+- **Actividades:** pruebas automáticas, rendimiento, modo sin internet, sitio publicado en Vercel, Lighthouse, casos de prueba, revisión del historial de verificación, enlaces, prueba de la ruta de nuevas enfermedades, README y créditos.
 - **Entregable:** CA-01 a CA-25 (sin CA-20) verificados, CP-01 a CP-28 (sin CP-23) documentados y el proyecto terminado (T-87 a T-101).
 
 ## 11. Estrategia de pruebas
@@ -397,6 +406,10 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | RF-13 | CP-25 y CA-22 | Captura |
 | RF-14 | Unitaria de preguntas; CP-26, CA-23 | `vitest run`; captura |
 | RF-15 | Unitaria de búsqueda de términos; CP-27, CA-24 | `vitest run`; captura |
+| RF-16 | CP-01 y el flujo de Lighthouse (la portada siempre al abrir) | Informe de Lighthouse; captura |
+| RF-17 | CP-01 | Captura |
+| RF-18 | CA-07 | Captura |
+| RF-19 | Unitarias de la historia, su voz y su validación; recorrido completo con narrador y casos límite (`herramientas/sesion/qa-*.py`) | `vitest run`; registro del recorrido; video con sonido |
 | RNF-01 | CP-20 y CA-14 con el medidor de Chrome | fps anotados en el README |
 | RNF-02, RNF-05 | CP-21, CA-15 y CA-17 con el wifi apagado; CP-28 y CA-25 en el sitio publicado | Captura de la pestaña de red y enlace del sitio |
 | RNF-03 | CA-07 y CA-16 (Lighthouse) | Informe de Lighthouse; captura |
@@ -417,7 +430,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 - **Validaciones:**
   - Las de §8, al cargar cada enfermedad.
   - En la versión publicada, ninguna cita sin verificar.
-  - Sin cookies, sin almacenamiento y sin servicios externos (RNF-02); en Vercel no se activan Analytics ni Speed Insights.
+  - Sin cookies, sin servicios externos y sin almacenamiento, salvo la marca de la guía vista (RNF-02); en Vercel no se activan Analytics ni Speed Insights.
   - El sitio publicado es la versión publicada, así que solo muestra contenido verificado, siempre con el aviso educativo (RN-05).
 - **Respuesta ante fallos:** la de spec §13, módulo por módulo:
   - **Datos:** mensaje con el elemento y la regla; no se carga.
@@ -446,7 +459,7 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 - **Rama principal:** `main` (estable).
 - **Estrategia de integración:** sin ramas por tarea ni PR, porque es una sola persona: cada tarea se sube directo a `main` cuando cumple su criterio de finalización, y Vercel publica el sitio.
 - **Reglas para commits y revisiones:**
-  - Commits `T-XX: descripción breve en español`, marcando el trabajo hecho por IA.
+  - Commits `T-XX: descripción breve en español` (o un título descriptivo si el cambio no es de una tarea), marcando el trabajo hecho por IA.
   - Solo se sube con `vitest run` y `npm run build` pasando. La salida de las pruebas va en el mensaje del commit; capturas, videos e informes, en `evidencias/T-XX/`; y el estado de la tarea, en el resumen de avance de `TASKS.md`.
   - Solo el responsable cambia `verificada`, en commits propios.
   - Cada GLB o MP3 ocupa ≤ 10 MB (constitución §10).
@@ -481,6 +494,9 @@ En la pausa del usuario se salta el paso 2 y se detienen los ciclos y el sonido;
 | 2026-12-09 | Viajes de cámara siempre animados, alejándose entre lugares lejanos | El responsable vio que el cambio de lugar parecía un corte; el viaje explica dónde está cada parte, por eso se mantiene con «reducir movimiento» | Sebastian Madrigal Torres |
 | 2026-12-09 | Ajustes en un cajón dentro del 3D y avisos flotantes | Más espacio para el 3D a 1280×720 y sin saltos de la pantalla | Sebastian Madrigal Torres |
 | 2026-12-09 | Listas de verificación con un script que solo aplica lo que marca el responsable | Facilita RN-12 sin que la IA marque citas | Sebastian Madrigal Torres |
+| 2026-12-09 | Historias de «En su día a día» dibujadas en SVG y movidas con JavaScript, con sus datos en `public/datos/historias/` | Sin librerías nuevas; se ven aunque el sistema pida reducir movimiento; agregar una enfermedad no toca el código (RNF-04) | Sebastian Madrigal Torres |
+| 2026-12-09 | La historia detiene el reloj como una narración, en cuanto puede empezar | Una etapa corta no se pasa sin contarla y nunca hay dos voces a la vez | Sebastian Madrigal Torres |
+| 2026-12-09 | Todas las voces a -16 LUFS con `loudnorm` de ffmpeg (ganancia fija) | Iban de -14,5 a -18,6 LUFS; la ganancia fija no cambia la duración ni los subtítulos | Sebastian Madrigal Torres |
 
 ## 17. Resultado esperado
 

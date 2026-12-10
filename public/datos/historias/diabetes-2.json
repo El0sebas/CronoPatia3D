@@ -1,0 +1,309 @@
+{
+ "personaje": {
+  "nombre": "Luis",
+  "camisa": "#6b48ff",
+  "pantalon": "#2d6a6a",
+  "piel": "#c98d63",
+  "pelo": "rizado",
+  "colorPelo": "#24204a"
+ },
+ "etapas": {
+  "resistencia-insulina": {
+   "fondo": "parque",
+   "frases": [
+    {
+     "texto": "Luis trabaja, come y juega con sus hijos como siempre.",
+     "desde": 0.0,
+     "hasta": 4.09,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "correr",
+       "avance": 1.4,
+       "cara": "feliz"
+      },
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "patear",
+       "ver": [
+        "pelota"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Su cuerpo ya responde peor a la insulina, pero por lo general no hay síntomas.",
+     "desde": 4.34,
+     "hasta": 9.21,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "patear",
+       "ver": [
+        "pelota",
+        "burbuja-glucosa-poca"
+       ],
+       "cara": "feliz"
+      }
+     ]
+    }
+   ]
+  },
+  "prediabetes": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Luis sigue con su rutina y no nota nada raro.",
+     "desde": 0.0,
+     "hasta": 2.9,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.1,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Su glucosa ya está más alta de lo normal; más de 8 de cada 10 personas con prediabetes no saben que la tienen.",
+     "desde": 3.15,
+     "hasta": 10.05,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.1,
+       "cara": "feliz",
+       "ver": [
+        "burbuja-glucosa-media"
+       ]
+      },
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "burbuja-glucosa-media",
+        "interrogacion"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "diabetes": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Luis tiene mucha sed: toma un vaso de agua tras otro.",
+     "desde": 0.0,
+     "hasta": 3.49,
+     "pasos": [
+      {
+       "pose": "bebiendo",
+       "peso": 1,
+       "ciclo": "beber",
+       "cara": "serio",
+       "ver": [
+        "vaso",
+        "mesa",
+        "gotaSed"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Va al baño muy seguido, tiene más hambre y se cansa más.",
+     "desde": 3.74,
+     "hasta": 8.13,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "x": [
+        0,
+        50
+       ],
+       "cara": "serio",
+       "ver": [
+        "puertaBano"
+       ]
+      },
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "x": 50,
+       "cara": "cansado",
+       "ver": [
+        "puertaBano",
+        "cansancio"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "A veces, además, ve borroso.",
+     "desde": 8.38,
+     "hasta": 10.53,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "x": 50,
+       "cara": "cansado",
+       "ver": [
+        "vistaBorrosa",
+        "burbuja-glucosa-alta"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "retinopatia": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Al principio, Luis no nota nada en sus ojos.",
+     "desde": 0.0,
+     "hasta": 2.96,
+     "pasos": [
+      {
+       "pose": "leyendo",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "libro"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Más adelante, al leer, las letras se le ven borrosas y tiene que acercarse el libro.",
+     "desde": 3.21,
+     "hasta": 8.78,
+     "pasos": [
+      {
+       "pose": "leyendo",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "libro",
+        "borroso"
+       ]
+      },
+      {
+       "pose": "leyendoCerca",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "cansado",
+       "ver": [
+        "libro",
+        "borroso",
+        "interrogacion"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "nefropatia": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Luis sigue con su vida y no siente nada.",
+     "desde": 0.0,
+     "hasta": 2.59,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.0,
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Pero la glucosa alta puede dañar sus riñones, y la mayoría de las personas no tiene síntomas.",
+     "desde": 2.84,
+     "hasta": 8.48,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.0,
+       "cara": "feliz",
+       "ver": [
+        "burbuja-rinon"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "neuropatia": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Luis siente ardor y hormigueo en los pies, y las piernas débiles.",
+     "desde": 0.0,
+     "hasta": 4.02,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "lento",
+       "avance": 0.5,
+       "cara": "dolor",
+       "ver": [
+        "hormigueo"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Le sale una ampolla en el pie, no la nota, y sana mal.",
+     "desde": 4.27,
+     "hasta": 8.59,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "lento",
+       "avance": 0.5,
+       "cara": "serio",
+       "ver": [
+        "herida"
+       ]
+      },
+      {
+       "pose": "mirarPie",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "herida",
+        "interrogacion"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

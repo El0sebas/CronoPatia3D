@@ -1,4 +1,4 @@
-import type { CatalogoEstructuras, Enfermedad, EntradaIndice, Glosario, Recurso } from './tipos';
+import type { CatalogoEstructuras, Enfermedad, EntradaIndice, Glosario, HistoriasEnfermedad, Recurso } from './tipos';
 
 /** Lee un JSON por su ruta. En la app usa fetch; en las pruebas, el disco. */
 export type Leer = (ruta: string) => Promise<unknown>;
@@ -16,6 +16,8 @@ export interface EnfermedadCargada {
   enfermedad: Enfermedad;
   estructuras: CatalogoEstructuras;
   glosario: Glosario;
+  /** Historias «En su día a día» (RF-19); null si la enfermedad no tiene: la tarjeta muestra solo los síntomas. */
+  historias: HistoriasEnfermedad | null;
 }
 
 async function leerOFallar<T>(leer: Leer, ruta: string): Promise<T> {
@@ -60,9 +62,11 @@ export async function cargarEnfermedad(
       return datos;
     }),
   );
+  const historias = await leer(`${base}historias/${entrada.id}.json`).catch(() => null);
   return {
     enfermedad: enfermedad as Enfermedad,
     estructuras: estructuras as CatalogoEstructuras,
     glosario: glosario as Glosario,
+    historias: (historias as HistoriasEnfermedad | null) ?? null,
   };
 }

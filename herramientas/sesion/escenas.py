@@ -4,12 +4,13 @@ D = '/tmp/dia/'
 # Pinta cada historia en varios momentos (sin el simulador) para revisar poses y objetos.
 JS = """async ([enf, frac]) => {
   const m = await import('/src/interfaz/vida-diaria.ts');
+  const datos = await (await fetch(`/datos/historias/${enf}.json`)).json();
   document.body.innerHTML = '';
   const caja = document.createElement('div');
   caja.style.cssText = 'display:grid;grid-template-columns:repeat(4,300px);gap:8px;padding:8px;background:#fff';
   document.body.append(caja);
-  for (const etapa of m.etapasConHistoria(enf)) {
-    const h = m.historiaDe(enf, etapa);
+  for (const etapa of Object.keys(datos.etapas)) {
+    const h = m.historiaDe(datos, etapa);
     const dur = m.duracionHistoria(h.historia);
     for (const f of frac) {
       const e = new m.EscenaDia(h.personaje, h.historia);

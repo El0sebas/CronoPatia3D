@@ -1,9 +1,11 @@
 import { describe, expect, test, vi } from 'vitest';
-import type { Estructura, Etapa } from '../src/datos/tipos';
+import type { Estructura, Etapa, HistoriasEnfermedad } from '../src/datos/tipos';
 import { contextoDeParte } from '../src/escena/seleccion';
+import { revisarHistorias } from '../src/datos/validar';
+import type { EnfermedadCargada } from '../src/datos/cargador';
 import {
-  NOMBRES_CARA, NOMBRES_CICLO, NOMBRES_FONDO, NOMBRES_VER, POSES, articulaciones, duracionHistoria, enfermedadesConHistorias,
-  etapasConHistoria, fraseEn, historiaDe, horario, pasoEn, type Historia,
+  NOMBRES_CARA, NOMBRES_CICLO, NOMBRES_FONDO, NOMBRES_VER, POSES, articulaciones, duracionHistoria, fraseEn, historiaDe, horario,
+  pasoEn, type Historia,
 } from '../src/interfaz/vida-diaria';
 import { ESPERA_VOZ_DIARIA, VozDiaria, type AudioSimple, type AvisosVozDiaria } from '../src/narrador/voz-diaria';
 
@@ -11,6 +13,10 @@ const DATOS = import.meta.glob<{ etapas: Etapa[] }>('../public/datos/enfermedade
 const AUDIOS = new Set(Object.keys(import.meta.glob('../public/audio/*/dia-*.mp3')));
 const enfermedad = (id: string) => DATOS[`../public/datos/enfermedades/${id}.json`];
 const existsSync = (ruta: string) => AUDIOS.has(`../${ruta}`);
+const HISTORIAS = import.meta.glob<HistoriasEnfermedad>('../public/datos/historias/*.json', { eager: true, import: 'default' });
+const historias = (id: string) => HISTORIAS[`../public/datos/historias/${id}.json`];
+const enfermedadesConHistorias = () => Object.keys(HISTORIAS).map((r) => r.split('/').pop()!.replace('.json', ''));
+const etapasConHistoria = (id: string) => Object.keys(historias(id).etapas);
 const IDS = ['aterosclerosis-iam', 'cancer-pulmon', 'diabetes-2', 'tuberculosis'];
 
 describe('historias «En su día a día» (RF-19)', () => {
@@ -19,10 +25,23 @@ describe('historias «En su día a día» (RF-19)', () => {
     for (const id of IDS) expect(etapasConHistoria(id).sort()).toEqual(enfermedad(id).etapas.map((e) => e.id).sort());
   });
 
+  test('el validador rechaza historias de etapas que no existen, sin texto o de más de 30 s', () => {
+    const base = { enfermedad: enfermedad('tuberculosis') } as EnfermedadCargada;
+    const personaje = historias('tuberculosis').personaje;
+    const frase = (texto: string, hasta = 5) => ({ texto, desde: 0, hasta, pasos: [{}] });
+    const malas = revisarHistorias({ ...base, historias: { personaje, etapas: { inventada: { fondo: 'parque', frases: [frase('Hola.')] }, contagio: { fondo: 'bus', frases: [frase(''), frase('Larga.', 31)] } } } });
+    expect(malas.map((p) => p.regla)).toEqual(['referencia inexistente', 'campo obligatorio', 'límite de contenido']);
+    expect(revisarHistorias({ ...base, historias: historias('tuberculosis') })).toEqual([]);
+  });
+
+  test('sin archivo de historias, la tarjeta solo muestra los síntomas', () => {
+    expect(historiaDe(null, 'cualquiera')).toBeNull();
+  });
+
   test('cada historia tiene su voz, con los tiempos de cada frase en orden y 30 s o menos (RN-10)', () => {
     for (const id of IDS)
       for (const etapa of etapasConHistoria(id)) {
-        const { historia } = historiaDe(id, etapa)!;
+        const { historia } = historiaDe(historias(id), etapa)!;
         expect(existsSync(`public/audio/${id}/dia-${etapa}.mp3`), `${id}/${etapa}`).toBe(true);
         let antes = -1;
         for (const f of historia.frases) {
@@ -37,7 +56,7 @@ describe('historias «En su día a día» (RF-19)', () => {
   test('todo lo que nombran los pasos existe en el dibujo', () => {
     for (const id of IDS)
       for (const etapa of etapasConHistoria(id)) {
-        const { historia } = historiaDe(id, etapa)!;
+        const { historia } = historiaDe(historias(id), etapa)!;
         expect(NOMBRES_FONDO.has(historia.fondo)).toBe(true);
         for (const paso of historia.frases.flatMap((f) => f.pasos)) {
           const donde = `${id}/${etapa}`;

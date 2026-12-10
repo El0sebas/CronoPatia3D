@@ -1,0 +1,224 @@
+{
+ "personaje": {
+  "nombre": "Marta",
+  "camisa": "#2ec4a6",
+  "pantalon": "#5b3f8f",
+  "piel": "#e8b48f",
+  "pelo": "largo",
+  "colorPelo": "#7a4a2a"
+ },
+ "etapas": {
+  "lesion-precursora": {
+   "fondo": "jardin",
+   "frases": [
+    {
+     "texto": "Marta riega sus plantas cada mañana.",
+     "desde": 0.0,
+     "hasta": 2.47,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 0.6,
+       "ciclo": "caminar",
+       "avance": 0.8,
+       "cara": "feliz"
+      },
+      {
+       "pose": "regando",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "plantas",
+        "regadera"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "En un bronquio de su pulmón, algunas células empiezan a cambiar, pero ella no nota nada.",
+     "desde": 2.72,
+     "hasta": 8.19,
+     "pasos": [
+      {
+       "pose": "regando",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "plantas",
+        "regadera",
+        "burbuja-pulmon-lesion"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "tumor-localizado": {
+   "fondo": "parque",
+   "frases": [
+    {
+     "texto": "Marta pasea a su perro por el parque.",
+     "desde": 0.0,
+     "hasta": 2.68,
+     "pasos": [
+      {
+       "pose": "pasear",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.1,
+       "cara": "feliz",
+       "ver": [
+        "perro"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Ya tiene un tumor en el pulmón, que a veces no causa ningún síntoma.",
+     "desde": 2.93,
+     "hasta": 7.11,
+     "pasos": [
+      {
+       "pose": "pasear",
+       "peso": 1,
+       "ciclo": "caminar",
+       "avance": 1.1,
+       "cara": "feliz",
+       "ver": [
+        "perro",
+        "burbuja-pulmon-tumor"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ganglios": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Marta tiene una tos que no se va.",
+     "desde": 0.0,
+     "hasta": 2.12,
+     "pasos": [
+      {
+       "pose": "toser",
+       "peso": 1,
+       "ciclo": "toser",
+       "cara": "cansado",
+       "ver": [
+        "tos"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Al subir las escaleras le falta el aire y se cansa mucho.",
+     "desde": 2.37,
+     "hasta": 6.71,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1.4,
+       "ciclo": "subir",
+       "x": [
+        -55,
+        25
+       ],
+       "y": [
+        0,
+        24
+       ],
+       "ver": [
+        "escalera"
+       ],
+       "cara": "cansado"
+      },
+      {
+       "pose": "encorvado",
+       "peso": 1,
+       "ciclo": "jadear",
+       "x": 25,
+       "y": 24,
+       "cara": "cansado",
+       "ver": [
+        "escalera",
+        "aire",
+        "cansancio"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Además, está perdiendo peso sin saber por qué.",
+     "desde": 6.96,
+     "hasta": 9.94,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "bascula",
+        "interrogacion"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "metastasis": {
+   "fondo": "jardin",
+   "frases": [
+    {
+     "texto": "Ahora a Marta le duelen los huesos de la espalda y de las caderas.",
+     "desde": 0.0,
+     "hasta": 4.24,
+     "pasos": [
+      {
+       "pose": "manoEspalda",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "dolor",
+       "ver": [
+        "plantas",
+        "dolorEspalda",
+        "dolorCadera"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Le cuesta agacharse a cuidar sus plantas, y a veces le duele la cabeza.",
+     "desde": 4.49,
+     "hasta": 9.33,
+     "pasos": [
+      {
+       "pose": "agachado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "dolor",
+       "ver": [
+        "plantas",
+        "dolorEspalda"
+       ]
+      },
+      {
+       "pose": "manoCabeza",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "dolor",
+       "ver": [
+        "plantas",
+        "dolorCabeza"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

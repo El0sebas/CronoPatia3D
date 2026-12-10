@@ -1,0 +1,242 @@
+{
+ "personaje": {
+  "nombre": "Sofía",
+  "camisa": "#ffc93c",
+  "pantalon": "#3b3f8f",
+  "piel": "#f0c4a0",
+  "pelo": "coleta",
+  "colorPelo": "#2b1a12"
+ },
+ "etapas": {
+  "contagio": {
+   "fondo": "bus",
+   "frases": [
+    {
+     "texto": "Sofía va en el bus a clase.",
+     "desde": 0.0,
+     "hasta": 2.08,
+     "pasos": [
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "asiento"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Una persona cerca tose y los microbios quedan en el aire; Sofía los respira sin darse cuenta.",
+     "desde": 2.33,
+     "hasta": 8.66,
+     "pasos": [
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "asiento",
+        "otraPersona",
+        "microbios"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "infeccion-latente": {
+   "fondo": "escuela",
+   "frases": [
+    {
+     "texto": "Sofía estudia y juega como siempre.",
+     "desde": 0.0,
+     "hasta": 2.46,
+     "pasos": [
+      {
+       "pose": "leyendo",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "libro"
+       ]
+      },
+      {
+       "pose": "feliz",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz"
+      }
+     ]
+    },
+    {
+     "texto": "Su cuerpo encerró a los microbios: no tiene síntomas ni contagia a nadie.",
+     "desde": 2.71,
+     "hasta": 7.23,
+     "pasos": [
+      {
+       "pose": "feliz",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "feliz",
+       "ver": [
+        "burbuja-microbios-encerrados"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "enfermedad-activa": {
+   "fondo": "calle",
+   "frases": [
+    {
+     "texto": "Sofía tiene una tos fuerte desde hace más de tres semanas.",
+     "desde": 0.0,
+     "hasta": 3.47,
+     "pasos": [
+      {
+       "pose": "toser",
+       "peso": 1,
+       "ciclo": "toser",
+       "cara": "cansado",
+       "ver": [
+        "tos"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Le duele el pecho y está muy cansada.",
+     "desde": 3.72,
+     "hasta": 6.59,
+     "pasos": [
+      {
+       "pose": "manoPecho",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "dolor",
+       "ver": [
+        "dolorPecho",
+        "cansancio"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "En las noches le da fiebre y suda mucho.",
+     "desde": 6.84,
+     "hasta": 9.85,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "temblar",
+       "fondo": "noche",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "termometro",
+        "sudor"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cavitacion": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "La tos de Sofía empeora: al toser puede salir sangre o esputo.",
+     "desde": 0.0,
+     "hasta": 4.4,
+     "pasos": [
+      {
+       "pose": "toser",
+       "peso": 1,
+       "ciclo": "toser",
+       "cara": "dolor",
+       "ver": [
+        "tos",
+        "panuelo"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Sigue con fiebre, suda en la noche y va perdiendo peso.",
+     "desde": 4.65,
+     "hasta": 8.47,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "temblar",
+       "fondo": "noche",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "termometro",
+        "sudor"
+       ]
+      },
+      {
+       "pose": "parado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "bascula"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "diseminacion": {
+   "fondo": "noche",
+   "frases": [
+    {
+     "texto": "Los microbios pueden llegar a otras partes del cuerpo.",
+     "desde": 0.0,
+     "hasta": 3.1,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "temblar",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "burbuja-microbios-sueltos"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Sofía tiene fiebre, mucho cansancio, sigue perdiendo peso, y puede tener otros síntomas según la parte afectada.",
+     "desde": 3.35,
+     "hasta": 10.49,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "temblar",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "termometro",
+        "sudor",
+        "cansancio"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

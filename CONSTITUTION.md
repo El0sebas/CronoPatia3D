@@ -13,7 +13,7 @@
 
 ## 1. Propósito y jerarquía
 
-Reglas para construir una aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con animación, sonido y un narrador, cómo avanzan enfermedades bien estudiadas (con una guía de práctica clínica vigente o una ficha de la OMS/OPS). Es un **proyecto académico** para presentar en clase: la app se publica en Vercel como sitio educativo, sin uso comercial, y el repositorio es público. Aplica a toda persona y a todo agente de IA que participe.
+Reglas para construir una aplicación web educativa e inmersiva que muestra en un cuerpo humano 3D, con animación, sonido y un narrador, cómo avanzan enfermedades bien estudiadas (con una guía de práctica clínica vigente o una ficha de la OMS/OPS). Es un **proyecto académico**: la app se publica en Vercel como sitio educativo, sin uso comercial, y el repositorio es público. Aplica a toda persona y a todo agente de IA que participe.
 
 **Jerarquía:** `CONSTITUTION.md` > `PROJECT_SPEC.md` > `PLAN.md` > `TASKS.md`. Si dos documentos se contradicen, manda el de mayor rango hasta que el conflicto se resuelva con §11.
 
@@ -40,7 +40,7 @@ La IA nunca aprueba. Lo que escribe el responsable lo revisa la IA, y esa revisi
 | Tipos de Three.js (`@types/three`) | Comprobar con TypeScript el código que usa Three.js (solo al programar; no va dentro de la app) |
 | Blender (scripts de Python) | Preparar y animar modelos |
 
-**Herramientas permitidas** (no van dentro de la app): Node.js y npm para ejecutar Vite y Vitest; Python para los scripts de `herramientas/`; Piper TTS y ffmpeg para generar las voces; Lighthouse para revisar la accesibilidad; git para el control de versiones; Vercel (plan Hobby, solo uso no comercial) para publicar el sitio. No se usa ninguna otra dependencia ni herramienta. Para agregar una, se sigue §11.
+**Herramientas permitidas** (no van dentro de la app): Node.js y npm para ejecutar Vite y Vitest; Python para los scripts de `herramientas/`; Piper TTS y ffmpeg para generar las voces; Lighthouse para revisar la accesibilidad; Playwright para recorrer la app en el navegador en las pruebas, las evidencias y el control de calidad; git para el control de versiones; Vercel (plan Hobby, solo uso no comercial) para publicar el sitio. No se usa ninguna otra dependencia ni herramienta. Para agregar una, se sigue §11.
 
 ## 4. Principios de desarrollo
 
@@ -102,7 +102,7 @@ El proyecto **NO** debe:
 ## 10. Control de versiones
 
 - **Repositorio:** https://github.com/El0sebas/CronoPatia3D.git (público).
-- **Ramas y commits:** todo se sube directo a `main`, sin ramas por tarea ni PR (es una sola persona); commits `T-XX: descripción breve en español`.
+- **Ramas y commits:** todo se sube directo a `main`, sin ramas por tarea ni PR (es una sola persona); commits `T-XX: descripción breve en español`, o un título descriptivo en español cuando el cambio no pertenece a una tarea.
 - **Subir a `main`:** solo con `vitest run` y `npm run build` pasando y la evidencia de la tarea. Cada subida publica el sitio en Vercel; el responsable revisa el avance en local o en el sitio y pide los cambios necesarios.
 - **Binarios:** máximo 10 MB por archivo GLB o MP3; un archivo mayor se optimiza antes de subirlo.
 
@@ -116,12 +116,12 @@ El proyecto **NO** debe:
 | 1.1 | 2026-12-06 | Mejora: roles, jerarquía y qué va en cada documento, licencias, contenido médico escrito por la IA con cita por dato, voces sintéticas, repositorio privado | Sebastian Madrigal Torres |
 | 1.2 | 2026-12-06 | Mejora: Node.js, npm, Python y git como herramientas permitidas; pruebas de Vitest solo para reglas que son lógica de la app | Sebastian Madrigal Torres |
 | 1.3 | 2026-12-06 | Mejora: `@types/three` como dependencia de desarrollo | Sebastian Madrigal Torres |
-| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir). Ajuste del 2026-12-09, sin cambio de versión por decisión del responsable: OFL 1.1 permitida solo para tipografías; y se quita la mención al equipo de presentación (§8: la copia local funciona sin internet) | Sebastian Madrigal Torres |
+| 1.4 | 2026-12-08 | Mejora: repositorio público (todas las licencias de §7 permiten redistribuir). Ajuste del 2026-12-09, sin cambio de versión por decisión del responsable: OFL 1.1 permitida solo para tipografías; se quita la mención al equipo de presentación (§8: la copia local funciona sin internet); y, en la revisión de coherencia del 2026-12-09: sin «para presentar en clase» (§1), Playwright como herramienta de pruebas (§3), títulos descriptivos para cambios fuera de una tarea (§10) y el checklist referido al spec 1.2 (§12) | Sebastian Madrigal Torres |
 
 ## 12. Checklist de aprobación
 
 - [x] Tecnologías, principios, convenciones, restricciones, seguridad y licencias documentados.
-- [x] Roles asignados, recursos elegidos y coherencia con `PROJECT_SPEC.md` v1.1 verificada.
+- [x] Roles asignados, recursos elegidos y coherencia con `PROJECT_SPEC.md` v1.2 verificada.
 - [x] `creditos.json` creado (T-06 de `TASKS.md`).
 - [x] Constitución firmada por el responsable:
 

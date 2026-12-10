@@ -230,3 +230,51 @@ export interface Recurso {
   enlace: string;
   cambios: string;
 }
+
+// ───── Historias «En su día a día» (RF-19): public/datos/historias/<id>.json ─────
+
+/** [hombro, codo] o [cadera, rodilla], en grados. */
+export type Angulos = [number, number];
+
+/** Un momento de una frase: pose, movimiento, fondo y objetos que se ven. */
+export interface PasoHistoria {
+  pose?: string;
+  ciclo?: string;
+  peso?: number;
+  /** Velocidad del fondo (caminar, correr). */
+  avance?: number;
+  x?: number | [number, number];
+  y?: number | [number, number];
+  ver?: string[];
+  cara?: string;
+  fondo?: string;
+}
+
+export interface FraseHistoria {
+  /** Solo cuenta lo que dice el panel de la etapa (RN-10). */
+  texto: string;
+  /** Segundos dentro del MP3 (los escribe generar-vida-diaria.py). */
+  desde: number;
+  hasta: number;
+  pasos: PasoHistoria[];
+}
+
+export interface Historia {
+  fondo: string;
+  frases: FraseHistoria[];
+}
+
+export interface Personaje {
+  nombre: string;
+  camisa: string;
+  pantalon: string;
+  piel: string;
+  pelo: string;
+  colorPelo: string;
+}
+
+/** Las historias de una enfermedad: un personaje y una historia por id de etapa. */
+export interface HistoriasEnfermedad {
+  personaje: Personaje;
+  etapas: Record<string, Historia>;
+}

@@ -1289,154 +1289,154 @@
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
           "fragmento": "Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
           "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre la enfermedad renal y la enfermedad cardíaca",
           "fragmento": "La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Sensación de malestar general (falta de bienestar) y fatiga",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Picazón (prurito) y piel seca",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Dolor de cabeza",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Náuseas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Hinchazón de pies y manos (edema)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre el tratamiento",
           "fragmento": "se trata con diálisis o trasplante de riñón",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre el tratamiento",
           "fragmento": "le ayudará a sentirse mejor y a vivir más tiempo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "nkudic-2009",
           "ubicacion": "Sección «Curso de la enfermedad renal»",
           "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
           "fuente": "nkudic-2009",
           "ubicacion": "Sección «Curso de la enfermedad renal»",
           "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Sensación de malestar general (falta de bienestar) y fatiga",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Cuáles son los síntomas de la insuficiencia renal?»",
           "fragmento": "sentirse cansada durante el día",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Picazón (prurito) y piel seca",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Dolor de cabeza",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Náuseas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Hinchazón de pies y manos (edema)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Cuáles son los síntomas de la insuficiencia renal?»",
           "fragmento": "presentar hinchazón",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
           "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre la enfermedad renal y la enfermedad cardíaca",
           "fragmento": "La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nkudic-2009",
           "ubicacion": "Sección «Curso de la enfermedad renal»",
           "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1489,112 +1489,112 @@
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nkf-conservador",
           "ubicacion": "Texto del artículo",
           "fragmento": "no someterse a diálisis ni a un trasplante en caso de falla renal conduce a la muerte",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Somnolencia y confusión",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Problemas para concentrarse o pensar",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "oms-diabetes",
           "ubicacion": "Sección «Datos y cifras»",
           "fragmento": "otras 390 000 personas fallecieron por nefropatía diabética",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "nkf-conservador",
           "ubicacion": "Cita de Christine Corbett",
           "fragmento": "Muchas personas que optan por los cuidados conservadores viven más de 14 meses",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
           "fuente": "nkf-conservador",
           "ubicacion": "Cita de Christine Corbett",
           "fragmento": "Muchas personas que optan por los cuidados conservadores viven más de 14 meses",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Somnolencia y confusión",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Problemas para concentrarse o pensar",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Náuseas",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Vómitos, con frecuencia en la mañana",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "Piel anormalmente clara u oscura",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre el tratamiento",
           "fragmento": "se trata con diálisis o trasplante de riñón",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -2058,28 +2058,28 @@
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Causas»",
           "fragmento": "Los riñones eliminan los desechos y el exceso de agua del cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Sección «Causas»",
           "fragmento": "Los riñones eliminan los desechos y el exceso de agua del cuerpo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
           "fragmento": "Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
           "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -2100,21 +2100,21 @@
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "medlineplus-ert",
           "ubicacion": "Texto del artículo",
           "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "niddk-insuficiencia-renal",
           "ubicacion": "Sección sobre el tratamiento",
           "fragmento": "le ayudará a sentirse mejor y a vivir más tiempo",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

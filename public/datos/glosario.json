@@ -578,7 +578,7 @@
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -593,14 +593,14 @@
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "definicion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -617,7 +617,7 @@
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -632,7 +632,7 @@
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

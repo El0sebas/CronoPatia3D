@@ -1143,28 +1143,28 @@
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
           "fragmento": "El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
           "fragmento": "Esto también puede causar problemas, como neumonía o dificultad respiratoria.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -1172,7 +1172,7 @@
           "ubicacion": "Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años",
           "fragmento": "10.5%",
           "traduccion": "En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -1180,7 +1180,7 @@
           "ubicacion": "Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años",
           "fragmento": "10.5%",
           "traduccion": "En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -1188,42 +1188,42 @@
           "ubicacion": "Sección «Survival by Stage»",
           "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
           "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
           "fragmento": "Esto también puede causar problemas, como neumonía o dificultad respiratoria.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
           "fragmento": "El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -1231,7 +1231,7 @@
           "ubicacion": "Sección «Survival by Stage»",
           "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
           "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1287,63 +1287,63 @@
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Duerme más tiempo durante el día",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Dificultad para despertarlo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Puede que su ser querido tenga menos interés por la comida",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "La respiración se puede acelerar y luego ponerse más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre las señales de que la muerte ocurrió",
           "fragmento": "La respiración cesa",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre las señales de que la muerte ocurrió",
           "fragmento": "El pulso se detiene",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -1351,14 +1351,14 @@
           "ubicacion": "Sección inicial",
           "fragmento": "The end of life may be months, weeks, days, or hours.",
           "traduccion": "El final de la vida puede durar meses, semanas, días u horas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Algunas veces la muerte llega rápidamente. Otras veces el proceso se demora más y la persona puede sobrevivir más tiempo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -1366,63 +1366,63 @@
           "ubicacion": "Sección inicial",
           "fragmento": "The end of life may be months, weeks, days, or hours.",
           "traduccion": "El final de la vida puede durar meses, semanas, días u horas.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Duerme más tiempo durante el día",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Dificultad para despertarlo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Puede que su ser querido tenga menos interés por la comida",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "La respiración se puede acelerar y luego ponerse más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -1430,7 +1430,7 @@
           "ubicacion": "Sección «Survival by Stage»",
           "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
           "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -1438,7 +1438,7 @@
           "ubicacion": "Sección «Survival by Stage», fila «Localized (confined to primary site)», supervivencia relativa a 5 años",
           "fragmento": "65.5%",
           "traduccion": "En el cáncer que sigue solo en el lugar donde empezó, la supervivencia relativa a 5 años es del 65,5 %.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -1864,21 +1864,21 @@
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "acs-paliativo-pulmon",
           "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
           "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1899,21 +1899,21 @@
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "acs-final-vida",
           "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
           "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

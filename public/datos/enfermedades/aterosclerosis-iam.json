@@ -1263,7 +1263,7 @@
           "ubicacion": "Sección «Pathophysiology of HF after MI»",
           "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
           "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
@@ -1271,21 +1271,21 @@
           "ubicacion": "Sección «Pathophysiology of HF after MI»",
           "fragmento": "pathological remodelling, with changes to the ventricular geometry, wall thinning, ischaemic mitral regurgitation",
           "traduccion": "remodelado patológico, con cambios en la forma del ventrículo, adelgazamiento de la pared, insuficiencia mitral isquémica",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "con el tiempo a medida que el corazón se debilita (la crónica).",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
@@ -1293,7 +1293,7 @@
           "ubicacion": "Sección «Temporal trends in HF after MI»",
           "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
           "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
@@ -1301,42 +1301,42 @@
           "ubicacion": "Sección «Temporal trends in HF after MI»",
           "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
           "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "es posible que se sienta cansado y con dificultad respiratoria",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "acumulación de líquido en la parte inferior del cuerpo",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "es posible que se sienta cansado y con dificultad respiratoria",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nhlbi-ataque-recuperacion",
           "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?»",
           "fragmento": "Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nhlbi-ataque-recuperacion",
           "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista",
           "fragmento": "Insuficiencia cardíaca",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
@@ -1344,7 +1344,7 @@
           "ubicacion": "Sección «Temporal trends in HF after MI»",
           "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
           "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -1398,98 +1398,98 @@
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "descripcion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "tiempos",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "rango",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "cae de repente y queda inconsciente (se desmaya)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "no respira, o su respiración es ineficaz o respira agitadamente",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "sintomas",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "no tiene pulso",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "nivelSintomas",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «Síntomas»",
           "fragmento": "cae de repente y queda inconsciente (se desmaya)",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nhlbi-ataque-recuperacion",
           "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?»",
           "fragmento": "Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "condicional",
           "fuente": "nhlbi-ataque-recuperacion",
           "ubicacion": "Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista",
           "fragmento": "Paro cardíaco súbito",
-          "verificada": false
+          "verificada": true
         }
       ]
     }
@@ -2052,7 +2052,7 @@
           "fuente": "nhlbi-insuficiencia",
           "ubicacion": "Sección «¿Qué es la insuficiencia cardíaca?»",
           "fragmento": "es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "correcta",
@@ -2060,7 +2060,7 @@
           "ubicacion": "Sección «Pathophysiology of HF after MI»",
           "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
           "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
@@ -2068,7 +2068,7 @@
           "ubicacion": "Sección «Pathophysiology of HF after MI»",
           "fragmento": "Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.",
           "traduccion": "La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
@@ -2076,7 +2076,7 @@
           "ubicacion": "Sección «Temporal trends in HF after MI»",
           "fragmento": "Over the study period the 5-year incidence of HF decreased from 40% to 33%.",
           "traduccion": "Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.",
-          "verificada": false
+          "verificada": true
         }
       ]
     },
@@ -2097,21 +2097,21 @@
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.",
-          "verificada": false
+          "verificada": true
         },
         {
           "campo": "explicacion",
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.",
-          "verificada": false
+          "verificada": true
         }
       ]
     }

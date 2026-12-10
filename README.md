@@ -146,6 +146,15 @@ En el equipo de referencia, con `npm run dev`: abre las herramientas del navegad
 
 La escena carga 20 copias del corazón de T-08 con los efectos de la calidad alta. No forma parte de la app y no se publica.
 
+## Video de presentación (modo demostración)
+
+Con `?demo` al final de la dirección (`https://crono-patia3-d.vercel.app/?demo`) la app hace sola el recorrido
+completo, en tiempo real y con un puntero dibujado: portada, créditos, menú, aterosclerosis (guía, partes, glosario,
+comparar con sano, narrador e historias, niveles, línea de tiempo, ajustes, preguntas y peor caso) y cáncer de pulmón
+(tejido, órgano, cuerpo y peor caso). Empieza a los 6 s de abrir la portada y deja la app en silencio para grabar
+encima la voz de quien presenta (`?demo&sonido` deja los sonidos). Es una herramienta para grabar la pantalla: el
+código está en `src/demo/` y solo se carga con `?demo`.
+
 ## Documentos del proyecto (SDD)
 
 | Documento | Qué contiene |

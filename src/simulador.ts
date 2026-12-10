@@ -1,5 +1,6 @@
 // El simulador de una enfermedad cargada: une escena, línea de tiempo, narrador, sonido e interfaz
 // en el bucle por fotograma (PLAN §7.3).
+import { DEMO } from './demo/silencio';
 import * as THREE from 'three';
 import type { Cargado } from './carga';
 import type { Etapa, EventoSonoro, IdNivel, Narracion, Nivel, Pregunta } from './datos/tipos';
@@ -129,7 +130,8 @@ export class Simulador {
     let etapaVisible: Etapa | null = null;
     const etiqueta = activarSeleccion(this.visor.renderizador.domElement, this.visor.camara, () => this.modelo, () => catalogo, () => etapaVisible, enfermedad.etapas);
     this.quitar.push(() => etiqueta.remove());
-    if (import.meta.env.DEV) (window as unknown as { __sim: Simulador }).__sim = this; // para las pruebas de calidad
+    // Para las pruebas de calidad, y para el modo demostración (`?demo`), que gira la cámara como al arrastrar.
+    if (import.meta.env.DEV || DEMO) (window as unknown as { __sim: Simulador }).__sim = this;
     const sinVista = nivelesNoDisponibles(enfermedad, cargado.modelos.fallidos);
     const avisoDeVista = crearAvisoDeVista(vista);
     vigilarContexto(this.visor.renderizador.domElement, () => this.visor.renderizador.forceContextRestore());

@@ -12,6 +12,11 @@ import { pantallaInicio, type Opcion } from './interfaz/inicio';
 import { pantallaPortada } from './interfaz/portada';
 import { Simulador } from './simulador';
 import { activarConGesto, crearMezclador } from './sonido/mezclador';
+import { DEMO, silenciarParaDemo } from './demo/silencio';
+
+// Modo demostración (`?demo`), para grabar el video de presentación: silencia la app y hace sola el recorrido.
+silenciarParaDemo();
+if (DEMO) void import('./demo/recorrido').then((m) => m.iniciarDemo());
 
 const estado = crearEstado();
 const mezclador = crearMezclador();

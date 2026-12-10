@@ -14,7 +14,7 @@ export interface AudioSimple {
   onended: ((ev: Event) => void) | null;
 }
 
-export const ESPERA_VOZ_DIARIA = 0.4; // s seguidos sin narración antes de empezar
+export const ESPERA_VOZ_DIARIA = 0.4; // s de respiro entre la narración y la historia (el reloj ya espera)
 
 export type FinVozDiaria = 'fin' | 'corte' | 'fallo';
 export interface AvisosVozDiaria {
@@ -36,6 +36,8 @@ export class VozDiaria {
   private libre = 0;
   private actual: AudioSimple | null = null;
   private pausada = false;
+  /** El reloj ya la espera (para que una etapa corta no se pase sin contarla) y falta el respiro antes de hablar. */
+  private reservada = false;
   private avisos: AvisosVozDiaria | null = null;
 
   constructor(private crear: (src: string) => AudioSimple = (src) => new Audio(src)) {}
@@ -62,26 +64,35 @@ export class VozDiaria {
       }
       return;
     }
-    if (!this.pendiente || !c.libre) {
-      this.libre = 0;
+    if (this.reservada) {
+      if (!c.seguir) return this.terminar('corte');
+      if (c.pausado) return;
+      this.libre += paso;
+      if (this.libre >= ESPERA_VOZ_DIARIA) this.hablar(volumen, rapidez);
       return;
     }
-    this.libre += paso;
-    if (this.libre < ESPERA_VOZ_DIARIA) return;
-    const nuevo = this.crear(this.pendiente);
+    if (!this.pendiente || !c.libre) return;
+    // En cuanto puede, reserva: el reloj se detiene ya en esta etapa y la voz entra tras un respiro.
+    this.reservada = true;
+    this.libre = 0;
     this.src = this.pendiente;
     this.pendiente = null;
+    avisos.alEmpezar();
+  }
+
+  private hablar(volumen: number, rapidez: number) {
+    this.reservada = false;
+    const nuevo = this.crear(this.src!);
     nuevo.volume = volumen;
     nuevo.playbackRate = rapidez;
     nuevo.onended = () => this.actual === nuevo && this.terminar('fin');
     this.actual = nuevo;
     this.pausada = false;
-    avisos.alEmpezar();
     void nuevo.play().catch(() => this.actual === nuevo && this.terminar('fallo')); // sin archivo o bloqueada
   }
 
   get hablando() {
-    return !!this.actual;
+    return !!this.actual || this.reservada;
   }
 
   /** Segundo de la voz (para la animación y los subtítulos). */
@@ -91,21 +102,29 @@ export class VozDiaria {
 
   /** Corta la voz y avisa (el reloj deja de esperarla). */
   terminar(motivo: FinVozDiaria = 'corte') {
-    if (!this.actual) return;
-    this.actual.pause();
+    if (!this.hablando) return;
+    this.actual?.pause();
     this.actual = null;
+    this.reservada = false;
     this.avisos?.alTerminar(motivo);
+  }
+
+  /** La persona cerró la tarjeta: si habla, se corta (y avisa); si aún no empezó, ya no empezará. */
+  cancelar() {
+    this.terminar('corte');
+    this.pendiente = null;
   }
 
   /** Corta la voz sin avisar: empezó una narración (que ya hace esperar al reloj) o se cierra el simulador. */
   detener() {
     this.actual?.pause();
     this.actual = null;
+    this.reservada = false;
   }
 
   /** Salto dentro de la etapa: si estaba hablando, la historia vuelve a empezar cuando el reloj ande. */
   reiniciar() {
-    if (!this.actual) return;
+    if (!this.hablando) return;
     this.detener();
     this.pendiente = this.src;
     this.libre = 0;

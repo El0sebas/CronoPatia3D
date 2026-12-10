@@ -14,7 +14,7 @@ interface Partes {
 /** Guía de los controles en cuatro pasos, con un foco de luz sobre cada zona. Se ve sola la primera vez. */
 export function iniciarGuia(contenedor: HTMLElement, partes: Partes) {
   const pasos: [HTMLElement, string, string][] = [
-    [partes.vista, 'Este es el cuerpo en 3D', 'Arrastra para girarlo y usa la rueda para acercarte. Arriba eliges cuerpo, órgano o tejido; abajo puedes compararlo con uno sano. En la esquina están los ajustes y la pantalla completa.'],
+    [partes.vista, 'Este es el cuerpo en 3D', 'Arrastra para girarlo, usa la rueda para acercarte y haz clic en una parte para saber qué es y qué le pasa ahora. Arriba eliges cuerpo, órgano o tejido; abajo puedes compararlo con uno sano. En la esquina están los ajustes y la pantalla completa.'],
     [partes.reproducir, 'Dale play', 'El tiempo avanza solo: verás pasar años, meses o minutos. La voz te cuenta lo que pasa en cada momento.'],
     [partes.tiempo, 'Tu línea del tiempo', 'Arrastra la barra para ir a cualquier momento. Los colores de abajo dicen cuánto lo nota la persona.'],
     [partes.panel, 'Lo que está pasando', 'Aquí lees cada etapa con calma. Las palabras subrayadas tienen una explicación: pasa el ratón por encima.'],

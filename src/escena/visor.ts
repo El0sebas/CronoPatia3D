@@ -81,8 +81,8 @@ export class Visor {
       const r = document.createElement('div');
       r.textContent = texto;
       r.hidden = true;
-      // Arriba, en el centro de cada mitad (entre el menú, los niveles y la esquina).
-      r.style.cssText = `position:absolute;z-index:4;top:18px;left:${i ? 75 : 25}%;transform:translateX(-50%);padding:4px 14px;border-radius:999px;border:2.5px solid #24204a;box-shadow:0 3px 0 #24204a;background:${i ? '#ffe1e6' : '#d4f6ee'};color:#24204a;font:600 18px Fredoka,system-ui,sans-serif;pointer-events:none`;
+      // Junto a la línea que divide las dos mitades, debajo de los niveles: no los tapa nada en ninguna anchura.
+      r.style.cssText = `position:absolute;z-index:4;top:76px;left:calc(50% ${i ? '+' : '-'} 10px);transform:translateX(${i ? 0 : -100}%);padding:4px 14px;border-radius:999px;border:2.5px solid #24204a;box-shadow:0 3px 0 #24204a;background:${i ? '#ffe1e6' : '#d4f6ee'};color:#24204a;font:600 18px Fredoka,system-ui,sans-serif;pointer-events:none`;
       contenedor.appendChild(r);
       return r;
     });

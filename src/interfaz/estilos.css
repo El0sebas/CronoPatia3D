@@ -170,6 +170,9 @@ body:has(.franja-desarrollo) .simulador { height: calc(100vh - 24px); }
   background: radial-gradient(circle at 50% 40%, #fbfaff, #dfe2ff 75%); border: 3px solid var(--tinta); box-shadow: var(--sombra-alta);
 }
 .vista:fullscreen { border: none; border-radius: 0; box-shadow: none; }
+.vista { container: vista / size; }
+.vista.comparando .asi-se-siente { top: 122px; max-height: calc(100% - 140px); }
+button[aria-disabled='true'] { opacity: 0.45; cursor: default; box-shadow: none; transform: none; }
 /* Barra de pantalla completa: retroceder, pausar o seguir, saltar etapa, momento actual y velocidad de la voz. */
 .barra-completa {
   display: none; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; align-items: center; gap: 10px;
@@ -281,7 +284,7 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
   padding: 10px 20px; text-align: center; font: 600 28px/1.3 var(--titulos); background: var(--papel); color: var(--tinta);
   border: 3px solid var(--tinta); border-radius: 22px; box-shadow: var(--sombra);
 }
-.narrador { display: flex; gap: 6px; align-items: center; }
+.narrador { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .narrador button:not(:first-child) { width: 44px; height: 44px; padding: 0; }
 .narrador input { width: 76px; accent-color: var(--uva); }
 
@@ -384,6 +387,14 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 @keyframes latido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(0.97); } 45% { transform: scale(1.06); } }
 .cerrar-sintomas { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; box-shadow: 0 2px 0 var(--tinta); }
 .cerrar-sintomas .icono { width: 16px; height: 16px; }
+/* Con poco alto, la historia manda: la lista de síntomas se esconde (siguen en el panel) y la tarjeta se achica. */
+@container vista (max-height: 560px) { .asi-se-siente ul { display: none; } .asi-se-siente .marco-escena { margin-bottom: 0; } }
+@container vista (max-height: 460px) {
+  .asi-se-siente { width: min(280px, 44%); top: 64px; padding: 8px 10px; }
+  .sintomas-titulo { font-size: 16px; margin-bottom: 6px; }
+  /* Con la historia abierta, los subtítulos se corren a la izquierda para no quedar debajo de la tarjeta. */
+  .vista:has(.asi-se-siente.visible) .subtitulo { left: 14px; transform: none; width: calc(100% - min(280px, 44%) - 48px); font-size: 22px; }
+}
 
 /* ───── Guía de los controles ───── */
 .guia { position: fixed; inset: 0; z-index: 50; }
@@ -402,8 +413,8 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 
 /* Pantallas angostas: el 3D arriba y lo demás debajo. */
 @media (max-width: 900px) {
-  .simulador { height: auto; min-height: 100vh; grid-template: 'vista' 60vh 'tiempo' auto 'panel' auto / 1fr; }
-  .asi-se-siente { width: min(300px, 70%); bottom: 80px; }
+  .simulador { height: auto; min-height: 100vh; grid-template: 'vista' 60vh 'tiempo' auto 'panel' auto / minmax(0, 1fr); }
+  .tiempo { min-width: 0; }
   .chip-etapa { max-width: 70%; }
   .aviso-escala, .final { left: 50%; max-width: 92%; }
 }
@@ -685,6 +696,13 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 /* ───── Cierre del viaje ───── */
 .cierre-viaje { position: absolute; inset: 0; z-index: 11; display: grid; place-items: end start; padding: 70px 16px 16px; background: linear-gradient(90deg, #eef1ffdd, transparent 55%); overflow: hidden; pointer-events: none; }
 .cierre-viaje .tarjeta-cierre { pointer-events: auto; }
+/* Con poco alto (portátiles pequeños, la línea de tiempo en dos filas) la tarjeta se compacta y los botones siempre se ven. */
+.cierre-viaje { container-type: size; }
+@container (max-height: 470px) {
+  .cierre-viaje .trofeo, .cierre-viaje .camino-final { display: none; }
+  .cierre-viaje .tarjeta-cierre { padding: 10px 16px 14px; }
+}
+@container (max-height: 300px) { .cierre-viaje .resumen-cierre { display: none; } }
 .cierre-viaje[hidden] { display: none; }
 .tarjeta-cierre {
   position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(440px, 100%); max-height: 100%; overflow: auto; padding: 14px 22px 18px; text-align: center;
@@ -722,3 +740,16 @@ select { background: var(--papel); border: 2px solid var(--tinta); border-radius
 .confeti span:nth-child(4n + 3) { background: var(--uva); }
 .cierre-viaje.activa .confeti span { animation: confeti 2.6s cubic-bezier(0.3, 0.6, 0.6, 1) var(--d) 2 forwards; }
 @keyframes confeti { 0% { opacity: 1; transform: translateY(0) rotate(var(--r)); } 100% { opacity: 0; transform: translateY(520px) rotate(calc(var(--r) + 540deg)); } }
+
+/* 3D angosto (teléfonos): los niveles bajan a una segunda fila, el menú queda solo con su icono y la historia
+   ocupa el ancho de arriba sin tapar los subtítulos, que bajan a 22 px. */
+@container vista (max-width: 600px) {
+  .niveles { top: 66px; }
+  .niveles button { padding: 5px 10px; }
+  .menu > span:not(.icono) { display: none; }
+  .menu { width: 46px; height: 46px; padding: 0; }
+  .chip-etapa { top: 122px; max-width: calc(100% - 28px); }
+  .boton-comparar { top: 164px; }
+  .vista .asi-se-siente, .vista.comparando .asi-se-siente { top: 118px; left: 0; right: 0; margin-inline: auto; width: min(340px, calc(100% - 16px)); }
+  .subtitulo { font-size: 22px; padding: 8px 14px; bottom: 12px; }
+}

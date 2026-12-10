@@ -45,7 +45,9 @@ console.log('tarjeta de parte:', !!(await pagina.$('.tarjeta-parte:not([hidden])
 await flujo.snapshot({ name: 'Tarjeta de una parte' });
 await pagina.evaluate(() => { const c = document.querySelector('[data-cursor-tiempo]'); c.value = 0.995; c.dispatchEvent(new Event('input')); c.dispatchEvent(new Event('change')); });
 const play = await pagina.$('button[aria-label="Reproducir"]'); if (play) await play.click();
-await new Promise((r) => setTimeout(r, 5000));
+// La historia de la última etapa se cuenta antes del final: se espera hasta que aparezca la tarjeta de cierre.
+for (let i = 0; i < 90 && !(await pagina.$('.cierre-viaje:not([hidden])')); i++) await new Promise((r) => setTimeout(r, 1000));
+await new Promise((r) => setTimeout(r, 2500));
 console.log('cierre:', !!(await pagina.$('.cierre-viaje:not([hidden])')));
 await flujo.snapshot({ name: 'Final del viaje' });
 const resultado = await flujo.createFlowResult();

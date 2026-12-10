@@ -22,7 +22,7 @@
       "autor": "HirCoir (Piper-TTS-Spanish)",
       "licencia": "Apache-2.0",
       "enlace": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high",
-      "cambios": "Se usa para generar las narraciones y las bienvenidas. Para una voz más alegre habla algo más rápido y con más entonación, y el tono se sube un 7 % con el filtro rubberband de ffmpeg."
+      "cambios": "Se usa para generar las narraciones, las bienvenidas, las historias «En su día a día» y la despedida del final. Para una voz más alegre habla algo más rápido y con más entonación, y el tono se sube un 7 % con el filtro rubberband de ffmpeg. Todas las voces se igualan a -16 LUFS para que ninguna suene más fuerte que otra."
     },
     {
       "id": "three",

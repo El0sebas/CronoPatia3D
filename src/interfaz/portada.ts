@@ -109,10 +109,10 @@ function visorDemo(imagenOrgano?: string) {
 
 const FUNCIONES: [NombreIcono, string, string, string][] = [
   ['altavoz', 'Una voz te lo cuenta', 'En cada momento importante, un narrador explica lo que estás viendo, con subtítulos grandes.', 'uva'],
-  ['corazon', '«Así se siente»', 'Al lado del 3D aparece lo que nota la persona en cada etapa: nada, poco o mucho.', 'coral'],
+  ['corazon', '«Así se siente»', 'En cada etapa, una historia animada que cuenta el narrador: cómo cambia el día a día de Andrés, Marta, Luis o Sofía.', 'coral'],
   ['estrella', 'Modo preguntas', '¿Te atreves a adivinar qué pasa después? Antes de cada etapa, una pregunta rápida.', 'sol'],
   ['comparar', 'Sano vs. enfermo', 'Pon lado a lado un órgano sano y uno enfermo para ver la diferencia.', 'menta'],
-  ['lupa', 'Palabras explicadas', 'Las palabras difíciles vienen subrayadas: pasa el ratón y verás qué significan.', 'uva'],
+  ['lupa', 'Toca y aprende', 'Haz clic en una parte del cuerpo para saber qué es y qué le pasa ahora. Las palabras difíciles vienen explicadas.', 'uva'],
   ['libro', 'Con fuentes reales', 'Cada dato sale de una fuente confiable (NIH, CDC, artículos científicos) y la puedes abrir.', 'coral'],
 ];
 

@@ -13,6 +13,7 @@ Uso (desde la raíz del repositorio, con el entorno de herramientas/voces activo
     --sin-escribir   no cambia el JSON (solo informa los tiempos)
 """
 import argparse
+import importlib.util
 import json
 import subprocess
 import sys
@@ -25,6 +26,9 @@ from piper_tts.config import SynthesisConfig
 
 AQUI = Path(__file__).resolve().parent
 MODELO = AQUI / "modelos" / "es_MX-claude-high.onnx"
+_spec = importlib.util.spec_from_file_location("igualar", AQUI / "igualar-volumen.py")
+IGUALAR = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(IGUALAR)
 SILENCIO_ENTRE_SEGMENTOS = 0.25  # s (PLAN, módulo 8)
 SILENCIO_ENTRE_FRASES = 0.15  # s, dentro de un mismo segmento: sin él las frases se pegan
 DURACION_MAXIMA = 30.0  # s (RN-10)
@@ -71,6 +75,7 @@ def a_mp3(pcm: bytes, frecuencia: int, destino: Path) -> None:
             ["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-af", f"rubberband=pitch={TONO}", "-codec:a", "libmp3lame", "-q:a", "4", str(destino)],
             check=True,
         )
+    IGUALAR.igualar(destino)  # todas las voces a -16 LUFS (igualar-volumen.py)
 
 
 def duracion_mp3(ruta: Path) -> float:

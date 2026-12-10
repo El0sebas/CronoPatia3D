@@ -92,20 +92,30 @@ describe('voz de la historia', () => {
     return { voz, creados, avisos, fallar: () => (falla = true) };
   };
   const libre = { libre: true, seguir: true, pausado: false };
+  /** Reserva (el reloj espera) y, tras el respiro, habla. */
+  const arrancar = (voz: VozDiaria, avisos: AvisosVozDiaria) => {
+    voz.actualizar(0.016, libre, 1, 1, avisos);
+    voz.actualizar(1, { libre: false, seguir: true, pausado: false }, 1, 1, avisos);
+  };
 
-  test('espera a que no haya narración, avisa al empezar (el reloj la espera) y respeta volumen y velocidad', () => {
+  test('en cuanto no hay narración el reloj la espera (una etapa corta no se pasa), y habla tras un respiro', () => {
     const { voz, creados, avisos } = falso();
     voz.programar('dia-tos.mp3');
-    voz.actualizar(ESPERA_VOZ_DIARIA / 2, libre, 0.5, 1.25, avisos);
+    voz.actualizar(0.016, { libre: false, seguir: false, pausado: false }, 0.5, 1.25, avisos); // narración
+    expect(avisos.log).toEqual([]);
+    voz.actualizar(0.016, libre, 0.5, 1.25, avisos);
+    expect([avisos.log, creados.length, voz.hablando]).toEqual([['empieza'], 0, true]);
+    const espera = { libre: false, seguir: true, pausado: false }; // el reloj ya espera
+    voz.actualizar(ESPERA_VOZ_DIARIA / 2, espera, 0.5, 1.25, avisos);
     expect(creados).toHaveLength(0);
-    voz.actualizar(ESPERA_VOZ_DIARIA, libre, 0.5, 1.25, avisos);
+    voz.actualizar(ESPERA_VOZ_DIARIA, espera, 0.5, 1.25, avisos);
     expect([creados.length, creados[0].sonando, creados[0].volume, creados[0].playbackRate, avisos.log]).toEqual([1, true, 0.5, 1.25, ['empieza']]);
   });
 
   test('mientras el reloj la espera sigue hablando; si empieza una pregunta o se apaga el narrador, se corta y avisa', () => {
     const { voz, creados, avisos } = falso();
     voz.programar('a.mp3');
-    voz.actualizar(1, libre, 1, 1, avisos);
+    arrancar(voz, avisos);
     voz.actualizar(1, { libre: false, seguir: true, pausado: false }, 1, 1, avisos); // el reloj está esperando
     expect(creados[0].sonando).toBe(true);
     voz.actualizar(1, { libre: false, seguir: false, pausado: false }, 1, 1, avisos);
@@ -115,7 +125,7 @@ describe('voz de la historia', () => {
   test('se pausa con la pausa de la persona, sigue al reanudar y avisa al terminar', () => {
     const { voz, creados, avisos } = falso();
     voz.programar('a.mp3');
-    voz.actualizar(1, libre, 1, 1, avisos);
+    arrancar(voz, avisos);
     voz.actualizar(0, { libre: false, seguir: true, pausado: true }, 1, 1, avisos);
     expect(creados[0].sonando).toBe(false);
     voz.actualizar(0, { libre: false, seguir: true, pausado: false }, 1, 1, avisos);
@@ -128,18 +138,21 @@ describe('voz de la historia', () => {
     const a = falso();
     a.fallar();
     a.voz.programar('no.mp3');
-    a.voz.actualizar(1, libre, 1, 1, a.avisos);
+    arrancar(a.voz, a.avisos);
     await Promise.resolve();
     expect(a.avisos.log).toEqual(['empieza', 'fallo']);
     const b = falso();
     b.voz.programar('uno.mp3');
-    b.voz.actualizar(1, libre, 1, 1, b.avisos);
+    arrancar(b.voz, b.avisos);
     b.voz.reiniciar();
     expect(b.voz.hablando).toBe(false);
-    b.voz.actualizar(1, libre, 1, 1, b.avisos);
+    arrancar(b.voz, b.avisos);
     expect(b.creados).toHaveLength(2);
     b.voz.programar('dos.mp3');
     expect([b.voz.hablando, b.avisos.log]).toEqual([false, ['empieza', 'empieza']]);
+    b.voz.cancelar(); // cerrar la tarjeta antes de que empiece: ya no habla
+    arrancar(b.voz, b.avisos);
+    expect(b.creados).toHaveLength(2);
   });
 });
 

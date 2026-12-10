@@ -129,6 +129,7 @@ export class Simulador {
     let etapaVisible: Etapa | null = null;
     const etiqueta = activarSeleccion(this.visor.renderizador.domElement, this.visor.camara, () => this.modelo, () => catalogo, () => etapaVisible, enfermedad.etapas);
     this.quitar.push(() => etiqueta.remove());
+    if (import.meta.env.DEV) (window as unknown as { __sim: Simulador }).__sim = this; // para las pruebas de calidad
     const sinVista = nivelesNoDisponibles(enfermedad, cargado.modelos.fallidos);
     const avisoDeVista = crearAvisoDeVista(vista);
     vigilarContexto(this.visor.renderizador.domElement, () => this.visor.renderizador.forceContextRestore());
@@ -144,7 +145,7 @@ export class Simulador {
     // Botones de nivel y "Volver" (RF-02).
     const botonesNivel = enfermedad.niveles.map((n) => {
       const b = el('button', { type: 'button', 'aria-pressed': 'false' }, NOMBRES_NIVEL[n.id]);
-      b.onclick = () => irANivel(n.id);
+      b.onclick = () => irANivel(n.id, true);
       return b;
     });
     const volver = el('button', { type: 'button', 'aria-label': 'Volver' }, ...conIcono('subir', 'Volver'));
@@ -191,13 +192,16 @@ export class Simulador {
     // «Sano vs. enfermo» a la vista: es de lo más educativo y no debe quedar escondido en los ajustes.
     const comparar = el('button', { type: 'button', className: 'boton-comparar', 'aria-pressed': 'false', title: 'Sano vs. enfermo (V)' }, ...conIcono('comparar', 'Comparar con sano'));
     comparar.onclick = () => this.estado.cambiar({ vistaComparada: !this.estado.leer().vistaComparada });
-    const verComparar = (activa: boolean) => comparar.setAttribute('aria-pressed', String(activa));
+    const verComparar = (activa: boolean) => {
+      comparar.setAttribute('aria-pressed', String(activa));
+      vista.classList.toggle('comparando', activa); // los rótulos «Sano» y «Enfermo» ocupan la franja de arriba
+    };
     verComparar(this.estado.leer().vistaComparada);
     this.quitar.push(this.estado.suscribir((e) => verComparar(e.vistaComparada)));
     const chipEtapa = el('p', { className: 'chip-etapa', 'aria-hidden': 'true' });
     // Cerrar la tarjeta también corta la voz de su historia (y el reloj deja de esperarla).
     const sintomas = tarjetaSintomas(() => {
-      this.vozDiaria.terminar('corte');
+      this.vozDiaria.cancelar();
       this.diaContada = true;
     });
     let finalMostrado = false;
@@ -224,8 +228,16 @@ export class Simulador {
       chipEtapa,
       sintomas.elemento,
     );
-    const irANivel = (id: IdNivel) => {
-      camara.ir(id);
+    /**
+     * `deEtapa`: el usuario eligió el nivel. Si en la etapa actual una narración ya mostró ese nivel en un lugar
+     * propio (el ojo, los pies), la cámara va ahí y no al encuadre general del nivel (el páncreas).
+     */
+    const irANivel = (id: IdNivel, deEtapa = false) => {
+      const inicio = ubicadas[etapaEn(ubicadas, this.reloj.tiempo).indice].inicio;
+      const propio = deEtapa
+        ? this.encuadresNarrados.filter((x) => x.momento >= inicio - 1e-6 && x.momento <= this.reloj.tiempo + 1e-6 && x.n.camara?.nivel === id).pop()?.n.camara
+        : undefined;
+      camara.ir(id, propio ?? encuadres.get(id));
       this.ponerNivel(id);
     };
 
@@ -292,6 +304,7 @@ export class Simulador {
       }),
     );
     const tiempo = controlesTiempo(linea, tiempoAcciones, narrador.controles);
+    const siguienteTiempo = tiempo.elemento.querySelector<HTMLButtonElement>("button[aria-label='Etapa siguiente']");
     dibujarMedidor(tiempo.medidor, datosMedidor(enfermedad, linea, ubicadas));
     // El final del viaje se muestra sobre el 3D, con los botones del final de la línea de tiempo.
     const cierre = tarjetaFinal(enfermedad, tiempo.elemento.querySelector('.final') as HTMLElement);
@@ -315,7 +328,7 @@ export class Simulador {
       this.estado.cambiar({ [clave]: !this.estado.leer()[clave] });
     const nivelN = (i: number) => () => {
       const id = (['cuerpo', 'organo', 'tejido'] as const)[i];
-      if (encuadres.has(id)) irANivel(id);
+      if (encuadres.has(id)) irANivel(id, true);
     };
     this.quitar.push(
       activarTeclado({
@@ -466,11 +479,17 @@ export class Simulador {
         this.dia = historiaDe(enfermedad.id, etapa.id);
         this.tDia = 0;
         this.diaContada = this.diaAvisada = this.diaSinVoz = false;
-        sintomas.mostrar(etapa, this.dia);
+        sintomas.mostrar(etapa, this.dia, !this.dia);
         this.vozDiaria.programar(this.dia ? `${cargado.opcion.raiz}audio/${enfermedad.id}/dia-${etapa.id}.mp3` : null);
         this.anunciador.anunciar(`Etapa: ${etapa.nombre}. ${TEXTO_NIVEL[etapa.nivelSintomas]}.${etapa.condicional ? ` ${PUEDE_OCURRIR}.` : ''}`);
       }
       tiempo.actualizar({ estado: this.reloj.estado, tiempo: this.reloj.tiempo, velocidad: this.reloj.velocidad });
+      // En la última etapa, «Etapa siguiente» no hace nada: se ve apagado (sin perder el foco).
+      const ultima = String(indice === ubicadas.length - 1);
+      if (siguienteTiempo && siguienteTiempo.getAttribute('aria-disabled') !== ultima) {
+        siguienteTiempo.setAttribute('aria-disabled', ultima);
+        siguienteCompleta.setAttribute('aria-disabled', ultima);
+      }
       const estadoAhora = this.estado.leer();
       const conIntro = !!this.elemento.querySelector('.intro');
       const seguir = estadoAhora.narradorActivo && !this.narracion && !this.preguntaAbierta && !conIntro;
@@ -481,8 +500,13 @@ export class Simulador {
         this.reproductor.rapidez,
         {
           // Como una narración: el reloj espera la historia y el 3D sigue moviéndose.
-          alEmpezar: () => this.reloj.esperarNarracion(),
+          alEmpezar: () => {
+            sintomas.abrir();
+            this.reloj.esperarNarracion();
+            this.mezclador?.narracion(true); // el ambiente baja, como con las narraciones
+          },
           alTerminar: (motivo) => {
+            this.mezclador?.narracion(false);
             if (motivo === 'fallo') this.diaSinVoz = true;
             else this.diaContada = true;
             this.reloj.soltarEspera();
@@ -494,12 +518,16 @@ export class Simulador {
       const sinVoz = !estadoAhora.narradorActivo || this.diaSinVoz;
       if (dia) {
         const fin = duracionHistoria(dia.historia);
+        // Sin narrador (o sin audio) la historia va a su ritmo, pero también después de los subtítulos de la narración.
+        const sinNadaDelante = !this.narracion && !this.preguntaAbierta && !conIntro;
+        if (sinVoz && !this.diaContada && sinNadaDelante) sintomas.abrir();
         if (this.vozDiaria.hablando) this.tDia = this.vozDiaria.tiempo;
         else if (this.diaContada) this.tDia = Math.max(this.tDia, fin);
-        else if (sinVoz && !pausaUsuario && !conIntro) this.tDia += paso;
+        else if (sinVoz && !pausaUsuario && sinNadaDelante) this.tDia += paso;
         if (!this.diaAvisada && this.tDia >= fin && (this.diaContada || sinVoz)) {
           this.diaAvisada = true;
           sintomas.mantener(3);
+          this.vozDiaria.cancelar(); // ya se vio entera sin voz: si se enciende el narrador, no la repite
         }
       }
       sintomas.dibujar(pausaUsuario ? 0 : paso, this.tDia);
@@ -519,10 +547,13 @@ export class Simulador {
             this.vozFinal = new Audio(`${cargado.opcion.raiz}audio/${enfermedad.id}/final.mp3`);
             this.vozFinal.volume = this.reproductor.volumen;
             this.vozFinal.playbackRate = this.reproductor.rapidez;
-            void this.vozFinal.play().catch(() => {});
+            this.vozFinal.onended = () => this.mezclador?.narracion(false);
+            this.mezclador?.narracion(true);
+            void this.vozFinal.play().catch(() => this.mezclador?.narracion(false));
           }
         } else {
           cierre.ocultar();
+          if (this.vozFinal && !this.vozFinal.paused) this.mezclador?.narracion(false);
           this.vozFinal?.pause();
           this.visor.controles.autoRotate = false;
         }

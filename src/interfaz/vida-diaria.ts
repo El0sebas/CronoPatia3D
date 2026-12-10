@@ -360,8 +360,10 @@ export class EscenaDia {
   private desplazamiento = 0;
   private fondoActual = '';
   private caraActual = '';
+  private primero = true;
   private partes: Record<string, SVGElement> = {};
   private objetos = new Map<string, SVGElement>();
+  private opacidad = new Map<string, number>(); // la última escrita: solo se toca el estilo cuando cambia
 
   constructor(
     readonly personaje: Personaje,
@@ -412,6 +414,7 @@ export class EscenaDia {
   private agregar(padre: SVGElement, nombre: string, g: SVGElement) {
     g.classList.add('objeto', `obj-${nombre}`);
     g.style.opacity = '0';
+    g.style.visibility = 'hidden';
     padre.append(g);
     this.objetos.set(nombre, g);
   }
@@ -445,8 +448,9 @@ export class EscenaDia {
     const entre = (v: number | [number, number] | undefined) => (Array.isArray(v) ? v[0] + (v[1] - v[0]) * progreso : (v ?? 0));
     this.x = sigue(this.x, entre(p.x));
     this.y = sigue(this.y, entre(p.y));
-    if (paso === 0 && t === 0) {
+    if (this.primero) {
       // Primer dibujo: sin transición desde «parado».
+      this.primero = false;
       Object.assign(this.pose, structuredClone(base));
       this.x = entre(p.x);
       this.y = entre(p.y);
@@ -489,9 +493,13 @@ export class EscenaDia {
     const ver = new Set(p.ver ?? []);
     for (const [nombre, g] of this.objetos) {
       const destino = ver.has(nombre) || ver.has(DELANTE[nombre]?.con ?? '-') ? 1 : 0;
-      const o = Number(g.style.opacity);
-      g.style.opacity = String(paso === 0 ? destino : o + (destino - o) * (1 - Math.exp(-paso * 9)));
-      g.style.visibility = Number(g.style.opacity) < 0.02 ? 'hidden' : 'visible';
+      const o = this.opacidad.get(nombre) ?? 0;
+      if (o === destino) continue;
+      let nueva = paso === 0 ? destino : o + (destino - o) * (1 - Math.exp(-paso * 9));
+      if (Math.abs(nueva - destino) < 0.01) nueva = destino;
+      this.opacidad.set(nombre, nueva);
+      g.style.opacity = nueva.toFixed(3);
+      g.style.visibility = nueva < 0.02 ? 'hidden' : 'visible';
     }
     const ubicar = (nombre: string, en: Punto, giro = 0) => this.objetos.get(nombre)?.setAttribute('transform', `translate(${en[0].toFixed(1)} ${en[1].toFixed(1)})${giro ? ` rotate(${giro.toFixed(1)})` : ''}`);
     const encima = mas(j.cabeza, [0, -22]);

@@ -60,6 +60,15 @@ python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json 
 python3 herramientas/voces/generar-voces.py public/datos/enfermedades/<id>.json public/audio/<id>/ --solo n3   # solo una
 ```
 
+**Generar las historias «En su día a día»** (`generar-vida-diaria.py`): lee `src/interfaz/historias.json`, pide a Piper cada frase con la misma voz, las une con 0,25 s de silencio, escribe `desde` y `hasta` de cada frase en el JSON (la animación y los subtítulos los usan) y guarda `dia-<etapa>.mp3` y la despedida `final.mp3`. Comprueba los cortes y que cada historia dure 30 s o menos.
+
+**Igualar el volumen** (`igualar-volumen.py`): deja todas las voces en -16 LUFS con un pico de -1,5 dBTP, con una ganancia fija que no cambia la duración. Los dos generadores lo aplican solos a cada MP3 nuevo; también se puede correr sobre los existentes.
+
+```bash
+python3 herramientas/voces/generar-vida-diaria.py            # todas las enfermedades (o: … diabetes-2)
+python3 herramientas/voces/igualar-volumen.py                # todas las voces de public/audio/
+```
+
 ### Modelos (`herramientas/blender/`)
 
 Necesitas la **aplicación completa de Blender 5.2 LTS**: el módulo `bpy` que se instala con pip no trae la compresión Draco. Z-Anatomy (unos 300 MB) no se guarda en el repositorio.
@@ -192,7 +201,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 
 | Carpeta | Script | Qué hace |
 |---|---|---|
-| `voces/` | `generar-voces.py`, `generar-vida-diaria.py` | Genera las narraciones y la bienvenida con Piper, calcula los tiempos de los subtítulos y los comprueba; `generar-vida-diaria.py` genera con la misma voz las historias de «En su día a día» (`dia-<etapa>.mp3`, frase por frase, y escribe sus tiempos en `historias.json`) y la despedida (`final.mp3`). |
+| `voces/` | `generar-voces.py`, `generar-vida-diaria.py`, `igualar-volumen.py` | Genera las narraciones y la bienvenida con Piper, calcula los tiempos de los subtítulos y los comprueba; `generar-vida-diaria.py` genera con la misma voz las historias de «En su día a día» (`dia-<etapa>.mp3`, frase por frase, y escribe sus tiempos en `historias.json`) y la despedida (`final.mp3`); `igualar-volumen.py` deja todas las voces en -16 LUFS. |
 | `blender/` | `prueba-z-anatomy.py`, `recortar-renombrar.py`, `capas-cuerpo.py` | Prueban Z-Anatomy, recortan y renombran al español y exportan el cuerpo por capas. |
 | `blender/` | `organo-*.py`, `arteria.py`, `tejido-aterosclerosis.py` | Arman el `organo.glb` de cada enfermedad (lesiones, animaciones, caminos de partículas y encuadres). |
 | `blender/` | `imagen-tarjeta.py`, `aclarar-tarjeta.py` | Renderizan la imagen de cada tarjeta y le ponen el fondo lavanda. |

@@ -75,12 +75,15 @@ function buscar(selector: string, texto?: string): HTMLElement | null {
   for (const e of document.querySelectorAll<HTMLElement>(selector)) if (visible(e) && (!texto || e.textContent?.includes(texto))) return e;
   return null;
 }
-async function hasta(selector: string, texto?: string, maximo = 90000): Promise<HTMLElement> {
+async function hasta(selector: string, texto?: string, maximo = 10000): Promise<HTMLElement> {
   const fin = performance.now() + maximo;
   for (;;) {
     const e = buscar(selector, texto);
     if (e) return e;
-    if (performance.now() > fin) throw new Error(`[demo] no apareció ${selector} ${texto ?? ''}`);
+    if (performance.now() > fin) {
+      console.warn(`[demo] no apareció ${selector} ${texto ?? ''}`);
+      return document.createElement('button'); // un botón suelto: el clic no hace nada y el recorrido sigue
+    }
     await esperar(150);
   }
 }
@@ -102,6 +105,7 @@ async function pulso() {
 }
 async function clic(e: HTMLElement | Promise<HTMLElement>, pausa = 500) {
   const el = await e;
+  if (!el.isConnected) return;
   await ir(el);
   await esperar(150);
   await pulso();
@@ -111,6 +115,7 @@ async function clic(e: HTMLElement | Promise<HTMLElement>, pausa = 500) {
 }
 async function elegir(select: Promise<HTMLElement>, valor: (opciones: HTMLOptionElement[]) => HTMLOptionElement | undefined, pausa = 700) {
   const s = (await select) as HTMLSelectElement;
+  if (!s.isConnected) return;
   await ir(s);
   await pulso();
   const o = valor([...s.options]);
@@ -192,7 +197,8 @@ async function desplazar(e: HTMLElement, px: number, ms: number) {
 }
 /** Reproduce durante `ms` (sigue tras la pausa de un cambio de fase y responde las preguntas) y pausa. */
 async function reproducirDurante(ms: number) {
-  await clic(porEtiqueta('Reproducir'), 300);
+  const reproducir = buscar('button[aria-label="Reproducir"]');
+  if (reproducir) await clic(reproducir, 300); // si ya está reproduciendo, sigue
   const fin = performance.now() + ms;
   while (performance.now() < fin && !buscar('.cierre-viaje:not([hidden])')) {
     if (buscar('.pregunta .opcion')) await responderPregunta();
@@ -347,6 +353,7 @@ async function recorrido() {
   }
 
   seccion('Ajustes');
+  await nivel('Cuerpo', 3000);
   await clic(porEtiqueta('Ajustes'), 1500);
   await casilla('capa-piel');
   await casilla('capa-esqueleto');
@@ -373,8 +380,8 @@ async function recorrido() {
   await clic(hasta('button[aria-label="Narrador"]'), 800);
   await elegir(porEtiqueta('Velocidad'), (o) => o[Math.floor(o.length / 2)]);
   await avanzarHasta(/Insuficiencia|Paro/);
-  const reproducir = await porEtiqueta('Reproducir');
-  await clic(reproducir, 300);
+  const reproducir = buscar('button[aria-label="Reproducir"]');
+  if (reproducir) await clic(reproducir, 300);
   await hastaElFinal();
 
   seccion('Final del viaje');
@@ -388,6 +395,7 @@ async function recorrido() {
   await clic(boton('¡Empezar el viaje!'), 1500);
 
   seccion('Cáncer: el tejido del bronquio');
+  await pausar();
   await clic(hasta('button[aria-label="Narrador"]'), 800);
   await nivel('Tejido', 4500);
   await reproducirDurante(14000);
@@ -406,8 +414,8 @@ async function recorrido() {
   seccion('Cáncer: peor caso');
   await clic(hasta('button[aria-label="Narrador"]'), 800);
   await avanzarHasta(/avanzado/);
-  const r2 = await porEtiqueta('Reproducir');
-  await clic(r2, 300);
+  const r2 = buscar('button[aria-label="Reproducir"]');
+  if (r2) await clic(r2, 300);
   await hastaElFinal();
   seccion('Final y regreso a la portada');
   await esperar(7000);

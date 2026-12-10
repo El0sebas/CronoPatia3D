@@ -61,7 +61,8 @@
       "etapas": [],
       "ambiente": [
         "respiracion",
-        "latido"
+        "latido",
+        "zumbido"
       ]
     },
     {
@@ -88,7 +89,36 @@
       ],
       "etapas": [],
       "ambiente": [
-        "respiracion"
+        "respiracion",
+        "zumbido"
+      ]
+    },
+    {
+      "id": "tejido",
+      "modelos": [
+        "modelos/tuberculosis/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          -0.0162,
+          1.3605,
+          0.003
+        ],
+        "objetivo": [
+          -0.0126,
+          1.3598,
+          -0.0039
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "respiracion",
+        "zumbido"
       ]
     }
   ],
@@ -215,6 +245,199 @@
         "cantidadMax": 24,
         "velocidad": 0.1
       }
+    },
+    {
+      "clave": "microbios_aire",
+      "nodo": "aire_tejido",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "aire_tejido",
+        "color": "#c8f7a8",
+        "cantidadMax": 12,
+        "velocidad": 0.3,
+        "tamano": 2.6
+      }
+    },
+    {
+      "clave": "granuloma",
+      "nodo": "macrofagos",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "rodear"
+      }
+    },
+    {
+      "clave": "granuloma",
+      "nodo": "barrera_granuloma",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "lesion_activa",
+      "nodo": "microbios_tejido",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "multiplicar"
+      }
+    },
+    {
+      "clave": "lesion_activa",
+      "nodo": "caseum",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "cavidad",
+      "nodo": "cavidad_tejido",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "cavidad",
+      "nodo": "salida_tejido",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "salida_tejido",
+        "color": "#c8f7a8",
+        "cantidadMax": 14,
+        "velocidad": 0.25,
+        "tamano": 2.6
+      }
+    },
+    {
+      "clave": "microbios_rinon",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "capilar",
+        "color": "#c8f7a8",
+        "cantidadMax": 10,
+        "velocidad": 0.16,
+        "tamano": 2.0
+      }
+    },
+    {
+      "clave": "sangre_tejido",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "capilar",
+        "color": "#c0392b",
+        "cantidadMax": 30,
+        "velocidad": 0.2,
+        "tamano": 2.2
+      }
+    },
+    {
+      "clave": "cavidad_grande",
+      "nodo": "cavidad",
+      "tipo": "escala",
+      "parametros": {
+        "max": 1.4
+      }
+    },
+    {
+      "clave": "lesion_grande",
+      "nodo": "lesion_activa",
+      "tipo": "escala",
+      "parametros": {
+        "max": 1.25
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_superior_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_medio_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_inferior_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_superior_pulmon_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_inferior_pulmon_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "traquea",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "bronquio_principal_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "bronquio_principal_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "alveolos",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "capilar_alveolar",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "macrofagos",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
     }
   ],
   "sonidos": [
@@ -232,6 +455,14 @@
       "parametros": {
         "ritmo": 14,
         "volumen": 0.5
+      }
+    },
+    {
+      "id": "zumbido",
+      "tipo": "zumbido",
+      "parametros": {
+        "tono": 55,
+        "volumen": 0
       }
     }
   ],
@@ -278,6 +509,26 @@
       "velocidadInicial": {
         "valor": 1,
         "unidad": "mes"
+      }
+    },
+    {
+      "id": "sin-tratamiento",
+      "nombre": "Sin tratamiento",
+      "unidad": "anio",
+      "duracion": 3,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
       }
     }
   ],
@@ -987,6 +1238,164 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "tb-sin-tratamiento",
+      "fase": "sin-tratamiento",
+      "inicio": 0,
+      "fin": 3,
+      "nombre": "Sin tratamiento",
+      "descripcion": "En el peor caso, sin tratamiento, los microbios se siguen multiplicando y la enfermedad avanza: la persona está cada vez más débil, con tos, fiebre, sudor por la noche y pérdida de peso. Puede ser mortal: de las personas con la forma más contagiosa que no se tratan, unas 7 de cada 10 mueren en 10 años. Con tratamiento, se cura.",
+      "rango": "Unos 3 años desde que empieza la enfermedad hasta que se cura sola o causa la muerte (aprox.)",
+      "sintomas": [
+        "Debilidad o cansancio cada vez mayor",
+        "Tos intensa",
+        "Fiebre y sudor durante la noche",
+        "Pérdida de peso"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "lobulo_superior_pulmon_derecho"
+      ],
+      "estadoVisual": {
+        "microbios_aire": 0,
+        "granuloma": 1,
+        "lesion_activa": 1,
+        "cavidad": 1,
+        "lesion_opaca": 0.35,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "miliar": 1,
+        "foco_cerebro": 1,
+        "foco_rinon": 1,
+        "foco_columna": 1,
+        "microbios_cerebro": 0.7,
+        "microbios_rinon": 0.7,
+        "cavidad_grande": 1,
+        "lesion_grande": 1,
+        "respirar": 0,
+        "sangre_tejido": 0,
+        "apagado": 1
+      },
+      "estadoSonoro": {
+        "respiracion.ritmo": 8,
+        "respiracion.volumen": 0,
+        "latido.ritmo": 50,
+        "latido.volumen": 0,
+        "zumbido.volumen": 0.2
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "cdc-tb-activa",
+          "ubicacion": "Sección inicial",
+          "fragmento": "La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "oms-tuberculosis",
+          "ubicacion": "Sección inicial",
+          "fragmento": "puede ser mortal si no se trata.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "tiemersma-2011",
+          "ubicacion": "Resumen, «Methodology and Principal Findings»",
+          "fragmento": "Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.",
+          "traduccion": "La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "oms-tuberculosis",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Es una enfermedad prevenible y curable.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "tiemersma-2011",
+          "ubicacion": "Resumen, «Methodology and Principal Findings»",
+          "fragmento": "The duration of tuberculosis from onset to cure or death is approximately 3 years",
+          "traduccion": "La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "tiemersma-2011",
+          "ubicacion": "Resumen, «Methodology and Principal Findings»",
+          "fragmento": "The duration of tuberculosis from onset to cure or death is approximately 3 years",
+          "traduccion": "La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "cdc-tb-sintomas",
+          "ubicacion": "Sección de otros síntomas",
+          "fragmento": "debilidad o fatiga,",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "cdc-tb-sintomas",
+          "ubicacion": "Sección de síntomas en los pulmones",
+          "fragmento": "Tos intensa que dura 3 semanas o más",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "cdc-tb-sintomas",
+          "ubicacion": "Sección de otros síntomas",
+          "fragmento": "fiebre y",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "cdc-tb-sintomas",
+          "ubicacion": "Sección de otros síntomas",
+          "fragmento": "sudor durante la noche.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "cdc-tb-sintomas",
+          "ubicacion": "Sección de otros síntomas",
+          "fragmento": "pérdida de peso,",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "tiemersma-2011",
+          "ubicacion": "Resumen, «Methodology and Principal Findings»",
+          "fragmento": "Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.",
+          "traduccion": "La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "oms-tuberculosis",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Es una enfermedad prevenible y curable.",
+          "verificada": false
+        }
+      ]
     }
   ],
   "narraciones": [
@@ -1040,16 +1449,16 @@
         }
       ],
       "camara": {
-        "nivel": "organo",
+        "nivel": "tejido",
         "posicion": [
-          -0.0961,
-          1.4044,
-          0.0979
+          -0.0162,
+          1.3605,
+          0.003
         ],
         "objetivo": [
-          -0.0474,
-          1.3882,
-          -0.0105
+          -0.0126,
+          1.3598,
+          -0.0039
         ]
       }
     },
@@ -1147,6 +1556,68 @@
         "objetivo": [
           0,
           1.36,
+          0
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "fase": "sin-tratamiento",
+      "momento": 0,
+      "audio": "audio/tuberculosis/n6.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 5.45,
+          "texto": "Puede ocurrir en el peor caso: sin tratamiento, los microbios se siguen multiplicando."
+        },
+        {
+          "desde": 5.7,
+          "hasta": 11.98,
+          "texto": "La persona está cada vez más débil, con tos, fiebre, sudor por la noche y pérdida de peso."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0961,
+          1.4044,
+          0.0979
+        ],
+        "objetivo": [
+          -0.0474,
+          1.3882,
+          -0.0105
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "fase": "sin-tratamiento",
+      "momento": 2.4,
+      "audio": "audio/tuberculosis/n7.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 9.01,
+          "texto": "Sin tratamiento, la tuberculosis puede ser mortal: de las personas con la forma más contagiosa, unas 7 de cada 10 mueren en 10 años."
+        },
+        {
+          "desde": 9.26,
+          "hasta": 14.02,
+          "texto": "Por eso es tan importante: la tuberculosis se puede prevenir y curar."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.15,
+          2.2
+        ],
+        "objetivo": [
+          0,
+          1.1,
           0
         ]
       }
@@ -1252,6 +1723,41 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "p4",
+      "etapa": "tb-sin-tratamiento",
+      "enunciado": "Si una persona con tuberculosis activa recibe el tratamiento completo, ¿qué crees que pasa?",
+      "opciones": [
+        "Se puede curar",
+        "Nada, no tiene cura",
+        "Se vuelve más contagiosa"
+      ],
+      "correcta": 0,
+      "explicacion": "La tuberculosis se puede prevenir y curar; sin tratamiento, en cambio, puede ser mortal.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "oms-tuberculosis",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Es una enfermedad prevenible y curable.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "oms-tuberculosis",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Es una enfermedad prevenible y curable.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "cdc-acerca-tb",
+          "ubicacion": "Sección inicial",
+          "fragmento": "Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.",
+          "verificada": false
+        }
+      ]
     }
   ],
   "eventosSonoros": [],
@@ -1304,6 +1810,23 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7357333",
       "doi": "10.1016/S1473-3099(20)30148-1",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "oms-tuberculosis",
+      "tipo": "oms-ops",
+      "cita": "Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026",
+      "anio": 2026,
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "tiemersma-2011",
+      "tipo": "articulo",
+      "cita": "Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601",
+      "anio": 2011,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21483732/",
+      "doi": "10.1371/journal.pone.0017601",
+      "consultada": "2026-12-10"
     }
   ],
   "presentacion": {

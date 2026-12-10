@@ -1,4 +1,4 @@
-"""Pulmones de tuberculosis con todo en su lugar real, en un solo GLB (organo.glb). Mínimo aceptable: sin tejido.
+"""Pulmones de tuberculosis con todo en su lugar real, en un solo GLB (organo.glb), con el nivel tejido.
 
 Usa las mismas piezas que cáncer de pulmón (organo-cancer-pulmon.py): lóbulos, vía aérea y ganglios de Z-Anatomy
 bajo el nodo "respirar". Agrega, como modelos propios con la deformación "crecer":
@@ -8,6 +8,7 @@ bajo el nodo "respirar". Agrega, como modelos propios con la deformación "crece
   - "miliar": nódulos muy pequeños esparcidos por los dos pulmones.
   - "foco_cerebro", "foco_rinon" y "foco_columna": tuberculosis fuera de los pulmones.
 Caminos (puntos vacíos): "aire" (de la tráquea al lóbulo superior derecho), "sangre_cerebro" y "sangre_rinon".
+El nivel tejido (tejido_alveolo.py): tres alvéolos en corte junto al bronquio principal derecho, lejos de la lesión.
 
 Uso:
     blender -b -P organo-tuberculosis.py -- <Startup.blend> <lista.json> <salida.glb> <encuadres.json> [--sin-draco]
@@ -26,6 +27,7 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 import comun  # noqa: E402
+import tejido_alveolo  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("organo_cancer_pulmon", os.path.join(AQUI, "organo-cancer-pulmon.py"))
 cp = importlib.util.module_from_spec(_spec)
@@ -158,17 +160,36 @@ def main():
     vacios += cp.camino("sangre_cerebro", [sitio, corazon, arco, carotida_alta, p_cerebro], 18, escena)
     vacios += cp.camino("sangre_rinon", [sitio, corazon, aorta_abd[0], aorta_abd[len(aorta_abd) // 2], p_rinon], 16, escena)
 
-    comun.exportar(salida, [*copias, granuloma, lesion, cavidad, miliar, respirar, *focos, *vacios], draco)
+    # Nivel tejido: el bloque de alvéolos junto al bronquio principal derecho (el mismo lugar que en cáncer de pulmón).
+    delante_derecha = Vector((-0.45, -1, 0.15))
+    _, p_tej, _, n_tej = cp.lugar_del_tejido(por_id["bronquio_principal_derecho"], copias, Vector((-0.45, -1, 0.12)).normalized(), sitio)
+    ey = -n_tej
+    ez = Vector((0, 0, 1)) - n_tej * n_tej.z
+    ez.normalize()
+    ex = ey.cross(ez).normalized()
+    lugar = bpy.data.objects.new("tejido_lugar", None)
+    escena.collection.objects.link(lugar)
+    lugar.matrix_world = Matrix.Translation(p_tej) @ Matrix((ex, ey, ez)).transposed().to_4x4() @ Matrix.Scale(cp.ESCALA_TEJIDO, 4)
+    escena.view_layers[0].update()
+    with bpy.context.temp_override(scene=escena):
+        _, piezas_tejido = tejido_alveolo.construir(lugar)
+    for o in piezas_tejido:
+        if o.users_collection and escena.collection not in o.users_collection:
+            for col in list(o.users_collection):
+                col.objects.unlink(o)
+            escena.collection.objects.link(o)
+
+    comun.exportar(salida, [*copias, granuloma, lesion, cavidad, miliar, respirar, *focos, *vacios, lugar, *piezas_tejido], draco)
 
     def encuadre(objetivo, direccion, distancia):
         return {"posicion": cp.a_gltf(objetivo + direccion.normalized() * distancia), "objetivo": cp.a_gltf(objetivo)}
 
-    delante_derecha = Vector((-0.45, -1, 0.15))
     encuadres = {
         "organo": encuadre(pecho.lerp(sitio, 0.3), delante_derecha, 0.46),
         "aire": encuadre(traquea_alta.lerp(sitio, 0.6), Vector((-0.3, -1, 0.1)), 0.24),
         "lesion": encuadre(sitio, delante_derecha, 0.12),
         "pulmones": encuadre(pecho, Vector((0, -1, 0.05)), 0.5),
+        "tejido": {"posicion": cp.a_gltf(p_tej + n_tej * cp.DISTANCIA_TEJIDO + ez * 0.0006), "objetivo": cp.a_gltf(p_tej + ez * 0.0001)},
     }
     json.dump(encuadres, open(encuadres_ruta, "w"), indent=2)
     print(f"GLB: {salida} ({os.path.getsize(salida) / 1024:.0f} KB{', Draco' if draco else ''})")

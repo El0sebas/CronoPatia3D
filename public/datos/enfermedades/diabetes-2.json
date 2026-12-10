@@ -46,7 +46,8 @@
         "modelos/diabetes-2/cuerpo-musculos.glb",
         "modelos/diabetes-2/cuerpo-esqueleto.glb",
         "modelos/diabetes-2/cuerpo-organos.glb",
-        "modelos/diabetes-2/cuerpo-vasos.glb"
+        "modelos/diabetes-2/cuerpo-vasos.glb",
+        "modelos/diabetes-2/edema.glb"
       ],
       "camara": {
         "posicion": [
@@ -69,7 +70,8 @@
       "etapas": [],
       "ambiente": [
         "latido",
-        "respiracion"
+        "respiracion",
+        "zumbido"
       ]
     },
     {
@@ -97,7 +99,37 @@
       ],
       "etapas": [],
       "ambiente": [
-        "latido"
+        "latido",
+        "zumbido"
+      ]
+    },
+    {
+      "id": "tejido",
+      "modelos": [
+        "modelos/diabetes-2/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          0.0148,
+          1.129,
+          0.0592
+        ],
+        "objetivo": [
+          0.0128,
+          1.1268,
+          0.0512
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "esqueleto",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "latido",
+        "zumbido"
       ]
     }
   ],
@@ -154,6 +186,180 @@
       "parametros": {
         "morph": "crecer"
       }
+    },
+    {
+      "clave": "dano_vasos",
+      "nodo": "pared_capilar",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "engrosar"
+      }
+    },
+    {
+      "clave": "resistencia",
+      "nodo": "receptores",
+      "tipo": "color",
+      "parametros": {
+        "color": "#9a94b8"
+      }
+    },
+    {
+      "clave": "sangre_tejido",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "capilar",
+        "color": "#c0392b",
+        "cantidadMax": 28,
+        "velocidad": 0.2,
+        "tamano": 2.4
+      }
+    },
+    {
+      "clave": "glucosa",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "inicial": 0.15,
+      "parametros": {
+        "camino": "capilar",
+        "color": "#fff3b0",
+        "cantidadMax": 60,
+        "velocidad": 0.16,
+        "tamano": 1.3
+      }
+    },
+    {
+      "clave": "pancreas_esfuerzo",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "inicial": 0.3,
+      "parametros": {
+        "camino": "capilar",
+        "color": "#5fd3c0",
+        "cantidadMax": 30,
+        "velocidad": 0.18,
+        "tamano": 1.0
+      }
+    },
+    {
+      "clave": "glucosa_entra",
+      "nodo": "entrada_a",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "entrada_a",
+        "color": "#fff3b0",
+        "cantidadMax": 8,
+        "velocidad": 0.35,
+        "tamano": 3.2
+      }
+    },
+    {
+      "clave": "glucosa_entra",
+      "nodo": "entrada_b",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "entrada_b",
+        "color": "#fff3b0",
+        "cantidadMax": 8,
+        "velocidad": 0.3,
+        "tamano": 3.2
+      }
+    },
+    {
+      "clave": "rinones_falla",
+      "nodo": "rinones",
+      "tipo": "color",
+      "parametros": {
+        "color": "#6f6880"
+      }
+    },
+    {
+      "clave": "toxinas",
+      "nodo": "glucosa",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "glucosa",
+        "color": "#9bbf6a",
+        "cantidadMax": 60,
+        "velocidad": 0.035,
+        "tamano": 0.16
+      }
+    },
+    {
+      "clave": "toxinas",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "capilar",
+        "color": "#9bbf6a",
+        "cantidadMax": 30,
+        "velocidad": 0.14,
+        "tamano": 1.2
+      }
+    },
+    {
+      "clave": "edema",
+      "nodo": "edema",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "piel_palida",
+      "nodo": "piel",
+      "tipo": "color",
+      "parametros": {
+        "color": "#ddd3e8"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "pancreas",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "rinones",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "retinas",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "nervios_ciaticos",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "pared_capilar",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "celulas_cuerpo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
     }
   ],
   "sonidos": [
@@ -171,6 +377,14 @@
       "parametros": {
         "ritmo": 14,
         "volumen": 0.2
+      }
+    },
+    {
+      "id": "zumbido",
+      "tipo": "zumbido",
+      "parametros": {
+        "tono": 55,
+        "volumen": 0
       }
     }
   ],
@@ -218,6 +432,46 @@
         "valor": 1,
         "unidad": "anio"
       }
+    },
+    {
+      "id": "falla-renal",
+      "nombre": "Insuficiencia renal",
+      "unidad": "anio",
+      "duracion": 3,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "sin-tratamiento",
+      "nombre": "Sin diálisis ni trasplante",
+      "unidad": "mes",
+      "duracion": 18,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "semana"
+        },
+        {
+          "valor": 1,
+          "unidad": "mes"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "mes"
+      }
     }
   ],
   "etapas": [
@@ -241,7 +495,10 @@
         "retina": 0,
         "rinones": 0,
         "nervios": 0,
-        "ulcera": 0
+        "ulcera": 0,
+        "resistencia": 0.7,
+        "glucosa_entra": 0.5,
+        "dano_vasos": 0
       },
       "estadoSonoro": {
         "latido.ritmo": 70,
@@ -340,7 +597,10 @@
         "retina": 0,
         "rinones": 0,
         "nervios": 0,
-        "ulcera": 0
+        "ulcera": 0,
+        "resistencia": 1,
+        "glucosa_entra": 0.3,
+        "dano_vasos": 0
       },
       "estadoSonoro": {
         "latido.ritmo": 70,
@@ -444,7 +704,10 @@
         "retina": 0,
         "rinones": 0,
         "nervios": 0,
-        "ulcera": 0
+        "ulcera": 0,
+        "resistencia": 1,
+        "glucosa_entra": 0.2,
+        "dano_vasos": 0
       },
       "estadoSonoro": {
         "latido.ritmo": 74,
@@ -581,7 +844,10 @@
         "retina": 1,
         "rinones": 0,
         "nervios": 0,
-        "ulcera": 0
+        "ulcera": 0,
+        "resistencia": 1,
+        "glucosa_entra": 0.2,
+        "dano_vasos": 0.5
       },
       "estadoSonoro": {
         "latido.ritmo": 74,
@@ -727,7 +993,10 @@
         "retina": 1,
         "rinones": 1,
         "nervios": 0,
-        "ulcera": 0
+        "ulcera": 0,
+        "resistencia": 1,
+        "glucosa_entra": 0.2,
+        "dano_vasos": 1
       },
       "estadoSonoro": {
         "latido.ritmo": 76,
@@ -839,7 +1108,10 @@
         "retina": 1,
         "rinones": 1,
         "nervios": 1,
-        "ulcera": 1
+        "ulcera": 1,
+        "resistencia": 1,
+        "glucosa_entra": 0.2,
+        "dano_vasos": 1
       },
       "estadoSonoro": {
         "latido.ritmo": 78,
@@ -973,6 +1245,358 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "insuficiencia-renal",
+      "fase": "falla-renal",
+      "inicio": 0,
+      "fin": 3,
+      "nombre": "Insuficiencia renal",
+      "descripcion": "Puede ocurrir en el peor caso: los riñones funcionan a menos del 15 % de lo normal. Es la insuficiencia renal: las toxinas y el exceso de agua se acumulan en el cuerpo. Aparecen cansancio, picazón, dolor de cabeza, náuseas e hinchazón de pies y manos. Se trata con diálisis o un trasplante de riñón, que ayudan a sentirse mejor y a vivir más tiempo.",
+      "rango": "Suele llegar entre 15 y 25 años después de empezar la diabetes (aprox.)",
+      "sintomas": [
+        "Cansancio y malestar general",
+        "Picazón y piel seca",
+        "Dolor de cabeza y náuseas",
+        "Hinchazón de pies y manos"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "rinones"
+      ],
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0.6,
+        "glucosa": 0.9,
+        "retina": 1,
+        "rinones": 1,
+        "nervios": 1,
+        "ulcera": 1,
+        "resistencia": 1,
+        "glucosa_entra": 0.2,
+        "dano_vasos": 1,
+        "rinones_falla": 1,
+        "edema": 1,
+        "toxinas": 1
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 84,
+        "respiracion.ritmo": 17
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
+          "fragmento": "Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
+          "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre la enfermedad renal y la enfermedad cardíaca",
+          "fragmento": "La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Sensación de malestar general (falta de bienestar) y fatiga",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Picazón (prurito) y piel seca",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Dolor de cabeza",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Náuseas",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Hinchazón de pies y manos (edema)",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre el tratamiento",
+          "fragmento": "se trata con diálisis o trasplante de riñón",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre el tratamiento",
+          "fragmento": "le ayudará a sentirse mejor y a vivir más tiempo",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Sensación de malestar general (falta de bienestar) y fatiga",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la insuficiencia renal?»",
+          "fragmento": "sentirse cansada durante el día",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Picazón (prurito) y piel seca",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Dolor de cabeza",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Náuseas",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Hinchazón de pies y manos (edema)",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Cuáles son los síntomas de la insuficiencia renal?»",
+          "fragmento": "presentar hinchazón",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
+          "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre la enfermedad renal y la enfermedad cardíaca",
+          "fragmento": "La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "nkudic-2009",
+          "ubicacion": "Sección «Curso de la enfermedad renal»",
+          "fragmento": "En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "final-renal",
+      "fase": "sin-tratamiento",
+      "inicio": 0,
+      "fin": 18,
+      "nombre": "Sin diálisis ni trasplante",
+      "descripcion": "En el peor caso, si la persona no recibe diálisis ni un trasplante de riñón, la enfermedad renal terminal lleva a la muerte. Las toxinas se siguen acumulando: aparecen somnolencia y confusión, y cuesta concentrarse o pensar. En 2023, unas 390 000 personas en el mundo murieron por la enfermedad de los riñones causada por la diabetes.",
+      "rango": "Varía: muchas personas que eligen no hacer diálisis viven más de 14 meses (aprox.)",
+      "sintomas": [
+        "Somnolencia y confusión",
+        "Problemas para concentrarse o pensar",
+        "Náuseas y vómitos",
+        "Piel más clara u oscura de lo normal"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "rinones"
+      ],
+      "estadoVisual": {
+        "pancreas_esfuerzo": 0,
+        "glucosa": 0,
+        "retina": 1,
+        "rinones": 1,
+        "nervios": 1,
+        "ulcera": 1,
+        "resistencia": 1,
+        "glucosa_entra": 0,
+        "dano_vasos": 1,
+        "rinones_falla": 1,
+        "edema": 1,
+        "toxinas": 1,
+        "sangre_tejido": 0,
+        "apagado": 1,
+        "piel_palida": 1
+      },
+      "estadoSonoro": {
+        "latido.ritmo": 50,
+        "latido.volumen": 0,
+        "respiracion.ritmo": 8,
+        "respiracion.volumen": 0,
+        "zumbido.volumen": 0.2
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "nkf-conservador",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "no someterse a diálisis ni a un trasplante en caso de falla renal conduce a la muerte",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Somnolencia y confusión",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Problemas para concentrarse o pensar",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "oms-diabetes",
+          "ubicacion": "Sección «Datos y cifras»",
+          "fragmento": "otras 390 000 personas fallecieron por nefropatía diabética",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nkf-conservador",
+          "ubicacion": "Cita de Christine Corbett",
+          "fragmento": "Muchas personas que optan por los cuidados conservadores viven más de 14 meses",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nkf-conservador",
+          "ubicacion": "Cita de Christine Corbett",
+          "fragmento": "Muchas personas que optan por los cuidados conservadores viven más de 14 meses",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Somnolencia y confusión",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Problemas para concentrarse o pensar",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Náuseas",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Vómitos, con frecuencia en la mañana",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Síntomas»",
+          "fragmento": "Piel anormalmente clara u oscura",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre el tratamiento",
+          "fragmento": "se trata con diálisis o trasplante de riñón",
+          "verificada": false
+        }
+      ]
     }
   ],
   "narraciones": [
@@ -994,16 +1618,16 @@
         }
       ],
       "camara": {
-        "nivel": "organo",
+        "nivel": "tejido",
         "posicion": [
-          0.0586,
-          1.1634,
-          0.2342
+          0.0148,
+          1.129,
+          0.0592
         ],
         "objetivo": [
-          0.0062,
-          1.1215,
-          0.0247
+          0.0128,
+          1.1268,
+          0.0512
         ]
       }
     },
@@ -1167,6 +1791,127 @@
           0.0724
         ]
       }
+    },
+    {
+      "id": "n7",
+      "fase": "falla-renal",
+      "momento": 0,
+      "audio": "audio/diabetes-2/n7.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 5.9,
+          "texto": "Puede ocurrir en el peor caso: los riñones ya funcionan a menos del 15 % de lo normal.",
+          "voz": "Puede ocurrir en el peor caso: los riñones ya funcionan a menos del quince por ciento de lo normal."
+        },
+        {
+          "desde": 6.15,
+          "hasta": 11.63,
+          "texto": "Es la insuficiencia renal: las toxinas y el exceso de agua se acumulan en el cuerpo."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          0.0092,
+          1.1545,
+          -0.3486
+        ],
+        "objetivo": [
+          0.0092,
+          1.1041,
+          -0.0123
+        ]
+      }
+    },
+    {
+      "id": "n8",
+      "fase": "falla-renal",
+      "momento": 1.5,
+      "audio": "audio/diabetes-2/n8.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 5.33,
+          "texto": "La persona se siente muy cansada, le pica la piel y se le hinchan los pies y las manos."
+        },
+        {
+          "desde": 5.58,
+          "hasta": 10.57,
+          "texto": "La diálisis o un trasplante de riñón ayudan a sentirse mejor y a vivir más tiempo."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0.3,
+          0.42,
+          1.3
+        ],
+        "objetivo": [
+          0.0,
+          0.34,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "n9",
+      "fase": "sin-tratamiento",
+      "momento": 0,
+      "audio": "audio/diabetes-2/n9.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 5.56,
+          "texto": "Si no recibe diálisis ni un trasplante, la enfermedad renal terminal lleva a la muerte."
+        },
+        {
+          "desde": 5.81,
+          "hasta": 9.99,
+          "texto": "Las toxinas se siguen acumulando, y aparecen somnolencia y confusión."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.0,
+          2.6
+        ],
+        "objetivo": [
+          0,
+          0.98,
+          0
+        ]
+      }
+    },
+    {
+      "id": "n10",
+      "fase": "sin-tratamiento",
+      "momento": 15,
+      "audio": "audio/diabetes-2/n10.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 7.71,
+          "texto": "En 2023, unas 390 000 personas en el mundo murieron por la enfermedad de los riñones causada por la diabetes.",
+          "voz": "En dos mil veintitrés, unas trescientas noventa mil personas en el mundo murieron por la enfermedad de los riñones causada por la diabetes."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0.0,
+          1.2607,
+          1.6
+        ],
+        "objetivo": [
+          0.0,
+          1.2607,
+          -0.0
+        ]
+      }
     }
   ],
   "preguntas": [
@@ -1295,6 +2040,83 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "p4",
+      "etapa": "insuficiencia-renal",
+      "enunciado": "¿Qué crees que hacen los riñones sanos?",
+      "opciones": [
+        "Eliminan los desechos y el exceso de agua del cuerpo",
+        "Producen la glucosa",
+        "Bombean la sangre"
+      ],
+      "correcta": 0,
+      "explicacion": "Los riñones eliminan los desechos y el exceso de agua; cuando funcionan a menos del 15 %, las toxinas y el agua se acumulan.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Causas»",
+          "fragmento": "Los riñones eliminan los desechos y el exceso de agua del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Sección «Causas»",
+          "fragmento": "Los riñones eliminan los desechos y el exceso de agua del cuerpo.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
+          "fragmento": "Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección «¿Qué es la insuficiencia renal?»",
+          "fragmento": "Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "etapa": "final-renal",
+      "enunciado": "Si los riñones fallan y la persona no recibe diálisis ni un trasplante, ¿qué crees que pasa?",
+      "opciones": [
+        "La enfermedad lleva a la muerte",
+        "Los riñones se curan solos",
+        "No cambia nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Sin diálisis ni trasplante, la enfermedad renal terminal lleva a la muerte; con ellos, la persona se siente mejor y vive más tiempo.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "medlineplus-ert",
+          "ubicacion": "Texto del artículo",
+          "fragmento": "La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "niddk-insuficiencia-renal",
+          "ubicacion": "Sección sobre el tratamiento",
+          "fragmento": "le ayudará a sentirse mejor y a vivir más tiempo",
+          "verificada": false
+        }
+      ]
     }
   ],
   "eventosSonoros": [],
@@ -1403,6 +2225,38 @@
       "anio": 2026,
       "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "niddk-insuficiencia-renal",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018",
+      "anio": 2018,
+      "url": "https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "medlineplus-ert",
+      "tipo": "cdc-nih",
+      "cita": "MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026",
+      "anio": 2026,
+      "url": "https://medlineplus.gov/spanish/ency/article/000500.htm",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "nkf-conservador",
+      "tipo": "guia",
+      "cita": "National Kidney Foundation. Comprender el tratamiento conservador para la falla renal. 6 de mayo de 2025",
+      "anio": 2025,
+      "url": "https://www.kidney.org/es/news-stories/comprender-la-atencion-conservadora-para-la-insuficiencia-renal",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "oms-diabetes",
+      "tipo": "oms-ops",
+      "cita": "Organización Mundial de la Salud (OMS). Diabetes: nota descriptiva. 11 de noviembre de 2026",
+      "anio": 2026,
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/diabetes",
+      "consultada": "2026-12-10"
     }
   ],
   "presentacion": {

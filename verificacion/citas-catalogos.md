@@ -461,5 +461,12 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 73. [ ] **definicion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/glosario.json terminos.23.citas.0 -->
    > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
 
+### derrame pleural
+
+**Dato:** Líquido que se acumula en la cavidad del tórax, fuera de los pulmones.
+
+74. [ ] **definicion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/glosario.json terminos.24.citas.0 -->
+   > En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.
+
 ---
-Total: 73 citas · verificadas: 69.
+Total: 74 citas · verificadas: 69.

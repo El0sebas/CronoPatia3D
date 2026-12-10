@@ -273,6 +273,8 @@ const PEGADOS: Record<string, { en: 'manoB' | 'cabeza' | 'pecho' | 'espalda' | '
   interrogacion: { en: 'encima', dibujo: '<g class="interrogacion"><text x="0" y="0">?</text></g>' },
   hinchazon: { en: 'pies', dibujo: '<g class="hinchazon"><ellipse cx="-9" cy="-1" rx="7" ry="5"/><ellipse cx="9" cy="-1" rx="7" ry="5"/></g>' },
   corazonParado: { en: 'encima', dibujo: '<g class="corazon-parado"><path d="M0 4l-7-7a4 4 0 0 1 7-5a4 4 0 0 1 7 5z"/><path class="linea-plana" d="M-14 10h28"/></g>' },
+  frio: { en: 'pies', dibujo: '<g class="frio"><path d="M-12-10v10M-17-5h10M-15.5-8.5l7 7M-15.5-1.5l7-7"/><path d="M10-10v10M5-5h10M6.5-8.5l7 7M6.5-1.5l7-7"/></g>' },
+  zzz: { en: 'encima', dibujo: '<g class="zzz"><text x="-6" y="4">z</text><text x="2" y="-4">z</text><text x="10" y="-13">Z</text></g>' },
   vistaBorrosa: { en: 'cabeza', dibujo: '<g class="vista-borrosa"><circle cx="5" cy="-2" r="5"/><circle cx="5" cy="-2" r="9"/></g>' },
 };
 
@@ -291,6 +293,10 @@ const BURBUJAS: Record<string, string> = {
   'microbios-encerrados': '<circle class="barrera" r="11"/><g class="microbio-dentro"><circle cx="-3" cy="-2" r="2"/><circle cx="3" cy="1" r="2"/><circle cx="-1" cy="4" r="2"/></g>',
   'corazon-dilatado': '<path class="corazon-sano" d="M0 7l-9-9a5 5 0 0 1 9-6a5 5 0 0 1 9 6z"/><path class="corazon-grande" d="M0 11l-13-13a7 7 0 0 1 13-8a7 7 0 0 1 13 8z"/>',
   'corazon-parado': '<path class="corazon-gris" d="M0 8l-10-10a6 6 0 0 1 10-7a6 6 0 0 1 10 7z"/><path class="linea-plana" d="M-16 13h32"/>',
+  'pulmon-derrame': '<path class="pulmon" d="M-2-12v10q-4-6-10-2q-4 10 0 16q6 2 10-4zM2-12v10q4-6 10-2q4 10 0 16q-6 2-10-4z"/><path class="liquido" d="M-11.5 6q4 5 9.5 2l.5 3q-6 4-10.5-1.5z"/><circle class="tumor" cx="-7" cy="-1" r="4"/>',
+  'pulmon-apagado': '<path class="pulmon-gris" d="M-2-12v10q-4-6-10-2q-4 10 0 16q6 2 10-4zM2-12v10q4-6 10-2q4 10 0 16q-6 2-10-4z"/><path class="linea-plana" d="M-15 15h30"/>',
+  'rinon-apagado': '<path class="rinon-gris" d="M2-12q-12-2-12 12q0 14 12 12q4-1 3-6q-4-6 0-12q1-5-3-6z"/><path class="linea-plana" d="M-15 15h30"/>',
+  'rinon-toxinas': '<path class="rinon" d="M2-12q-12-2-12 12q0 14 12 12q4-1 3-6q-4-6 0-12q1-5-3-6z"/><g class="toxinas"><circle cx="9" cy="-8" r="2"/><circle cx="12" cy="0" r="2"/><circle cx="9" cy="8" r="2"/></g>',
   'microbios-sueltos': '<g class="microbio-suelto"><circle cx="-8" cy="-6" r="2"/><circle cx="6" cy="-8" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="-6" cy="7" r="2"/><circle cx="0" cy="0" r="2"/></g>',
 };
 

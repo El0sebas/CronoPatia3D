@@ -1,10 +1,11 @@
-"""Partes que daña la diabetes tipo 2, en su lugar real, en un solo GLB (organo.glb). Mínimo aceptable: sin tejido.
+"""Partes que daña la diabetes tipo 2, en su lugar real, en un solo GLB (organo.glb), con el nivel tejido.
 
   - Nodos unidos de Z-Anatomy: "pancreas", "rinones", "retinas", "nervios_ciaticos" (ciático, tibial, peroneos,
     sural y plantares) y "pies" (los huesos de los dos pies). No están en los modelos del cuerpo, para que de
     cerca no se atenúen con el resto del cuerpo.
   - "ulcera": modelo propio bajo la cabeza del primer metatarsiano del pie izquierdo, con la deformación "crecer".
   - Camino "glucosa" (puntos vacíos): del arco de la aorta por la aorta y la arteria femoral izquierda hasta el pie.
+  - El nivel tejido (tejido_glucosa.py): un capilar sobre una fila de células, delante del páncreas.
 Escribe también los encuadres (coordenadas glTF, Y arriba) para el JSON.
 
 Uso:
@@ -18,9 +19,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
+from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import comun  # noqa: E402
+import tejido_glucosa  # noqa: E402
 
 LADOS = "lr"
 ORDINAL = ["first", "second", "third", "fourth", "fifth"]
@@ -142,6 +145,36 @@ def camino(nombre, puntos, n, escena):
     return vacios
 
 
+ESCALA_TEJIDO = 0.0025  # el bloque mide unos 5 mm de ancho (tamaño de dibujo)
+SEPARACION_TEJIDO = 0.006  # del páncreas al bloque
+DISTANCIA_TEJIDO = 0.0085  # del bloque a la cámara
+
+
+def lugar_del_tejido(nodos, hacia):
+    """Delante del páncreas, hacia la cámara del órgano, donde nada tapa el bloque."""
+    arboles = []
+    for o in nodos.values():
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.transform(o.matrix_world)
+        arboles.append((o.name, BVHTree.FromBMesh(bm)))
+        bm.free()
+    pancreas = dict(arboles)["pancreas"]
+    c = centro(vertices_mundo("Pancreas"))
+    for giro in (0.0, 0.25, -0.25, 0.5, -0.5):
+        n = (hacia + Vector((giro, 0, 0))).normalized()
+        lejos = c + n * 0.3
+        sup, *_ = pancreas.ray_cast(lejos, -n, 0.3)
+        if sup is None:
+            continue
+        sitio = sup + n * SEPARACION_TEJIDO
+        camara = sitio + n * DISTANCIA_TEJIDO
+        tapado = any(a.ray_cast(camara, -n, DISTANCIA_TEJIDO + SEPARACION_TEJIDO * 0.5)[0] is not None for nombre, a in arboles if nombre != "pancreas")
+        if not tapado:
+            return sitio, n
+    raise SystemExit("ningún lugar delante del páncreas se ve desde fuera")
+
+
 def main():
     args = comun.argumentos()
     draco = "--sin-draco" not in args
@@ -167,7 +200,25 @@ def main():
     tramo.append(sitio + Vector((0, 0.03, 0.03)))
     vacios = camino("glucosa", tramo, 60, escena)
 
-    comun.exportar(salida, [*nodos.values(), llaga, *vacios], draco)
+    # Nivel tejido: el bloque delante del páncreas, con su cara (−Y local) hacia la cámara y +Z arriba.
+    p_tej, n_tej = lugar_del_tejido(nodos, Vector((0.25, -1, 0.2)).normalized())
+    ey = -n_tej
+    ez = Vector((0, 0, 1)) - n_tej * n_tej.z
+    ez.normalize()
+    ex = ey.cross(ez).normalized()
+    lugar = bpy.data.objects.new("tejido_lugar", None)
+    escena.collection.objects.link(lugar)
+    lugar.matrix_world = Matrix.Translation(p_tej) @ Matrix((ex, ey, ez)).transposed().to_4x4() @ Matrix.Scale(ESCALA_TEJIDO, 4)
+    escena.view_layers[0].update()
+    with bpy.context.temp_override(scene=escena):
+        _, piezas_tejido = tejido_glucosa.construir(lugar)
+    for o in piezas_tejido:
+        if o.users_collection and escena.collection not in o.users_collection:
+            for col in list(o.users_collection):
+                col.objects.unlink(o)
+            escena.collection.objects.link(o)
+
+    comun.exportar(salida, [*nodos.values(), llaga, *vacios, lugar, *piezas_tejido], draco)
 
     def encuadre(objetivo, direccion, distancia):
         return {"posicion": a_gltf(objetivo + direccion.normalized() * distancia), "objetivo": a_gltf(objetivo)}
@@ -184,6 +235,7 @@ def main():
         "rinones": encuadre(rinones, Vector((0, 1, 0.15)), 0.34),  # desde la espalda
         "pies": encuadre(pies, Vector((0.2, -1, 0.55)), 0.42),
         "ulcera": encuadre(sitio, Vector((0.35, -0.85, -0.45)), 0.2),  # de delante y de abajo, para ver la planta
+        "tejido": {"posicion": a_gltf(p_tej + n_tej * DISTANCIA_TEJIDO + ez * 0.0006), "objetivo": a_gltf(p_tej)},
     }
     json.dump(encuadres, open(encuadres_ruta, "w"), indent=2)
     print(f"GLB: {salida} ({os.path.getsize(salida) / 1024:.0f} KB{', Draco' if draco else ''})")

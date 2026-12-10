@@ -237,6 +237,47 @@
      ]
     }
    ]
+  },
+  "tb-sin-tratamiento": {
+   "fondo": "noche",
+   "frases": [
+    {
+     "texto": "Sin tratamiento, Sofía está cada vez más débil y delgada, con tos, fiebre y sudor por la noche.",
+     "desde": 0.0,
+     "hasta": 6.58,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "toser",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "sudor",
+        "termometro",
+        "tos"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Al final, la tuberculosis le causa la muerte.",
+     "desde": 6.83,
+     "hasta": 10.03,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "nada",
+       "cara": "inconsciente",
+       "ver": [
+        "cama",
+        "burbuja-pulmon-apagado"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

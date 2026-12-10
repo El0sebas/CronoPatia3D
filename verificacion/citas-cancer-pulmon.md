@@ -9,6 +9,11 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 - [ ] **n2** · `public/audio/cancer-pulmon/n2.mp3` · Ahora las células se vuelven cancerosas y forman un tumor en el pulmón. / A veces no da ningún síntoma: una tomografía de baja dosis puede encontrarlo de 1 a 3,5 años antes.
 - [ ] **n3** · `public/audio/cancer-pulmon/n3.mp3` · Puede ocurrir; no sucede en todas las personas. / Algunas células se sueltan y viajan por el sistema linfático hasta los ganglios del tórax. / Muchas veces es ahora cuando aparecen los síntomas: tos que no se va, falta de aire o dolor en el pecho.
 - [ ] **n4** · `public/audio/cancer-pulmon/n4.mp3` · Puede ocurrir: por la sangre y el sistema linfático, las células llegan a órganos lejanos, como el encéfalo, los huesos o el hígado. / Allí forman tumores nuevos del mismo tipo de cáncer: son las metástasis.
+- [ ] **n5** · `public/audio/cancer-pulmon/n5.mp3` · Puede ocurrir en el peor caso: el cáncer sigue avanzando. / Se acumula líquido en el tórax, fuera del pulmón: es el derrame pleural. / El líquido presiona el pulmón, y a la persona le cuesta respirar.
+- [ ] **n6** · `public/audio/cancer-pulmon/n6.mp3` · El tumor también puede crecer hacia una vía respiratoria y bloquearla, y causar problemas como una neumonía. / Cuando el cáncer ya llegó a órganos lejanos, solo cerca de 1 de cada 10 personas sigue viva 5 años después.
+- [ ] **n7** · `public/audio/cancer-pulmon/n7.mp3` · Al final de la vida, la persona duerme más tiempo, cuesta despertarla y tiene menos interés por la comida.
+- [ ] **n8** · `public/audio/cancer-pulmon/n8.mp3` · La circulación se hace más lenta: los brazos y las piernas se enfrían, y la piel se ve azulada. / La respiración se acelera y luego se pone más lenta, con pausas.
+- [ ] **n9** · `public/audio/cancer-pulmon/n9.mp3` · Al final, la respiración cesa y el pulso se detiene.
 
 ## Bienvenida (qué es)
 
@@ -257,41 +262,162 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
    > they can travel to other areas through either the bloodstream or the lymph system.
    > *Traducción:* (las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.
 
+### Cáncer avanzado
+
+**Dato:** En el peor caso, el cáncer sigue avanzando. Se puede acumular líquido en el tórax, fuera del pulmón (derrame pleural), que presiona el pulmón y causa dificultad para respirar. El tumor también puede crecer hacia una vía respiratoria y bloquearla, lo que puede causar problemas como neumonía. · Rango: Años: cuando ya hay metástasis lejanas, cerca de 1 de cada 10 personas sigue viva 5 años después del diagnóstico (aprox.) · Tiempos: 0–5 (avanzado) · Síntomas: graves (Dificultad para respirar, por el líquido que presiona el pulmón; Problemas como neumonía, si el tumor bloquea una vía respiratoria) · Condicional: sí
+
+66. [ ] **descripcion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.0 -->
+   > En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.
+
+67. [ ] **descripcion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.1 -->
+   > Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.
+
+68. [ ] **descripcion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección sobre las vías respiratorias bloqueadas · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.2 -->
+   > El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.
+
+69. [ ] **descripcion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección sobre las vías respiratorias bloqueadas · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.3 -->
+   > Esto también puede causar problemas, como neumonía o dificultad respiratoria.
+
+70. [ ] **tiempos** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.4 -->
+   > 10.5%
+   > *Traducción:* En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.
+
+71. [ ] **rango** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.5 -->
+   > 10.5%
+   > *Traducción:* En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.
+
+72. [ ] **rango** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage» · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.6 -->
+   > The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.
+   > *Traducción:* Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.
+
+73. [ ] **sintomas** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.7 -->
+   > Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.
+
+74. [ ] **sintomas** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección sobre las vías respiratorias bloqueadas · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.8 -->
+   > Esto también puede causar problemas, como neumonía o dificultad respiratoria.
+
+75. [ ] **nivelSintomas** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.9 -->
+   > Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.
+
+76. [ ] **condicional** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.10 -->
+   > En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.
+
+77. [ ] **condicional** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección sobre las vías respiratorias bloqueadas · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.11 -->
+   > El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.
+
+78. [ ] **condicional** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage» · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.4.citas.12 -->
+   > The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.
+   > *Traducción:* Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.
+
+### Final de la vida
+
+**Dato:** Cuando se acerca el final, la persona duerme más tiempo, cuesta despertarla y tiene menos interés por la comida. La circulación se hace más lenta: los brazos y las piernas se sienten fríos y la piel puede verse azulada o manchada. La respiración se acelera y luego se pone más lenta, con pausas. Al final, la respiración cesa y el pulso se detiene. · Rango: Puede durar meses, semanas, días u horas (aprox.) · Tiempos: 0–14 (final) · Síntomas: graves (Duerme más y cuesta despertarla; Menos interés por la comida; Brazos y piernas fríos, piel azulada o manchada; Respiración que se acelera y luego se hace lenta, con pausas) · Condicional: sí
+
+79. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.0 -->
+   > Duerme más tiempo durante el día
+
+80. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.1 -->
+   > Dificultad para despertarlo
+
+81. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.2 -->
+   > Puede que su ser querido tenga menos interés por la comida
+
+82. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.3 -->
+   > Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta
+
+83. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.4 -->
+   > La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)
+
+84. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.5 -->
+   > La respiración se puede acelerar y luego ponerse más lenta
+
+85. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.6 -->
+   > Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo
+
+86. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre las señales de que la muerte ocurrió · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.7 -->
+   > La respiración cesa
+
+87. [ ] **descripcion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre las señales de que la muerte ocurrió · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.8 -->
+   > El pulso se detiene
+
+88. [ ] **tiempos** · Instituto Nacional del Cáncer (NCI), NIH. Last Days of Life (PDQ®)–Patient Version. Updated October 15, 2024 · Sección inicial · [abrir](https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/last-days-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.9 -->
+   > The end of life may be months, weeks, days, or hours.
+   > *Traducción:* El final de la vida puede durar meses, semanas, días u horas.
+
+89. [ ] **tiempos** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.10 -->
+   > Algunas veces la muerte llega rápidamente. Otras veces el proceso se demora más y la persona puede sobrevivir más tiempo.
+
+90. [ ] **rango** · Instituto Nacional del Cáncer (NCI), NIH. Last Days of Life (PDQ®)–Patient Version. Updated October 15, 2024 · Sección inicial · [abrir](https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/last-days-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.11 -->
+   > The end of life may be months, weeks, days, or hours.
+   > *Traducción:* El final de la vida puede durar meses, semanas, días u horas.
+
+91. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.12 -->
+   > Duerme más tiempo durante el día
+
+92. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.13 -->
+   > Dificultad para despertarlo
+
+93. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.14 -->
+   > Puede que su ser querido tenga menos interés por la comida
+
+94. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.15 -->
+   > Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta
+
+95. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.16 -->
+   > La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)
+
+96. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.17 -->
+   > La respiración se puede acelerar y luego ponerse más lenta
+
+97. [ ] **sintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.18 -->
+   > Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo
+
+98. [ ] **nivelSintomas** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.19 -->
+   > Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo
+
+99. [ ] **condicional** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage» · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.20 -->
+   > The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.
+   > *Traducción:* Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.
+
+100. [ ] **condicional** · Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022) · Sección «Survival by Stage», fila «Localized (confined to primary site)», supervivencia relativa a 5 años · [abrir](https://seer.cancer.gov/statfacts/html/lungb.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json etapas.5.citas.21 -->
+   > 65.5%
+   > *Traducción:* En el cáncer que sigue solo en el lugar donde empezó, la supervivencia relativa a 5 años es del 65,5 %.
+
 ## Preguntas
 
 ### p1: Un tumor pequeño crece en el pulmón. ¿Qué crees que nota la persona?
 
 **Dato:** Correcta: Puede no notar nada · Explicación: A veces el cáncer de pulmón no causa ningún síntoma; la mayoría no los causa hasta que se ha propagado.
 
-66. [x] **correcta** · PDQ® sobre el tratamiento para adultos. Tratamiento del cáncer de pulmón de células no pequeñas (PDQ®)–Versión para pacientes. Instituto Nacional del Cáncer (NCI), NIH. Publicada el 28 de octubre de 2026 · Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas» · [abrir](https://www.cancer.gov/espanol/tipos/pulmon/paciente/tratamiento-pulmon-celulas-no-pequenas-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.0 -->
+101. [x] **correcta** · PDQ® sobre el tratamiento para adultos. Tratamiento del cáncer de pulmón de células no pequeñas (PDQ®)–Versión para pacientes. Instituto Nacional del Cáncer (NCI), NIH. Publicada el 28 de octubre de 2026 · Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas» · [abrir](https://www.cancer.gov/espanol/tipos/pulmon/paciente/tratamiento-pulmon-celulas-no-pequenas-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.0 -->
    > A veces, el cáncer de pulmón no causa ningún signo ni síntoma.
 
-67. [x] **correcta** · American Cancer Society. Signos y síntomas del cáncer de pulmón. Actualización más reciente: 27 de febrero de 2025 · Sección inicial · [abrir](https://www.cancer.org/es/cancer/cancer-de-pulmon-microcitico/deteccion-diagnostico-clasificacion-por-etapas/senales-sintomas.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.1 -->
+102. [x] **correcta** · American Cancer Society. Signos y síntomas del cáncer de pulmón. Actualización más reciente: 27 de febrero de 2025 · Sección inicial · [abrir](https://www.cancer.org/es/cancer/cancer-de-pulmon-microcitico/deteccion-diagnostico-clasificacion-por-etapas/senales-sintomas.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.1 -->
    > La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado
 
-68. [x] **explicacion** · PDQ® sobre el tratamiento para adultos. Tratamiento del cáncer de pulmón de células no pequeñas (PDQ®)–Versión para pacientes. Instituto Nacional del Cáncer (NCI), NIH. Publicada el 28 de octubre de 2026 · Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas» · [abrir](https://www.cancer.gov/espanol/tipos/pulmon/paciente/tratamiento-pulmon-celulas-no-pequenas-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.2 -->
+103. [x] **explicacion** · PDQ® sobre el tratamiento para adultos. Tratamiento del cáncer de pulmón de células no pequeñas (PDQ®)–Versión para pacientes. Instituto Nacional del Cáncer (NCI), NIH. Publicada el 28 de octubre de 2026 · Sección «Tener tos y quedarse sin aliento son signos y síntomas de cáncer de pulmón de células no pequeñas» · [abrir](https://www.cancer.gov/espanol/tipos/pulmon/paciente/tratamiento-pulmon-celulas-no-pequenas-pdq) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.2 -->
    > A veces, el cáncer de pulmón no causa ningún signo ni síntoma.
 
-69. [x] **explicacion** · American Cancer Society. Signos y síntomas del cáncer de pulmón. Actualización más reciente: 27 de febrero de 2025 · Sección inicial · [abrir](https://www.cancer.org/es/cancer/cancer-de-pulmon-microcitico/deteccion-diagnostico-clasificacion-por-etapas/senales-sintomas.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.3 -->
+104. [x] **explicacion** · American Cancer Society. Signos y síntomas del cáncer de pulmón. Actualización más reciente: 27 de febrero de 2025 · Sección inicial · [abrir](https://www.cancer.org/es/cancer/cancer-de-pulmon-microcitico/deteccion-diagnostico-clasificacion-por-etapas/senales-sintomas.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.0.citas.3 -->
    > La mayoría del cáncer de pulmón no causa síntomas hasta que se ha propagado
 
 ### p2: ¿Por dónde crees que pueden viajar las células que se desprenden del tumor?
 
 **Dato:** Correcta: Por la sangre o el sistema linfático · Explicación: Las células cancerosas pueden viajar por la sangre o por el sistema linfático; si van por el linfático, pueden llegar a los ganglios.
 
-70. [x] **correcta** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.0 -->
+105. [x] **correcta** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.0 -->
    > they can travel to other areas through either the bloodstream or the lymph system.
    > *Traducción:* (las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.
 
-71. [x] **correcta** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.1 -->
+106. [x] **correcta** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.1 -->
    > If they travel through the lymph system, the cancer cells may end up in lymph nodes.
    > *Traducción:* Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.
 
-72. [x] **explicacion** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.2 -->
+107. [x] **explicacion** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.2 -->
    > they can travel to other areas through either the bloodstream or the lymph system.
    > *Traducción:* (las células cancerosas) pueden viajar a otras zonas por la sangre o por el sistema linfático.
 
-73. [x] **explicacion** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.3 -->
+108. [x] **explicacion** · American Cancer Society. Lymph Nodes and Cancer. Last revised: August 5, 2023 · Sección «What is the lymph system?» · [abrir](https://www.cancer.org/cancer/cancer-basics/lymph-nodes-and-cancer.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.1.citas.3 -->
    > If they travel through the lymph system, the cancer cells may end up in lymph nodes.
    > *Traducción:* Si viajan por el sistema linfático, las células cancerosas pueden terminar en los ganglios linfáticos.
 
@@ -299,11 +425,37 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: Es cáncer de pulmón · Explicación: El tumor metastásico es el mismo tipo de cáncer que el tumor primario: en el hígado sigue siendo cáncer de pulmón.
 
-74. [x] **correcta** · Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: metástasis (sin fecha de publicación) · Definición · [abrir](https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/metastasis) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.2.citas.0 -->
+109. [x] **correcta** · Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: metástasis (sin fecha de publicación) · Definición · [abrir](https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/metastasis) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.2.citas.0 -->
    > El nuevo tumor metastásico es el mismo tipo de cáncer que el tumor primario.
 
-75. [x] **explicacion** · Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: metástasis (sin fecha de publicación) · Definición · [abrir](https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/metastasis) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.2.citas.1 -->
+110. [x] **explicacion** · Instituto Nacional del Cáncer (NCI), NIH. Diccionario de cáncer del NCI: metástasis (sin fecha de publicación) · Definición · [abrir](https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/metastasis) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.2.citas.1 -->
    > El nuevo tumor metastásico es el mismo tipo de cáncer que el tumor primario.
+
+### p4: Si se acumula líquido en el tórax, alrededor del pulmón, ¿qué crees que pasa?
+
+**Dato:** Correcta: Presiona el pulmón y cuesta respirar · Explicación: Ese líquido, el derrame pleural, puede presionar los pulmones y causar dificultad para respirar.
+
+111. [ ] **correcta** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.3.citas.0 -->
+   > Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.
+
+112. [ ] **explicacion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.3.citas.1 -->
+   > En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.
+
+113. [ ] **explicacion** · American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019 · Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón» · [abrir](https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.3.citas.2 -->
+   > Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.
+
+### p5: Al final de la vida, la circulación se hace más lenta. ¿Qué crees que se nota?
+
+**Dato:** Correcta: Los brazos y las piernas se sienten fríos · Explicación: Con la circulación más lenta, los brazos y las piernas pueden sentirse fríos al tacto, y la piel puede verse azulada o manchada.
+
+114. [ ] **correcta** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.4.citas.0 -->
+   > Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta
+
+115. [ ] **explicacion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.4.citas.1 -->
+   > Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta
+
+116. [ ] **explicacion** · American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023 · Sección sobre los cambios físicos cuando se acerca la muerte · [abrir](https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html) <!-- cita public/datos/enfermedades/cancer-pulmon.json preguntas.4.citas.2 -->
+   > La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)
 
 ---
-Total: 75 citas · verificadas: 75.
+Total: 116 citas · verificadas: 75.

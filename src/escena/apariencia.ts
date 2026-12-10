@@ -38,6 +38,7 @@ const TINTE: [RegExp, string][] = [
   [/^lesion_activa/, '#d9c27a'],
   [/^cavidad/, '#3a1418'],
   [/^edema/, '#6fb0ff'],
+  [/^derrame/, '#7cc4ff'],
 ];
 
 /** Agrega al material un brillo en los bordes (efecto Fresnel) que no toca su color emisivo de resaltado. */
@@ -103,6 +104,12 @@ function fisico(original: THREE.Material, capa: Capa, nombre: string): THREE.Mes
   if (propia !== undefined) m.userData.opacidadPropia = propia;
   // El líquido de las piernas (insuficiencia cardíaca) se ve por encima de la piel, sin taparla del todo.
   if (nombre.startsWith('edema')) m.userData.opacidadPropia = 0.7;
+  // El líquido alrededor del pulmón (derrame pleural) deja ver el pulmón que presiona.
+  if (nombre.startsWith('derrame')) m.userData.opacidadPropia = 0.5;
+  // En el nivel tejido, lo de debajo del epitelio es translúcido para ver el capilar y el tumor que baja.
+  if (nombre.startsWith('estroma')) m.userData.opacidadPropia = 0.42;
+  // La pared del capilar de diabetes deja ver la glucosa y la insulina que pasan por dentro.
+  if (nombre.startsWith('pared_capilar')) m.userData.opacidadPropia = 0.45;
   const borde = BORDE[capa];
   if (borde) conBorde(m, ...borde);
   return m;

@@ -11,6 +11,10 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 - [ ] **n4** · `public/audio/diabetes-2/n4.mp3` · Puede ocurrir; no sucede en todas las personas. / Si la glucosa sigue alta mucho tiempo, daña los vasos pequeñitos de la retina, en el fondo del ojo. / Al principio no hay síntomas.
 - [ ] **n5** · `public/audio/diabetes-2/n5.mp3` · Puede ocurrir: la glucosa alta también daña los vasos de los riñones, que filtran peor la sangre. / La mayoría de las personas no tiene síntomas.
 - [ ] **n6** · `public/audio/diabetes-2/n6.mp3` · Puede ocurrir: se dañan los nervios de los pies. / Sin sensibilidad, una herida puede pasar sin que la persona la note, infectarse y sanar mal.
+- [ ] **n7** · `public/audio/diabetes-2/n7.mp3` · Puede ocurrir en el peor caso: los riñones ya funcionan a menos del 15 % de lo normal. / Es la insuficiencia renal: las toxinas y el exceso de agua se acumulan en el cuerpo.
+- [ ] **n8** · `public/audio/diabetes-2/n8.mp3` · La persona se siente muy cansada, le pica la piel y se le hinchan los pies y las manos. / La diálisis o un trasplante de riñón ayudan a sentirse mejor y a vivir más tiempo.
+- [ ] **n9** · `public/audio/diabetes-2/n9.mp3` · Si no recibe diálisis ni un trasplante, la enfermedad renal terminal lleva a la muerte. / Las toxinas se siguen acumulando, y aparecen somnolencia y confusión.
+- [ ] **n10** · `public/audio/diabetes-2/n10.mp3` · En 2023, unas 390 000 personas en el mundo murieron por la enfermedad de los riñones causada por la diabetes.
 
 ## Bienvenida (qué es)
 
@@ -329,55 +333,206 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 91. [x] **condicional** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la neuropatía diabética? Última revisión: febrero de 2018 · Sección inicial · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.5.citas.17 -->
    > hasta la mitad de las personas con diabetes tienen neuropatía periférica
 
+### Insuficiencia renal
+
+**Dato:** Puede ocurrir en el peor caso: los riñones funcionan a menos del 15 % de lo normal. Es la insuficiencia renal: las toxinas y el exceso de agua se acumulan en el cuerpo. Aparecen cansancio, picazón, dolor de cabeza, náuseas e hinchazón de pies y manos. Se trata con diálisis o un trasplante de riñón, que ayudan a sentirse mejor y a vivir más tiempo. · Rango: Suele llegar entre 15 y 25 años después de empezar la diabetes (aprox.) · Tiempos: 0–3 (falla-renal) · Síntomas: graves (Cansancio y malestar general; Picazón y piel seca; Dolor de cabeza y náuseas; Hinchazón de pies y manos) · Condicional: sí
+
+92. [ ] **descripcion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Qué es la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.0 -->
+   > Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.
+
+93. [ ] **descripcion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Qué es la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.1 -->
+   > Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.
+
+94. [ ] **descripcion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre la enfermedad renal y la enfermedad cardíaca · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.2 -->
+   > La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.
+
+95. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.3 -->
+   > Sensación de malestar general (falta de bienestar) y fatiga
+
+96. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.4 -->
+   > Picazón (prurito) y piel seca
+
+97. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.5 -->
+   > Dolor de cabeza
+
+98. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.6 -->
+   > Náuseas
+
+99. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.7 -->
+   > Hinchazón de pies y manos (edema)
+
+100. [ ] **descripcion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre el tratamiento · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.8 -->
+   > se trata con diálisis o trasplante de riñón
+
+101. [ ] **descripcion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre el tratamiento · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.9 -->
+   > le ayudará a sentirse mejor y a vivir más tiempo
+
+102. [ ] **tiempos** · National Kidney and Urologic Diseases Information Clearinghouse (NKUDIC), NIDDK, NIH. La enfermedad renal en personas con diabetes. Publicación NIH n.º 09–3925S, junio de 2009 · Sección «Curso de la enfermedad renal» · [abrir](https://www.govinfo.gov/content/pkg/GOVPUB-HE20-PURL-gpo29116/pdf/GOVPUB-HE20-PURL-gpo29116.pdf) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.10 -->
+   > En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.
+
+103. [ ] **rango** · National Kidney and Urologic Diseases Information Clearinghouse (NKUDIC), NIDDK, NIH. La enfermedad renal en personas con diabetes. Publicación NIH n.º 09–3925S, junio de 2009 · Sección «Curso de la enfermedad renal» · [abrir](https://www.govinfo.gov/content/pkg/GOVPUB-HE20-PURL-gpo29116/pdf/GOVPUB-HE20-PURL-gpo29116.pdf) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.11 -->
+   > En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.
+
+104. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.12 -->
+   > Sensación de malestar general (falta de bienestar) y fatiga
+
+105. [ ] **sintomas** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Cuáles son los síntomas de la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.13 -->
+   > sentirse cansada durante el día
+
+106. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.14 -->
+   > Picazón (prurito) y piel seca
+
+107. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.15 -->
+   > Dolor de cabeza
+
+108. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.16 -->
+   > Náuseas
+
+109. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.17 -->
+   > Hinchazón de pies y manos (edema)
+
+110. [ ] **sintomas** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Cuáles son los síntomas de la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.18 -->
+   > presentar hinchazón
+
+111. [ ] **nivelSintomas** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Qué es la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.19 -->
+   > Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.
+
+112. [ ] **condicional** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre la enfermedad renal y la enfermedad cardíaca · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.20 -->
+   > La enfermedad renal y la enfermedad cardíaca comparten dos de las mismas causas principales: la diabetes y la presión arterial alta.
+
+113. [ ] **condicional** · National Kidney and Urologic Diseases Information Clearinghouse (NKUDIC), NIDDK, NIH. La enfermedad renal en personas con diabetes. Publicación NIH n.º 09–3925S, junio de 2009 · Sección «Curso de la enfermedad renal» · [abrir](https://www.govinfo.gov/content/pkg/GOVPUB-HE20-PURL-gpo29116/pdf/GOVPUB-HE20-PURL-gpo29116.pdf) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.6.citas.21 -->
+   > En general, el daño renal rara vez ocurre durante los primeros 10 años de padecer diabetes, y normalmente pasan entre 15 y 25 años antes de que se presente la insuficiencia renal.
+
+### Sin diálisis ni trasplante
+
+**Dato:** En el peor caso, si la persona no recibe diálisis ni un trasplante de riñón, la enfermedad renal terminal lleva a la muerte. Las toxinas se siguen acumulando: aparecen somnolencia y confusión, y cuesta concentrarse o pensar. En 2023, unas 390 000 personas en el mundo murieron por la enfermedad de los riñones causada por la diabetes. · Rango: Varía: muchas personas que eligen no hacer diálisis viven más de 14 meses (aprox.) · Tiempos: 0–18 (sin-tratamiento) · Síntomas: graves (Somnolencia y confusión; Problemas para concentrarse o pensar; Náuseas y vómitos; Piel más clara u oscura de lo normal) · Condicional: sí
+
+114. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.0 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+115. [ ] **descripcion** · National Kidney Foundation. Comprender el tratamiento conservador para la falla renal. 6 de mayo de 2025 · Texto del artículo · [abrir](https://www.kidney.org/es/news-stories/comprender-la-atencion-conservadora-para-la-insuficiencia-renal) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.1 -->
+   > no someterse a diálisis ni a un trasplante en caso de falla renal conduce a la muerte
+
+116. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.2 -->
+   > Somnolencia y confusión
+
+117. [ ] **descripcion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.3 -->
+   > Problemas para concentrarse o pensar
+
+118. [ ] **descripcion** · Organización Mundial de la Salud (OMS). Diabetes: nota descriptiva. 11 de noviembre de 2026 · Sección «Datos y cifras» · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/diabetes) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.4 -->
+   > otras 390 000 personas fallecieron por nefropatía diabética
+
+119. [ ] **tiempos** · National Kidney Foundation. Comprender el tratamiento conservador para la falla renal. 6 de mayo de 2025 · Cita de Christine Corbett · [abrir](https://www.kidney.org/es/news-stories/comprender-la-atencion-conservadora-para-la-insuficiencia-renal) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.5 -->
+   > Muchas personas que optan por los cuidados conservadores viven más de 14 meses
+
+120. [ ] **tiempos** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.6 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+121. [ ] **rango** · National Kidney Foundation. Comprender el tratamiento conservador para la falla renal. 6 de mayo de 2025 · Cita de Christine Corbett · [abrir](https://www.kidney.org/es/news-stories/comprender-la-atencion-conservadora-para-la-insuficiencia-renal) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.7 -->
+   > Muchas personas que optan por los cuidados conservadores viven más de 14 meses
+
+122. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.8 -->
+   > Somnolencia y confusión
+
+123. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.9 -->
+   > Problemas para concentrarse o pensar
+
+124. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.10 -->
+   > Náuseas
+
+125. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.11 -->
+   > Vómitos, con frecuencia en la mañana
+
+126. [ ] **sintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Síntomas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.12 -->
+   > Piel anormalmente clara u oscura
+
+127. [ ] **nivelSintomas** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.13 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+128. [ ] **condicional** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.14 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+129. [ ] **condicional** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre el tratamiento · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json etapas.7.citas.15 -->
+   > se trata con diálisis o trasplante de riñón
+
 ## Preguntas
 
 ### p1: La glucosa empieza a subir un poco. ¿Qué crees que nota la persona?
 
 **Dato:** Correcta: Por lo general, nada · Explicación: La prediabetes usualmente no presenta síntomas: más de 8 de cada 10 personas que la tienen no lo saben.
 
-92. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018 · Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?» · [abrir](https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.0 -->
+130. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018 · Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?» · [abrir](https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.0 -->
    > La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.
 
-93. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la prediabetes y la diabetes tipo 2. Revisada el 8 de mayo de 2024 · Sección inicial · [abrir](https://cdc.gov/diabetes-prevention/es/about-prediabetes-type-2/prediabetes-y-diabetes-tipo-2.html) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.1 -->
+131. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la prediabetes y la diabetes tipo 2. Revisada el 8 de mayo de 2024 · Sección inicial · [abrir](https://cdc.gov/diabetes-prevention/es/about-prediabetes-type-2/prediabetes-y-diabetes-tipo-2.html) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.1 -->
    > más de 8 de cada 10 de ellos no saben que la tienen.
 
-94. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018 · Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?» · [abrir](https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.2 -->
+132. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Resistencia a la insulina y la prediabetes. Última revisión: mayo de 2018 · Sección «¿Cuáles son los síntomas de la resistencia a la insulina y la prediabetes?» · [abrir](https://niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/que-es/resistencia-insulina-prediabetes) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.2 -->
    > La resistencia a la insulina y la prediabetes usualmente no presentan síntomas.
 
-95. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la prediabetes y la diabetes tipo 2. Revisada el 8 de mayo de 2024 · Sección inicial · [abrir](https://cdc.gov/diabetes-prevention/es/about-prediabetes-type-2/prediabetes-y-diabetes-tipo-2.html) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.3 -->
+133. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la prediabetes y la diabetes tipo 2. Revisada el 8 de mayo de 2024 · Sección inicial · [abrir](https://cdc.gov/diabetes-prevention/es/about-prediabetes-type-2/prediabetes-y-diabetes-tipo-2.html) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.0.citas.3 -->
    > más de 8 de cada 10 de ellos no saben que la tienen.
 
 ### p2: Si la glucosa sigue alta durante años, ¿qué crees que se daña en los ojos?
 
 **Dato:** Correcta: Los vasos sanguíneos pequeños de la retina · Explicación: La glucosa alta por mucho tiempo puede dañar los vasos sanguíneos pequeños del fondo del ojo, en la retina.
 
-96. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Las enfermedades diabéticas del ojo. Última revisión: diciembre de 2017 · Sección «¿Qué son las enfermedades diabéticas del ojo?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/ojos) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.0 -->
+134. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Las enfermedades diabéticas del ojo. Última revisión: diciembre de 2017 · Sección «¿Qué son las enfermedades diabéticas del ojo?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/ojos) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.0 -->
    > Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.
 
-97. [x] **correcta** · Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025 · Sección «¿Qué es la retinopatía diabética?» · [abrir](https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.1 -->
+135. [x] **correcta** · Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025 · Sección «¿Qué es la retinopatía diabética?» · [abrir](https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.1 -->
    > Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).
 
-98. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Las enfermedades diabéticas del ojo. Última revisión: diciembre de 2017 · Sección «¿Qué son las enfermedades diabéticas del ojo?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/ojos) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.2 -->
+136. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Las enfermedades diabéticas del ojo. Última revisión: diciembre de 2017 · Sección «¿Qué son las enfermedades diabéticas del ojo?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/ojos) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.2 -->
    > Si el nivel de glucosa en la sangre permanece alto por mucho tiempo, puede dañar los pequeños vasos sanguíneos en la parte posterior de los ojos.
 
-99. [x] **explicacion** · Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025 · Sección «¿Qué es la retinopatía diabética?» · [abrir](https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.3 -->
+137. [x] **explicacion** · Instituto Nacional del Ojo (NEI), NIH. ¿Qué es la retinopatía diabética? Actualización más reciente: 11 de septiembre de 2025 · Sección «¿Qué es la retinopatía diabética?» · [abrir](https://nei.nih.gov/learn-about-eye-health/en-espanol/la-retinopatia-diabetica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.1.citas.3 -->
    > Afecta los vasos sanguíneos de la retina (la capa de tejido sensible a la luz en la parte de atrás del ojo).
 
 ### p3: Si los nervios de los pies pierden sensibilidad, ¿qué crees que puede pasar con una herida?
 
 **Dato:** Correcta: Puede pasar inadvertida e infectarse · Explicación: Sin sensibilidad, la persona puede no notar lesiones que se vuelven ampollas y llagas; la diabetes las hace difíciles de curar.
 
-100. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.0 -->
+138. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.0 -->
    > Si la neuropatía periférica hace que la persona pierda sensibilidad en los pies, es posible que no note la presión o las lesiones que resultan en ampollas y llagas.
 
-101. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.1 -->
+139. [x] **correcta** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.1 -->
    > La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.
 
-102. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.2 -->
+140. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.2 -->
    > Si la neuropatía periférica hace que la persona pierda sensibilidad en los pies, es posible que no note la presión o las lesiones que resultan en ampollas y llagas.
 
-103. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.3 -->
+141. [x] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. Neuropatía periférica. Última revisión: febrero de 2018 · Sección «¿Qué problemas causa la neuropatía periférica?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/diabetes/informacion-general/prevenir-problemas/neuropatias-diabeticas/periferica) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.2.citas.3 -->
    > La diabetes puede hacer que estas heridas sean difíciles de curar y puede aumentar la probabilidad de que se presenten infecciones.
+
+### p4: ¿Qué crees que hacen los riñones sanos?
+
+**Dato:** Correcta: Eliminan los desechos y el exceso de agua del cuerpo · Explicación: Los riñones eliminan los desechos y el exceso de agua; cuando funcionan a menos del 15 %, las toxinas y el agua se acumulan.
+
+142. [ ] **correcta** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Causas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.3.citas.0 -->
+   > Los riñones eliminan los desechos y el exceso de agua del cuerpo.
+
+143. [ ] **explicacion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Sección «Causas» · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.3.citas.1 -->
+   > Los riñones eliminan los desechos y el exceso de agua del cuerpo.
+
+144. [ ] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Qué es la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.3.citas.2 -->
+   > Se dice que una persona tiene insuficiencia renal si la función renal disminuye a menos de un 15 por ciento de lo normal.
+
+145. [ ] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección «¿Qué es la insuficiencia renal?» · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.3.citas.3 -->
+   > Es posible sentir síntomas por la acumulación de toxinas y el exceso de agua en el organismo.
+
+### p5: Si los riñones fallan y la persona no recibe diálisis ni un trasplante, ¿qué crees que pasa?
+
+**Dato:** Correcta: La enfermedad lleva a la muerte · Explicación: Sin diálisis ni trasplante, la enfermedad renal terminal lleva a la muerte; con ellos, la persona se siente mejor y vive más tiempo.
+
+146. [ ] **correcta** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.4.citas.0 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+147. [ ] **explicacion** · MedlinePlus, Biblioteca Nacional de Medicina de los EE. UU. (NLM), NIH. Enciclopedia médica: Enfermedad renal terminal. Última revisión: 5 de febrero de 2026 · Texto del artículo · [abrir](https://medlineplus.gov/spanish/ency/article/000500.htm) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.4.citas.1 -->
+   > La enfermedad renal terminal lleva a la muerte si no recibe diálisis o un trasplante de riñón.
+
+148. [ ] **explicacion** · Instituto Nacional de la Diabetes y las Enfermedades Digestivas y Renales (NIDDK), NIH. ¿Qué es la insuficiencia renal? Última revisión: enero de 2018 · Sección sobre el tratamiento · [abrir](https://www.niddk.nih.gov/health-information/informacion-de-la-salud/enfermedades-rinones/insuficiencia-renal/que-es) <!-- cita public/datos/enfermedades/diabetes-2.json preguntas.4.citas.2 -->
+   > le ayudará a sentirse mejor y a vivir más tiempo
 
 ---
-Total: 103 citas · verificadas: 103.
+Total: 148 citas · verificadas: 103.

@@ -10,6 +10,8 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 - [ ] **n3** · `public/audio/tuberculosis/n3.mp3` · Puede ocurrir; no sucede en todas las personas. / Si el sistema inmunitario ya no puede contener a los microbios, se multiplican: es la enfermedad activa. / Llegan la tos de semanas, la fiebre y el sudor por la noche.
 - [ ] **n4** · `public/audio/tuberculosis/n4.mp3` · Puede ocurrir: una zona del pulmón se deshace y deja una cavidad llena de bacterias. / Al toser, salen al aire: la persona contagia más.
 - [ ] **n5** · `public/audio/tuberculosis/n5.mp3` · Puede ocurrir: por la sangre, los microbios llegan a otras partes del cuerpo, como el cerebro, los riñones o la columna. / Por eso es tan importante el tratamiento: sin él, la tuberculosis activa puede ser mortal.
+- [ ] **n6** · `public/audio/tuberculosis/n6.mp3` · Puede ocurrir en el peor caso: sin tratamiento, los microbios se siguen multiplicando. / La persona está cada vez más débil, con tos, fiebre, sudor por la noche y pérdida de peso.
+- [ ] **n7** · `public/audio/tuberculosis/n7.mp3` · Sin tratamiento, la tuberculosis puede ser mortal: de las personas con la forma más contagiosa, unas 7 de cada 10 mueren en 10 años. / Por eso es tan importante: la tuberculosis se puede prevenir y curar.
 
 ## Bienvenida (qué es)
 
@@ -302,45 +304,111 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 76. [x] **condicional** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la enfermedad de tuberculosis activa. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/esp/topic/basics/tbinfectiondisease.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.4.citas.13 -->
    > La enfermedad de tuberculosis generalmente afecta los pulmones, pero también puede afectar otras partes del cuerpo, como el cerebro, los riñones o la columna vertebral.
 
+### Sin tratamiento
+
+**Dato:** En el peor caso, sin tratamiento, los microbios se siguen multiplicando y la enfermedad avanza: la persona está cada vez más débil, con tos, fiebre, sudor por la noche y pérdida de peso. Puede ser mortal: de las personas con la forma más contagiosa que no se tratan, unas 7 de cada 10 mueren en 10 años. Con tratamiento, se cura. · Rango: Unos 3 años desde que empieza la enfermedad hasta que se cura sola o causa la muerte (aprox.) · Tiempos: 0–3 (sin-tratamiento) · Síntomas: graves (Debilidad o cansancio cada vez mayor; Tos intensa; Fiebre y sudor durante la noche; Pérdida de peso) · Condicional: sí
+
+77. [ ] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la enfermedad de tuberculosis activa. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/esp/topic/basics/tbinfectiondisease.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.0 -->
+   > La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.
+
+78. [ ] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.1 -->
+   > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
+
+79. [ ] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.2 -->
+   > puede ser mortal si no se trata.
+
+80. [ ] **descripcion** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.3 -->
+   > Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.
+   > *Traducción:* La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.
+
+81. [ ] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.4 -->
+   > Es una enfermedad prevenible y curable.
+
+82. [ ] **tiempos** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.5 -->
+   > The duration of tuberculosis from onset to cure or death is approximately 3 years
+   > *Traducción:* La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años
+
+83. [ ] **rango** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.6 -->
+   > The duration of tuberculosis from onset to cure or death is approximately 3 years
+   > *Traducción:* La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años
+
+84. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.7 -->
+   > debilidad o fatiga,
+
+85. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de síntomas en los pulmones · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.8 -->
+   > Tos intensa que dura 3 semanas o más
+
+86. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.9 -->
+   > fiebre y
+
+87. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.10 -->
+   > sudor durante la noche.
+
+88. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.11 -->
+   > pérdida de peso,
+
+89. [ ] **nivelSintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.12 -->
+   > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
+
+90. [ ] **condicional** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.13 -->
+   > Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.
+   > *Traducción:* La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.
+
+91. [ ] **condicional** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.14 -->
+   > Es una enfermedad prevenible y curable.
+
 ## Preguntas
 
 ### p1: Los microbios quedaron encerrados en el pulmón. ¿Crees que la persona puede contagiar a otros?
 
 **Dato:** Correcta: No: no tiene síntomas ni contagia · Explicación: Las personas con tuberculosis inactiva no presentan síntomas ni pueden transmitir la enfermedad a otras personas.
 
-77. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección inicial · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.0 -->
+92. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección inicial · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.0 -->
    > Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas
 
-78. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la infección de tuberculosis latente?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.1 -->
+93. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la infección de tuberculosis latente?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.1 -->
    > Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.
 
-79. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección inicial · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.2 -->
+94. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección inicial · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.2 -->
    > Las personas con tuberculosis inactiva, también llamada infección de tuberculosis latente, no presentan síntomas
 
-80. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la infección de tuberculosis latente?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.3 -->
+95. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la infección de tuberculosis latente?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.0.citas.3 -->
    > Las personas con infección de tuberculosis latente no se sienten mal ni tienen síntomas.
 
 ### p2: ¿Cuántas personas infectadas crees que llegan a enfermar si no se tratan?
 
 **Dato:** Correcta: Entre 5 y 10 de cada 100 · Explicación: Sin tratamiento, entre el 5 y el 10 % de las personas infectadas enferman de tuberculosis en algún momento de su vida.
 
-81. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la enfermedad de tuberculosis?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.1.citas.0 -->
+96. [x] **correcta** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la enfermedad de tuberculosis?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.1.citas.0 -->
    > En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.
 
-82. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la enfermedad de tuberculosis?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.1.citas.1 -->
+97. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Diferencias entre la infección de tuberculosis latente y la enfermedad de tuberculosis. Abril de 2012 · Sección «¿Qué es la enfermedad de tuberculosis?» · [abrir](https://stacks.cdc.gov/view/cdc/75874/cdc_75874_DS1.pdf) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.1.citas.1 -->
    > En general, si no reciben tratamiento, entre el 5 y el 10% […] enfermarán de tuberculosis en algún momento de su vida.
 
 ### p3: Se formó una cavidad llena de bacterias en el pulmón. ¿Qué crees que pasa al toser?
 
 **Dato:** Correcta: Salen más bacterias al aire · Explicación: Las personas con cavidades y más bacterias tienen más probabilidad de expulsarlas al aire, lo que lleva a más contagios.
 
-83. [x] **correcta** · Urbanowski ME, Ordonez AA, Ruiz-Bedoya CA, Jain SK, Bishai WR. Cavitary tuberculosis: the gateway of disease transmission. Lancet Infect Dis. 2020;20(6):e117–e128 · Sección sobre la transmisión · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC7357333) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.2.citas.0 -->
+98. [x] **correcta** · Urbanowski ME, Ordonez AA, Ruiz-Bedoya CA, Jain SK, Bishai WR. Cavitary tuberculosis: the gateway of disease transmission. Lancet Infect Dis. 2020;20(6):e117–e128 · Sección sobre la transmisión · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC7357333) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.2.citas.0 -->
    > Therefore, cavitary TB patients with higher bacterial burden are more likely to aerosolize and release M. tuberculosis leading to more transmission events.
    > *Traducción:* Por eso, los pacientes con cavidades y más bacterias tienen más probabilidad de expulsar M. tuberculosis al aire, lo que lleva a más contagios.
 
-84. [x] **explicacion** · Urbanowski ME, Ordonez AA, Ruiz-Bedoya CA, Jain SK, Bishai WR. Cavitary tuberculosis: the gateway of disease transmission. Lancet Infect Dis. 2020;20(6):e117–e128 · Sección sobre la transmisión · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC7357333) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.2.citas.1 -->
+99. [x] **explicacion** · Urbanowski ME, Ordonez AA, Ruiz-Bedoya CA, Jain SK, Bishai WR. Cavitary tuberculosis: the gateway of disease transmission. Lancet Infect Dis. 2020;20(6):e117–e128 · Sección sobre la transmisión · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC7357333) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.2.citas.1 -->
    > Therefore, cavitary TB patients with higher bacterial burden are more likely to aerosolize and release M. tuberculosis leading to more transmission events.
    > *Traducción:* Por eso, los pacientes con cavidades y más bacterias tienen más probabilidad de expulsar M. tuberculosis al aire, lo que lleva a más contagios.
+
+### p4: Si una persona con tuberculosis activa recibe el tratamiento completo, ¿qué crees que pasa?
+
+**Dato:** Correcta: Se puede curar · Explicación: La tuberculosis se puede prevenir y curar; sin tratamiento, en cambio, puede ser mortal.
+
+100. [ ] **correcta** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.0 -->
+   > Es una enfermedad prevenible y curable.
+
+101. [ ] **explicacion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.1 -->
+   > Es una enfermedad prevenible y curable.
+
+102. [ ] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.2 -->
+   > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
 
 ---
-Total: 84 citas · verificadas: 84.
+Total: 102 citas · verificadas: 84.

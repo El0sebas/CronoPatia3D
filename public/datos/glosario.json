@@ -152,6 +152,14 @@
       "anio": 2022,
       "url": "https://www.nhlbi.nih.gov/es/salud/paro-cardiaco",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "acs-paliativo-pulmon",
+      "tipo": "guia",
+      "cita": "American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019",
+      "anio": 2019,
+      "url": "https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html",
+      "consultada": "2026-12-10"
     }
   ],
   "terminos": [
@@ -609,6 +617,21 @@
           "fuente": "nhlbi-paro-cardiaco",
           "ubicacion": "Sección «¿Qué es un paro cardíaco?»",
           "fragmento": "El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "derrame_pleural",
+      "termino": "derrame pleural",
+      "variantes": [],
+      "definicion": "Líquido que se acumula en la cavidad del tórax, fuera de los pulmones.",
+      "citas": [
+        {
+          "campo": "definicion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
           "verificada": false
         }
       ]

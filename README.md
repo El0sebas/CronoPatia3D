@@ -110,7 +110,7 @@ blender -b -P herramientas/blender/organo-aterosclerosis.py -- Z-Anatomy/Startup
 python3 herramientas/sesion/mundo-aterosclerosis.py public/datos/enfermedades/aterosclerosis-iam.json encuadres.json
 ```
 
-**Cáncer de pulmón** (mínimo aceptable, sin tejido): `listas/cuerpo-cancer-pulmon.json` arma el cuerpo con la columna vertebral, el cerebro y el hígado como nodos propios (la opción `excepto` saca las vértebras del esqueleto) y sin pulmones; `organo-cancer-pulmon.py` arma `organo.glb` con los lóbulos, la vía aérea y los ganglios (que respiran con el clip `respirar`), el tumor, las metástasis en su sitio y los caminos de las células. `efectos-cancer-pulmon.py` pasa modelos, efectos y encuadres al JSON.
+**Cáncer de pulmón**: `listas/cuerpo-cancer-pulmon.json` arma el cuerpo con la columna vertebral, el cerebro y el hígado como nodos propios (la opción `excepto` saca las vértebras del esqueleto) y sin pulmones; `organo-cancer-pulmon.py` arma `organo.glb` con los lóbulos, la vía aérea y los ganglios (que respiran con el clip `respirar`), el tumor, las metástasis en su sitio, los caminos de las células, el líquido alrededor del pulmón (`derrame`, peor caso) y, junto al bronquio principal derecho, el bloque de pared de bronquio del nivel tejido (`tejido_bronquial.py`; `tejido-cancer-pulmon.py` lo exporta solo para revisarlo). `efectos-cancer-pulmon.py` pasa modelos, efectos y encuadres al JSON.
 
 ```bash
 blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/cuerpo-cancer-pulmon.json public/modelos/cancer-pulmon --draco
@@ -118,7 +118,7 @@ blender -b -P herramientas/blender/organo-cancer-pulmon.py -- Z-Anatomy/Startup.
 python3 herramientas/sesion/efectos-cancer-pulmon.py public/datos/enfermedades/cancer-pulmon.json encuadres.json
 ```
 
-**Diabetes tipo 2** (mínimo aceptable, sin tejido): `listas/cuerpo-diabetes-2.json` arma el cuerpo sin el páncreas, los riñones ni los huesos de los pies; `organo-diabetes-2.py` los pone en `organo.glb` (con las retinas y los nervios de las piernas) para que de cerca no se atenúen, junto con la úlcera del pie y el camino de la glucosa por la aorta. `efectos-diabetes-2.py` pasa modelos, efectos y encuadres al JSON. Las partículas aceptan `tamano` para trayectos largos que se miran de cerca.
+**Diabetes tipo 2**: `listas/cuerpo-diabetes-2.json` arma el cuerpo sin el páncreas, los riñones ni los huesos de los pies; `organo-diabetes-2.py` los pone en `organo.glb` (con las retinas y los nervios de las piernas) para que de cerca no se atenúen, junto con la úlcera del pie, el camino de la glucosa por la aorta y, delante del páncreas, el capilar y las células del nivel tejido (`tejido_glucosa.py`). `edema.py` también arma su `edema.glb` (hinchazón de pies, peor caso). `efectos-diabetes-2.py` pasa modelos, efectos y encuadres al JSON. Las partículas aceptan `tamano` para trayectos largos que se miran de cerca.
 
 ```bash
 blender -b -P herramientas/blender/capas-cuerpo.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/cuerpo-diabetes-2.json public/modelos/diabetes-2 --draco
@@ -126,7 +126,7 @@ blender -b -P herramientas/blender/organo-diabetes-2.py -- Z-Anatomy/Startup.ble
 python3 herramientas/sesion/efectos-diabetes-2.py public/datos/enfermedades/diabetes-2.json encuadres.json
 ```
 
-**Tuberculosis** (mínimo aceptable, sin tejido): reutiliza el cuerpo de cáncer de pulmón (`modelos/cancer-pulmon/cuerpo-*.glb`) para no duplicar archivos. `organo-tuberculosis.py` toma las piezas de `organo-cancer-pulmon.py` y agrega el granuloma, la lesión activa, la cavidad, los nódulos miliares, los focos fuera del pulmón y los caminos del aire y de la sangre. `efectos-tuberculosis.py` pasa modelos, efectos y encuadres al JSON.
+**Tuberculosis**: reutiliza el cuerpo de cáncer de pulmón (`modelos/cancer-pulmon/cuerpo-*.glb`) para no duplicar archivos. `organo-tuberculosis.py` toma las piezas de `organo-cancer-pulmon.py` y agrega el granuloma, la lesión activa, la cavidad, los nódulos miliares, los focos fuera del pulmón, los caminos del aire y de la sangre y los alvéolos en corte del nivel tejido (`tejido_alveolo.py`). `efectos-tuberculosis.py` pasa modelos, efectos y encuadres al JSON.
 
 ```bash
 blender -b -P herramientas/blender/organo-tuberculosis.py -- Z-Anatomy/Startup.blend herramientas/blender/listas/organo-cancer-pulmon.json organo.glb encuadres.json
@@ -206,10 +206,13 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 | `blender/` | `prueba-z-anatomy.py`, `recortar-renombrar.py`, `capas-cuerpo.py` | Prueban Z-Anatomy, recortan y renombran al español y exportan el cuerpo por capas. |
 | `blender/` | `organo-*.py`, `arteria.py`, `tejido-aterosclerosis.py` | Arman el `organo.glb` de cada enfermedad (lesiones, animaciones, caminos de partículas y encuadres). |
 | `blender/` | `imagen-tarjeta.py`, `aclarar-tarjeta.py` | Renderizan la imagen de cada tarjeta y le ponen el fondo lavanda. |
-| `blender/` | `edema.py` | Arma `edema.glb`: el líquido de las piernas de la insuficiencia cardíaca, a partir de la piel del cuerpo. |
+| `blender/` | `edema.py` | Arma `edema.glb`: el líquido de las piernas (insuficiencia cardíaca, falla renal), a partir de la piel del cuerpo. |
+| `blender/` | `tejido_bronquial.py`, `tejido_glucosa.py`, `tejido_alveolo.py` | Piezas del nivel tejido de cáncer de pulmón, diabetes tipo 2 y tuberculosis, que los scripts `organo-*.py` ponen dentro de `organo.glb`. |
 | `blender/` | `modelo-ejemplo.py`, `comun.py` | Modelo ficticio de las pruebas y funciones compartidas. |
 | `sesion/` | `contenido-*.py`, `guion-aterosclerosis.py`, `preguntas-glosario-aterosclerosis.py`, `presentaciones.py` | Escriben el contenido de cada enfermedad (etapas, narraciones, preguntas, glosario y bienvenida) con sus citas, sin marcarlas como verificadas. |
 | `sesion/` | `peor-caso-aterosclerosis.py` | Agrega a aterosclerosis las etapas del peor caso (insuficiencia cardíaca y paro cardíaco) con sus citas, narraciones, preguntas, efectos y términos del glosario, sin marcar nada como verificado. |
+| `sesion/` | `peor-caso-cancer-pulmon.py`, `peor-caso-diabetes-2.py`, `peor-caso-tuberculosis.py` | Lo mismo para las otras tres (cáncer avanzado y final de la vida; insuficiencia renal y sin diálisis ni trasplante; sin tratamiento), y además su nivel tejido. |
+| `sesion/` | `publicar.py` | Para el responsable, después de verificar: devuelve a `public/datos/indice.json` las enfermedades en preparación que ya tienen todas sus citas verificadas. |
 | `sesion/` | `efectos-*.py`, `mundo-aterosclerosis.py` | Pasan al JSON los efectos y los encuadres que salen de Blender. |
 | `sesion/` | `listar-citas.py`, `aplicar-verificacion.py` | Listas de verificación del responsable y paso a los JSON de lo que marcó. |
 | `sesion/` | `recorrido-enfermedad.py`, `captura.py`, `video-cursor.py`, `con-servidor.sh`, `lighthouse-flujo.mjs`, `comun.py` | Evidencias: recorridos con Playwright, capturas, videos, servidor temporal y Lighthouse. |
@@ -221,7 +224,7 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 ## Estado del proyecto
 
 - **Aprobación de la prueba vertical (T-76, CA-19):** el responsable (Sebastian Madrigal Torres) aprobó el 2026-12-09 el avance de las cuatro enfermedades con el diseño claro, la portada, la bienvenida y la voz alegre. Ese mismo día verificó las 430 citas (commit `bd5db96`) y confirmó que escuchó todos los audios (`evidencias/T-74/audios-revisados.md`). La IA registró en el chat, a pedido suyo, la aprobación y la escucha.
-- **Mínimo aceptable (T-77, spec §2):** aplicado. Decisión del responsable (Sebastian Madrigal Torres) del 2026-12-08, registrada por la IA a pedido suyo: se entrega **aterosclerosis completa** (cuerpo, órgano y tejido) y **cáncer de pulmón, diabetes tipo 2 y tuberculosis sin el nivel tejido** (solo cuerpo y órgano). Es el único recorte; los demás requisitos se mantienen.
+- **Mínimo aceptable (T-77, spec §2):** se aplicó el 2026-12-08 (decisión del responsable, Sebastian Madrigal Torres) y dejó de hacer falta el 2026-12-10: las cuatro enfermedades tienen ahora cuerpo, órgano y tejido.
 - **Equipo de referencia** (portátil del responsable, medido en T-05 el 2026-12-08): HP Victus 15-fa0xxx · Intel Core i5-12450H · 16 GB RAM · NVIDIA GeForce RTX 3050 Laptop (4 GB) + Intel UHD Graphics · Windows de 64 bits.
   - **Escena de prueba** (20 corazones con oclusión ambiental, contorno y bloom): **60 fps estables** en Chrome, con el cargador conectado. Probablemente es el límite de la pantalla; hay margen para la calidad alta y los presupuestos de tamaño se mantienen.
   - **Las cuatro enfermedades** (T-88, medido por el responsable el 2026-12-09): **60 fps** con el diseño claro.
@@ -232,7 +235,6 @@ El código de la app está en `src/` (TypeScript estricto, three.js y Vite). Cad
 Al 2026-12-09:
 
 - **Publicación:** el responsable verificó las 430 citas (commit `bd5db96` del 2026-12-09), y las cuatro enfermedades pasaron al índice publicado (`public/datos/indice.json`). `pruebas/en-preparacion.json` queda vacío para las próximas enfermedades.
-- **Mínimo aceptable:** cáncer de pulmón, diabetes tipo 2 y tuberculosis no tienen nivel tejido; solo aterosclerosis lo tiene (decisión del 2026-12-08).
 - **Navegador:** se prueba solo en Chrome (spec RNF-05). Edge y Firefox recientes deberían funcionar, pero no se prueban.
 - **Rendimiento:** en el equipo de referencia, las cuatro enfermedades van a 60 fps (T-88). Los modelos pesan de 1,96 a 2,22 MB por enfermedad (límite 30 MB).
 - **Voz sintética:** algunos términos médicos o números pueden sonar raros; se corrigen con el campo `voz` de cada subtítulo. El responsable escuchó y aprobó los audios de las narraciones y bienvenidas el 2026-12-09; faltan por escuchar las historias de «En su día a día», la despedida y todas las voces con el volumen igualado.
@@ -241,7 +243,7 @@ Al 2026-12-09:
 - **Celulares:** fuera de alcance (spec §2). En pantallas de menos de 900 px el simulador se apila en una columna y las tarjetas se acomodan para no romper la pantalla, pero no está pensado para tocar.
 - **Curso típico:** los tiempos son aproximados y varían entre personas (RN-05); la app no simula casos particulares.
 - **Lighthouse:** solo se mide accesibilidad (T-92), no rendimiento.
-- **Peor caso (en preparación):** aterosclerosis ya llega hasta la insuficiencia cardíaca y el paro cardíaco, con citas nuevas sin verificar; mientras el responsable no las verifique, está en `pruebas/en-preparacion.json` (solo se ve en la versión de desarrollo). Siguen cáncer de pulmón, diabetes tipo 2 y tuberculosis, una a la vez.
+- **Peor caso (en preparación):** las cuatro enfermedades llegan ya hasta su peor caso, con citas nuevas sin verificar; mientras el responsable no las verifique, están en `pruebas/en-preparacion.json` (solo se ven en la versión de desarrollo) y la versión publicada muestra el aviso de viajes en revisión. Para publicarlas: revisar las listas de `verificacion/`, correr `aplicar-verificacion.py` (con `--todas` si ya se revisó todo) y luego `publicar.py`.
 - **Comprobaciones:** el responsable confirmó el sitio de Vercel con las cuatro enfermedades (T-91), los enlaces de las fuentes (T-95) y CP-19, CP-21 y CP-28 (T-93). Queda la entrega final (T-101).
 - **Control de calidad:** el del 2026-12-09 está en `evidencias/control-calidad/informe.md`.
 

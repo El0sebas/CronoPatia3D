@@ -62,7 +62,8 @@
       "etapas": [],
       "ambiente": [
         "respiracion",
-        "latido"
+        "latido",
+        "zumbido"
       ]
     },
     {
@@ -89,7 +90,36 @@
       ],
       "etapas": [],
       "ambiente": [
-        "respiracion"
+        "respiracion",
+        "zumbido"
+      ]
+    },
+    {
+      "id": "tejido",
+      "modelos": [
+        "modelos/cancer-pulmon/organo.glb"
+      ],
+      "camara": {
+        "posicion": [
+          -0.0125,
+          1.3672,
+          0.0051
+        ],
+        "objetivo": [
+          -0.009,
+          1.3661,
+          -0.0018
+        ]
+      },
+      "capasIniciales": [
+        "piel",
+        "organos",
+        "vasos"
+      ],
+      "etapas": [],
+      "ambiente": [
+        "respiracion",
+        "zumbido"
       ]
     }
   ],
@@ -193,6 +223,191 @@
       "parametros": {
         "morph": "crecer"
       }
+    },
+    {
+      "clave": "displasia",
+      "nodo": "celulas_anormales",
+      "tipo": "color",
+      "parametros": {
+        "color": "#f5b942"
+      }
+    },
+    {
+      "clave": "displasia",
+      "nodo": "celulas_anormales",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "desordenar"
+      }
+    },
+    {
+      "clave": "invasion",
+      "nodo": "membrana_basal",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "romper"
+      }
+    },
+    {
+      "clave": "invasion",
+      "nodo": "tumor_tejido",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "cilios",
+      "nodo": "cilios",
+      "tipo": "animacion",
+      "inicial": 1,
+      "ciclico": true,
+      "frecuencia": 2.2,
+      "parametros": {
+        "clip": "batir"
+      }
+    },
+    {
+      "clave": "sangre_tejido",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "inicial": 1,
+      "parametros": {
+        "camino": "capilar",
+        "color": "#c0392b",
+        "cantidadMax": 40,
+        "velocidad": 0.22,
+        "tamano": 2.6
+      }
+    },
+    {
+      "clave": "celulas_higado",
+      "nodo": "capilar",
+      "tipo": "particulas",
+      "parametros": {
+        "camino": "capilar",
+        "color": "#ffd166",
+        "cantidadMax": 10,
+        "velocidad": 0.16,
+        "tamano": 3.4
+      }
+    },
+    {
+      "clave": "derrame",
+      "nodo": "derrame",
+      "tipo": "opacidad"
+    },
+    {
+      "clave": "derrame",
+      "nodo": "derrame",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "crecer"
+      }
+    },
+    {
+      "clave": "derrame",
+      "nodo": "lobulo_inferior_pulmon_derecho",
+      "tipo": "morph",
+      "parametros": {
+        "morph": "comprimir"
+      }
+    },
+    {
+      "clave": "tumor_avanzado",
+      "nodo": "tumor",
+      "tipo": "escala",
+      "parametros": {
+        "max": 1.3
+      }
+    },
+    {
+      "clave": "cianosis",
+      "nodo": "piel",
+      "tipo": "color",
+      "parametros": {
+        "color": "#8f9cc4"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_superior_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_medio_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_inferior_pulmon_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_superior_pulmon_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "lobulo_inferior_pulmon_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "traquea",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "bronquio_principal_derecho",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "bronquio_principal_izquierdo",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "capilar_bronquial",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
+    },
+    {
+      "clave": "apagado",
+      "nodo": "epitelio_bronquial",
+      "tipo": "color",
+      "parametros": {
+        "color": "#b4abcf"
+      }
     }
   ],
   "sonidos": [
@@ -210,6 +425,14 @@
       "parametros": {
         "ritmo": 14,
         "volumen": 0.45
+      }
+    },
+    {
+      "id": "zumbido",
+      "tipo": "zumbido",
+      "parametros": {
+        "tono": 55,
+        "volumen": 0
       }
     }
   ],
@@ -257,6 +480,46 @@
         "valor": 1,
         "unidad": "mes"
       }
+    },
+    {
+      "id": "avanzado",
+      "nombre": "Cáncer avanzado",
+      "unidad": "anio",
+      "duracion": 5,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "mes"
+        },
+        {
+          "valor": 1,
+          "unidad": "anio"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "anio"
+      }
+    },
+    {
+      "id": "final",
+      "nombre": "Final de la vida",
+      "unidad": "dia",
+      "duracion": 14,
+      "velocidades": [
+        {
+          "valor": 1,
+          "unidad": "hora"
+        },
+        {
+          "valor": 1,
+          "unidad": "dia"
+        }
+      ],
+      "velocidadInicial": {
+        "valor": 1,
+        "unidad": "dia"
+      }
     }
   ],
   "etapas": [
@@ -284,7 +547,8 @@
         "celulas_cerebro": 0,
         "met_cerebro": 0,
         "met_columna": 0,
-        "met_higado": 0
+        "met_higado": 0,
+        "invasion": 0
       },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
@@ -409,7 +673,8 @@
         "celulas_cerebro": 0,
         "met_cerebro": 0,
         "met_columna": 0,
-        "met_higado": 0
+        "met_higado": 0,
+        "invasion": 1
       },
       "estadoSonoro": {
         "respiracion.ritmo": 14,
@@ -536,7 +801,8 @@
         "celulas_cerebro": 0,
         "met_cerebro": 0,
         "met_columna": 0,
-        "met_higado": 0
+        "met_higado": 0,
+        "invasion": 1
       },
       "estadoSonoro": {
         "respiracion.ritmo": 18,
@@ -723,7 +989,8 @@
         "celulas_cerebro": 0.7,
         "met_cerebro": 1,
         "met_columna": 1,
-        "met_higado": 1
+        "met_higado": 1,
+        "invasion": 1
       },
       "estadoSonoro": {
         "respiracion.ritmo": 22,
@@ -832,6 +1099,348 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "cancer-avanzado",
+      "fase": "avanzado",
+      "inicio": 0,
+      "fin": 5,
+      "nombre": "Cáncer avanzado",
+      "descripcion": "En el peor caso, el cáncer sigue avanzando. Se puede acumular líquido en el tórax, fuera del pulmón (derrame pleural), que presiona el pulmón y causa dificultad para respirar. El tumor también puede crecer hacia una vía respiratoria y bloquearla, lo que puede causar problemas como neumonía.",
+      "rango": "Años: cuando ya hay metástasis lejanas, cerca de 1 de cada 10 personas sigue viva 5 años después del diagnóstico (aprox.)",
+      "sintomas": [
+        "Dificultad para respirar, por el líquido que presiona el pulmón",
+        "Problemas como neumonía, si el tumor bloquea una vía respiratoria"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "lobulo_superior_pulmon_derecho"
+      ],
+      "estadoVisual": {
+        "displasia": 1,
+        "invasion": 1,
+        "tumor": 1,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "celulas_linfa": 0.3,
+        "celulas_higado": 0.7,
+        "celulas_cerebro": 0.7,
+        "met_cerebro": 1,
+        "met_columna": 1,
+        "met_higado": 1,
+        "derrame": 1,
+        "tumor_avanzado": 1
+      },
+      "estadoSonoro": {
+        "respiracion.ritmo": 28,
+        "respiracion.volumen": 0.55,
+        "latido.ritmo": 96
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
+          "fragmento": "El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
+          "fragmento": "Esto también puede causar problemas, como neumonía o dificultad respiratoria.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años",
+          "fragmento": "10.5%",
+          "traduccion": "En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage», fila «Distant (cancer has metastasized)», supervivencia relativa a 5 años",
+          "fragmento": "10.5%",
+          "traduccion": "En el cáncer que ya hizo metástasis a partes lejanas del cuerpo, la supervivencia relativa a 5 años es del 10,5 %.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage»",
+          "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
+          "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
+          "fragmento": "Esto también puede causar problemas, como neumonía o dificultad respiratoria.",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección sobre las vías respiratorias bloqueadas",
+          "fragmento": "El cáncer puede a veces crecer hacia una vía respiratoria y bloquearla.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage»",
+          "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
+          "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "final-vida",
+      "fase": "final",
+      "inicio": 0,
+      "fin": 14,
+      "nombre": "Final de la vida",
+      "descripcion": "Cuando se acerca el final, la persona duerme más tiempo, cuesta despertarla y tiene menos interés por la comida. La circulación se hace más lenta: los brazos y las piernas se sienten fríos y la piel puede verse azulada o manchada. La respiración se acelera y luego se pone más lenta, con pausas. Al final, la respiración cesa y el pulso se detiene.",
+      "rango": "Puede durar meses, semanas, días u horas (aprox.)",
+      "sintomas": [
+        "Duerme más y cuesta despertarla",
+        "Menos interés por la comida",
+        "Brazos y piernas fríos, piel azulada o manchada",
+        "Respiración que se acelera y luego se hace lenta, con pausas"
+      ],
+      "nivelSintomas": "graves",
+      "condicional": true,
+      "estructuras": [
+        "lobulo_superior_pulmon_derecho"
+      ],
+      "estadoVisual": {
+        "displasia": 1,
+        "invasion": 1,
+        "tumor": 1,
+        "ganglios": 1,
+        "ganglios_color": 1,
+        "celulas_linfa": 0.3,
+        "celulas_higado": 0.7,
+        "celulas_cerebro": 0.7,
+        "met_cerebro": 1,
+        "met_columna": 1,
+        "met_higado": 1,
+        "derrame": 1,
+        "tumor_avanzado": 1,
+        "respirar": 0,
+        "cilios": 0,
+        "sangre_tejido": 0,
+        "cianosis": 1,
+        "apagado": 1
+      },
+      "estadoSonoro": {
+        "respiracion.ritmo": 8,
+        "respiracion.volumen": 0,
+        "latido.ritmo": 50,
+        "latido.volumen": 0,
+        "zumbido.volumen": 0.2
+      },
+      "citas": [
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Duerme más tiempo durante el día",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Dificultad para despertarlo",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Puede que su ser querido tenga menos interés por la comida",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "La respiración se puede acelerar y luego ponerse más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre las señales de que la muerte ocurrió",
+          "fragmento": "La respiración cesa",
+          "verificada": false
+        },
+        {
+          "campo": "descripcion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre las señales de que la muerte ocurrió",
+          "fragmento": "El pulso se detiene",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "nci-ultimos-dias",
+          "ubicacion": "Sección inicial",
+          "fragmento": "The end of life may be months, weeks, days, or hours.",
+          "traduccion": "El final de la vida puede durar meses, semanas, días u horas.",
+          "verificada": false
+        },
+        {
+          "campo": "tiempos",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Algunas veces la muerte llega rápidamente. Otras veces el proceso se demora más y la persona puede sobrevivir más tiempo.",
+          "verificada": false
+        },
+        {
+          "campo": "rango",
+          "fuente": "nci-ultimos-dias",
+          "ubicacion": "Sección inicial",
+          "fragmento": "The end of life may be months, weeks, days, or hours.",
+          "traduccion": "El final de la vida puede durar meses, semanas, días u horas.",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Duerme más tiempo durante el día",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Dificultad para despertarlo",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Puede que su ser querido tenga menos interés por la comida",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "La respiración se puede acelerar y luego ponerse más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "sintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
+          "verificada": false
+        },
+        {
+          "campo": "nivelSintomas",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Su ser querido puede tener períodos de hasta 30 segundos cuando no respira, para luego empezar a respirar de nuevo",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage»",
+          "fragmento": "The earlier lung and bronchus cancer is caught, the better chance a person has of surviving five years after being diagnosed.",
+          "traduccion": "Cuanto antes se detecta el cáncer de pulmón y bronquio, más probabilidades tiene una persona de sobrevivir cinco años después del diagnóstico.",
+          "verificada": false
+        },
+        {
+          "campo": "condicional",
+          "fuente": "seer-pulmon",
+          "ubicacion": "Sección «Survival by Stage», fila «Localized (confined to primary site)», supervivencia relativa a 5 años",
+          "fragmento": "65.5%",
+          "traduccion": "En el cáncer que sigue solo en el lugar donde empezó, la supervivencia relativa a 5 años es del 65,5 %.",
+          "verificada": false
+        }
+      ]
     }
   ],
   "narraciones": [
@@ -858,16 +1467,16 @@
         }
       ],
       "camara": {
-        "nivel": "organo",
+        "nivel": "tejido",
         "posicion": [
-          -0.0865,
-          1.3667,
-          0.084
+          -0.0125,
+          1.3672,
+          0.0051
         ],
         "objetivo": [
-          -0.0416,
-          1.3548,
-          -0.0158
+          -0.009,
+          1.3661,
+          -0.0018
         ]
       }
     },
@@ -967,6 +1576,156 @@
           0,
           1.38,
           0
+        ]
+      }
+    },
+    {
+      "id": "n5",
+      "fase": "avanzado",
+      "momento": 0,
+      "audio": "audio/cancer-pulmon/n5.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.63,
+          "texto": "Puede ocurrir en el peor caso: el cáncer sigue avanzando."
+        },
+        {
+          "desde": 3.88,
+          "hasta": 8.82,
+          "texto": "Se acumula líquido en el tórax, fuera del pulmón: es el derrame pleural."
+        },
+        {
+          "desde": 9.07,
+          "hasta": 13.49,
+          "texto": "El líquido presiona el pulmón, y a la persona le cuesta respirar."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.3366,
+          1.2332,
+          0.1227
+        ],
+        "objetivo": [
+          -0.074,
+          1.2464,
+          -0.0217
+        ]
+      }
+    },
+    {
+      "id": "n6",
+      "fase": "avanzado",
+      "momento": 1.5,
+      "audio": "audio/cancer-pulmon/n6.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 7.3,
+          "texto": "El tumor también puede crecer hacia una vía respiratoria y bloquearla, y causar problemas como una neumonía."
+        },
+        {
+          "desde": 7.55,
+          "hasta": 14.63,
+          "texto": "Cuando el cáncer ya llegó a órganos lejanos, solo cerca de 1 de cada 10 personas sigue viva 5 años después."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.0865,
+          1.3667,
+          0.084
+        ],
+        "objetivo": [
+          -0.0416,
+          1.3548,
+          -0.0158
+        ]
+      }
+    },
+    {
+      "id": "n7",
+      "fase": "final",
+      "momento": 0,
+      "audio": "audio/cancer-pulmon/n7.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.68,
+          "texto": "Al final de la vida, la persona duerme más tiempo, cuesta despertarla y tiene menos interés por la comida."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          0,
+          1.15,
+          2.2
+        ],
+        "objetivo": [
+          0,
+          1.1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "n8",
+      "fase": "final",
+      "momento": 8,
+      "audio": "audio/cancer-pulmon/n8.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 6.25,
+          "texto": "La circulación se hace más lenta: los brazos y las piernas se enfrían, y la piel se ve azulada."
+        },
+        {
+          "desde": 6.5,
+          "hasta": 10.97,
+          "texto": "La respiración se acelera y luego se pone más lenta, con pausas."
+        }
+      ],
+      "camara": {
+        "nivel": "cuerpo",
+        "posicion": [
+          -0.55,
+          0.85,
+          1.1
+        ],
+        "objetivo": [
+          -0.15,
+          0.85,
+          0
+        ]
+      }
+    },
+    {
+      "id": "n9",
+      "fase": "final",
+      "momento": 13,
+      "audio": "audio/cancer-pulmon/n9.mp3",
+      "subtitulos": [
+        {
+          "desde": 0.0,
+          "hasta": 3.52,
+          "texto": "Al final, la respiración cesa y el pulso se detiene."
+        }
+      ],
+      "camara": {
+        "nivel": "organo",
+        "posicion": [
+          -0.2054,
+          1.3613,
+          0.4134
+        ],
+        "objetivo": [
+          -0.0178,
+          1.3113,
+          -0.0036
         ]
       }
     }
@@ -1087,6 +1846,76 @@
           "verificada": true
         }
       ]
+    },
+    {
+      "id": "p4",
+      "etapa": "cancer-avanzado",
+      "enunciado": "Si se acumula líquido en el tórax, alrededor del pulmón, ¿qué crees que pasa?",
+      "opciones": [
+        "Presiona el pulmón y cuesta respirar",
+        "El pulmón respira mejor",
+        "No pasa nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Ese líquido, el derrame pleural, puede presionar los pulmones y causar dificultad para respirar.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "En ocasiones, se puede acumular líquido en la cavidad torácica fuera de los pulmones. A esto se le denomina derrame pleural.",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "acs-paliativo-pulmon",
+          "ubicacion": "Sección «Tratamiento de la acumulación de líquido en el área que rodea al pulmón»",
+          "fragmento": "Esta acumulación de líquido puede presionar los pulmones y causar dificultad para respirar.",
+          "verificada": false
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "etapa": "final-vida",
+      "enunciado": "Al final de la vida, la circulación se hace más lenta. ¿Qué crees que se nota?",
+      "opciones": [
+        "Los brazos y las piernas se sienten fríos",
+        "La piel se pone muy caliente",
+        "Nada, todo sigue igual"
+      ],
+      "correcta": 0,
+      "explicacion": "Con la circulación más lenta, los brazos y las piernas pueden sentirse fríos al tacto, y la piel puede verse azulada o manchada.",
+      "citas": [
+        {
+          "campo": "correcta",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "Los brazos y las piernas pueden sentirse algo fríos al tacto conforme la circulación se hace más lenta",
+          "verificada": false
+        },
+        {
+          "campo": "explicacion",
+          "fuente": "acs-final-vida",
+          "ubicacion": "Sección sobre los cambios físicos cuando se acerca la muerte",
+          "fragmento": "La piel de los brazos, piernas, manos y pies se oscurece y luce azul o moteada (manchada)",
+          "verificada": false
+        }
+      ]
     }
   ],
   "eventosSonoros": [],
@@ -1156,6 +1985,38 @@
       "url": "https://bmcpulmmed.biomedcentral.com/articles/10.1186/s12890-020-01385-3",
       "doi": "10.1186/s12890-020-01385-3",
       "consultada": "2026-12-09"
+    },
+    {
+      "id": "acs-paliativo-pulmon",
+      "tipo": "guia",
+      "cita": "American Cancer Society. Procedimientos paliativos para el cáncer de pulmón no microcítico. Actualización más reciente: 1 de octubre de 2019",
+      "anio": 2019,
+      "url": "https://www.cancer.org/es/cancer/tipos/cancer-de-pulmon/tratamiento-no-microcitico/paliativo.html",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "seer-pulmon",
+      "tipo": "cdc-nih",
+      "cita": "Surveillance, Epidemiology, and End Results Program (SEER), Instituto Nacional del Cáncer (NCI). Cancer Stat Facts: Lung and Bronchus Cancer (SEER 21, 2016–2022)",
+      "anio": 2026,
+      "url": "https://seer.cancer.gov/statfacts/html/lungb.html",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "acs-final-vida",
+      "tipo": "guia",
+      "cita": "American Cancer Society. Qué se puede esperar cuando una persona con cáncer está a punto de morir. Actualización más reciente: 19 de diciembre de 2023",
+      "anio": 2023,
+      "url": "https://www.cancer.org/es/cancer/atencion-en-la-etapa-final-de-la-vida/cuando-el-final-de-la-vida-esta-cerca/sintomas-fisicos.html",
+      "consultada": "2026-12-10"
+    },
+    {
+      "id": "nci-ultimos-dias",
+      "tipo": "cdc-nih",
+      "cita": "Instituto Nacional del Cáncer (NCI), NIH. Last Days of Life (PDQ®)–Patient Version. Updated October 15, 2024",
+      "anio": 2024,
+      "url": "https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/last-days-pdq",
+      "consultada": "2026-12-10"
     }
   ],
   "presentacion": {

@@ -219,6 +219,111 @@
      ]
     }
    ]
+  },
+  "cancer-avanzado": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Con los años, el cáncer de Marta sigue avanzando, y le cuesta mucho respirar.",
+     "desde": 0.0,
+     "hasta": 4.96,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 0.8,
+       "ciclo": "lento",
+       "avance": 0.5,
+       "cara": "cansado"
+      },
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "cansado",
+       "ver": [
+        "asiento",
+        "aire",
+        "cansancio"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Se le acumula líquido alrededor del pulmón, y ese líquido lo presiona.",
+     "desde": 5.21,
+     "hasta": 9.34,
+     "pasos": [
+      {
+       "pose": "sentadoManoPecho",
+       "peso": 1,
+       "ciclo": "jadear",
+       "cara": "cansado",
+       "ver": [
+        "asiento",
+        "aire",
+        "burbuja-pulmon-derrame"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "final-vida": {
+   "fondo": "noche",
+   "frases": [
+    {
+     "texto": "Al final, Marta duerme casi todo el día y casi no quiere comer.",
+     "desde": 0.0,
+     "hasta": 4.2,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "zzz"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Sus manos y sus pies se enfrían, y su respiración se vuelve lenta, con pausas.",
+     "desde": 4.45,
+     "hasta": 9.89,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "inconsciente",
+       "ver": [
+        "cama",
+        "frio",
+        "burbuja-pulmon-apagado"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Un día, su respiración se detiene y ya no tiene pulso.",
+     "desde": 10.14,
+     "hasta": 14.15,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "nada",
+       "cara": "inconsciente",
+       "ver": [
+        "cama",
+        "corazonParado"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

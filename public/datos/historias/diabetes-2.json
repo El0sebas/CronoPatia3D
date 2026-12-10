@@ -304,6 +304,97 @@
      ]
     }
    ]
+  },
+  "insuficiencia-renal": {
+   "fondo": "casa",
+   "frases": [
+    {
+     "texto": "Años después, los riñones de Luis casi no funcionan: se siente muy cansado y le pica la piel.",
+     "desde": 0.0,
+     "hasta": 6.77,
+     "pasos": [
+      {
+       "pose": "parado",
+       "peso": 0.8,
+       "ciclo": "lento",
+       "avance": 0.4,
+       "cara": "cansado",
+       "ver": [
+        "cansancio"
+       ]
+      },
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "cansado",
+       "ver": [
+        "asiento",
+        "cansancio",
+        "burbuja-rinon-toxinas"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Se le hinchan los pies y las manos. La diálisis o un trasplante pueden ayudarlo.",
+     "desde": 7.02,
+     "hasta": 12.01,
+     "pasos": [
+      {
+       "pose": "sentado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "serio",
+       "ver": [
+        "asiento",
+        "hinchazon",
+        "burbuja-rinon-toxinas"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "final-renal": {
+   "fondo": "noche",
+   "frases": [
+    {
+     "texto": "Si no recibe diálisis ni un trasplante, Luis duerme mucho y se confunde.",
+     "desde": 0.0,
+     "hasta": 4.84,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "respirar",
+       "cara": "cansado",
+       "ver": [
+        "cama",
+        "zzz",
+        "interrogacion"
+       ]
+      }
+     ]
+    },
+    {
+     "texto": "Al final, la enfermedad de sus riñones le causa la muerte.",
+     "desde": 5.09,
+     "hasta": 8.81,
+     "pasos": [
+      {
+       "pose": "acostado",
+       "peso": 1,
+       "ciclo": "nada",
+       "cara": "inconsciente",
+       "ver": [
+        "cama",
+        "burbuja-rinon-apagado"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

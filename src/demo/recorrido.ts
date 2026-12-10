@@ -190,15 +190,25 @@ async function desplazar(e: HTMLElement, px: number, ms: number) {
   const inicio = e.scrollTop;
   await animar(ms, (u) => (e.scrollTop = inicio + px * suave(u)));
 }
-/** Reproduce y espera hasta que el reloj diga `texto` (o se acabe el tiempo), y pausa. */
-async function reproducirHasta(texto: string, maximo: number) {
-  const reproducir = await porEtiqueta('Reproducir');
-  await clic(reproducir, 300);
-  const fin = performance.now() + maximo;
-  while (performance.now() < fin && !(buscar('.reloj-texto')?.textContent ?? '').includes(texto) && !buscar('.cierre-viaje:not([hidden])')) {
+/** Reproduce durante `ms` (sigue tras la pausa de un cambio de fase y responde las preguntas) y pausa. */
+async function reproducirDurante(ms: number) {
+  await clic(porEtiqueta('Reproducir'), 300);
+  const fin = performance.now() + ms;
+  while (performance.now() < fin && !buscar('.cierre-viaje:not([hidden])')) {
+    if (buscar('.pregunta .opcion')) await responderPregunta();
     const seguir = buscar('[aria-label="Reproducir"]');
-    if (seguir && !buscar('.pregunta .opcion')) await clic(seguir, 300);
-    await esperar(250);
+    if (seguir) await clic(seguir, 300);
+    await esperar(300);
+  }
+  await pausar();
+}
+/** Pulsa «Etapa siguiente» hasta llegar a una etapa cuyo nombre cumpla `meta`, sin pasar del final. */
+async function avanzarHasta(meta: RegExp) {
+  for (let i = 0; i < 10 && !meta.test(buscar('.chip-etapa')?.textContent ?? ''); i++) {
+    const sig = buscar('button[aria-label="Etapa siguiente"]') as HTMLButtonElement | null;
+    if (!sig || sig.disabled || sig.getAttribute('aria-disabled') === 'true') break;
+    await clic(sig, 1300);
+    await responderPregunta();
   }
 }
 async function pausar() {
@@ -312,8 +322,7 @@ async function recorrido() {
   await clic(boton('Comparar con sano'), 1500);
 
   seccion('Narrador, subtítulos e historias «En su día a día»');
-  await reproducirHasta('Fase crónica · 9', 60000);
-  await pausar();
+  await reproducirDurante(36000);
   await cerrarAvisos();
   // Sin narrador, la cámara queda donde la deja quien explora (con él, va a donde habla cada narración).
   await clic(hasta('button[aria-label="Narrador"]'), 1000);
@@ -363,12 +372,7 @@ async function recorrido() {
   seccion('Peor caso: insuficiencia cardíaca y paro cardíaco');
   await clic(hasta('button[aria-label="Narrador"]'), 800);
   await elegir(porEtiqueta('Velocidad'), (o) => o[Math.floor(o.length / 2)]);
-  while (!(buscar('.chip-etapa')?.textContent ?? '').includes('Insuficiencia')) {
-    const sig = buscar('[aria-label="Etapa siguiente"]');
-    if (!sig) break;
-    await clic(sig, 1200);
-    await responderPregunta();
-  }
+  await avanzarHasta(/Insuficiencia|Paro/);
   const reproducir = await porEtiqueta('Reproducir');
   await clic(reproducir, 300);
   await hastaElFinal();
@@ -386,24 +390,22 @@ async function recorrido() {
   seccion('Cáncer: el tejido del bronquio');
   await clic(hasta('button[aria-label="Narrador"]'), 800);
   await nivel('Tejido', 4500);
-  await reproducirHasta('Formación · 5', 25000);
-  await pausar();
+  await reproducirDurante(14000);
   await girar(0.5, 0.08, 2500);
 
   seccion('Cáncer: pulmones, ganglios y metástasis');
   await nivel('Órgano', 3500);
   await tocarParte('lobulo_superior_pulmon_derecho', 40, 30);
-  await clic(porEtiqueta('Etapa siguiente'), 2500);
-  await responderPregunta();
-  await clic(porEtiqueta('Etapa siguiente'), 2500);
-  await responderPregunta();
+  await avanzarHasta(/Ganglios|ganglios/);
+  await esperar(1500);
+  await avanzarHasta(/Metástasis|metástasis/);
+  await esperar(1500);
   await girar(-0.8, 0.05, 3000);
   await nivel('Cuerpo', 3500);
 
   seccion('Cáncer: peor caso');
   await clic(hasta('button[aria-label="Narrador"]'), 800);
-  await clic(porEtiqueta('Etapa siguiente'), 1500);
-  await responderPregunta();
+  await avanzarHasta(/avanzado/);
   const r2 = await porEtiqueta('Reproducir');
   await clic(r2, 300);
   await hastaElFinal();

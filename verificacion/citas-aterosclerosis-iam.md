@@ -334,44 +334,44 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Más tarde, la muerte de células del músculo y la cicatriz, junto con cambios en la forma del ventrículo y una pared más delgada (remodelado), pueden hacer que el corazón ya no bombee la sangre suficiente que el cuerpo necesita. Es la insuficiencia cardíaca, que avanza con el tiempo a medida que el corazón se debilita. · Rango: En los 5 años después del infarto, en cerca de 1 de cada 3 personas (aprox.) · Tiempos: 0–5 (anios-despues) · Síntomas: evidentes (Cansancio y dificultad para respirar; Acumulación de líquido en la parte inferior del cuerpo) · Condicional: sí
 
-82. [ ] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.0 -->
+82. [x] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.0 -->
    > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
    > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
 
-83. [ ] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.1 -->
+83. [x] **descripcion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.1 -->
    > pathological remodelling, with changes to the ventricular geometry, wall thinning, ischaemic mitral regurgitation
    > *Traducción:* remodelado patológico, con cambios en la forma del ventrículo, adelgazamiento de la pared, insuficiencia mitral isquémica
 
-84. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.2 -->
+84. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.2 -->
    > es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.
 
-85. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.3 -->
+85. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.3 -->
    > con el tiempo a medida que el corazón se debilita (la crónica).
 
-86. [ ] **tiempos** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.4 -->
+86. [x] **tiempos** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.4 -->
    > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
    > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
 
-87. [ ] **rango** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.5 -->
+87. [x] **rango** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.5 -->
    > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
    > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
 
-88. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.6 -->
+88. [x] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.6 -->
    > es posible que se sienta cansado y con dificultad respiratoria
 
-89. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.7 -->
+89. [x] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.7 -->
    > acumulación de líquido en la parte inferior del cuerpo
 
-90. [ ] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.8 -->
+90. [x] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.8 -->
    > es posible que se sienta cansado y con dificultad respiratoria
 
-91. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.9 -->
+91. [x] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.9 -->
    > Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.
 
-92. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.10 -->
+92. [x] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.10 -->
    > Insuficiencia cardíaca
 
-93. [ ] **condicional** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.11 -->
+93. [x] **condicional** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.6.citas.11 -->
    > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
    > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
 
@@ -379,46 +379,46 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Puede llegar de repente: un tipo de arritmia, como la fibrilación ventricular, impide que el corazón bombee sangre, y este deja de bombear en forma súbita. La sangre deja de fluir al cerebro y a otros órganos vitales. Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos. · Rango: Llega de repente; la muerte puede llegar en cuestión de minutos (aprox.) · Tiempos: 0–10 (paro) · Síntomas: graves (Cae de repente y queda inconsciente; No respira, o respira de forma ineficaz o agitada; No tiene pulso) · Condicional: sí
 
-94. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.0 -->
+94. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.0 -->
    > Los paros cardíacos son causados por determinados tipos de arritmias que impiden que el corazón bombee sangre.
 
-95. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.1 -->
+95. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.1 -->
    > La principal causa de paro cardíaco es la fibrilación ventricular o la taquicardia ventricular
 
-96. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.2 -->
+96. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.2 -->
    > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
 
-97. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.3 -->
+97. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.3 -->
    > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
 
-98. [ ] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.4 -->
+98. [x] **descripcion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.4 -->
    > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
 
-99. [ ] **tiempos** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.5 -->
+99. [x] **tiempos** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.5 -->
    > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
 
-100. [ ] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.6 -->
+100. [x] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.6 -->
    > El paro cardíaco ocurre cuando el corazón deja de bombear en forma súbita e imprevista.
 
-101. [ ] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.7 -->
+101. [x] **rango** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.7 -->
    > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
 
-102. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.8 -->
+102. [x] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.8 -->
    > cae de repente y queda inconsciente (se desmaya)
 
-103. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.9 -->
+103. [x] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.9 -->
    > no respira, o su respiración es ineficaz o respira agitadamente
 
-104. [ ] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.10 -->
+104. [x] **sintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.10 -->
    > no tiene pulso
 
-105. [ ] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.11 -->
+105. [x] **nivelSintomas** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «Síntomas» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.11 -->
    > cae de repente y queda inconsciente (se desmaya)
 
-106. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.12 -->
+106. [x] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.12 -->
    > Un ataque cardíaco puede causar problemas cardíacos graves, como los que se enumeran a continuación.
 
-107. [ ] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.13 -->
+107. [x] **condicional** · National Heart, Lung, and Blood Institute (NHLBI), NIH. Ataque cardíaco: recuperación. Actualizado el 24 de marzo de 2022 · Sección «¿Qué tipo de problemas de salud puede causar un ataque cardíaco?», lista · [abrir](https://www.nhlbi.nih.gov/es/salud/ataque-cardiaco/recuperacion) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json etapas.7.citas.13 -->
    > Paro cardíaco súbito
 
 ## Preguntas
@@ -509,18 +509,18 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: Se debilita y no bombea la sangre que el cuerpo necesita · Explicación: La cicatriz y los cambios de forma del ventrículo pueden debilitarlo: en 5 años, cerca de 1 de cada 3 personas tiene insuficiencia cardíaca.
 
-126. [ ] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.0 -->
+126. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es la insuficiencia cardíaca? Actualizado el 14 de agosto de 2024 · Sección «¿Qué es la insuficiencia cardíaca?» · [abrir](https://www.nhlbi.nih.gov/es/salud/insuficiencia-cardiaca) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.0 -->
    > es una afección que se presenta cuando el corazón no bombea la sangre suficiente que el cuerpo necesita.
 
-127. [ ] **correcta** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.1 -->
+127. [x] **correcta** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.1 -->
    > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
    > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
 
-128. [ ] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.2 -->
+128. [x] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Pathophysiology of HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.2 -->
    > Late HF reflects the consequences of cardiomyocyte death and scar formation occurring alongside ventricular remodelling.
    > *Traducción:* La insuficiencia cardíaca tardía refleja las consecuencias de la muerte de células del músculo cardíaco y la formación de la cicatriz, junto con el remodelado del ventrículo.
 
-129. [ ] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.3 -->
+129. [x] **explicacion** · Cahill TJ, Kharbanda RK. Heart failure after myocardial infarction in the era of primary percutaneous coronary intervention: Mechanisms, incidence and identification of patients at risk. World J Cardiol. 2017;9(5):407–415 · Sección «Temporal trends in HF after MI» · [abrir](https://pmc.ncbi.nlm.nih.gov/articles/PMC5442408/) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.5.citas.3 -->
    > Over the study period the 5-year incidence of HF decreased from 40% to 33%.
    > *Traducción:* Durante el período del estudio, la incidencia de insuficiencia cardíaca a 5 años bajó del 40 % al 33 %.
 
@@ -528,14 +528,14 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: La sangre deja de llegar al cerebro y a otros órganos · Explicación: Sin bombeo, la sangre deja de fluir al cerebro y a otros órganos vitales; por eso un paro cardíaco puede causar la muerte en minutos.
 
-130. [ ] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.0 -->
+130. [x] **correcta** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.0 -->
    > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
 
-131. [ ] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.1 -->
+131. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.1 -->
    > Si eso pasa, la sangre deja de fluir al cerebro y otros órganos vitales.
 
-132. [ ] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.2 -->
+132. [x] **explicacion** · National Heart, Lung, and Blood Institute (NHLBI), NIH. ¿Qué es un paro cardíaco? Actualizado el 27 de mayo de 2022 · Sección «¿Qué es un paro cardíaco?» · [abrir](https://www.nhlbi.nih.gov/es/salud/paro-cardiaco) <!-- cita public/datos/enfermedades/aterosclerosis-iam.json preguntas.6.citas.2 -->
    > Nueve de cada 10 personas que tienen un paro cardíaco fuera del hospital mueren, a menudo en cuestión de minutos.
 
 ---
-Total: 132 citas · verificadas: 99.
+Total: 132 citas · verificadas: 132.

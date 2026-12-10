@@ -308,53 +308,53 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** En el peor caso, sin tratamiento, los microbios se siguen multiplicando y la enfermedad avanza: la persona está cada vez más débil, con tos, fiebre, sudor por la noche y pérdida de peso. Puede ser mortal: de las personas con la forma más contagiosa que no se tratan, unas 7 de cada 10 mueren en 10 años. Con tratamiento, se cura. · Rango: Unos 3 años desde que empieza la enfermedad hasta que se cura sola o causa la muerte (aprox.) · Tiempos: 0–3 (sin-tratamiento) · Síntomas: graves (Debilidad o cansancio cada vez mayor; Tos intensa; Fiebre y sudor durante la noche; Pérdida de peso) · Condicional: sí
 
-77. [ ] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la enfermedad de tuberculosis activa. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/esp/topic/basics/tbinfectiondisease.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.0 -->
+77. [x] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la enfermedad de tuberculosis activa. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/esp/topic/basics/tbinfectiondisease.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.0 -->
    > La enfermedad de tuberculosis activa ocurre cuando el sistema inmunitario no puede impedir que los microbios de la tuberculosis se multipliquen en el cuerpo.
 
-78. [ ] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.1 -->
+78. [x] **descripcion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.1 -->
    > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
 
-79. [ ] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.2 -->
+79. [x] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.2 -->
    > puede ser mortal si no se trata.
 
-80. [ ] **descripcion** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.3 -->
+80. [x] **descripcion** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.3 -->
    > Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.
    > *Traducción:* La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.
 
-81. [ ] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.4 -->
+81. [x] **descripcion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.4 -->
    > Es una enfermedad prevenible y curable.
 
-82. [ ] **tiempos** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.5 -->
+82. [x] **tiempos** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.5 -->
    > The duration of tuberculosis from onset to cure or death is approximately 3 years
    > *Traducción:* La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años
 
-83. [ ] **rango** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.6 -->
+83. [x] **rango** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.6 -->
    > The duration of tuberculosis from onset to cure or death is approximately 3 years
    > *Traducción:* La duración de la tuberculosis desde que empieza hasta la curación o la muerte es de unos 3 años
 
-84. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.7 -->
+84. [x] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.7 -->
    > debilidad o fatiga,
 
-85. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de síntomas en los pulmones · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.8 -->
+85. [x] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de síntomas en los pulmones · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.8 -->
    > Tos intensa que dura 3 semanas o más
 
-86. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.9 -->
+86. [x] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.9 -->
    > fiebre y
 
-87. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.10 -->
+87. [x] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.10 -->
    > sudor durante la noche.
 
-88. [ ] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.11 -->
+88. [x] **sintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Signos y síntomas de la tuberculosis. Revisada el 11 de febrero de 2025 · Sección de otros síntomas · [abrir](https://www.cdc.gov/tb/esp/topic/basics/signsandsymptoms.htm) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.11 -->
    > pérdida de peso,
 
-89. [ ] **nivelSintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.12 -->
+89. [x] **nivelSintomas** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.12 -->
    > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
 
-90. [ ] **condicional** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.13 -->
+90. [x] **condicional** · Tiemersma EW, van der Werf MJ, Borgdorff MW, Williams BG, Nagelkerke NJD. Natural history of tuberculosis: duration and fatality of untreated pulmonary tuberculosis in HIV negative patients: a systematic review. PLoS ONE. 2011;6(4):e17601 · Resumen, «Methodology and Principal Findings» · [abrir](https://pubmed.ncbi.nlm.nih.gov/21483732/) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.13 -->
    > Untreated smear-positive tuberculosis among HIV negative individuals has a 10-year case fatality variously reported between 53% and 86%, with a weighted mean of 70%.
    > *Traducción:* La tuberculosis con baciloscopia positiva (la forma con más bacterias en el esputo) no tratada, en personas sin VIH, tiene una mortalidad a 10 años descrita entre el 53 % y el 86 %, con una media ponderada del 70 %.
 
-91. [ ] **condicional** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.14 -->
+91. [x] **condicional** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json etapas.5.citas.14 -->
    > Es una enfermedad prevenible y curable.
 
 ## Preguntas
@@ -401,14 +401,14 @@ Para cada cita: abre el enlace, busca el fragmento en la ubicación indicada y c
 
 **Dato:** Correcta: Se puede curar · Explicación: La tuberculosis se puede prevenir y curar; sin tratamiento, en cambio, puede ser mortal.
 
-100. [ ] **correcta** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.0 -->
+100. [x] **correcta** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.0 -->
    > Es una enfermedad prevenible y curable.
 
-101. [ ] **explicacion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.1 -->
+101. [x] **explicacion** · Organización Mundial de la Salud (OMS). Tuberculosis: nota descriptiva. 12 de noviembre de 2026 · Sección inicial · [abrir](https://www.who.int/es/news-room/fact-sheets/detail/tuberculosis) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.1 -->
    > Es una enfermedad prevenible y curable.
 
-102. [ ] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.2 -->
+102. [x] **explicacion** · Centros para el Control y la Prevención de Enfermedades (CDC). Acerca de la tuberculosis. Revisada el 7 de febrero de 2025 · Sección inicial · [abrir](https://cdc.gov/tb/es/about/la-tuberculosis.html) <!-- cita public/datos/enfermedades/tuberculosis.json preguntas.3.citas.2 -->
    > Si no se trata, la enfermedad de tuberculosis activa puede ser mortal.
 
 ---
-Total: 102 citas · verificadas: 84.
+Total: 102 citas · verificadas: 102.
